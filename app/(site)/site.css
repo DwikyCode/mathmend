@@ -205,13 +205,15 @@ a.link { display: inline-flex; align-items: center; }
 .review-bar form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .review-bar .field { grid-column: 1 / -1; }
 
-/* Kelas contoh: pita di semua halaman dan panduan singkat di halaman hasil */
-.sample-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 10px; padding: 6px 18px; border-radius: var(--radius); background: var(--marker-soft); font-size: 15px; }
-.sample-bar .tag { margin: 0; background: var(--marker); }
+/* Kelas contoh: pita di semua halaman dan tiga langkah di halaman hasil */
+.sample-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-bottom: 10px; padding: 6px 18px; border-radius: var(--radius); background: var(--marker-soft); font-size: 15px; }
+.sample-bar .tag { margin: 0 8px 0 0; background: var(--marker); }
 .sample-bar p { flex: 1 1 260px; }
-.sample-guide { margin-bottom: 26px; padding: 16px 22px; border: 1px solid var(--line); border-radius: var(--radius); }
-.sample-guide h2 { font-size: 18px; }
-.sample-guide ol { display: grid; gap: 6px; margin-top: 8px; padding-left: 20px; list-style: decimal; }
+.sample-guide { margin-top: 14px; padding: 14px 28px 16px; border: 1px dashed #d9b43a; border-radius: var(--radius); }
+.sample-guide h2 { font-size: 16px; }
+.sample-guide ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 32px; margin-top: 8px; counter-reset: step; }
+.sample-guide li { position: relative; padding-left: 36px; font-size: 15px; counter-increment: step; }
+.sample-guide li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: var(--marker); font-size: 14px; font-weight: 600; }
 .sample-guide a { font-weight: 600; white-space: nowrap; }
 
 /* Kesimpulan di atas halaman: satu kalimat besar, satu tombol, lalu satu baris jumlah */
@@ -386,7 +388,10 @@ a.link { display: inline-flex; align-items: center; }
   .right .folder-pocket { border-radius: 84px 3px 8px 6px / 60px 3px 8px 6px; }
   .level { padding: 2px 8px; font-size: 12px; }
   .app { padding: 0 0 0; }
-  .sample-bar { margin: 0 14px 10px; padding: 8px 14px; }
+  .sample-bar { margin: 0 14px 10px; padding: 8px 14px 0; }
+  .sample-bar .link { margin-left: -10px; }
+  .sample-guide { padding: 14px 16px; }
+  .sample-guide ol { grid-template-columns: 1fr; }
   /* HP: logo, Kelas saya, dan bahasa di satu baris; logo menjadi jalan ke beranda. */
   .app-top { grid-template-columns: auto 1fr auto; padding: 10px 14px; }
   .app-top .brand { grid-row: 1; grid-column: 1; }

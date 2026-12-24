@@ -34,6 +34,7 @@
   "sheetDoneText": "Thank you. Your teacher will tell you what to do next. You can close this page.",
   "sample": "Sample",
   "sampleNames": "This is a sample class. Pick a name to try it.",
+  "sampleBack": "Go back to the teacher page and press “Get latest results”.",
   "sampleDone": "All sample students are finished. On the teacher page, press “Restart demo”.",
   "figure": "Number line from {min} to {max} with {parts} equal parts. Point {label} is {tick} parts from {min}."
 }

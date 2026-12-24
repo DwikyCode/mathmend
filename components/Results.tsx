@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Fragment, useState, useTransition } from "react";
+import { Fragment, useState, useTransition, type ReactNode } from "react";
 import { resetAttempt, resetSheet, setQuizOpen, setStartSkill } from "@/app/actions";
 import { pick, useLang } from "@/lib/i18n";
 import type { quizLabels } from "@/lib/labels";
@@ -15,6 +15,8 @@ import { CopyButton } from "./CopyButton";
 type Props = {
   classId: string; className: string; quizId: string; code: string; isOpen: boolean;
   labels: ReturnType<typeof quizLabels>; result: ClassResult;
+  /** Panduan kelas contoh, tepat di bawah kesimpulan. */
+  guide?: ReactNode;
 };
 
 const percent = ({ correct, of }: Tally) => (of ? Math.round((correct * 100) / of) : 0);
@@ -233,7 +235,9 @@ export function Results(props: Props) {
       <Link href={`/classes/${classId}`} className="crumb">← {className}</Link>
       <h1>{pick(labels, "title", lang)}</h1>
 
-      {result.enough ? <><Verdict {...props} /><Details labels={labels} result={result} /></> : <Waiting {...props} />}
+      {result.enough ? <Verdict {...props} /> : <Waiting {...props} />}
+      {props.guide}
+      {result.enough && <Details labels={labels} result={result} />}
 
       <section className="section">
         <div className="list-head">

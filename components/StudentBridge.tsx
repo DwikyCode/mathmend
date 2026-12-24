@@ -10,7 +10,7 @@ import { SheetBody, useBlockTitle, useStudent } from "./SheetBody";
 import { NetStatus, Question, Rest, Review, Sending, StudentTop, useScreen } from "./StudentParts";
 
 type Props = {
-  code: string; studentId: string; sheets: StudentSheet[];
+  code: string; isSample: boolean; studentId: string; sheets: StudentSheet[];
   /** Guru menutup lembar latihan sebelum siswa ini membukanya. */
   onClosed: () => void;
   /** Siswa ini perlu mengerjakan kuis dulu, misalnya karena guru meminta kuisnya diulang. */
@@ -19,7 +19,7 @@ type Props = {
 };
 
 /** Lembar latihan satu siswa, terbuka tanpa memilih nama lagi. */
-export function StudentBridge({ code, studentId, sheets, onClosed, onQuiz, onAgain }: Props) {
+export function StudentBridge({ code, isSample, studentId, sheets, onClosed, onQuiz, onAgain }: Props) {
   const t = useStudent();
   const { lang } = useLang();
   const blockTitle = useBlockTitle();
@@ -69,7 +69,13 @@ export function StudentBridge({ code, studentId, sheets, onClosed, onQuiz, onAga
       </Rest>
     );
   }
-  if (step === "done") return <Rest title={name} head={t("done")} heading={heading} onAgain={onAgain}><p>{t("sheetDoneText")}</p></Rest>;
+  if (step === "done") {
+    return (
+      <Rest title={name} head={t("done")} heading={heading} onAgain={onAgain}>
+        <p>{isSample ? <><b className="sq-sample">{t("sample")}</b>{t("sampleBack")}</> : t("sheetDoneText")}</p>
+      </Rest>
+    );
+  }
   if (step === "sending") return <Sending title={name} net={net} heading={heading} onRetry={retry} />;
   if (step === "opening") {
     return (

@@ -34,6 +34,7 @@
   "sheetDoneText": "Terima kasih. Gurumu akan memberi tahu langkah berikutnya. Kamu boleh menutup halaman ini.",
   "sample": "Contoh",
   "sampleNames": "Ini kelas contoh. Pilih satu nama untuk mencoba.",
+  "sampleBack": "Kembali ke halaman guru, lalu tekan “Muat hasil terbaru”.",
   "sampleDone": "Semua siswa contoh sudah selesai. Di halaman guru, tekan “Ulangi demo”.",
   "figure": "Garis bilangan dari {min} sampai {max} dengan {parts} bagian yang sama. Titik {label} berjarak {tick} bagian dari {min}."
 }

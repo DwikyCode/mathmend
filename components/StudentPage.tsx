@@ -28,17 +28,17 @@ type Props = Omit<QuizProps, "sheetOpen" | "suggested" | "onDone"> & { /** null 
 
 /** Satu link untuk siswa. Tahapnya diingat di HP ini: kuis, menunggu, lalu lembar latihan. */
 export function StudentPage({ sheets: shared, ...quiz }: Props) {
-  const { code } = quiz;
+  const { code, isSample } = quiz;
   const [sheets, setSheets] = useState(shared);
   /** Siswa di HP ini yang kuisnya sudah selesai. */
   const [reader, setReader] = useState<string | null>(null);
   const [suggested, setSuggested] = useState<string | null>(null);
 
   useEffect(() => {
-    setReader(readerOf(readSaved("quiz", code), readSaved("bridge", code)));
-    // Link di panduan demo menunjuk satu nama supaya langsung terpilih.
-    setSuggested(window.location.hash.slice(1) || null);
-  }, [code]);
+    // Tautan di panduan kelas contoh menunjuk satu siswa, jadi lembar latihannya langsung terbuka.
+    const guided = isSample && window.location.hash.slice(1);
+    setReader(guided || readerOf(readSaved("quiz", code), readSaved("bridge", code)));
+  }, [code, isSample]);
 
   const restart = (name: string | null) => {
     forget(code);
@@ -50,7 +50,7 @@ export function StudentPage({ sheets: shared, ...quiz }: Props) {
   if (!sheets) return <WaitForSheet code={code} onOpen={setSheets} onAgain={() => restart(null)} />;
   return (
     <StudentBridge
-      code={code} studentId={reader} sheets={sheets}
+      key={reader} code={code} isSample={isSample} studentId={reader} sheets={sheets}
       onClosed={() => setSheets(null)} onQuiz={() => restart(reader)} onAgain={() => restart(null)}
     />
   );
