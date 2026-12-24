@@ -1,15 +1,12 @@
 {
   "title": "Audit isi",
-  "intro": "Halaman ini hanya berfungsi di laptop Anda dan tidak ikut ke website online. Tanda Anda disimpan di file isi.",
-  "criteria": "Periksa setiap butir: jawabannya benar, menguji materi yang tepat, mudah dipahami siswa SMP, dan bahasa Indonesianya wajar.",
-  "auto_passed": "Lolos cek otomatis", "human_reviewed": "Diperiksa manusia", "needs_fix": "Perlu diperbaiki", "unchecked": "Belum diperiksa",
-  "progress": "{n} dari {total} butir sudah diperiksa manusia",
-  "chapter": "Bab {n}: {title}", "noItems": "Belum ada soal",
-  "list": "Materi dasar untuk bab ini", "listDraft": "Draf, mohon dicek", "listApproved": "Disetujui", "approve": "Setujui daftar ini", "unapprove": "Kembalikan ke draf",
-  "show": "Tampilkan", "all": "Semua", "none": "Tidak ada butir dengan status ini.",
-  "quiz": "Soal kuis {n}", "bridge": "Lembar jembatan", "check": "Soal cek {n}",
-  "okay": "Sudah benar", "fix": "Perlu diperbaiki", "undo": "Hapus tanda",
+  "progress": "{n} dari {total} sudah ditandai",
+  "guide": "Cek jawaban, materi, dan bahasanya. Satu tanda berlaku untuk versi Indonesia dan Inggris.",
+  "chapter": "Bab {n}: {title}", "chapterShort": "Bab {n}",
+  "list": "Materi dasar untuk bab ini", "listShort": "Materi", "approve": "Setujui daftar ini", "approved": "Disetujui", "noItems": "belum ada soal",
+  "quiz": "Soal kuis {n}", "bridge": "Lembar jembatan", "check": "Soal cek {n}", "key": "Kunci",
+  "okay": "Sudah benar", "fix": "Perlu diperbaiki", "undo": "Hapus tanda", "prev": "Butir sebelumnya", "next": "Butir berikutnya",
   "note": "Apa yang perlu diubah?", "save": "Simpan catatan", "cancel": "Batal", "saving": "Menyimpan…",
-  "errorNote": "Tulis catatan singkat dulu.", "errorFailed": "Belum tersimpan. Muat ulang halaman, lalu coba lagi.",
-  "fixInfo": "Butir yang perlu diperbaiki tidak dipakai di kuis baru sampai diperbaiki."
+  "end": "Semua butir sudah ditandai", "endText": "{ok} sudah benar, {fix} perlu diperbaiki.",
+  "errorNote": "Tulis catatan singkat dulu.", "errorFailed": "Belum tersimpan. Muat ulang halaman, lalu coba lagi."
 }

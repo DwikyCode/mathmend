@@ -1,145 +1,179 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition, type RefObject } from "react";
 import { saveMapStatus, saveMark, type ReviewResult } from "@/app/(site)/review/actions";
-import { LangProvider, pick, useDict, useLang } from "@/lib/i18n";
+import { fill, holdBrackets, pick, useDict, useLang } from "@/lib/i18n";
 import type { Mark } from "@/lib/review";
-import type { Chapter, Item, Lang, Skill } from "@/lib/types";
+import type { Chapter, Item, Skill } from "@/lib/types";
 import en from "@/messages/review.en.json";
 import id from "@/messages/review.id.json";
-import { QuestionKey } from "./QuestionKey";
-import { SheetBody, useBlockTitle } from "./SheetBody";
+import { NumberLine } from "./NumberLine";
+import { SheetBody, studentDicts, useBlockTitle } from "./SheetBody";
 
 export type ReviewChapter = { chapter: Chapter; skills: { skill: Skill; items: Item[] }[] };
 type Key = keyof typeof en;
 const dicts = { en, id };
 const useReview = () => useDict<Key>(dicts);
-const STATUSES = ["auto_passed", "needs_fix", "human_reviewed"] as const satisfies readonly Mark[];
-const TONE = { auto_passed: "monitor", unchecked: "monitor", needs_fix: "help", human_reviewed: "ready" } as const;
 
-function Bridge({ item }: { item: Item }) {
+/** Satu layar: daftar materi dasar sebuah bab, atau satu butir isi. */
+type Step = { id: string; chapter: Chapter; skills: Skill[]; /** Materi yang belum punya soal. */ empty?: string[]; item?: Item; done: boolean };
+
+const stepsOf = ({ chapter, skills }: ReviewChapter): Step[] => [
+  { id: chapter.id, chapter, skills: skills.map((s) => s.skill), empty: skills.filter((s) => !s.items.length).map((s) => s.skill.id), done: chapter.map_status === "approved" },
+  ...skills.flatMap(({ skill, items }) => items.map((item) => ({ id: item.id, chapter, skills: [skill], item, done: item.status === "human_reviewed" || item.status === "needs_fix" }))),
+];
+
+function Question({ item }: { item: Item }) {
+  const t = useReview();
+  const { lang } = useLang();
+  return (
+    <>
+      <p className="review-ask">{holdBrackets(pick(item, "text", lang))}</p>
+      {item.figure && <NumberLine figure={item.figure} label={fill(studentDicts[lang].figure, item.figure)} />}
+      <ul className="review-opts">
+        {item.options?.map((o) => (
+          <li key={o.id} className={o.id === item.answer ? "key" : undefined}>
+            <span>{o.id.toUpperCase()}. {pick(o, "text", lang)}</span>
+            {o.id === item.answer && <b>✓ {t("key")}</b>}
+          </li>
+        ))}
+      </ul>
+      <p className="muted">{item.solution_steps?.map((s) => pick(s, "text", lang)).join(" ")}</p>
+    </>
+  );
+}
+
+function Sheet({ item }: { item: Item }) {
   const { lang } = useLang();
   const title = useBlockTitle();
   return (
-    <div className="review-sheet">
+    <>
       <p className="muted">{pick(item, "text", lang)}</p>
-      {item.blocks?.map((b, i) => <section key={i}><h4>{title(b)}</h4><SheetBody block={b} answer /></section>)}
-    </div>
+      {item.blocks?.map((b, i) => <section key={i}><h3>{title(b)}</h3><SheetBody block={b} answer /></section>)}
+    </>
   );
 }
 
-/** Satu butir dalam satu bahasa, apa pun bahasa yang dipilih di atas. */
-function Side({ item, lang, name }: { item: Item; lang: Lang; name: string }) {
-  return (
-    <div lang={lang}>
-      <p className="muted small">{name}</p>
-      <LangProvider initial={lang}>
-        {item.type === "bridge" ? <Bridge item={item} /> : <ol className="qlist"><QuestionKey q={item} number={item.order ?? 1} open /></ol>}
-      </LangProvider>
-    </div>
-  );
-}
+const Arrow = ({ label, to, onGo }: { label: string; to?: Step; onGo: (id: string) => void }) => (
+  <button type="button" className="btn light" aria-label={label} title={label} disabled={!to} onClick={() => to && onGo(to.id)}>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  </button>
+);
 
-function ItemCard({ item }: { item: Item }) {
-  const t = useReview();
-  const [writing, setWriting] = useState(false);
-  const [note, setNote] = useState(item.review_note ?? "");
-  const [problem, setProblem] = useState<ReviewResult["problem"]>();
-  const [busy, begin] = useTransition();
-  const mark = (to: Mark, text?: string) =>
-    begin(async () => {
-      const r = await saveMark(item.id, to, text).catch((): ReviewResult => ({ problem: "failed" }));
-      setProblem(r.problem);
-      if (!r.problem) setWriting(false);
-    });
-  const marked = item.status === "human_reviewed" || Boolean(item.review_note);
-  return (
-    <li className="review-item">
-      <div className="row">
-        <h4>{t(item.type, { n: item.order ?? 1 })}</h4>
-        <span className={`level ${TONE[item.status]}`}>{t(item.status)}</span>
-        <code className="muted small">{item.id}</code>
-      </div>
-      {item.review_note && <p className="hint">{item.review_note}</p>}
-      <div className="review-sides">
-        <Side item={item} lang="id" name="Bahasa Indonesia" />
-        <Side item={item} lang="en" name="English" />
-      </div>
-      {writing ? (
-        <form className="stack" onSubmit={(e) => { e.preventDefault(); mark("needs_fix", note); }}>
-          <label className="field"><b>{t("note")}</b><textarea rows={3} maxLength={600} autoFocus value={note} onChange={(e) => setNote(e.target.value)} style={{ minHeight: 90 }} /></label>
-          <div className="row">
-            <button className="btn" disabled={busy}>{t(busy ? "saving" : "save")}</button>
-            <button type="button" className="btn light" onClick={() => setWriting(false)}>{t("cancel")}</button>
-          </div>
-        </form>
-      ) : (
-        <div className="row">
-          {item.status !== "human_reviewed" && <button type="button" className="btn" disabled={busy} onClick={() => mark("human_reviewed")}>{t("okay")}</button>}
-          <button type="button" className="btn light" disabled={busy} onClick={() => setWriting(true)}>{t("fix")}</button>
-          {marked && <button type="button" className="link" disabled={busy} onClick={() => mark("auto_passed")}>{t("undo")}</button>}
-        </div>
-      )}
-      {problem && <p className="problem" role="alert">{t(problem === "note" ? "errorNote" : "errorFailed")}</p>}
-    </li>
-  );
-}
+type CardProps = { step: Step; prev?: Step; next?: Step; heading: RefObject<HTMLHeadingElement | null>; onGo: (id: string) => void; onMarked: () => void };
 
-function TopicList({ chapter, skills }: ReviewChapter) {
+function Card({ step, prev, next, heading, onGo, onMarked }: CardProps) {
   const t = useReview();
   const { lang } = useLang();
+  const { item, chapter } = step;
+  const [writing, setWriting] = useState(false);
+  const [note, setNote] = useState(item?.review_note ?? "");
+  const [problem, setProblem] = useState<ReviewResult["problem"]>();
   const [busy, begin] = useTransition();
-  const [failed, setFailed] = useState(false);
-  const approved = chapter.map_status === "approved";
+  const save = (run: () => Promise<ReviewResult>, stay = false) =>
+    begin(async () => {
+      const r = await run().catch((): ReviewResult => ({ problem: "failed" }));
+      setProblem(r.problem);
+      if (r.problem) return;
+      setWriting(false);
+      if (!stay) onMarked();
+    });
+  const mark = (to: Mark, text?: string) => item && save(() => saveMark(item.id, to, text), to === "auto_passed");
+
   return (
-    <div className="share">
-      <div className="row"><h3>{t("list")}</h3><span className={`level ${approved ? "ready" : "monitor"}`}>{t(approved ? "listApproved" : "listDraft")}</span></div>
-      <ol className="review-topics">{skills.map(({ skill, items }) => <li key={skill.id}>{pick(skill, "name", lang)}{items.length === 0 && <span className="muted"> ({t("noItems")})</span>}</li>)}</ol>
-      <div className="row">
-        <button type="button" className={approved ? "link" : "btn light"} disabled={busy} onClick={() => begin(async () => setFailed(Boolean((await saveMapStatus(chapter.id, !approved)).problem)))}>{t(approved ? "unapprove" : "approve")}</button>
+    <article>
+      <div className="review-card">
+        <div>
+          <p className="muted small">{item ? pick(step.skills[0], "name", lang) : t("chapter", { n: chapter.number, title: pick(chapter, "title", lang) })}</p>
+          <div className="row">
+            <h2 ref={heading} tabIndex={-1}>{item ? t(item.type, { n: item.order ?? 1 }) : t("list")}</h2>
+            {step.done && <span className={`level ${item?.status === "needs_fix" ? "help" : "ready"}`}>{t(item?.status === "needs_fix" ? "fix" : item ? "okay" : "approved")}</span>}
+            {step.done && <button type="button" className="link" disabled={busy} onClick={() => (item ? mark("auto_passed") : save(() => saveMapStatus(chapter.id, false), true))}>{t("undo")}</button>}
+          </div>
+        </div>
+        {item?.review_note && !writing && <p className="hint">{item.review_note}</p>}
+        {!item && <ol className="review-topics">{step.skills.map((s) => <li key={s.id}>{pick(s, "name", lang)}{step.empty?.includes(s.id) && <span className="muted small"> ({t("noItems")})</span>}</li>)}</ol>}
+        {item && (item.type === "bridge" ? <Sheet item={item} /> : <Question item={item} />)}
       </div>
-      {failed && <p className="problem" role="alert">{t("errorFailed")}</p>}
-    </div>
+      <div className="review-bar">
+        {problem && <p className="problem" role="alert">{t(problem === "note" ? "errorNote" : "errorFailed")}</p>}
+        {writing ? (
+          <form onSubmit={(e) => { e.preventDefault(); mark("needs_fix", note); }}>
+            <label className="field"><b>{t("note")}</b><textarea rows={2} maxLength={600} autoFocus value={note} onChange={(e) => setNote(e.target.value)} style={{ minHeight: 76 }} /></label>
+            <button type="button" className="btn light" onClick={() => setWriting(false)}>{t("cancel")}</button>
+            <button className="btn" disabled={busy}>{t(busy ? "saving" : "save")}</button>
+          </form>
+        ) : (
+          <div className="review-act">
+            <Arrow label={t("prev")} to={prev} onGo={onGo} />
+            {item ? (
+              <>
+                <button type="button" className="btn light" disabled={busy} onClick={() => setWriting(true)}>{t("fix")}</button>
+                <button type="button" className="btn" disabled={busy} onClick={() => mark("human_reviewed")}>{t("okay")}</button>
+              </>
+            ) : (
+              <button type="button" className="btn wide" disabled={busy} onClick={() => save(() => saveMapStatus(chapter.id, true))}>{t("approve")}</button>
+            )}
+            <Arrow label={t("next")} to={next} onGo={onGo} />
+          </div>
+        )}
+      </div>
+    </article>
   );
 }
 
+/** Satu butir per layar. Setelah ditandai, langsung pindah ke butir berikutnya yang belum ditandai. */
 export function Review({ chapters }: { chapters: ReviewChapter[] }) {
   const t = useReview();
   const { lang } = useLang();
-  const count = (c: ReviewChapter) => c.skills.reduce((n, s) => n + s.items.length, 0);
-  const [open, setOpen] = useState(chapters.find((c) => count(c) > 0)?.chapter.id);
-  const [status, setStatus] = useState<Mark | null>(null);
-  const items = chapters.flatMap((c) => c.skills.flatMap((s) => s.items));
-  const here = chapters.find((c) => c.chapter.id === open) ?? chapters[0];
-  const inChapter = here.skills.flatMap((s) => s.items);
-  const shown = here.skills.map((s) => ({ ...s, items: s.items.filter((i) => !status || i.status === status) })).filter((s) => s.items.length);
+  const groups = chapters.filter((c) => c.skills.some((s) => s.items.length)).map((c) => ({ chapter: c.chapter, steps: stepsOf(c) }));
+  const steps = groups.flatMap((g) => g.steps);
+  const items = steps.filter((s) => s.item);
+  const [at, setAt] = useState(() => steps.find((s) => !s.done)?.id ?? "end");
+  const index = steps.findIndex((s) => s.id === at);
+  const step = steps[index];
+  const heading = useRef<HTMLHeadingElement>(null);
+  const shown = useRef(at);
+  useEffect(() => {
+    if (shown.current === at) return;
+    shown.current = at;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    heading.current?.focus({ preventScroll: true });
+  }, [at]);
+
+  const here = groups.find((g) => g.steps.includes(step)) ?? groups[0];
+  const firstOf = (list: Step[]) => (list.find((s) => !s.done) ?? list[0]).id;
+  const onMarked = () => setAt([...steps.slice(index + 1), ...steps.slice(0, index)].find((s) => !s.done)?.id ?? "end");
+  const count = (status: Item["status"]) => items.filter((s) => s.item?.status === status).length;
   return (
-    <div className="rise">
-      <div className="head"><div><h1>{t("title")}</h1><p className="muted">{t("progress", { n: items.filter((i) => i.status === "human_reviewed").length, total: items.length })}</p></div></div>
-      <p>{t("intro")}</p>
-      <p className="hint" style={{ margin: "12px 0 20px" }}>{t("criteria")} {t("fixInfo")}</p>
-      <div className="chips">
-        {chapters.map((c) => (
-          <button key={c.chapter.id} type="button" className="chip" aria-pressed={c.chapter.id === here.chapter.id} onClick={() => setOpen(c.chapter.id)}>
-            {t("chapter", { n: c.chapter.number, title: pick(c.chapter, "title", lang) })}{count(c) === 0 && <span className="muted">({t("noItems").toLowerCase()})</span>}
-          </button>
+    <div className="review rise">
+      <div className="review-top">
+        <h1>{t("title")}</h1>
+        {groups.map((g) => (
+          <button key={g.chapter.id} type="button" className="chip" aria-pressed={g === here} title={pick(g.chapter, "title", lang)} onClick={() => setAt(firstOf(g.steps))}>{t("chapterShort", { n: g.chapter.number })}</button>
         ))}
+        <p><b>{t("progress", { n: items.filter((s) => s.done).length, total: items.length })}</b></p>
       </div>
-      <TopicList {...here} />
-      {inChapter.length > 0 && (
-        <div className="chips" style={{ marginTop: 20 }}>
-          <span className="muted">{t("show")}:</span>
-          <button type="button" className="chip" aria-pressed={status === null} onClick={() => setStatus(null)}>{t("all")} ({inChapter.length})</button>
-          {STATUSES.map((s) => <button key={s} type="button" className="chip" aria-pressed={status === s} onClick={() => setStatus(s)}>{t(s)} ({inChapter.filter((i) => i.status === s).length})</button>)}
+      <p className="muted small">{t("guide")}</p>
+      <ol className="review-steps">
+        {here.steps.map((s, n) => {
+          const name = s.item ? `${n}. ${pick(s.skills[0], "name", lang)}, ${t(s.item.type, { n: s.item.order ?? 1 })}` : t("list");
+          const state = !s.done ? "" : s.item?.status === "needs_fix" ? "fix" : "okay";
+          return (
+            <li key={s.id}>
+              <button type="button" className={state} title={name} aria-label={state ? `${name}, ${t(state === "fix" ? "fix" : s.item ? "okay" : "approved")}` : name} aria-current={s.id === at ? "step" : undefined} onClick={() => setAt(s.id)}>{s.item ? n : t("listShort")}</button>
+            </li>
+          );
+        })}
+      </ol>
+      {step ? (
+        <Card key={step.id} step={step} prev={steps[index - 1]} next={steps[index + 1]} heading={heading} onGo={setAt} onMarked={onMarked} />
+      ) : (
+        <div className="review-card">
+          <h2 ref={heading} tabIndex={-1}>{t("end")}</h2>
+          <p>{t("endText", { ok: count("human_reviewed"), fix: count("needs_fix") })}</p>
         </div>
       )}
-      {inChapter.length > 0 && shown.length === 0 && <p className="muted">{t("none")}</p>}
-      {shown.map(({ skill, items: list }) => (
-        <section key={skill.id} className="section">
-          <h2>{pick(skill, "name", lang)}</h2>
-          <ul>{list.map((i) => <ItemCard key={`${i.id} ${i.status}`} item={i} />)}</ul>
-        </section>
-      ))}
     </div>
   );
 }
