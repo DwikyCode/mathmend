@@ -9,9 +9,9 @@ MathMend is a website for junior high school math teachers in Indonesia who use 
 - **Classes and students.** Create a class and paste the student names from a spreadsheet. Nicknames or initials are fine.
 - **Next step for every class.** Each class shows one next action: create a quiz, copy the quiz link, or see the results.
 - **New quiz in two clicks.** Pick the next grade 7 chapter, then create the quiz. MathMend picks three earlier topics, and the teacher can change them. Nine questions, about five minutes.
-- **Student link.** Students open a link and pick their name. They do not need an account. Answers are kept on the phone and sent again when the connection comes back.
-- **Results.** Each student gets a status from the total score: needs help, practice alone, or ready. The class and each student also get a topic to review first, with the reason in one sentence.
-- **Practice sheets.** A sheet of about 10 minutes for each topic, with explanations, examples, and practice. The teacher can edit a sheet before sharing it. Each student opens one link, picks their name, and gets the sheet for the topic they need to review.
+- **One student link.** Students open a link and pick their name. They do not need an account. The same link shows the quiz first and the practice sheet later. Answers are kept on the phone and sent again when the connection comes back.
+- **Results.** Each student gets a status from the total score: needs help, practice alone, or ready. Once half of the class has finished, the page shows one conclusion: the topic to review first and how many students need help. Press a name to see the reason.
+- **Practice sheets.** A sheet of about 10 minutes for each topic, with explanations, examples, and practice. The teacher can edit a sheet before sharing it. After the teacher shares it, each student who finished the quiz gets the sheet for the topic they need to review, on the page that is already open. “Why this way?” tells the teacher the reason for the method, with links to research.
 - **After practice.** Two questions at the end of each practice sheet are scored automatically. The teacher sees the result before and after, and one of three next steps: ready, practice another topic, or help in person.
 - **Try the demo.** The button on the home page opens a sample class with 24 made-up students, quiz results, practice sheets, and results after practice. No sign-up. Every visitor gets a separate copy, and copies older than 7 days are deleted.
 - **Two languages.** English by default, with a switch to Indonesian on every page.
@@ -44,7 +44,7 @@ While `npm run dev` is running, http://localhost:3000/review shows every questio
 
 - `app/` pages, server actions, and the endpoint that saves student answers
 - `components/` interface parts
-- `content/` chapters, earlier topics, quiz questions, and practice sheets as JSON files
+- `content/` chapters, earlier topics, quiz questions, practice sheets, and research sources as JSON files
 - `lib/` scoring, content checks, and database access
 - `messages/` interface text in English and Indonesian
 - `supabase/migrations/` database tables and access rules
@@ -53,7 +53,7 @@ While `npm run dev` is running, http://localhost:3000/review shows every questio
 ## Limits
 
 - The quiz is short. Its result is an estimate, and the teacher knows the students best. Results with two or more blank answers, a quiz page that was left, or a much longer time are marked “not certain yet”. The result after practice comes from only two questions, so it does not prove that a topic is mastered.
-- MathMend has not been tested in a classroom, so there is no evidence yet that it improves learning.
+- MathMend has not been tested in a classroom, so there is no evidence yet that it improves learning. Its teaching methods are supported by the research linked in the app, but the sheets themselves have not been studied.
 - Every question passes an automatic check of its answer key. Questions and practice sheets that a person has not reviewed yet are marked that way for the teacher.
 - There are no teacher accounts yet. A class opens only in the browser that created it.
 - Only grade 7 is covered, following *Matematika untuk SMP/MTs Kelas VII* (Kemendikbudristek, 2022).

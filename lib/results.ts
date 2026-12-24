@@ -116,6 +116,10 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
   };
 }
 
+/** Siswa yang sekarang mendapat lembar satu dasar. Yang belum selesai kuis baru ikut setelah kuisnya ditutup. */
+export const readersOf = (rows: ResultRow[], skill: string, quizOpen: boolean) =>
+  rows.filter((r) => r.sheet === skill && (r.status === "finished" || !quizOpen));
+
 /** Di kelas contoh, hanya siswa ini yang bisa dicoba pengunjung; nama lain sudah dipakai data karangan. */
 export const canTakeQuiz = (r: ResultRow) => r.status === "none";
 export const canOpenSheet = (r: ResultRow) => r.status === "finished" && r.sheet !== null && r.sheets.every((s) => s.check !== null);

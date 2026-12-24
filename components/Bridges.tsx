@@ -6,7 +6,7 @@ import { saveSheet, setBridgeOpen } from "@/app/actions";
 import { pick, useLang } from "@/lib/i18n";
 import type { quizLabels } from "@/lib/labels";
 import { sheetScreens } from "@/lib/screens";
-import type { ClassResult, ResultRow } from "@/lib/results";
+import { readersOf, type ClassResult, type ResultRow } from "@/lib/results";
 import type { QuizSheet } from "@/lib/sheets";
 import { useSite } from "@/lib/site-text";
 import type { Reason } from "@/lib/types";
@@ -18,7 +18,7 @@ import { SheetEditor } from "./SheetEditor";
 
 type Ids = { classId: string; quizId: string };
 type Props = Ids & {
-  className: string; code: string; isOpen: boolean;
+  className: string; code: string; isOpen: boolean; quizOpen: boolean;
   labels: ReturnType<typeof quizLabels>; result: ClassResult; sheets: QuizSheet[];
 };
 
@@ -69,7 +69,7 @@ function Why({ reason }: { reason: Reason }) {
 }
 
 /** Halaman lembar latihan: lembar yang dipakai kelas di atas dengan satu tombol, sisanya tertutup. */
-export function Bridges({ classId, className, quizId, code, isOpen, labels, result, sheets }: Props) {
+export function Bridges({ classId, className, quizId, code, isOpen, quizOpen, labels, result, sheets }: Props) {
   const t = useSite();
   const { lang } = useLang();
   const [busy, begin] = useTransition();
@@ -81,8 +81,9 @@ export function Bridges({ classId, className, quizId, code, isOpen, labels, resu
     return skill ? pick(skill, "short", lang) : id;
   };
   const main = enough ? sheets.find((s) => s.skill === start.skill) : undefined;
-  const others = sheets.filter((s) => s !== main);
-  const readers = (skill: string) => rows.filter((r) => r.sheet === skill);
+  const readers = (skill: string) => readersOf(rows, skill, quizOpen);
+  // Lembar yang paling banyak dipakai di atas.
+  const others = sheets.filter((s) => s !== main).sort((a, b) => readers(b.skill).length - readers(a.skill).length);
   const forWhom = (skill: string) => {
     const list = readers(skill);
     return list.length ? t("bridge.for", { n: list.length, names: names(list) }) : t("bridge.forNone");

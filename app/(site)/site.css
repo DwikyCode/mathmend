@@ -224,6 +224,7 @@ a.link { display: inline-flex; align-items: center; }
 .verdict h2 { font-size: clamp(25px, 2.8vw, 34px); font-weight: 600; line-height: 1.25; }
 .verdict mark { padding: 0 .1em; background: linear-gradient(transparent 56%, var(--marker) 56%, var(--marker) 93%, transparent 93%); color: inherit; }
 .verdict-help { font-size: 20px; font-weight: 500; }
+.verdict-text p { text-wrap: pretty; }
 /* Area sentuh tetap 40px tanpa merenggangkan baris teksnya. */
 .verdict-near .link { margin: -9px 0; padding-inline: 4px; text-decoration: underline; }
 .verdict > .btn { min-height: 52px; margin-right: 28px; padding: 12px 28px; font-size: 17px; }

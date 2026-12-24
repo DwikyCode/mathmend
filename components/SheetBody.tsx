@@ -14,7 +14,7 @@ export const useStudent = () => useDict<StudentKey>(studentDicts);
 export function useBlockTitle() {
   const t = useStudent();
   const { lang } = useLang();
-  return (b: Block) => (b.kind === "try" ? t("try") : pick(b, "heading", lang));
+  return (b: Block) => (b.kind === "try" ? t("try") : holdMath(pick(b, "heading", lang)));
 }
 
 /** Isi satu bagian. Dipakai di halaman siswa dan di halaman guru supaya tampilannya sama. */

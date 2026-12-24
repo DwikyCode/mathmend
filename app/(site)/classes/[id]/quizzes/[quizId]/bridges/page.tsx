@@ -15,7 +15,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; q
   ]);
   return (
     <Bridges
-      classId={room.id} className={room.name} quizId={quiz.id} code={quiz.code} isOpen={quiz.bridge_open}
+      classId={room.id} className={room.name} quizId={quiz.id} code={quiz.code} isOpen={quiz.bridge_open} quizOpen={quiz.is_open}
       labels={quizLabels(quiz)} result={classResult(quiz, students, attempts, opened)} sheets={sheets}
     />
   );

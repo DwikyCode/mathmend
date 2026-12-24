@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classResult } from "@/lib/results";
+import { classResult, readersOf } from "@/lib/results";
 
 const quiz = { skill_ids: ["a", "b", "c"], question_ids: Array.from({ length: 9 }, (_, i) => `q${i}`), start_skill: null as string | null };
 const at = (minutes: number) => new Date(Date.UTC(2026, 0, 5, 1, minutes)).toISOString();
@@ -102,6 +102,13 @@ describe("hasil kelas", () => {
     expect(r.outcomes).toEqual({ ready: 0, other: 1, teacher: 1 });
     // Tingkat bantuan dari kuis tidak berubah oleh hasil cek ulang.
     expect(row(r, "Fajar").result?.level).toBe("help");
+  });
+
+  it("siswa yang belum selesai kuis belum terdaftar di lembar mana pun, kecuali kuisnya sudah ditutup", () => {
+    const { rows } = result([["Ayu", [3, 0, 1]], ["Bima"], ["Citra", [0, 0, 0], { open: true }]]);
+    expect(readersOf(rows, "b", true).map((r) => r.name)).toEqual(["Ayu"]);
+    expect(readersOf(rows, "b", false).map((r) => r.name).sort()).toEqual(["Ayu", "Bima", "Citra"]);
+    expect(readersOf(rows, "a", false)).toEqual([]);
   });
 
   it("kelas tanpa hasil, dan jawaban siswa yang sudah dihapus dari kelas", () => {
