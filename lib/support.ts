@@ -21,6 +21,9 @@ export function supportLevel({ correct, of }: Tally): Level {
   return "ready";
 }
 
+/** Kesimpulan kelas baru tampil setelah minimal setengah siswa selesai. */
+export const enoughFinished = (finished: number, students: number) => finished > 0 && finished * 2 >= students;
+
 /** Negatif jika persentase a lebih rendah dari b. */
 const byShare = (a: Tally, b: Tally) => a.correct * b.of - b.correct * a.of;
 

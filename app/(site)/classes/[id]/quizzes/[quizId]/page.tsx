@@ -17,7 +17,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; q
       {room.is_sample && result.counts.finished > 0 && (
         <SampleGuide base={`/classes/${room.id}/quizzes/${quiz.id}`} code={quiz.code} bridgeOpen={quiz.bridge_open} result={result} />
       )}
-      <Results classId={room.id} className={room.name} quizId={quiz.id} labels={quizLabels(quiz)} result={result} />
+      <Results classId={room.id} className={room.name} quizId={quiz.id} code={quiz.code} isOpen={quiz.is_open} labels={quizLabels(quiz)} result={result} />
     </>
   );
 }

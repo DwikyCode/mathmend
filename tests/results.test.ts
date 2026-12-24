@@ -43,6 +43,13 @@ describe("hasil kelas", () => {
     expect(row(r, "Eko")).toMatchObject({ status: "none", result: null });
   });
 
+  it("kesimpulan kelas menunggu setengah siswa selesai; hasil per siswa tidak", () => {
+    const few = result([["Ayu", [1, 1, 1]], ["Bima"], ["Citra"], ["Dewi", [0, 0, 0], { open: true }]]);
+    expect(few.enough).toBe(false);
+    expect(row(few, "Ayu").result).toMatchObject({ level: "help", correct: 3 });
+    expect(result([["Ayu", [1, 1, 1]], ["Bima", [1, 1, 1]], ["Citra"], ["Dewi"]]).enough).toBe(true);
+  });
+
   it("yang paling perlu dibantu di atas, yang belum selesai di bawah", () => {
     const r = result([["Eko"], ["Dewi", [0, 0, 0], { open: true }], ["Citra", [3, 3, 3]], ["Bima", [2, 2, 1]], ["Ayu", [1, 1, 1]], ["Fajar", [0, 1, 0]]]);
     expect(r.rows.map((x) => x.name)).toEqual(["Fajar", "Ayu", "Bima", "Citra", "Dewi", "Eko"]);

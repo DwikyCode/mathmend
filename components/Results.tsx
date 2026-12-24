@@ -3,15 +3,19 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useState, useTransition } from "react";
-import { resetAttempt, resetSheet, setStartSkill } from "@/app/actions";
+import { resetAttempt, resetSheet, setQuizOpen, setStartSkill } from "@/app/actions";
 import { pick, useLang } from "@/lib/i18n";
 import type { quizLabels } from "@/lib/labels";
 import { LEVELS, OUTCOMES, STATUSES, type ClassResult, type ResultRow, type Status } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import type { Level, Outcome, Tally } from "@/lib/support";
 import { Ask } from "./Ask";
+import { CopyButton } from "./CopyButton";
 
-type Props = { classId: string; className: string; quizId: string; labels: ReturnType<typeof quizLabels>; result: ClassResult };
+type Props = {
+  classId: string; className: string; quizId: string; code: string; isOpen: boolean;
+  labels: ReturnType<typeof quizLabels>; result: ClassResult;
+};
 
 const percent = ({ correct, of }: Tally) => (of ? Math.round((correct * 100) / of) : 0);
 
@@ -70,6 +74,26 @@ function Verdict({ classId, quizId, labels, result }: Props) {
       <ul className="tallies">
         {LEVELS.filter((l) => levels[l] > 0).map((l) => <li key={l}><strong className="num">{levels[l]}</strong><span className={`level ${l}`}>{t(`level.${l}`)}</span></li>)}
       </ul>
+    </section>
+  );
+}
+
+/** Belum cukup siswa yang selesai, jadi belum ada kesimpulan: yang dibutuhkan kelas adalah link kuisnya. */
+function Waiting({ classId, quizId, code, isOpen, result: { counts, rows } }: Props) {
+  const t = useSite();
+  const [busy, begin] = useTransition();
+  const [failed, setFailed] = useState(false);
+  const reopen = () => begin(async () => setFailed(Boolean((await setQuizOpen(classId, quizId, true)).problem)));
+  return (
+    <section className="verdict">
+      <div className="verdict-text">
+        <h2>{!rows.length ? t("students.empty") : counts.finished ? t("results.few", { n: counts.finished, total: rows.length }) : t("classes.none")}</h2>
+        {rows.length > 0 && <p>{t(isOpen ? "results.fewText" : "quiz.closedText")}</p>}
+        {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
+      </div>
+      {!rows.length ? <Link href={`/classes/${classId}/students`} className="btn">{t("students.add")}</Link>
+        : isOpen ? <CopyButton path={`/q/${code}`} label="quiz.copy" />
+        : <button type="button" className="btn" disabled={busy} onClick={reopen}>{t("quiz.reopen")}</button>}
     </section>
   );
 }
@@ -199,16 +223,13 @@ export function Results(props: Props) {
     { key: "status", name: t("col.quiz"), options: STATUSES.map((s) => [s, t(`status.${s}`)] as const) },
     { key: "after", name: t("col.after"), options: OUTCOMES.map((o) => [o, t(`after.${o}`)] as const) },
   ] as const;
-  const base = `/classes/${classId}/quizzes/${quizId}`;
 
   return (
     <div className="rise">
       <Link href={`/classes/${classId}`} className="crumb">← {className}</Link>
       <h1>{pick(labels, "title", lang)}</h1>
 
-      {counts.finished > 0 ? <><Verdict {...props} /><Details labels={labels} result={result} /></> : (
-        <div className="empty"><h2>{t("results.empty")}</h2><p className="muted">{t("results.emptyText")}</p><Link href={`${base}/share`} className="btn">{t("results.share")}</Link></div>
-      )}
+      {result.enough ? <><Verdict {...props} /><Details labels={labels} result={result} /></> : <Waiting {...props} />}
 
       <section className="section">
         <div className="list-head">

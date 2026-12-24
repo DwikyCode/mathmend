@@ -1,5 +1,5 @@
 // Menyusun hasil kuis satu kelas dari pengerjaan siswa. Aturannya ada di support.ts.
-import { classOrder, classStart, doubts, nextStep, studentOrder, supportLevel, type Doubt, type Level, type Outcome, type SkillTally, type Start, type Step, type Tally } from "./support.ts";
+import { classOrder, classStart, doubts, enoughFinished, nextStep, studentOrder, supportLevel, type Doubt, type Level, type Outcome, type SkillTally, type Start, type Step, type Tally } from "./support.ts";
 
 export const LEVELS = ["help", "monitor", "ready"] as const satisfies readonly Level[];
 export const OUTCOMES = ["ready", "other", "teacher"] as const satisfies readonly Outcome[];
@@ -43,6 +43,8 @@ export type ResultRow = {
 export type ClassResult = {
   questions: number;
   counts: Record<Status, number>;
+  /** Sudah cukup banyak yang selesai untuk menampilkan kesimpulan kelas. */
+  enough: boolean;
   levels: Record<Level, number>;
   /** Hasil cek terakhir setelah jembatan. */
   outcomes: Record<Outcome, number>;
@@ -107,6 +109,7 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
   return {
     questions: quiz.question_ids.length,
     counts: count(STATUSES, (r) => r.status),
+    enough: enoughFinished(finished.length, students.length),
     levels: count(LEVELS, (r) => r.result?.level),
     outcomes: count(OUTCOMES, (r) => r.step.outcome ?? undefined),
     topics, start, rows,

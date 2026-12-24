@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { scoreAnswers } from "@/lib/scoring";
-import { classOrder, classStart, doubts, nextStep, recheckOutcome, studentOrder, supportLevel, type SkillTally } from "@/lib/support";
+import { classOrder, classStart, doubts, enoughFinished, nextStep, recheckOutcome, studentOrder, supportLevel, type SkillTally } from "@/lib/support";
 
 /** [a, b, c] benar dari `of` soal per dasar. */
 const tally = (correct: number[], of = 3): SkillTally[] => correct.map((n, i) => ({ skill: "abc"[i], correct: n, of }));
@@ -29,6 +29,16 @@ describe("tingkat bantuan", () => {
     expect([none.total, none.blank, supportLevel({ correct: none.total, of: 9 })]).toEqual([0, 9, "help"]);
   });
   it("menolak kuis tanpa soal", () => expect(() => supportLevel({ correct: 0, of: 0 })).toThrow());
+});
+
+describe("kesimpulan kelas", () => {
+  it("tampil mulai dari setengah siswa selesai", () => {
+    expect([11, 12, 24].map((n) => enoughFinished(n, 24))).toEqual([false, true, true]);
+    // Setengah dari 25 adalah 12,5, jadi perlu 13.
+    expect([12, 13].map((n) => enoughFinished(n, 25))).toEqual([false, true]);
+    expect(enoughFinished(1, 2)).toBe(true);
+  });
+  it("tidak pernah tampil tanpa hasil", () => expect([enoughFinished(0, 24), enoughFinished(0, 0)]).toEqual([false, false]));
 });
 
 describe("titik mulai kelas", () => {
