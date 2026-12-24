@@ -32,7 +32,7 @@
       ],
       "answer": "c",
       "solution_steps": [
-        { "expr": "50 / 10", "value": 5, "text_en": "One part is 50 ÷ 10 = 5.", "text_id": "Satu bagian bernilai 50 : 10 = 5." },
+        { "expr": "50 / 10", "value": 5, "text_en": "One part is 50 ÷ 10 = 5.", "text_id": "Satu bagian bernilai 50 ÷ 10 = 5." },
         { "expr": "7 * 5", "value": 35, "text_en": "Point P is 7 parts from 0, so P is 7 × 5 = 35.", "text_id": "Titik P berjarak 7 bagian dari 0, jadi P adalah 7 × 5 = 35." }
       ],
       "status": "auto_passed", "source": "claude_code_draft"
@@ -123,7 +123,7 @@
     },
     {
       "id": "g7-ch1-mul-q2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "quiz", "order": 2,
-      "text_en": "What is 96 ÷ 4?", "text_id": "Berapa hasil 96 : 4?",
+      "text_en": "What is 96 ÷ 4?", "text_id": "Berapa hasil 96 ÷ 4?",
       "options": [
         { "id": "a", "value": 22, "text_en": "22", "text_id": "22" },
         { "id": "b", "value": 26, "text_en": "26", "text_id": "26" },
@@ -149,7 +149,7 @@
       "answer": "b",
       "solution_steps": [
         { "expr": "12 * 6", "value": 72, "text_en": "Find the total number of pencils: 12 × 6 = 72.", "text_id": "Cari jumlah semua pensil: 12 × 6 = 72." },
-        { "expr": "72 / 9", "value": 8, "text_en": "Share them equally: 72 ÷ 9 = 8.", "text_id": "Bagi sama rata: 72 : 9 = 8." }
+        { "expr": "72 / 9", "value": 8, "text_en": "Share them equally: 72 ÷ 9 = 8.", "text_id": "Bagi sama rata: 72 ÷ 9 = 8." }
       ],
       "status": "auto_passed", "source": "claude_code_draft"
     },
@@ -172,7 +172,7 @@
         { "kind": "example", "heading_en": "Example: read point A", "heading_id": "Contoh: membaca titik A",
           "figure": { "type": "number_line", "min": 0, "max": 80, "parts": 8, "label": "A", "tick": 5 },
           "text_en": "The line goes from 0 to 80 and has 8 equal parts. One part is 80 ÷ 8 = 10. Point A is 5 parts from 0, so A is 5 × 10 = 50.",
-          "text_id": "Garis ini dari 0 sampai 80 dan punya 8 bagian yang sama. Satu bagian bernilai 80 : 8 = 10. Titik A berjarak 5 bagian dari 0, jadi A adalah 5 × 10 = 50.",
+          "text_id": "Garis ini dari 0 sampai 80 dan punya 8 bagian yang sama. Satu bagian bernilai 80 ÷ 8 = 10. Titik A berjarak 5 bagian dari 0, jadi A adalah 5 × 10 = 50.",
           "calc": [{ "expr": "80 / 8", "value": 10 }, { "expr": "5 * 10", "value": 50 }] },
         { "kind": "try", "text_en": "Which number is larger, 7,019 or 7,109?", "text_id": "Bilangan mana yang lebih besar, 7.019 atau 7.109?",
           "answer_en": "7,109, because its hundreds digit is larger.", "answer_id": "7.109, karena angka ratusannya lebih besar.",
@@ -307,17 +307,17 @@
           "calc": [{ "expr": "30 * 7", "value": 210 }, { "expr": "4 * 7", "value": 28 }, { "expr": "210 + 28", "value": 238 }, { "expr": "34 * 7", "value": 238 }] },
         { "kind": "explain", "heading_en": "Dividing undoes multiplying", "heading_id": "Pembagian membalik perkalian",
           "text_en": "42 ÷ 6 asks: which number times 6 makes 42? Because 7 × 6 = 42, the answer is 7.",
-          "text_id": "42 : 6 menanyakan: bilangan berapa yang dikali 6 hasilnya 42? Karena 7 × 6 = 42, jawabannya 7.",
+          "text_id": "42 ÷ 6 menanyakan: bilangan berapa yang dikali 6 hasilnya 42? Karena 7 × 6 = 42, jawabannya 7.",
           "calc": [{ "expr": "7 * 6", "value": 42 }, { "expr": "42 / 6", "value": 7 }] },
-        { "kind": "example", "heading_en": "Example: 92 ÷ 4", "heading_id": "Contoh: 92 : 4",
+        { "kind": "example", "heading_en": "Example: 92 ÷ 4", "heading_id": "Contoh: 92 ÷ 4",
           "text_en": "Split 92 into 80 and 12, because both are easy to divide by 4. Then 80 ÷ 4 = 20 and 12 ÷ 4 = 3. The result is 20 + 3 = 23.",
-          "text_id": "Pecah 92 menjadi 80 dan 12, karena keduanya mudah dibagi 4. Lalu 80 : 4 = 20 dan 12 : 4 = 3. Hasilnya 20 + 3 = 23.",
+          "text_id": "Pecah 92 menjadi 80 dan 12, karena keduanya mudah dibagi 4. Lalu 80 ÷ 4 = 20 dan 12 ÷ 4 = 3. Hasilnya 20 + 3 = 23.",
           "calc": [{ "expr": "80 + 12", "value": 92 }, { "expr": "80 / 4", "value": 20 }, { "expr": "12 / 4", "value": 3 }, { "expr": "20 + 3", "value": 23 }, { "expr": "92 / 4", "value": 23 }] },
         { "kind": "try", "text_en": "What is 9 × 6?", "text_id": "Berapa hasil 9 × 6?", "answer_en": "54", "answer_id": "54",
           "calc": [{ "expr": "9 * 6", "value": 54 }] },
         { "kind": "try", "text_en": "What is 45 × 3?", "text_id": "Berapa hasil 45 × 3?", "answer_en": "40 × 3 = 120 and 5 × 3 = 15, so the result is 135.", "answer_id": "40 × 3 = 120 dan 5 × 3 = 15, jadi hasilnya 135.",
           "calc": [{ "expr": "40 * 3", "value": 120 }, { "expr": "5 * 3", "value": 15 }, { "expr": "120 + 15", "value": 135 }, { "expr": "45 * 3", "value": 135 }] },
-        { "kind": "try", "text_en": "What is 78 ÷ 6?", "text_id": "Berapa hasil 78 : 6?", "answer_en": "60 ÷ 6 = 10 and 18 ÷ 6 = 3, so the result is 13.", "answer_id": "60 : 6 = 10 dan 18 : 6 = 3, jadi hasilnya 13.",
+        { "kind": "try", "text_en": "What is 78 ÷ 6?", "text_id": "Berapa hasil 78 ÷ 6?", "answer_en": "60 ÷ 6 = 10 and 18 ÷ 6 = 3, so the result is 13.", "answer_id": "60 ÷ 6 = 10 dan 18 ÷ 6 = 3, jadi hasilnya 13.",
           "calc": [{ "expr": "60 / 6", "value": 10 }, { "expr": "18 / 6", "value": 3 }, { "expr": "78 / 6", "value": 13 }] },
         { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
           "text_en": "In Integers, you will multiply negative numbers too. Equal groups still work: 4 × (−3) means 4 groups of −3, so the result is −12. The multiplication 4 × 3 = 12 is the same. Only the sign is new.",
@@ -352,7 +352,7 @@
       ],
       "answer": "d",
       "solution_steps": [
-        { "expr": "84 / 7", "value": 12, "text_en": "Undo the multiplication by dividing: 84 ÷ 7 = 12.", "text_id": "Balik perkalian dengan pembagian: 84 : 7 = 12." }
+        { "expr": "84 / 7", "value": 12, "text_en": "Undo the multiplication by dividing: 84 ÷ 7 = 12.", "text_id": "Balik perkalian dengan pembagian: 84 ÷ 7 = 12." }
       ],
       "status": "auto_passed", "source": "claude_code_draft"
     }
