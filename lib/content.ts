@@ -39,6 +39,12 @@ export function pickQuestionIds(skillIds: string[]): string[] {
   return Array.from({ length: QUESTIONS_PER_SKILL }, (_, n) => sets.map((set) => set[n]?.id)).flat().filter((id) => id !== undefined);
 }
 
+/** Lembar jembatan untuk satu dasar. Yang ditulis untuk bab ini didahulukan. */
+export function getBridge(skillId: string, chapterId: string | null): Item | undefined {
+  const found = items.filter((i) => i.type === "bridge" && i.skill === skillId);
+  return found.find((i) => i.chapter === chapterId) ?? found[0];
+}
+
 export function getQuestions(ids: string[]): Item[] {
   return ids.map((id) => items.find((i) => i.id === id)).filter((i) => i !== undefined);
 }

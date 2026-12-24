@@ -1,16 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { deleteQuiz, setQuizOpen } from "@/app/actions";
 import { fill, pick, useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site-text";
 import type { quizLabels } from "@/lib/labels";
 import type { Item } from "@/lib/types";
-import studentEn from "@/messages/student.en.json";
-import studentId from "@/messages/student.id.json";
 import { Ask } from "./Ask";
 import { NumberLine } from "./NumberLine";
+import { studentDicts } from "./SheetBody";
+import { ShareLink } from "./ShareLink";
 
 type Props = {
   classId: string; className: string; quizId: string; code: string; isOpen: boolean;
@@ -21,24 +21,7 @@ export function QuizView({ classId, className, quizId, code, isOpen, labels, que
   const t = useSite();
   const { lang } = useLang();
   const [busy, start] = useTransition();
-  const [origin, setOrigin] = useState("");
-  const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
-  const input = useRef<HTMLInputElement>(null);
-  useEffect(() => setOrigin(window.location.origin), []);
-
-  const link = `${origin}/q/${code}`;
-
-  async function copy() {
-    input.current?.select();
-    try {
-      await navigator.clipboard.writeText(link);
-    } catch {
-      document.execCommand("copy");
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }
 
   return (
     <div className="rise">
@@ -60,11 +43,7 @@ export function QuizView({ classId, className, quizId, code, isOpen, labels, que
       <section className="share">
         <h2>{t("quiz.link")}</h2>
         <p>{t(isOpen ? "quiz.linkText" : "quiz.closedText")}</p>
-        <div className="row">
-          <input ref={input} className="inline-input" readOnly value={origin ? link : ""} aria-label={t("quiz.link")} onFocus={(e) => e.target.select()} />
-          <button type="button" className="btn" onClick={copy} aria-live="polite">{t(copied ? "quiz.copied" : "quiz.copy")}</button>
-          <a className="btn light" href={`/q/${code}`} target="_blank" rel="noreferrer">{t("quiz.preview")}</a>
-        </div>
+        <ShareLink path={`/q/${code}`} label={t("quiz.link")} />
         <p className="muted small">{t("quiz.tip")}</p>
       </section>
 
@@ -79,7 +58,7 @@ export function QuizView({ classId, className, quizId, code, isOpen, labels, que
               <li key={q.id}>
                 {skill && <span className="muted small">{pick(skill, "name", lang)}</span>}
                 <p><b>{n + 1}. {pick(q, "text", lang)}</b></p>
-                {q.figure && <NumberLine figure={q.figure} label={fill((lang === "en" ? studentEn : studentId).figure, q.figure)} />}
+                {q.figure && <NumberLine figure={q.figure} label={fill(studentDicts[lang].figure, q.figure)} />}
                 <ul className="opts">{q.options?.map((o) => <li key={o.id}>{o.id.toUpperCase()}. {pick(o, "text", lang)}</li>)}</ul>
                 <details>
                   <summary>{t("quiz.how")}</summary>

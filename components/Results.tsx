@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useState, useTransition } from "react";
-import { resetAttempt, setStartSkill } from "@/app/actions";
+import { resetAttempt, resetSheet, setStartSkill } from "@/app/actions";
 import { pick, useLang } from "@/lib/i18n";
 import type { quizLabels } from "@/lib/labels";
 import { LEVELS, STATUSES, type ClassResult, type ResultRow, type Status } from "@/lib/results";
@@ -91,7 +91,8 @@ function Row({ row, result, labels, classId, quizId }: { row: ResultRow; result:
   const topic = useTopic(labels);
   const [opened, setOpen] = useState(false);
   // Setelah jawabannya dihapus, tidak ada lagi rincian untuk ditampilkan.
-  const open = opened && row.status !== "none";
+  const hasDetail = row.status !== "none" || row.sheets.length > 0;
+  const open = opened && hasDetail;
   const r = row.result;
   const why = r && [
     // Jumlah kosong cukup disebut sekali; kalau 2 atau lebih, muncul di baris "belum pasti".
@@ -102,7 +103,7 @@ function Row({ row, result, labels, classId, quizId }: { row: ResultRow; result:
     <Fragment>
       <tr className={open ? "open" : undefined}>
         <td className="c-name">
-          {row.status === "none" ? row.name : (
+          {!hasDetail ? row.name : (
             <button type="button" className="more" aria-expanded={open} aria-label={t("results.toggle", { name: row.name })} onClick={() => setOpen(!open)}>
               {row.name}
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -130,6 +131,15 @@ function Row({ row, result, labels, classId, quizId }: { row: ResultRow; result:
                   <ul className="topics">
                     {r.scores.map((s) => <li key={s.skill}><span>{topic(s.skill)}</span><span className="num">{t("quizzes.of", { n: s.correct, total: s.of })}</span><Bar tally={s} /></li>)}
                   </ul>
+                </div>
+              )}
+              {row.sheets.length > 0 && (
+                <div>
+                  <h3>{t("sheet.title")}</h3>
+                  <ul className="topics">
+                    {row.sheets.map((s) => <li key={s.skill}><span>{topic(s.skill)}</span><span>{t(s.check ? "status.finished" : "sheet.opened")}</span></li>)}
+                  </ul>
+                  <Ask className="link" label="sheet.reset" ask="sheet.resetAsk" yes="sheet.resetYes" vars={{ name: row.name }} run={() => resetSheet(classId, quizId, row.id)} />
                 </div>
               )}
               <Ask className="btn light" label="quiz.reset" ask="quiz.resetAsk" yes="quiz.resetYes" vars={{ name: row.name }} run={() => resetAttempt(classId, quizId, row.id)} />
@@ -161,7 +171,7 @@ export function Results(props: Props) {
     { key: "start", name: t("col.start"), options: labels.skills.map((s) => [s.id, topic(s.id)] as const) },
     { key: "status", name: t("status"), options: STATUSES.map((s) => [s, t(`status.${s}`)] as const) },
   ] as const;
-  const share = <Link href={`/classes/${classId}/quizzes/${quizId}/share`} className="btn">{t("results.share")}</Link>;
+  const base = `/classes/${classId}/quizzes/${quizId}`;
 
   return (
     <div className="rise">
@@ -173,12 +183,12 @@ export function Results(props: Props) {
         </div>
         <div className="row head-actions">
           <button type="button" className="btn light" disabled={busy} onClick={() => begin(() => router.refresh())}>{t("quiz.refresh")}</button>
-          {counts.finished > 0 && share}
+          {counts.finished > 0 && <Link href={`${base}/bridges`} className="btn">{t("results.bridge")}</Link>}
         </div>
       </div>
 
       {counts.finished > 0 ? <Summary {...props} /> : (
-        <div className="empty"><h2>{t("results.empty")}</h2><p className="muted">{t("results.emptyText")}</p>{share}</div>
+        <div className="empty"><h2>{t("results.empty")}</h2><p className="muted">{t("results.emptyText")}</p><Link href={`${base}/share`} className="btn">{t("results.share")}</Link></div>
       )}
 
       <section className="section">

@@ -2,14 +2,15 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getMap, GRADES_READY, pickQuestionIds, readySkillIds } from "@/lib/content";
-import { findClass, isId, listStudents } from "@/lib/data";
+import { cleanSheet, originalSheet } from "@/lib/bridge";
+import { getBridge, getMap, GRADES_READY, pickQuestionIds, readySkillIds } from "@/lib/content";
+import { findClass, isId, listBridgeAttempts, listBridgeEdits, listStudents } from "@/lib/data";
 import { ensureTeacherHash, newQuizCode } from "@/lib/device";
 import { MAX_STUDENTS, parseNames } from "@/lib/names";
 import { db, must } from "@/lib/supabase";
 
 /** Kode masalah; kalimatnya ada di messages/site.*.json bagian "errors". */
-export type Problem = "name" | "grade" | "students" | "tooMany" | "duplicate" | "chapter" | "skills" | "gone" | "server";
+export type Problem = "name" | "grade" | "students" | "tooMany" | "duplicate" | "chapter" | "skills" | "sheet" | "gone" | "server";
 export type Result = { problem: Problem } | { problem?: undefined };
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
@@ -167,13 +168,64 @@ export async function deleteQuiz(classId: string, quizId: string): Promise<Resul
   redirect(`/classes/${classId}`);
 }
 
-/** Menghapus pengerjaan satu siswa agar bisa memilih namanya dan mengerjakan lagi. */
+/** Siswa baru bisa membuka lembar jembatan setelah guru membagikannya. */
+export async function setBridgeOpen(classId: string, quizId: string, isOpen: boolean): Promise<Result> {
+  return attempt(async () => {
+    const owned = await findClass(classId);
+    if (!owned || !isId(quizId)) return { problem: "gone" };
+    must(await db().from("quizzes").update({ bridge_open: isOpen === true }).eq("id", quizId).eq("class_id", owned.id));
+    refreshClass(owned.id);
+    return {};
+  });
+}
+
+/** Menyimpan lembar jembatan yang diubah guru; null untuk kembali ke isi asli. */
+export async function saveSheet(classId: string, quizId: string, skill: string, draft: unknown): Promise<Result> {
+  return attempt(async () => {
+    const owned = await findClass(classId);
+    if (!owned || !isId(quizId)) return { problem: "gone" };
+    const quiz = must(await db().from("quizzes").select("chapter_id, skill_ids").eq("id", quizId).eq("class_id", owned.id).maybeSingle()) as
+      | { chapter_id: string | null; skill_ids: string[] }
+      | null;
+    const item = quiz?.skill_ids.includes(skill) ? getBridge(skill, quiz.chapter_id) : undefined;
+    if (!item) return { problem: "gone" };
+    if (draft === null) must(await db().from("bridge_edits").delete().eq("quiz_id", quizId).eq("skill_id", skill));
+    else {
+      const edit = (await listBridgeEdits(quizId)).find((e) => e.skill_id === skill);
+      const content = cleanSheet(draft, edit?.content ?? originalSheet(item));
+      if (!content) return { problem: "sheet" };
+      must(
+        await db().from("bridge_edits").upsert({ quiz_id: quizId, skill_id: skill, content, updated_at: new Date().toISOString() }, { onConflict: "quiz_id,skill_id" }),
+      );
+    }
+    refreshClass(owned.id);
+    return {};
+  });
+}
+
+/** Menghapus pengerjaan lembar jembatan terakhir satu siswa agar bisa dibuka lagi. */
+export async function resetSheet(classId: string, quizId: string, studentId: string): Promise<Result> {
+  return attempt(async () => {
+    const owned = await findClass(classId);
+    if (!owned || !isId(quizId) || !isId(studentId)) return { problem: "gone" };
+    const quiz = must(await db().from("quizzes").select("id").eq("id", quizId).eq("class_id", owned.id).maybeSingle());
+    const last = quiz ? (await listBridgeAttempts(quizId, studentId)).at(-1) : undefined;
+    if (!last) return { problem: "gone" };
+    must(await db().from("bridge_attempts").delete().eq("id", last.id));
+    refreshClass(owned.id);
+    return {};
+  });
+}
+
+/** Menghapus kuis dan jembatan satu siswa agar bisa memilih namanya dan mengerjakan lagi. */
 export async function resetAttempt(classId: string, quizId: string, studentId: string): Promise<Result> {
   return attempt(async () => {
     const owned = await findClass(classId);
     if (!owned || !isId(quizId) || !isId(studentId)) return { problem: "gone" };
     const quiz = must(await db().from("quizzes").select("id").eq("id", quizId).eq("class_id", owned.id).maybeSingle());
     if (!quiz) return { problem: "gone" };
+    // Lembar jembatannya ikut dihapus karena titik mulainya bisa berubah.
+    must(await db().from("bridge_attempts").delete().eq("quiz_id", quizId).eq("student_id", studentId));
     must(await db().from("quiz_attempts").delete().eq("quiz_id", quizId).eq("student_id", studentId));
     refreshClass(owned.id);
     return {};

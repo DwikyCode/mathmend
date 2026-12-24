@@ -49,6 +49,14 @@ a { color: var(--navy); }
 .nl-text { fill: var(--ink); font-size: 15px; font-weight: 600; text-anchor: middle; }
 .nl-point { fill: var(--marker); stroke: var(--navy); stroke-width: 2; }
 
+/* Satu bagian lembar jembatan, sama di halaman siswa dan guru */
+.sheet p { white-space: pre-line; }
+.sheet.example, .sheet.next { padding: 16px 18px; border-radius: 14px; background: var(--wash); }
+.sheet.next { background: var(--tint); }
+.sheet.try { padding: 16px 18px; border: 1px solid #f3dc8d; border-radius: 14px; background: var(--marker-soft); }
+.sheet .numberline { margin-bottom: 12px; }
+.sheet-answer { margin-top: 12px; padding-top: 12px; border-top: 1px solid #ead27c; }
+
 .notice { max-width: 520px; margin: 0 auto; padding: 24px 20px 64px; display: grid; gap: 16px; justify-items: start; }
 .notice .lang { justify-self: end; margin-bottom: 48px; }
 .notice h1 { font-size: 28px; line-height: 1.2; }

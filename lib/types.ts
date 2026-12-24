@@ -62,3 +62,11 @@ export type StudentQuestion = {
 };
 
 export type Answers = Record<string, string>;
+
+/** Isi lembar jembatan yang ditampilkan: isi bawaan, atau versi yang sudah diubah guru. */
+export type Sheet = { text_en: string; text_id: string; blocks: Block[] };
+
+/** Balasan server ke halaman siswa (kuis dan jembatan). */
+export type SaveReply =
+  | { ok: true; finished: boolean; skill?: string }
+  | { ok: false; reason: "gone" | "closed" | "taken" | "none" | "invalid" | "server" };

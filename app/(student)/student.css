@@ -31,6 +31,12 @@
 .sq-opts button[aria-pressed="true"] { border-color: var(--navy); background: var(--tint); font-weight: 600; }
 .sq-opts button[aria-pressed="true"] span { background: var(--navy); color: #fff; }
 
+.sq-body .sheet { margin-top: 14px; font-size: 18px; line-height: 1.6; }
+.sq-body .sheet-answer { margin-top: 14px; }
+.sq-body h1:focus { outline: none; box-shadow: none; }
+.sq-goal { margin-bottom: 18px; }
+.sq-show { width: 100%; min-height: 50px; margin-top: 14px; border-radius: 14px; }
+
 .sq-review { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
 .sq-review button { min-height: 68px; border: 1px solid var(--navy); border-radius: 12px; background: var(--tint); font-size: 20px; font-weight: 600; }
 .sq-review button.blank { border: 1px dashed #8791b5; background: var(--paper); }

@@ -7,7 +7,7 @@ import { useSite, type SiteKey } from "@/lib/site-text";
 import { Mark } from "./Icons";
 import { LangToggle } from "./LangToggle";
 
-/** Tab kelas (Kuis, Siswa), atau tab satu kuis (Hasil, Kuis, Siswa) saat kuisnya dibuka. */
+/** Tab kelas (Kuis, Siswa), atau tab satu kuis (Hasil, Jembatan, Kuis, Siswa) saat kuisnya dibuka. */
 function tabsFor(path: string, classId?: string): [string, SiteKey][] {
   if (!classId) return [["/classes", "nav.classes"]];
   const base = `/classes/${classId}`;
@@ -15,7 +15,7 @@ function tabsFor(path: string, classId?: string): [string, SiteKey][] {
   const [, kind, quizId] = path.slice(base.length).split("/");
   if (kind !== "quizzes" || !quizId) return [[base, "tab.quizzes"], students];
   const quiz = `${base}/quizzes/${quizId}`;
-  return [[quiz, "tab.results"], [`${quiz}/share`, "tab.quiz"], students];
+  return [[quiz, "tab.results"], [`${quiz}/bridges`, "tab.bridge"], [`${quiz}/share`, "tab.quiz"], students];
 }
 
 export function AppShell({ classId, children }: { classId?: string; children: ReactNode }) {

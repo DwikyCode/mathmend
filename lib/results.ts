@@ -1,5 +1,5 @@
 // Menyusun hasil kuis satu kelas dari pengerjaan siswa. Aturannya ada di support.ts.
-import { classOrder, classStart, doubts, studentOrder, supportLevel, type Doubt, type Level, type SkillTally } from "./support.ts";
+import { classOrder, classStart, doubts, nextStep, studentOrder, supportLevel, type Doubt, type Level, type SkillTally, type Step, type Tally } from "./support.ts";
 
 export const LEVELS = ["help", "monitor", "ready"] as const satisfies readonly Level[];
 export const STATUSES = ["finished", "working", "none"] as const;
@@ -16,10 +16,17 @@ type Attempt = {
   submitted_at: string | null;
 };
 
+type Opened = { student_id: string; skill_id: string; correct: number | null; question_count: number | null; submitted_at: string | null };
+
 export type ResultRow = {
   id: string;
   name: string;
   status: Status;
+  /** Lembar jembatan yang sudah dibuka, dari yang paling awal; check kosong selama belum dikirim. */
+  sheets: { skill: string; check: Tally | null }[];
+  step: Step;
+  /** Lembar untuk siswa ini sekarang: yang sedang dibuka, atau yang berikutnya. */
+  sheet: string | null;
   /** Hanya ada setelah siswa menekan Selesai. */
   result: null | {
     level: Level;
@@ -47,7 +54,7 @@ export type ClassResult = {
 
 const seconds = (a: Attempt) => (a.submitted_at ? Math.max(0, (Date.parse(a.submitted_at) - Date.parse(a.started_at)) / 1000) : null);
 
-export function classResult(quiz: Quiz, students: { id: string; name: string }[], attempts: Attempt[]): ClassResult {
+export function classResult(quiz: Quiz, students: { id: string; name: string }[], attempts: Attempt[], opened: Opened[] = []): ClassResult {
   // Setiap dasar di satu kuis punya jumlah soal yang sama.
   const perSkill = quiz.question_ids.length / quiz.skill_ids.length;
   const scoresOf = (a: Attempt): SkillTally[] => quiz.skill_ids.map((skill) => ({ skill, correct: a.correct_by_skill?.[skill] ?? 0, of: perSkill }));
@@ -69,18 +76,27 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
 
   const rows = students.map((s): ResultRow => {
     const a = attempts.find((x) => x.student_id === s.id);
-    if (!a?.submitted_at) return { id: s.id, name: s.name, status: a ? "working" : "none", result: null };
+    const sheets = opened
+      .filter((b) => b.student_id === s.id)
+      .map((b) => ({ skill: b.skill_id, check: b.submitted_at ? { correct: b.correct ?? 0, of: b.question_count ?? 0 } : null }));
+    const checks = sheets.flatMap(({ skill, check }) => (check ? [{ skill, ...check }] : []));
+    const bridge = (level: Level | null, own: string[]) => {
+      const step = nextStep(level, own, checks);
+      return { sheets, step, sheet: sheets.find((b) => !b.check)?.skill ?? step.sheet };
+    };
+    // Siswa yang belum punya hasil kuis mendapat titik mulai kelas.
+    if (!a?.submitted_at) return { id: s.id, name: s.name, status: a ? "working" : "none", result: null, ...bridge(null, order) };
     const scores = scoresOf(a);
     const correct = a.total_correct ?? 0;
     const blank = a.blank_count ?? 0;
     const level = supportLevel({ correct, of: quiz.question_ids.length });
-    const first = studentOrder(scores, order)[0];
+    const own = studentOrder(scores, order);
     return {
-      id: s.id, name: s.name, status: "finished",
+      id: s.id, name: s.name, status: "finished", ...bridge(level, own),
       result: {
         level, correct, blank, scores,
         doubts: doubts({ blank, left: a.left_page_count, seconds: seconds(a) }, times),
-        start: level === "ready" ? null : (scores.find((x) => x.skill === first) ?? null),
+        start: level === "ready" ? null : (scores.find((x) => x.skill === own[0]) ?? null),
       },
     };
   });

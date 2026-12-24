@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { SaveReply } from "@/app/api/quiz/[code]/route";
-import type { Answers } from "@/lib/types";
+import type { Answers, SaveReply } from "@/lib/types";
 
 export type Saved = {
   /** Kunci acak perangkat ini, supaya HP lain tidak bisa menimpa jawaban. */
   key: string;
   studentId: string | null;
+  /** Dasar untuk lembar jembatan, ditentukan server. Tidak dipakai di kuis. */
+  skill: string | null;
   answers: Answers;
   index: number;
   left: number;
@@ -15,17 +16,21 @@ export type Saved = {
   done: boolean;
 };
 export type Net = "saved" | "saving" | "offline";
-export type Refused = "taken" | "closed" | "goneName";
+export type Refused = "taken" | "closed" | "none" | "goneName";
+export type Kind = "quiz" | "bridge";
+
+/** Tempat menyimpan pengerjaan di HP ini. */
+export const storeKey = (kind: Kind, code: string) => `mm:${kind}:${code}`;
 
 function fresh(): Saved {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   const key = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-  return { key, studentId: null, answers: {}, index: 0, left: 0, finish: false, done: false };
+  return { key, studentId: null, skill: null, answers: {}, index: 0, left: 0, finish: false, done: false };
 }
 
 /** Menyimpan jawaban di HP lebih dulu, lalu mengirimnya ke server dan mencoba lagi jika koneksi putus. */
-export function useQuizSync(code: string) {
-  const store = `mm:quiz:${code}`;
+export function useSync(kind: Kind, code: string) {
+  const store = storeKey(kind, code);
   const [state, setState] = useState<Saved | null>(null);
   const [net, setNet] = useState<Net>("saved");
   const [refused, setRefused] = useState<Refused | null>(null);
@@ -56,10 +61,10 @@ export function useQuizSync(code: string) {
     let wait = 0;
     setNet((n) => (n === "offline" ? n : "saving"));
     try {
-      const res = await fetch(`/api/quiz/${code}`, {
+      const res = await fetch(`/api/${kind}/${code}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ studentId: s.studentId, key: s.key, answers: s.answers, left: s.left, finish: s.finish }),
+        body: JSON.stringify({ studentId: s.studentId, key: s.key, skill: s.skill ?? undefined, answers: s.answers, left: s.left, finish: s.finish }),
         signal: stop.signal,
       });
       const reply = (await res.json()) as SaveReply;
@@ -68,13 +73,15 @@ export function useQuizSync(code: string) {
         if (reply.ok) {
           sent.current = v;
           setNet("saved");
+          // Lembar baru dari server: mulai dari bagian pertama.
+          if (reply.skill && reply.skill !== now.current.skill) write({ ...now.current, skill: reply.skill, index: 0, answers: {} });
           if (reply.finished) write({ ...now.current, done: true });
-        } else if (reply.reason === "taken" || reply.reason === "closed" || reply.reason === "gone") {
+        } else if (reply.reason === "taken" || reply.reason === "closed" || reply.reason === "none" || reply.reason === "gone") {
           // Nama harus dipilih ulang; jawaban di HP tidak dihapus.
           sent.current = version.current;
           setNet("saved");
           setRefused(reply.reason === "gone" ? "goneName" : reply.reason);
-          write({ ...now.current, studentId: null, finish: false });
+          write({ ...now.current, studentId: null, skill: null, finish: false });
         } else throw new Error(reply.reason);
       }
     } catch {
@@ -88,7 +95,7 @@ export function useQuizSync(code: string) {
       clearTimeout(timer.current);
       timer.current = setTimeout(send, wait);
     }
-  }, [code, write]);
+  }, [kind, code, write]);
 
   const update = useCallback((change: Partial<Saved>, delay = 600) => {
     if (!now.current) return;
@@ -123,7 +130,7 @@ export function useQuizSync(code: string) {
     if (now.current.studentId && !now.current.done) {
       // Memuat ulang halaman tidak dihitung keluar; membuka lagi dari tempat lain dihitung.
       const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-      if (!now.current.finish && nav?.type !== "reload") write({ ...now.current, left: now.current.left + 1 });
+      if (kind === "quiz" && !now.current.finish && nav?.type !== "reload") write({ ...now.current, left: now.current.left + 1 });
       version.current++;
       void send();
     }
@@ -132,7 +139,7 @@ export function useQuizSync(code: string) {
     const show = () => { unloading = false; };
     const leave = () => {
       const s = now.current;
-      if (document.visibilityState === "hidden" && !unloading && s?.studentId && !s.finish) update({ left: s.left + 1 }, 0);
+      if (kind === "quiz" && document.visibilityState === "hidden" && !unloading && s?.studentId && !s.finish) update({ left: s.left + 1 }, 0);
     };
     window.addEventListener("online", retry);
     window.addEventListener("pagehide", unload);
@@ -145,7 +152,7 @@ export function useQuizSync(code: string) {
       document.removeEventListener("visibilitychange", leave);
       clearTimeout(timer.current);
     };
-  }, [store, send, retry, update, write]);
+  }, [kind, store, send, retry, update, write]);
 
   return { state, net, refused, setRefused, update, retry, restart };
 }

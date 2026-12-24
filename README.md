@@ -11,6 +11,7 @@ MathMend is a website for junior high school math teachers in Indonesia who use 
 - **Foundation quiz.** Nine questions, three for each basic topic, about five minutes.
 - **Student link.** Students open a link and pick their name. They do not need an account. Answers are kept on the phone and sent again when the connection comes back.
 - **Results.** Each student gets a support level from the total score: help first, monitor, or ready. The class and each student also get a basic topic to start with, with the reason in one sentence.
+- **Bridge sheets.** A sheet of about 10 minutes for each basic topic, with explanations, examples, and practice. The teacher can edit a sheet before sharing it. Each student opens one link, picks their name, and gets the sheet for their own starting topic.
 - **Two languages.** English by default, with a switch to Indonesian on every page.
 - **Deleting data.** A teacher can delete a class together with all of its students, quizzes, and answers.
 
@@ -49,6 +50,6 @@ Other commands:
 
 - The quiz is short. Its result is a first hint for the teacher, not a diagnosis. Results with two or more blank answers, a quiz page that was left, or a much longer time are marked “not certain yet”.
 - MathMend has not been tested in a classroom, so there is no evidence yet that it improves learning.
-- Every question passes an automatic check of its answer key. Questions that a person has not reviewed yet are marked that way for the teacher.
+- Every question passes an automatic check of its answer key. Questions and bridge sheets that a person has not reviewed yet are marked that way for the teacher.
 - There are no teacher accounts yet. A class opens only in the browser that created it.
 - Only grade 7 is covered, following *Matematika untuk SMP/MTs Kelas VII* (Kemendikbudristek, 2022).

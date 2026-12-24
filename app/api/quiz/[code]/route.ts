@@ -1,27 +1,18 @@
 // Menyimpan jawaban siswa. Permintaan yang sama boleh dikirim berulang (aman saat koneksi putus).
 import { getQuestions } from "@/lib/content";
-import { isId, quizByCode } from "@/lib/data";
+import { quizByCode } from "@/lib/data";
 import { hashKey } from "@/lib/device";
 import { scoreAnswers } from "@/lib/scoring";
+import { readStudent, reply } from "@/lib/student-request";
 import { db, must } from "@/lib/supabase";
 import type { Answers } from "@/lib/types";
 
-export type SaveReply = { ok: true; finished: boolean } | { ok: false; reason: "gone" | "closed" | "taken" | "invalid" | "server" };
-
-const reply = (body: SaveReply, status: number) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
-
 export async function POST(request: Request, { params }: { params: Promise<{ code: string }> }) {
   try {
-    const raw = await request.text();
-    if (raw.length > 10_000) return reply({ ok: false, reason: "invalid" }, 413);
-    let body: Record<string, unknown>;
-    try {
-      body = JSON.parse(raw) ?? {};
-    } catch {
-      return reply({ ok: false, reason: "invalid" }, 400);
-    }
-    const { studentId, key, left, finish } = body;
-    if (!isId(studentId) || typeof key !== "string" || !/^[0-9a-f]{32}$/.test(key)) return reply({ ok: false, reason: "invalid" }, 400);
+    const sent = await readStudent(request);
+    if (!sent) return reply({ ok: false, reason: "invalid" }, 400);
+    const { studentId, key, body } = sent;
+    const { left, finish } = body;
 
     const quiz = await quizByCode((await params).code);
     if (!quiz) return reply({ ok: false, reason: "gone" }, 404);

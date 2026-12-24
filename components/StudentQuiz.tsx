@@ -1,91 +1,48 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { pick, useDict, useLang } from "@/lib/i18n";
-import { useQuizSync } from "@/lib/quiz-sync";
+import { useState } from "react";
+import { pick, useLang } from "@/lib/i18n";
+import { useSync } from "@/lib/quiz-sync";
 import type { StudentQuestion } from "@/lib/types";
-import en from "@/messages/student.en.json";
-import id from "@/messages/student.id.json";
-import { LangToggle } from "./LangToggle";
 import { NumberLine } from "./NumberLine";
+import { useStudent } from "./SheetBody";
+import { PickName, StudentTop, useScreen } from "./StudentParts";
 
-const dicts = { en, id };
 type Props = {
   code: string; isOpen: boolean; title: { title_en: string; title_id: string };
   students: { id: string; name: string }[]; questions: StudentQuestion[];
 };
 
 export function StudentQuiz({ code, isOpen, title, students, questions }: Props) {
-  const t = useDict<keyof typeof en>(dicts);
+  const t = useStudent();
   const { lang } = useLang();
-  const { state, net, refused, setRefused, update, retry, restart } = useQuizSync(code);
+  const { state, net, refused, setRefused, update, retry, restart } = useSync("quiz", code);
   const [picked, setPicked] = useState<string | null>(null);
   const [back, setBack] = useState(false);
-  const heading = useRef<HTMLHeadingElement>(null);
 
   const step = !state?.studentId ? "name" : state.done ? "done" : state.finish ? "sending" : state.index >= questions.length ? "review" : "question";
   const index = state?.index ?? 0;
-  const place = `${step}:${step === "question" ? index : ""}`;
-  const first = useRef(place);
-  useEffect(() => {
-    // Pindah layar: kembali ke atas dan beri tahu pembaca layar.
-    if (first.current === place) return;
-    first.current = place;
-    window.scrollTo(0, 0);
-    heading.current?.focus({ preventScroll: true });
-  }, [place]);
+  const heading = useScreen(`${step}:${step === "question" ? index : ""}`);
 
   const go = (to: number) => {
     setBack(to < index);
     update({ index: to });
   };
-  const top = (onBack?: () => void) => (
-    <header className="sq-top">
-      {onBack && (
-        <button type="button" className="sq-back" aria-label={t("back")} onClick={onBack}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
-      )}
-      <b>{t("title")}</b>
-      <LangToggle label={t("lang.label")} />
-    </header>
-  );
+  const top = (onBack?: () => void) => <StudentTop title={t("title")} onBack={onBack} />;
   const status = <p className={net === "offline" ? "sq-net off" : "sq-net"} role="status">{t(net)}</p>;
 
   if (step === "name") {
-    const chosen = students.find((s) => s.id === picked);
-    const closed = !isOpen && !state?.finish;
     return (
-      <main className="sq">
-        {top()}
-        <div className="sq-body">
-          <p className="sq-note">{t("before", { chapter: pick(title, "title", lang) })}</p>
-          <h1 ref={heading} tabIndex={-1}>{t(closed ? "closedTitle" : "title")}</h1>
-          {refused && <p className="sq-warn" role="alert">{t(refused)}</p>}
-          {closed ? (
-            !refused && <p>{t("closedAsk")}</p>
-          ) : (
-            <>
-              <p>{t("intro", { n: questions.length, m: Math.max(1, Math.round((questions.length * 5) / 9)) })}</p>
-              <p>{t("introStay")}</p>
-              <h2>{t("who")}</h2>
-              {students.length === 0 && <p>{t("noStudents")}</p>}
-              <div className="sq-names">
-                {students.map((s) => (
-                  <button key={s.id} type="button" disabled={!state} aria-pressed={picked === s.id} onClick={() => setPicked(s.id)}>{s.name}</button>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-        {!closed && (
-          <div className="sq-foot">
-            <button type="button" className="btn" disabled={!chosen} onClick={() => { setRefused(null); update({ studentId: picked, index: 0 }, 0); }}>
-              {chosen ? t("startAs", { name: chosen.name }) : t("start")}
-            </button>
-          </div>
-        )}
-      </main>
+      <PickName
+        title={t("title")} before={t("before", { chapter: pick(title, "title", lang) })} heading={heading} ready={state !== null}
+        warning={refused && refused !== "none" ? t(refused) : undefined}
+        students={students} picked={picked} onPick={setPicked}
+        onStart={() => { setRefused(null); update({ studentId: picked, index: 0 }, 0); }}
+        closed={!isOpen && !state?.finish ? { title: t("closedTitle"), text: t("closedAsk") } : undefined}
+      >
+        <p>{t("intro", { n: questions.length, m: Math.max(1, Math.round((questions.length * 5) / 9)) })}</p>
+        <p>{t("introStay")}</p>
+      </PickName>
     );
   }
 

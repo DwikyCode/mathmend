@@ -78,6 +78,22 @@ describe("hasil kelas", () => {
     expect(row(r, "Bima").result?.doubts).toEqual([]);
   });
 
+  it("menentukan lembar jembatan setiap siswa", () => {
+    const { students, attempts } = room([["Ayu", [3, 0, 1]], ["Bima", [1, 2, 3]], ["Citra", [3, 3, 3]], ["Dewi"], ["Eko", [2, 0, 2]], ["Fajar", [2, 0, 1]]]);
+    const sheet = (student_id: string, skill_id: string, correct: number | null) =>
+      ({ student_id, skill_id, correct, question_count: correct === null ? null : 2, submitted_at: correct === null ? null : at(20) });
+    const r = classResult(quiz, students, attempts, [sheet("Bima", "b", null), sheet("Eko", "b", 1), sheet("Fajar", "b", 0)]);
+    expect(r.start).toEqual(["b"]);
+    expect(row(r, "Ayu")).toMatchObject({ sheet: "b", sheets: [] });
+    // Lembar yang sudah dibuka tidak berganti di tengah jalan.
+    expect(row(r, "Bima")).toMatchObject({ sheet: "b", sheets: [{ skill: "b", check: null }], step: { sheet: "a" } });
+    expect(row(r, "Citra").sheet).toBeNull();
+    expect(row(r, "Dewi").sheet).toBe("b");
+    // Dasar a dan c sama-sama 2 dari 3 untuk Eko; hasil kelas di c lebih rendah.
+    expect(row(r, "Eko")).toMatchObject({ sheet: "c", step: { outcome: "other" }, sheets: [{ skill: "b", check: { correct: 1, of: 2 } }] });
+    expect(row(r, "Fajar")).toMatchObject({ sheet: null, step: { outcome: "teacher" } });
+  });
+
   it("kelas tanpa hasil, dan jawaban siswa yang sudah dihapus dari kelas", () => {
     expect(result([["Ayu"]])).toMatchObject({ start: [], chosen: false, counts: { finished: 0, working: 0, none: 1 } });
     const { attempts } = room([["Ayu", [0, 0, 0]]]);

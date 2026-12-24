@@ -1,0 +1,46 @@
+// Membuka lembar jembatan untuk siswa. Lembarnya ditentukan server dari hasil kuis,
+// dan browser siswa hanya menerima nama dasarnya.
+import { getBridge } from "@/lib/content";
+import { listAttempts, listBridgeAttempts, listStudents, quizByCode } from "@/lib/data";
+import { hashKey } from "@/lib/device";
+import { classResult } from "@/lib/results";
+import { readStudent, reply } from "@/lib/student-request";
+import { db, must } from "@/lib/supabase";
+
+export async function POST(request: Request, { params }: { params: Promise<{ code: string }> }) {
+  try {
+    const sent = await readStudent(request);
+    if (!sent) return reply({ ok: false, reason: "invalid" }, 400);
+    const { studentId, key, body } = sent;
+    const quiz = await quizByCode((await params).code);
+    if (!quiz) return reply({ ok: false, reason: "gone" }, 404);
+
+    const owner = hashKey(key);
+    // Lembar yang disebut HP siswa, atau yang belum selesai.
+    const find = async () => {
+      const mine = await listBridgeAttempts(quiz.id, studentId);
+      return { mine, row: mine.find((a) => a.skill_id === body.skill) ?? mine.find((a) => !a.submitted_at) };
+    };
+    let { mine, row } = await find();
+    if (!row) {
+      if (!quiz.bridge_open) return reply({ ok: false, reason: "closed" }, 403);
+      const [students, attempts] = await Promise.all([listStudents(quiz.class_id), listAttempts(quiz.id)]);
+      const me = classResult(quiz, students, attempts, mine).rows.find((r) => r.id === studentId);
+      if (!me) return reply({ ok: false, reason: "gone" }, 404);
+      const skill = me.step.sheet;
+      if (!skill || !getBridge(skill, quiz.chapter_id)) return reply({ ok: false, reason: "none" }, 404);
+      const { error } = await db().from("bridge_attempts").insert({ quiz_id: quiz.id, student_id: studentId, skill_id: skill, device_key_hash: owner });
+      // 23505: perangkat lain memilih nama yang sama pada saat bersamaan.
+      if (error && error.code !== "23505") throw new Error(error.message);
+      ({ row } = await find());
+    }
+    if (!row) return reply({ ok: false, reason: "gone" }, 404);
+    if (row.device_key_hash !== owner) return reply({ ok: false, reason: "taken" }, 409);
+    if (row.submitted_at) return reply({ ok: true, finished: true, skill: row.skill_id }, 200);
+    must(await db().from("bridge_attempts").update({ saved_at: new Date().toISOString() }).eq("id", row.id));
+    return reply({ ok: true, finished: false, skill: row.skill_id }, 200);
+  } catch (e) {
+    console.error(e);
+    return reply({ ok: false, reason: "server" }, 500);
+  }
+}

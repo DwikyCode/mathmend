@@ -3,7 +3,7 @@ import { StudentQuiz } from "@/components/StudentQuiz";
 import { forStudent, getQuestions } from "@/lib/content";
 import { listStudents, quizByCode } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
-import "./student.css";
+import "../../student.css";
 
 export const metadata = { title: "Quiz", robots: { index: false } };
 

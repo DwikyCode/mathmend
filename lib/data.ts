@@ -3,7 +3,7 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import { teacherHash } from "@/lib/device";
 import { db, must } from "@/lib/supabase";
-import type { Answers } from "@/lib/types";
+import type { Answers, Sheet } from "@/lib/types";
 
 export type ClassRow = { id: string; name: string; grade: number; created_at: string };
 export type StudentRow = { id: string; name: string };
@@ -16,6 +16,7 @@ export type QuizRow = {
   skill_ids: string[];
   question_ids: string[];
   start_skill: string | null;
+  bridge_open: boolean;
   is_open: boolean;
   created_at: string;
 };
@@ -32,9 +33,22 @@ export type AttemptRow = {
   submitted_at: string | null;
 };
 
+export type BridgeAttemptRow = {
+  id: string;
+  student_id: string;
+  skill_id: string;
+  device_key_hash: string | null;
+  answers: Answers;
+  correct: number | null;
+  question_count: number | null;
+  started_at: string;
+  submitted_at: string | null;
+};
+
 const CLASS = "id, name, grade, created_at";
-const QUIZ = "id, class_id, code, chapter_id, custom_chapter, skill_ids, question_ids, start_skill, is_open, created_at";
+const QUIZ = "id, class_id, code, chapter_id, custom_chapter, skill_ids, question_ids, start_skill, bridge_open, is_open, created_at";
 const ATTEMPT = "id, student_id, device_key_hash, answers, correct_by_skill, total_correct, blank_count, left_page_count, started_at, submitted_at";
+const BRIDGE = "id, student_id, skill_id, device_key_hash, answers, correct, question_count, started_at, submitted_at";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export const isId = (id: unknown): id is string => typeof id === "string" && UUID.test(id);
 
@@ -82,6 +96,16 @@ export async function listAttempts(quizId: string): Promise<AttemptRow[]> {
   return must(
     await db().from("quiz_attempts").select(ATTEMPT).eq("quiz_id", quizId),
   ) as AttemptRow[];
+}
+
+/** Lembar jembatan yang sudah dibuka siswa; bisa dibatasi untuk satu siswa. */
+export async function listBridgeAttempts(quizId: string, studentId?: string): Promise<BridgeAttemptRow[]> {
+  const all = db().from("bridge_attempts").select(BRIDGE).eq("quiz_id", quizId);
+  return must(await (studentId ? all.eq("student_id", studentId) : all).order("started_at")) as BridgeAttemptRow[];
+}
+
+export async function listBridgeEdits(quizId: string): Promise<{ skill_id: string; content: Sheet }[]> {
+  return must(await db().from("bridge_edits").select("skill_id, content").eq("quiz_id", quizId)) as { skill_id: string; content: Sheet }[];
 }
 
 export async function quizByCode(code: string): Promise<QuizRow | null> {
