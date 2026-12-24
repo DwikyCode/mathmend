@@ -27,9 +27,9 @@ export function Students({ room, students }: { room: ClassRow; students: Student
       <div className="head">
         <div>
           <h1>{t("students.title", { name: room.name })}</h1>
-          <p className="muted">{t("grade", { n: room.grade })}, {t("students.count", { n: students.length })}</p>
+          <p className="muted">{t("students.count", { n: students.length })}</p>
         </div>
-        {!adding && <button type="button" className="btn" onClick={() => setAdding(true)}>+ {t("students.add")}</button>}
+        {!adding && <button type="button" className="btn" onClick={() => setAdding(true)}>{t("students.add")}</button>}
       </div>
       {problem && <p className="problem" role="alert">{t(`errors.${problem}`)}</p>}
       {adding && (

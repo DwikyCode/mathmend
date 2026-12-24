@@ -54,15 +54,15 @@ export const isId = (id: unknown): id is string => typeof id === "string" && UUI
 
 type Count = { count: number }[];
 
-type LatestQuiz = Pick<QuizRow, "id" | "chapter_id" | "custom_chapter" | "skill_ids"> & { finished: number };
+type LatestQuiz = Pick<QuizRow, "id" | "code" | "is_open" | "chapter_id" | "custom_chapter" | "skill_ids"> & { finished: number };
 
-/** Semua kelas guru ini beserta kuis terbarunya, supaya hasilnya bisa dibuka langsung dari daftar kelas. */
+/** Semua kelas guru ini beserta kuis terbarunya, supaya tindakan berikutnya bisa dilakukan langsung dari daftar kelas. */
 export async function listClasses(): Promise<(ClassRow & { students: number; latest: LatestQuiz | null })[]> {
   const owner = await teacherHash();
   if (!owner) return [];
   const rows = must(
     await db().from("classes")
-      .select(`${CLASS}, students(count), quizzes(id, chapter_id, custom_chapter, skill_ids, quiz_attempts(submitted_at))`)
+      .select(`${CLASS}, students(count), quizzes(id, code, is_open, chapter_id, custom_chapter, skill_ids, quiz_attempts(submitted_at))`)
       .eq("device_key_hash", owner).order("created_at", { ascending: false })
       .order("created_at", { referencedTable: "quizzes", ascending: false }).limit(1, { referencedTable: "quizzes" }),
   ) as unknown as (ClassRow & { students: Count; quizzes: (Omit<LatestQuiz, "finished"> & { quiz_attempts: { submitted_at: string | null }[] })[] })[];

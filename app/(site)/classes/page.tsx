@@ -7,6 +7,6 @@ import { pageTitle } from "@/lib/lang";
 export const generateMetadata = pageTitle("classes.title");
 
 export default async function Page() {
-  const rows = (await listClasses()).map(({ latest, ...room }) => ({ ...room, latest: latest && { id: latest.id, finished: latest.finished, ...quizLabels(latest) } }));
+  const rows = (await listClasses()).map(({ latest, ...room }) => ({ ...room, latest: latest && { id: latest.id, code: latest.code, isOpen: latest.is_open, finished: latest.finished, ...quizLabels(latest) } }));
   return <AppShell><ClassList classes={rows} /></AppShell>;
 }

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import type { ClassRow } from "@/lib/data";
 import { pick, useLang } from "@/lib/i18n";
+import { nextAction } from "@/lib/next-action";
 import { useSite } from "@/lib/site-text";
-import type { Skill } from "@/lib/types";
 import { OpenRow } from "./OpenRow";
 
 function useDate() {
@@ -14,44 +14,46 @@ function useDate() {
   return (iso: string) => format.format(new Date(iso));
 }
 
-export type QuizCard = { id: string; isOpen: boolean; createdAt: string; finished: number; title_en: string; title_id: string; skills: Skill[] };
+export type QuizCard = { id: string; code: string; isOpen: boolean; createdAt: string; finished: number; title_en: string; title_id: string };
 
+/** Halaman kelas: kuis terbaru di atas dengan satu tombol utama. */
 export function QuizList({ room, total, quizzes }: { room: ClassRow; total: number; quizzes: QuizCard[] }) {
   const t = useSite();
   const { lang } = useLang();
   const date = useDate();
-  const add = <Link href={`/classes/${room.id}/new-quiz`} className="btn">+ {t("quizzes.new")}</Link>;
+  const base = `/classes/${room.id}`;
   return (
     <div className="rise">
       <Link href="/classes" className="crumb">← {t("nav.classes")}</Link>
       <div className="head">
         <div>
           <h1>{t("quizzes.title", { name: room.name })}</h1>
-          <p className="muted">{t("grade", { n: room.grade })}, {t("students.count", { n: total })}</p>
+          <p className="muted">{t("students.count", { n: total })}</p>
         </div>
-        {quizzes.length > 0 && add}
+        {quizzes.length > 0 && <Link href={`${base}/new-quiz`} className="btn light">{t("quizzes.new")}</Link>}
       </div>
       {quizzes.length === 0 ? (
-        <div className="empty"><h2>{t("quizzes.empty")}</h2><p className="muted">{t("quizzes.emptyText")}</p>{add}</div>
-      ) : (
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr><th>{t("quizzes.chapter")}</th><th className="hide-s">{t("quizzes.topics")}</th><th>{t("quizzes.finished")}</th><th className="hide-s">{t("status")}</th><th className="hide-s">{t("table.created")}</th><th /></tr>
-            </thead>
-            <tbody>
-              {quizzes.map((q) => (
-                <OpenRow key={q.id} href={`/classes/${room.id}/quizzes/${q.id}`} label={t("quizzes.open")} name={pick(q, "title", lang)}>
-                  <td><b>{pick(q, "title", lang)}</b></td>
-                  <td className="hide-s small">{q.skills.map((s) => <div key={s.id}>{pick(s, "name", lang)}</div>)}</td>
-                  <td className="num">{t("quizzes.of", { n: q.finished, total })}</td>
-                  <td className="hide-s">{t(q.isOpen ? "quiz.open" : "quiz.closed")}</td>
-                  <td className="hide-s">{date(q.createdAt)}</td>
-                </OpenRow>
-              ))}
-            </tbody>
-          </table>
+        <div className="empty">
+          <h2>{t("quizzes.empty")}</h2>
+          <p className="muted">{t("quizzes.emptyText")}</p>
+          <Link href={`${base}/new-quiz`} className="btn">{t("quizzes.new")}</Link>
         </div>
+      ) : (
+        <table className="class-table">
+          <thead><tr><th>{t("quizzes.chapter")}</th><th>{t("tab.students")}</th><th /></tr></thead>
+          <tbody>
+            {quizzes.map((q, n) => {
+              const href = `${base}/quizzes/${q.id}`;
+              const copy = nextAction(total, q) === "copy";
+              return (
+                <OpenRow key={q.id} name={pick(q, "title", lang)} main={n === 0} href={href} label={t("classes.results")} copy={copy ? `/q/${q.code}` : undefined} more={copy ? { href, label: t("quizzes.open") } : undefined}>
+                  <td><b>{pick(q, "title", lang)}</b>{!q.isOpen && <span className="tag">{t("quiz.closed")}</span>}<span className="muted small">{date(q.createdAt)}</span></td>
+                  <td>{q.finished ? t("classes.done", { n: q.finished, total }) : <span className="muted">{t("classes.none")}</span>}</td>
+                </OpenRow>
+              );
+            })}
+          </tbody>
+        </table>
       )}
     </div>
   );

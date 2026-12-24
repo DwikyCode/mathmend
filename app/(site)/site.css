@@ -82,7 +82,7 @@
 .panel h1 { font-size: clamp(24px, 3vw, 32px); font-weight: 600; }
 .panel h2 { font-size: 20px; font-weight: 600; }
 .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
-.head > div { flex: 1 1 260px; }
+.head > div { flex: 1 1 200px; }
 .muted { color: var(--muted); }
 .small { font-size: 15px; }
 .stack { display: grid; gap: 22px; max-width: 760px; }
@@ -90,7 +90,6 @@
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .section { margin-top: 40px; }
 
-.table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th { padding: 10px 12px; color: var(--muted); font-size: 15px; font-weight: 500; text-align: left; white-space: nowrap; }
 td { padding: 14px 12px; border-top: 1px solid var(--line); vertical-align: middle; }
@@ -98,14 +97,14 @@ th:first-child, td:first-child { padding-left: 4px; }
 td.num, th.num { font-variant-numeric: tabular-nums; }
 td a { font-weight: 600; text-decoration: none; }
 td a:hover { text-decoration: underline; }
-/* Baris daftar kelas dan kuis: seluruhnya bisa diklik */
+/* Daftar kelas dan daftar kuis: seluruh barisnya bisa diklik */
 .open-row { cursor: pointer; }
 .open-row b { font-weight: 600; }
 .open-cell { width: 1%; white-space: nowrap; text-align: right; }
 .open-cell .btn + .btn { margin-left: 8px; }
 .class-table b { font-size: 18px; }
 .class-table td .small { display: block; }
-.class-table .open-cell .btn { min-width: 128px; }
+.class-table .open-cell .btn { min-width: 160px; }
 td:last-child:not(:first-child) .row { justify-content: flex-end; }
 .link { min-height: 40px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: var(--navy); font-weight: 500; }
 .link.red { color: var(--danger); }
@@ -347,20 +346,17 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
   .class-nav { margin: 0 0 8px; padding: 0 14px; }
   /* Nama kelas sudah ada di judul atau di tautan kembali, jadi tabnya mendapat seluruh lebar. */
   .class-name { display: none; }
-  table:has(.open-row) :is(th, td) { padding-inline: 5px; }
-  .open-cell .btn { padding: 8px 12px; font-size: 14px; }
-  /* Daftar kelas: satu blok per kelas, dua tombol sama lebar di bawahnya. */
+  /* Satu blok per kelas atau kuis, tombolnya sama lebar di bawahnya. */
   .class-table thead { display: none; }
   .class-table, .class-table tbody { display: block; }
   .class-table .open-row { display: grid; gap: 10px; padding: 16px 0; border-top: 1px solid var(--line); }
   .class-table .open-row td { display: block; width: auto; padding: 0; border: 0; }
   .class-table .open-row .open-cell { display: flex; gap: 8px; }
-  .class-table .open-cell .btn { flex: 1; min-width: 0; margin: 0; font-size: 15px; }
+  .class-table .open-cell .btn { flex: 1; min-width: 0; margin: 0; padding-inline: 10px; font-size: 15px; }
   .open-row .tag { margin-left: 6px; }
   .tabs { gap: 2px; }
   .tabs a { padding: 8px 13px; }
   .sheet-read { padding: 18px 16px; }
   .panel { padding: 20px 16px; border-width: 1px 0 0; border-radius: 18px 18px 0 0; }
   .summary div { padding: 12px; }
-  .hide-s { display: none; }
 }
