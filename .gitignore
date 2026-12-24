@@ -25,3 +25,6 @@ next-env.d.ts
 
 # pengaturan alat di komputer ini
 .claude/
+
+# dibuat ulang otomatis oleh next dev
+/AGENTS.md
