@@ -379,7 +379,7 @@ a.link { display: inline-flex; align-items: center; }
   .open-row .tag { margin-left: 6px; }
   .tabs { gap: 2px; }
   .tabs a { padding: 8px 10px; }
-  .class-nav .tabs a { padding-inline: 9px; font-size: 15px; }
+  .class-nav .tabs a { padding-inline: 8px; font-size: 15px; }
   .sheet-read { padding: 18px 16px; }
   .share { padding: 18px 16px; }
   .share .btn { flex: 1 1 100%; }

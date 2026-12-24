@@ -24,8 +24,9 @@ export function StudentQuiz({ code, isOpen, isSample, title, students, questions
 
   const answered = questions.map((q) => Boolean(state?.answers[q.id]));
   const total = questions.length;
-  // Nomor setelah soal terakhir berarti layar periksa, yang hanya ada kalau masih ada soal kosong.
-  const reviewing = (state?.index ?? 0) >= total && answered.includes(false);
+  // Nomor setelah soal terakhir berarti layar periksa, yang hanya ada selama belum semua soal terisi.
+  const full = total > 0 && answered.every(Boolean);
+  const reviewing = (state?.index ?? 0) >= total && !full;
   const index = reviewing ? total : Math.min(state?.index ?? 0, total - 1);
   const step = !state?.studentId ? "name" : state.done ? "done" : state.finish ? "sending" : reviewing ? "review" : "question";
   const heading = useScreen(`${step}:${step === "question" ? index : ""}`);
@@ -67,7 +68,7 @@ export function StudentQuiz({ code, isOpen, isSample, title, students, questions
       <div className="sq-body">
         <QuestionNumbers questions={questions} answers={answers} index={index} onGo={go} />
         <div key={q.id} className={back ? "sq-slide prev" : "sq-slide"}>
-          <Question q={q} answers={answers} onChange={(next) => update({ answers: next })} heading={heading} />
+          <Question q={q} answers={answers} onChange={(given) => update({ answers: given })} heading={heading} />
         </div>
       </div>
       <div className="sq-foot">

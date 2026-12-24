@@ -2,22 +2,22 @@
 
 Check the foundations before the next chapter.
 
-MathMend is a website for junior high school math teachers in Indonesia who use Kurikulum Merdeka. Before a new chapter, the class takes a short quiz on the basic topics that the chapter builds on. The teacher sees who needs help first and which basic topic to start with.
+MathMend is a website for junior high school math teachers in Indonesia who use Kurikulum Merdeka. Before a new chapter, the class takes a short quiz on the earlier topics that the chapter needs. The teacher sees who needs help and which topic to review first.
 
 ## Features
 
 - **Classes and students.** Create a class and paste the student names from a spreadsheet. Nicknames or initials are fine.
-- **Chapter and basic topics.** Pick the next grade 7 chapter. MathMend suggests three or four basic topics for it, and the teacher can change them.
-- **Foundation quiz.** Nine questions, three for each basic topic, about five minutes.
+- **Next step for every class.** Each class shows one next action: create a quiz, copy the quiz link, or see the results.
+- **New quiz in two clicks.** Pick the next grade 7 chapter, then create the quiz. MathMend picks three earlier topics, and the teacher can change them. Nine questions, about five minutes.
 - **Student link.** Students open a link and pick their name. They do not need an account. Answers are kept on the phone and sent again when the connection comes back.
-- **Results.** Each student gets a support level from the total score: help first, monitor, or ready. The class and each student also get a basic topic to start with, with the reason in one sentence.
-- **Bridge sheets.** A sheet of about 10 minutes for each basic topic, with explanations, examples, and practice. The teacher can edit a sheet before sharing it. Each student opens one link, picks their name, and gets the sheet for their own starting topic.
-- **Re-check.** Two questions at the end of each bridge sheet are scored automatically. The teacher sees the result before and after, and one of three next steps: ready, try another topic, or needs the teacher.
-- **Try the demo.** The button on the home page opens a sample class with 24 made-up students, quiz results, bridge sheets, and re-check results. No sign-up. Every visitor gets a separate copy, and copies older than 7 days are deleted.
+- **Results.** Each student gets a status from the total score: needs help, practice alone, or ready. The class and each student also get a topic to review first, with the reason in one sentence.
+- **Practice sheets.** A sheet of about 10 minutes for each topic, with explanations, examples, and practice. The teacher can edit a sheet before sharing it. Each student opens one link, picks their name, and gets the sheet for the topic they need to review.
+- **After practice.** Two questions at the end of each practice sheet are scored automatically. The teacher sees the result before and after, and one of three next steps: ready, practice another topic, or help in person.
+- **Try the demo.** The button on the home page opens a sample class with 24 made-up students, quiz results, practice sheets, and results after practice. No sign-up. Every visitor gets a separate copy, and copies older than 7 days are deleted.
 - **Two languages.** English by default, with a switch to Indonesian on every page.
 - **Deleting data.** A teacher can delete a class together with all of its students, quizzes, and answers.
 
-Questions and bridge sheets are ready for Chapter 1 (Integers) and Chapter 4 (Algebraic Expressions). The other grade 7 chapters are listed, but their questions are not written yet.
+Questions and practice sheets are ready for Chapter 1 (Integers) and Chapter 4 (Algebraic Expressions). The other grade 7 chapters are listed as “coming later”.
 
 ## Run it on your computer
 
@@ -38,13 +38,13 @@ Other commands:
 | `npm run check:content` | Recalculates every answer key and checks that both languages are complete |
 | `npm run build` | Builds the production version |
 
-While `npm run dev` is running, http://localhost:3000/review lists every question and bridge sheet in both languages with its answer key and review status. A reviewer can mark an item as correct or write what needs fixing. The page does not exist in the production version.
+While `npm run dev` is running, http://localhost:3000/review shows every question and practice sheet with its answer key and review status. A reviewer can mark an item as correct or write what needs fixing. The page does not exist in the production version.
 
 ## How it is organized
 
 - `app/` pages, server actions, and the endpoint that saves student answers
 - `components/` interface parts
-- `content/` chapters, basic topics, quiz questions, and bridge sheets as JSON files
+- `content/` chapters, earlier topics, quiz questions, and practice sheets as JSON files
 - `lib/` scoring, content checks, and database access
 - `messages/` interface text in English and Indonesian
 - `supabase/migrations/` database tables and access rules
@@ -52,8 +52,8 @@ While `npm run dev` is running, http://localhost:3000/review lists every questio
 
 ## Limits
 
-- The quiz is short. Its result is a first hint for the teacher, not a diagnosis. Results with two or more blank answers, a quiz page that was left, or a much longer time are marked “not certain yet”. The re-check has only two questions, so it is a second hint, not proof that a topic is mastered.
+- The quiz is short. Its result is an estimate, and the teacher knows the students best. Results with two or more blank answers, a quiz page that was left, or a much longer time are marked “not certain yet”. The result after practice comes from only two questions, so it does not prove that a topic is mastered.
 - MathMend has not been tested in a classroom, so there is no evidence yet that it improves learning.
-- Every question passes an automatic check of its answer key. Questions and bridge sheets that a person has not reviewed yet are marked that way for the teacher.
+- Every question passes an automatic check of its answer key. Questions and practice sheets that a person has not reviewed yet are marked that way for the teacher.
 - There are no teacher accounts yet. A class opens only in the browser that created it.
 - Only grade 7 is covered, following *Matematika untuk SMP/MTs Kelas VII* (Kemendikbudristek, 2022).

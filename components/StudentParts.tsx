@@ -93,13 +93,16 @@ export function NetStatus({ net }: { net: Net }) {
 export function Question({ q, answers, onChange, heading }: { q: StudentQuestion; answers: Answers; onChange: (next: Answers) => void; heading: Heading }) {
   const t = useStudent();
   const { lang } = useLang();
+  const text = pick(q, "text", lang);
+  // Soal panjang dengan pilihan pendek: di layar pendek, pilihannya berjajar dua kolom supaya D tidak tersembunyi.
+  const tight = (q.figure || text.length > 90) && q.options.every((o) => pick(o, "text", lang).length <= 8);
   return (
     <>
       <div className="sq-card">
-        <h1 ref={heading} tabIndex={-1} style={{ margin: 0, font: "inherit", outline: "none", boxShadow: "none" }}>{holdBrackets(pick(q, "text", lang))}</h1>
+        <h1 ref={heading} tabIndex={-1} style={{ margin: 0, font: "inherit", outline: "none", boxShadow: "none" }}>{holdBrackets(text)}</h1>
         {q.figure && <NumberLine figure={q.figure} label={t("figure", q.figure)} />}
       </div>
-      <div className="sq-opts">
+      <div className={tight ? "sq-opts tight" : "sq-opts"}>
         {q.options.map((o) => {
           const on = answers[q.id] === o.id;
           return (

@@ -50,6 +50,16 @@
 .sq-review button.blank { border: 1px dashed #8791b5; background: var(--paper); }
 .sq-review small { display: block; font-size: 14px; font-weight: 400; }
 
+/* Layar pendek: soal panjang dan keempat pilihannya tetap terlihat tanpa menggulir. */
+@media (max-height: 760px) {
+  .sq-body { padding: 10px 0 18px; }
+  .sq-nums { margin-bottom: 14px; }
+  .sq-card { padding: 16px; font-size: 18px; }
+  .sq-opts { gap: 8px; margin-top: 14px; }
+  .sq-opts button { min-height: 52px; padding-block: 8px; }
+  .sq-opts.tight { grid-template-columns: 1fr 1fr; }
+  .sq-foot .btn { min-height: 50px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .sq-bar i { transition: transform 300ms ease-out; }
   .sq-opts button, .sq-names button { transition: background-color 150ms, border-color 150ms; }
