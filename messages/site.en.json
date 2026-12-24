@@ -5,6 +5,7 @@
   "home.cta": "Create a class",
   "home.lead": "A short quiz shows who needs help first, and which basic topic to start with.",
   "home.line": "Three basic topics, then the new chapter", "home.lineStart": "Start here", "home.lineNext": "New chapter",
+  "home.folderQuiz": "Quiz", "home.folderResults": "Results",
   "home.band1": "9 questions", "home.band1text": "Three for each basic topic",
   "home.band2": "3 support levels", "home.band2text": "Help first, monitor, ready",
   "home.band3": "About 15 minutes", "home.band3text": "5 for the quiz, 10 for the bridge sheet",

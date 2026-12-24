@@ -4,6 +4,9 @@
 .brand svg { width: 28px; height: 28px; }
 
 /* ---------- Halaman depan ---------- */
+.both { display: grid; }
+.both > * { grid-area: 1 / 1; min-width: 0; }
+.both > .off { visibility: hidden; }
 .home { background: var(--paper); }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 .home-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -25,17 +28,30 @@
 .hero .btn { min-height: 52px; padding: 12px 30px; font-size: 17px; }
 .hop { width: 100%; max-width: 440px; }
 .hop text { font-size: 13px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
-.scene { align-self: end; padding: 28px 18px 0; background: var(--marker); border-radius: 96px 12px 12px 12px; }
-.scene.right { background: var(--navy); border-radius: 12px 96px 12px 12px; padding-bottom: 28px; }
-.mock { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px; font-size: 13px; line-height: 1.35; text-align: left; }
-.scene:not(.right) .mock { border-radius: 16px 16px 0 0; border-bottom: 0; }
-.mock-bar { height: 4px; margin: 8px 0 12px; border-radius: 4px; background: linear-gradient(90deg, var(--navy) 44%, var(--tint) 44%); }
-.mock-q { padding: 12px; margin-bottom: 8px; border-radius: 10px; background: var(--marker-soft); font-weight: 600; font-size: 15px; }
-.mock-o { display: flex; gap: 8px; padding: 8px 10px; margin-bottom: 6px; border: 1px solid transparent; border-radius: 8px; background: var(--wash); }
-.mock-o.on { border-color: var(--navy); background: var(--tint); }
-.mock-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 0; border-top: 1px solid var(--line); }
-.mock-tag { display: flex; justify-content: space-between; padding-bottom: 9px; color: var(--muted); }
-.level { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+/* Sepasang map: sisi belakang bermotif, lembar terselip, lalu saku depan yang melengkung.
+   Lembar yang berisi teks selalu tegak supaya tajam; yang miring hanya mapnya. */
+.folder { --row: 38px; --pocket: 96px; --edge: 20px; position: relative; margin-bottom: 8px; padding-bottom: 24px; font-size: 15px; line-height: 1.3; text-align: left; }
+.folder.left { --tilt: -3deg; padding-left: var(--edge); }
+.folder.right { --tilt: 3deg; padding-right: var(--edge); }
+.folder-back, .folder-front { position: absolute; inset: 16px 0 0; rotate: var(--tilt); }
+.folder-back { width: 100%; height: calc(100% - 16px); border-radius: 4px 8px 8px 6px; box-shadow: 0 14px 28px rgb(20 31 77 / .2); }
+.left .folder-back { scale: -1 1; background: #eeb226; color: var(--navy); }
+.right .folder-back { background: var(--navy-deep); color: var(--marker); }
+.folder-sheet { position: relative; padding: 8px 18px calc(var(--pocket) - 8px); border-radius: 3px; background: linear-gradient(#e3e8f5, var(--paper) 34%); box-shadow: 0 1px 4px rgb(20 31 77 / .16); }
+.left .folder-sheet { margin-right: 10px; }
+.right .folder-sheet { margin-left: 10px; }
+.sheet-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px; height: var(--row); border-top: 1px solid var(--line); }
+.sheet-row.top { border-top: 0; color: var(--muted); }
+.sheet-row.question { justify-content: flex-start; font-size: 19px; font-weight: 600; }
+.sheet-row.question mark { padding: 1px 6px; margin-left: -6px; background: var(--marker); color: inherit; }
+.sheet-row.option { justify-content: flex-start; gap: 14px; }
+.sheet-row.option svg { position: absolute; left: -14px; top: 0; width: 82px; height: 37px; fill: none; stroke: #2f49c8; stroke-width: 2.2; stroke-linecap: round; }
+.folder-front { pointer-events: none; }
+.folder-pocket { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 9px; height: var(--pocket); padding: 0 24px; font-size: 18px; font-weight: 600; }
+.folder-pocket svg { width: 24px; height: 24px; }
+.left .folder-pocket { border-radius: 3px 130px 6px 8px / 3px 78px 6px 8px; background: linear-gradient(192deg, #ffe28a, var(--marker) 46%); color: var(--navy-deep); box-shadow: 0 -3px 8px rgb(90 62 0 / .2); }
+.right .folder-pocket { justify-content: flex-end; border-radius: 130px 3px 8px 6px / 78px 3px 8px 6px; background: linear-gradient(168deg, #2b3c80, var(--navy) 46%); color: #fff; box-shadow: 0 -3px 8px rgb(20 31 77 / .22); }
+.level { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .level.help { background: var(--danger-soft); color: var(--danger); }
 .level.monitor { background: var(--marker-soft); color: #6b4e00; }
 .level.ready { background: var(--ok-soft); color: var(--ok); }
@@ -45,7 +61,7 @@
 .band li + li { border-left: 1px solid rgb(255 255 255 / .16); }
 .band svg { flex: none; width: 40px; height: 40px; padding: 9px; border-radius: 12px 12px 12px 3px; background: var(--marker); color: var(--navy-deep); }
 .band strong { display: block; font-size: 22px; font-weight: 600; line-height: 1.25; }
-.band span { font-size: 15px; color: #d6dcf3; }
+.band div > span { font-size: 15px; color: #d6dcf3; }
 
 .steps { padding: 88px 0 72px; }
 .steps-head { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 28px; align-items: end; margin-bottom: 32px; }
@@ -134,15 +150,17 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
 .qlist summary { min-height: 32px; color: var(--navy); font-weight: 500; cursor: pointer; }
 
 @media (hover: hover) {
+  .folder:hover .folder-sheet { translate: 0 -6px; }
   .choice:hover { border-color: var(--navy); }
   .tabs a:hover, .link:hover, .chip:hover { background: var(--tint); }
   tbody tr:hover { background: #fafbfe; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .rise { animation: rise 260ms ease-out both; }
+  .rise { animation: rise 260ms ease-out backwards; }
   .rise.d1 { animation-delay: 60ms; }
   .rise.d2 { animation-delay: 120ms; }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  .folder-sheet { transition: translate 200ms ease-out; }
   .choice, .tabs a, .link, .chip, .card, .topic { transition: background-color 150ms, border-color 150ms, transform 150ms; }
   .choice:active, .chip:active { transform: scale(.98); }
   @media (hover: hover) { .card:hover { transform: translateY(-3px); } }
@@ -153,8 +171,7 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr 1fr; gap: 24px 16px; padding-top: 40px; padding-bottom: 40px; }
   .hero-mid { grid-column: 1 / -1; order: 1; padding-top: 0; }
-  .scene { order: 2; padding: 20px 10px 0; }
-  .scene.right { padding-bottom: 20px; }
+  .folder { order: 2; }
   .band, .cards { grid-template-columns: 1fr; }
   .band li { padding: 20px 22px; }
   .band li + li { border-left: 0; border-top: 1px solid rgb(255 255 255 / .16); }
@@ -166,10 +183,16 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
   .home-nav nav a:not(.btn) { display: none; }
   .home-nav .btn { padding: 8px 14px; font-size: 15px; }
   .home-nav .brand span { display: none; }
-  .scene { border-radius: 48px 12px 12px 12px; }
-  .scene.right { border-radius: 12px 48px 12px 12px; }
-  .mock { padding: 10px; }
-  .mock-row { flex-wrap: wrap; }
+  .folder { --row: 38px; --pocket: 80px; --edge: 12px; font-size: 14px; }
+  .folder.left { --tilt: -2deg; }
+  .folder.right { --tilt: 2deg; }
+  .folder .folder-sheet { padding-left: 10px; padding-right: 10px; margin-inline: 0; }
+  .sheet-row.question { font-size: 17px; }
+  .sheet-row.option svg { left: -12px; }
+  .folder-pocket { padding: 0 14px; font-size: 16px; }
+  .left .folder-pocket { border-radius: 3px 84px 6px 8px / 3px 60px 6px 8px; }
+  .right .folder-pocket { border-radius: 84px 3px 8px 6px / 60px 3px 8px 6px; }
+  .level { padding: 2px 8px; font-size: 12px; }
   .app { padding: 0 0 0; }
   .app-top { grid-template-columns: 1fr auto; padding: 10px 14px; }
   .app-top .tabs { grid-row: 2; grid-column: 1 / -1; }

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { useSite } from "@/lib/site-text";
-import { useLang } from "@/lib/i18n";
+import { Both } from "./Both";
 import { Clock, Levels, Mark, Sheet, Tick } from "./Icons";
 import { LangToggle } from "./LangToggle";
 
@@ -22,69 +23,84 @@ function Hops({ start, next, label }: { start: string; next: string; label: stri
   );
 }
 
+/** Map kertas. Sisi kiri dan kanan saling bercermin dengan ukuran yang sama. */
+function Folder({ side, label, icon, children }: { side: "left" | "right"; label: string; icon: ReactNode; children: ReactNode }) {
+  return (
+    <div className={`folder ${side} rise d2`} aria-hidden="true">
+      <svg className="folder-back" viewBox="0 0 280 330" preserveAspectRatio="xMaxYMin slice">
+        <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((n) => <path key={n} d={`M279 ${18 + n * 44}q-24 22 0 44M279 ${18 + n * 44}q-10 22 0 44`} />)}
+        </g>
+      </svg>
+      <div className="folder-sheet">{children}</div>
+      <div className="folder-front"><div className="folder-pocket">{icon}{label}</div></div>
+    </div>
+  );
+}
+
 export function Home() {
   const t = useSite();
-  const { lang } = useLang();
   return (
     <div className="home">
       <header className="wrap">
         <div className="home-nav">
           <Link href="/" className="brand" aria-label="MathMend"><Mark /><span>MathMend</span></Link>
           <nav aria-label={t("nav.menu")}>
-            <a href="#how">{t("nav.how")}</a>
+            <a href="#how"><Both text="nav.how" /></a>
             <LangToggle label={t("lang.label")} />
-            <Link href="/classes" className="btn light">{t("nav.open")}</Link>
+            <Link href="/classes" className="btn light"><Both text="nav.open" /></Link>
           </nav>
         </div>
       </header>
       <main>
         <div className="hero-bg">
           <div className="wrap hero">
-            <h1 className="rise">{t("home.title")}</h1>
-            <div className="scene rise d2" aria-hidden="true">
-              <div className="mock">
-                <b>4/9</b>
-                <div className="mock-bar" />
-                <div className="mock-q">{lang === "en" ? "What is 96 ÷ 4?" : "Berapa hasil 96 : 4?"}</div>
-                {["22", "26", "92", "24"].map((n, i) => (
-                  <div key={n} className={i === 3 ? "mock-o on" : "mock-o"}><b>{"ABCD"[i]}</b>{n}</div>
-                ))}
-              </div>
-            </div>
+            <h1 className="rise"><Both text="home.title" /></h1>
+            <Folder side="left" label={t("home.folderQuiz")} icon={<Sheet />}>
+              <div className="sheet-row top"><span>4/9</span><span>{t("sample")}</span></div>
+              <div className="sheet-row question"><mark>96 ÷ 4 = ?</mark></div>
+              {["22", "26", "92", "24"].map((n, i) => (
+                <div key={n} className="sheet-row option">
+                  <b>{"ABCD"[i]}</b>{n}
+                  {i === 3 && <svg viewBox="0 0 90 40"><path d="M60 5C34 0 5 6 4 20s26 17 48 14 36-14 30-22S52 3 32 8" /></svg>}
+                </div>
+              ))}
+            </Folder>
             <div className="hero-mid rise d1">
-              <ul className="points">
-                {(["home.point1", "home.point2", "home.point3"] as const).map((k) => <li key={k}><Tick />{t(k)}</li>)}
-              </ul>
-              <Link href="/classes/new" className="btn">{t("home.cta")}</Link>
-              <p>{t("home.lead")}</p>
+              <Both as="div">
+                {(say) => (
+                  <ul className="points">
+                    {(["home.point1", "home.point2", "home.point3"] as const).map((k) => <li key={k}><Tick />{say(k)}</li>)}
+                  </ul>
+                )}
+              </Both>
+              <Link href="/classes/new" className="btn"><Both text="home.cta" /></Link>
+              <p><Both text="home.lead" /></p>
               <Hops label={t("home.line")} start={t("home.lineStart")} next={t("home.lineNext")} />
             </div>
-            <div className="scene right rise d2" aria-hidden="true">
-              <div className="mock">
-                <div className="mock-tag"><span>7A</span><span>{t("sample")}</span></div>
-                <div className="mock-row"><span>Ayu</span><span className="level help">{t("level.help")}</span></div>
-                <div className="mock-row"><span>Bima</span><span className="level monitor">{t("level.monitor")}</span></div>
-                <div className="mock-row"><span>Citra</span><span className="level ready">{t("level.ready")}</span></div>
-                <div className="mock-row"><span>Dewi</span><span className="level monitor">{t("level.monitor")}</span></div>
-              </div>
-            </div>
+            <Folder side="right" label={t("home.folderResults")} icon={<Levels />}>
+              <div className="sheet-row top"><span>7A</span><span>{t("sample")}</span></div>
+              {([["Ayu", "help"], ["Bima", "monitor"], ["Citra", "ready"], ["Dewi", "monitor"], ["Eko", "ready"]] as const).map(([name, level]) => (
+                <div key={name} className="sheet-row"><span>{name}</span><span className={`level ${level}`}>{t(`level.${level}`)}</span></div>
+              ))}
+            </Folder>
           </div>
         </div>
         <div className="wrap">
           <ul className="band reveal">
-            <li><Sheet /><div><strong>{t("home.band1")}</strong><span>{t("home.band1text")}</span></div></li>
-            <li><Levels /><div><strong>{t("home.band2")}</strong><span>{t("home.band2text")}</span></div></li>
-            <li><Clock /><div><strong>{t("home.band3")}</strong><span>{t("home.band3text")}</span></div></li>
+            <li><Sheet /><div><strong><Both text="home.band1" /></strong><span><Both text="home.band1text" /></span></div></li>
+            <li><Levels /><div><strong><Both text="home.band2" /></strong><span><Both text="home.band2text" /></span></div></li>
+            <li><Clock /><div><strong><Both text="home.band3" /></strong><span><Both text="home.band3text" /></span></div></li>
           </ul>
           <section className="steps" id="how">
             <div className="steps-head reveal">
-              <h2>{t("home.stepsTitle")}</h2>
-              <p>{t("home.stepsText")}</p>
-              <Link href="/classes" className="btn light">{t("nav.open")}</Link>
+              <h2><Both text="home.stepsTitle" /></h2>
+              <p><Both text="home.stepsText" /></p>
+              <Link href="/classes" className="btn light"><Both text="nav.open" /></Link>
             </div>
             <ol className="cards">
               <li className="card reveal">
-                <div><h3>{t("home.step1")}</h3><p>{t("home.step1text")}</p></div>
+                <div><h3><Both text="home.step1" /></h3><p><Both text="home.step1text" /></p></div>
                 <svg viewBox="0 0 240 130" aria-hidden="true">
                   {[0, 1, 2].map((r) => [0, 1, 2].map((c) => (
                     <g key={`${r}${c}`} transform={`translate(${30 + c * 66} ${4 + r * 42})`}>
@@ -95,7 +111,7 @@ export function Home() {
                 </svg>
               </li>
               <li className="card reveal">
-                <div><h3>{t("home.step2")}</h3><p>{t("home.step2text")}</p></div>
+                <div><h3><Both text="home.step2" /></h3><p><Both text="home.step2text" /></p></div>
                 <svg viewBox="0 0 240 130" aria-hidden="true">
                   <path d="M4 92h44M192 92h44" stroke="#1d2b64" strokeWidth="6" strokeLinecap="round" />
                   <path d="M48 92Q120 6 192 92" fill="none" stroke="#1d2b64" strokeWidth="6" strokeLinecap="round" />
@@ -104,7 +120,7 @@ export function Home() {
                 </svg>
               </li>
               <li className="card reveal">
-                <div><h3>{t("home.step3")}</h3><p>{t("home.step3text")}</p></div>
+                <div><h3><Both text="home.step3" /></h3><p><Both text="home.step3text" /></p></div>
                 <svg viewBox="0 0 240 130" aria-hidden="true">
                   {[0, 1].map((r) => (
                     <g key={r} transform={`translate(20 ${10 + r * 58})`}>
@@ -117,7 +133,7 @@ export function Home() {
               </li>
             </ol>
           </section>
-          <footer className="home-foot">{t("home.note")}</footer>
+          <footer className="home-foot"><Both text="home.note" /></footer>
         </div>
       </main>
     </div>

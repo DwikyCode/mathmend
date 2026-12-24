@@ -5,5 +5,5 @@ import id from "@/messages/site.id.json";
 import { useDict } from "@/lib/i18n";
 
 export type SiteKey = keyof typeof en;
-const dicts = { en, id };
-export const useSite = () => useDict<SiteKey>(dicts);
+export const siteDicts = { en, id };
+export const useSite = () => useDict<SiteKey>(siteDicts);
