@@ -112,6 +112,10 @@ td a:hover { text-decoration: underline; }
 .open-row { cursor: pointer; }
 .open-row b { font-weight: 600; }
 .open-cell { width: 1%; white-space: nowrap; text-align: right; }
+.open-cell .btn + .btn { margin-left: 8px; }
+.class-table b { font-size: 18px; }
+.class-table td .small { display: block; }
+.class-table .open-cell .btn { min-width: 128px; }
 td:last-child:not(:first-child) .row { justify-content: flex-end; }
 .link { min-height: 40px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: var(--navy); font-weight: 500; }
 .link.red { color: var(--danger); }
@@ -358,6 +362,13 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
   .class-name { display: none; }
   table:has(.open-row) :is(th, td) { padding-inline: 5px; }
   .open-cell .btn { padding: 8px 12px; font-size: 14px; }
+  /* Daftar kelas: satu blok per kelas, dua tombol sama lebar di bawahnya. */
+  .class-table thead { display: none; }
+  .class-table, .class-table tbody { display: block; }
+  .class-table .open-row { display: grid; gap: 10px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .class-table .open-row td { display: block; width: auto; padding: 0; border: 0; }
+  .class-table .open-row .open-cell { display: flex; gap: 8px; }
+  .class-table .open-cell .btn { flex: 1; min-width: 0; margin: 0; font-size: 15px; }
   .open-row .tag { margin-left: 6px; }
   .tabs { gap: 2px; }
   .tabs a { padding: 8px 13px; }

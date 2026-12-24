@@ -48,7 +48,8 @@ export async function createClass(input: { name: string; grade: number; names: s
     return {};
   });
   if (result.problem) return result;
-  redirect(`/classes/${id}`);
+  // Kelas baru belum punya kuis, jadi guru langsung memilih bab.
+  redirect(`/classes/${id}/new-quiz`);
 }
 
 /** Salinan kelas contoh yang lebih lama dari ini dihapus otomatis. */

@@ -54,13 +54,23 @@ export const isId = (id: unknown): id is string => typeof id === "string" && UUI
 
 type Count = { count: number }[];
 
-export async function listClasses(): Promise<(ClassRow & { students: number; quizzes: number })[]> {
+type LatestQuiz = Pick<QuizRow, "id" | "chapter_id" | "custom_chapter" | "skill_ids"> & { finished: number };
+
+/** Semua kelas guru ini beserta kuis terbarunya, supaya hasilnya bisa dibuka langsung dari daftar kelas. */
+export async function listClasses(): Promise<(ClassRow & { students: number; latest: LatestQuiz | null })[]> {
   const owner = await teacherHash();
   if (!owner) return [];
   const rows = must(
-    await db().from("classes").select(`${CLASS}, students(count), quizzes(count)`).eq("device_key_hash", owner).order("created_at", { ascending: false }),
-  ) as unknown as (ClassRow & { students: Count; quizzes: Count })[];
-  return rows.map((r) => ({ ...r, students: r.students[0]?.count ?? 0, quizzes: r.quizzes[0]?.count ?? 0 }));
+    await db().from("classes")
+      .select(`${CLASS}, students(count), quizzes(id, chapter_id, custom_chapter, skill_ids, quiz_attempts(submitted_at))`)
+      .eq("device_key_hash", owner).order("created_at", { ascending: false })
+      .order("created_at", { referencedTable: "quizzes", ascending: false }).limit(1, { referencedTable: "quizzes" }),
+  ) as unknown as (ClassRow & { students: Count; quizzes: (Omit<LatestQuiz, "finished"> & { quiz_attempts: { submitted_at: string | null }[] })[] })[];
+  return rows.map(({ quizzes: [quiz], ...r }) => {
+    if (!quiz) return { ...r, students: r.students[0]?.count ?? 0, latest: null };
+    const { quiz_attempts, ...latest } = quiz;
+    return { ...r, students: r.students[0]?.count ?? 0, latest: { ...latest, finished: quiz_attempts.filter((a) => a.submitted_at).length } };
+  });
 }
 
 /** Kelas milik guru ini, atau null. Semua akses guru harus lewat sini. */

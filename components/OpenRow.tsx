@@ -4,8 +4,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 
-/** Baris tabel yang bisa diklik di mana saja, dengan tombol buka yang jelas di ujung kanan. */
-export function OpenRow({ href, label, name, children }: { href: string; label: string; name: string; children: ReactNode }) {
+type Props = {
+  href: string; label: string; name: string; children: ReactNode;
+  /** Tombol utama berwarna penuh. */
+  main?: boolean;
+  /** Tujuan kedua, di sebelah kiri tombol utama. */
+  more?: { href: string; label: string };
+};
+
+/** Baris tabel yang bisa diklik di mana saja, dengan tombol yang jelas di ujung kanan. */
+export function OpenRow({ href, label, name, children, main = false, more }: Props) {
   const router = useRouter();
   return (
     <tr
@@ -16,7 +24,10 @@ export function OpenRow({ href, label, name, children }: { href: string; label: 
       }}
     >
       {children}
-      <td className="open-cell"><Link href={href} className="btn light" aria-label={`${label}: ${name}`}>{label}</Link></td>
+      <td className="open-cell">
+        {more && <Link href={more.href} className="btn light" aria-label={`${more.label}: ${name}`}>{more.label}</Link>}
+        <Link href={href} className={main ? "btn" : "btn light"} aria-label={`${label}: ${name}`}>{label}</Link>
+      </td>
     </tr>
   );
 }

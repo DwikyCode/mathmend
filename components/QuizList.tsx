@@ -5,8 +5,14 @@ import type { ClassRow } from "@/lib/data";
 import { pick, useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site-text";
 import type { Skill } from "@/lib/types";
-import { useDate } from "./ClassList";
 import { OpenRow } from "./OpenRow";
+
+function useDate() {
+  const { lang } = useLang();
+  // Zona waktu tetap agar tampilan server dan browser sama.
+  const format = new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return (iso: string) => format.format(new Date(iso));
+}
 
 export type QuizCard = { id: string; isOpen: boolean; createdAt: string; finished: number; title_en: string; title_id: string; skills: Skill[] };
 

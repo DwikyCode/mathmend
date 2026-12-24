@@ -2,25 +2,20 @@
 
 import Link from "next/link";
 import type { ClassRow } from "@/lib/data";
-import { useLang } from "@/lib/i18n";
+import { pick, useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site-text";
 import { OpenRow } from "./OpenRow";
 
-export function useDate() {
-  const { lang } = useLang();
-  // Zona waktu tetap agar tampilan server dan browser sama.
-  const format = new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
-  return (iso: string) => format.format(new Date(iso));
-}
+export type ClassCard = ClassRow & { students: number; latest: { id: string; finished: number; title_en: string; title_id: string } | null };
 
-export function ClassList({ classes }: { classes: (ClassRow & { students: number; quizzes: number })[] }) {
+export function ClassList({ classes }: { classes: ClassCard[] }) {
   const t = useSite();
-  const date = useDate();
+  const { lang } = useLang();
   return (
     <div className="rise">
       <div className="head">
         <h1>{t("classes.title")}</h1>
-        {classes.length > 0 && <Link href="/classes/new" className="btn">+ {t("classes.new")}</Link>}
+        {classes.length > 0 && <Link href="/classes/new" className="btn light">+ {t("classes.new")}</Link>}
       </div>
       {classes.length === 0 ? (
         <div className="empty">
@@ -30,24 +25,23 @@ export function ClassList({ classes }: { classes: (ClassRow & { students: number
         </div>
       ) : (
         <>
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr><th>{t("table.class")}</th><th className="hide-s">{t("table.grade")}</th><th>{t("table.students")}</th><th className="hide-s">{t("table.quizzes")}</th><th className="hide-s">{t("table.created")}</th><th /></tr>
-              </thead>
-              <tbody>
-                {classes.map((c) => (
-                  <OpenRow key={c.id} href={`/classes/${c.id}`} label={t("classes.open")} name={c.name}>
-                    <td><b>{c.name}</b>{c.is_sample && <span className="tag">{t("sample")}</span>}</td>
-                    <td className="hide-s">{c.grade}</td>
-                    <td className="num">{c.students}</td>
-                    <td className="num hide-s">{c.quizzes}</td>
-                    <td className="hide-s">{date(c.created_at)}</td>
+          <table className="class-table">
+            <thead><tr><th>{t("table.class")}</th><th>{t("classes.latest")}</th><th /></tr></thead>
+            <tbody>
+              {classes.map((c) => {
+                const base = `/classes/${c.id}`;
+                return (
+                  <OpenRow
+                    key={c.id} name={c.name} main more={{ href: base, label: t("classes.open") }}
+                    href={c.latest ? `${base}/quizzes/${c.latest.id}` : `${base}/new-quiz`} label={t(c.latest ? "classes.results" : "nq.create")}
+                  >
+                    <td><b>{c.name}</b>{c.is_sample && <span className="tag">{t("sample")}</span>}<span className="muted small">{t("students.count", { n: c.students })}</span></td>
+                    <td>{c.latest ? <>{pick(c.latest, "title", lang)}<span className="muted small">{t("classes.done", { n: c.latest.finished, total: c.students })}</span></> : <span className="muted">{t("quizzes.empty")}</span>}</td>
                   </OpenRow>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                );
+              })}
+            </tbody>
+          </table>
           <p className="muted small section">{t("classes.device")}</p>
         </>
       )}
