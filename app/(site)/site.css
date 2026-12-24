@@ -219,7 +219,7 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
 .results th:nth-child(4) { width: 8%; }
 .results th:nth-child(5) { width: 14.5%; }
 .results th:nth-child(6) { width: 21%; }
-.results th { padding-inline: 8px; }
+.results th { padding-inline: 8px; vertical-align: bottom; white-space: normal; }
 .results td { padding-inline: 8px; }
 .results th:first-child, .results td:first-child { padding-left: 4px; }
 .results .state { align-items: baseline; white-space: normal; }
@@ -286,7 +286,8 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
   .class-card { grid-template-columns: 1fr; }
   .class-levels { border-left: 0; border-top: 1px solid var(--line); }
 }
-@media (max-width: 760px) {
+/* HP dan tablet: tujuh kolom tidak muat, jadi tiap siswa menjadi satu blok. */
+@media (max-width: 920px) {
   .results, .results tbody { display: block; }
   .results thead, .results .c-total, .results .c-start, .results .c-status.finished { display: none; }
   .results tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
@@ -299,6 +300,8 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
   .results tr.detail { padding-top: 0; border-top: 0; }
   .results tr.detail td, .results tr.none td { display: block; }
   .more { min-height: 32px; }
+}
+@media (max-width: 760px) {
   .head-actions, .head-actions .btn { flex: 1 1 auto; }
 }
 @media (max-width: 860px) {
