@@ -4,9 +4,8 @@ import { useState } from "react";
 import { pick, useLang } from "@/lib/i18n";
 import { useSync } from "@/lib/quiz-sync";
 import type { StudentQuestion } from "@/lib/types";
-import { NumberLine } from "./NumberLine";
 import { useStudent } from "./SheetBody";
-import { PickName, StudentTop, useScreen } from "./StudentParts";
+import { NetStatus, PickName, Question, Review, Sent, StudentTop, useScreen } from "./StudentParts";
 
 type Props = {
   code: string; isOpen: boolean; title: { title_en: string; title_id: string };
@@ -28,9 +27,6 @@ export function StudentQuiz({ code, isOpen, title, students, questions }: Props)
     setBack(to < index);
     update({ index: to });
   };
-  const top = (onBack?: () => void) => <StudentTop title={t("title")} onBack={onBack} />;
-  const status = <p className={net === "offline" ? "sq-net off" : "sq-net"} role="status">{t(net)}</p>;
-
   if (step === "name") {
     return (
       <PickName
@@ -47,85 +43,27 @@ export function StudentQuiz({ code, isOpen, title, students, questions }: Props)
   }
 
   if (step === "done" || step === "sending") {
-    const done = step === "done";
-    return (
-      <main className="sq">
-        {top()}
-        <div className="sq-body">
-          <h1 ref={heading} tabIndex={-1}>{t(done ? "done" : "sending")}</h1>
-          <p role="status">{t(done ? "doneText" : net === "offline" ? "sendingText" : "saving")}</p>
-        </div>
-        <div className="sq-foot">
-          {done ? (
-            <button type="button" className="btn light" onClick={() => { setPicked(null); restart(); }}>{t("again")}</button>
-          ) : (
-            net === "offline" && <button type="button" className="btn" onClick={retry}>{t("retry")}</button>
-          )}
-        </div>
-      </main>
-    );
+    return <Sent title={t("title")} text={t("doneText")} done={step === "done"} net={net} heading={heading} onAgain={() => { setPicked(null); restart(); }} onRetry={retry} />;
   }
 
   const answers = state!.answers;
   if (step === "review") {
-    const blank = questions.filter((q) => !answers[q.id]).length;
-    return (
-      <main className="sq">
-        {top(() => go(questions.length - 1))}
-        <div className="sq-body sq-slide">
-          <h1 ref={heading} tabIndex={-1}>{t("review")}</h1>
-          <p>{blank ? t("someBlank", { n: blank }) : t("allAnswered")}</p>
-          <div className="sq-review">
-            {questions.map((q, n) => (
-              <button key={q.id} type="button" className={answers[q.id] ? "" : "blank"} aria-label={`${t("goto", { n: n + 1 })}. ${t(answers[q.id] ? "answered" : "blank")}`} onClick={() => go(n)}>
-                {n + 1}<small>{t(answers[q.id] ? "answered" : "blank")}</small>
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="sq-foot">
-          {status}
-          <button type="button" className="btn" onClick={() => update({ finish: true }, 0)}>{t("finish")}</button>
-        </div>
-      </main>
-    );
+    return <Review title={t("title")} questions={questions} answers={answers} net={net} heading={heading} onGo={go} onFinish={() => update({ finish: true }, 0)} />;
   }
 
   const q = questions[index];
   return (
     <main className="sq">
-      {top(index > 0 ? () => go(index - 1) : undefined)}
+      <StudentTop title={t("title")} onBack={index > 0 ? () => go(index - 1) : undefined} />
       <div className="sq-body">
         <p className="sq-count">{t("question")}<strong>{index + 1}/{questions.length}</strong></p>
         <div className="sq-bar" aria-hidden="true"><i style={{ transform: `scaleX(${(index + 1) / questions.length})` }} /></div>
         <div key={q.id} className={back ? "sq-slide prev" : "sq-slide"}>
-          <div className="sq-card">
-            <h1 ref={heading} tabIndex={-1} style={{ margin: 0, font: "inherit", outline: "none", boxShadow: "none" }}>{pick(q, "text", lang)}</h1>
-            {q.figure && <NumberLine figure={q.figure} label={t("figure", q.figure)} />}
-          </div>
-          <div className="sq-opts">
-            {q.options.map((o) => {
-              const on = answers[q.id] === o.id;
-              return (
-                <button
-                  key={o.id} type="button" aria-pressed={on}
-                  onClick={() => {
-                    const next = { ...answers };
-                    // Ketuk lagi untuk mengosongkan jawaban.
-                    if (on) delete next[q.id];
-                    else next[q.id] = o.id;
-                    update({ answers: next });
-                  }}
-                >
-                  <span aria-hidden="true">{o.id.toUpperCase()}</span>{pick(o, "text", lang)}
-                </button>
-              );
-            })}
-          </div>
+          <Question q={q} answers={answers} onChange={(next) => update({ answers: next })} heading={heading} />
         </div>
       </div>
       <div className="sq-foot">
-        {status}
+        <NetStatus net={net} />
         <button type="button" className="btn" onClick={() => go(index + 1)}>{t("next")}</button>
       </div>
     </main>

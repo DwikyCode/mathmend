@@ -74,7 +74,7 @@ export function useSync(kind: Kind, code: string) {
           sent.current = v;
           setNet("saved");
           // Lembar baru dari server: mulai dari bagian pertama.
-          if (reply.skill && reply.skill !== now.current.skill) write({ ...now.current, skill: reply.skill, index: 0, answers: {} });
+          if (reply.skill && reply.skill !== now.current.skill) write({ ...now.current, skill: reply.skill, index: 0, answers: {}, finish: false });
           if (reply.finished) write({ ...now.current, done: true });
         } else if (reply.reason === "taken" || reply.reason === "closed" || reply.reason === "none" || reply.reason === "gone") {
           // Nama harus dipilih ulang; jawaban di HP tidak dihapus.

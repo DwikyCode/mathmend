@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+import { pick, useLang } from "@/lib/i18n";
+import type { Net } from "@/lib/quiz-sync";
+import type { Answers, StudentQuestion } from "@/lib/types";
 import { LangToggle } from "./LangToggle";
+import { NumberLine } from "./NumberLine";
 import { useStudent } from "./SheetBody";
 
 export function StudentTop({ title, onBack }: { title: string; onBack?: () => void }) {
@@ -32,7 +36,7 @@ export function useScreen(place: string): RefObject<HTMLHeadingElement | null> {
   return heading;
 }
 
-type Pick = {
+type PickProps = {
   title: string; before: string; warning?: string; ready: boolean;
   students: { id: string; name: string }[]; picked: string | null; onPick: (id: string) => void; onStart: () => void;
   heading: RefObject<HTMLHeadingElement | null>;
@@ -42,7 +46,7 @@ type Pick = {
 };
 
 /** Layar pertama siswa: penjelasan singkat lalu memilih nama. */
-export function PickName({ title, before, warning, ready, students, picked, onPick, onStart, heading, closed, children }: Pick) {
+export function PickName({ title, before, warning, ready, students, picked, onPick, onStart, heading, closed, children }: PickProps) {
   const t = useStudent();
   const chosen = students.find((s) => s.id === picked);
   return (
@@ -72,6 +76,92 @@ export function PickName({ title, before, warning, ready, students, picked, onPi
           <button type="button" className="btn" disabled={!chosen} onClick={onStart}>{chosen ? t("startAs", { name: chosen.name }) : t("start")}</button>
         </div>
       )}
+    </main>
+  );
+}
+
+type Heading = RefObject<HTMLHeadingElement | null>;
+
+export function NetStatus({ net }: { net: Net }) {
+  const t = useStudent();
+  return <p className={net === "offline" ? "sq-net off" : "sq-net"} role="status">{t(net)}</p>;
+}
+
+/** Satu soal dengan pilihan A-D. Ketuk pilihan yang sama lagi untuk mengosongkannya. */
+export function Question({ q, answers, onChange, heading }: { q: StudentQuestion; answers: Answers; onChange: (next: Answers) => void; heading: Heading }) {
+  const t = useStudent();
+  const { lang } = useLang();
+  return (
+    <>
+      <div className="sq-card">
+        <h1 ref={heading} tabIndex={-1} style={{ margin: 0, font: "inherit", outline: "none", boxShadow: "none" }}>{pick(q, "text", lang)}</h1>
+        {q.figure && <NumberLine figure={q.figure} label={t("figure", q.figure)} />}
+      </div>
+      <div className="sq-opts">
+        {q.options.map((o) => {
+          const on = answers[q.id] === o.id;
+          return (
+            <button
+              key={o.id} type="button" aria-pressed={on}
+              onClick={() => {
+                const { [q.id]: _, ...rest } = answers;
+                onChange(on ? rest : { ...rest, [q.id]: o.id });
+              }}
+            >
+              <span aria-hidden="true">{o.id.toUpperCase()}</span>{pick(o, "text", lang)}
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+type Asked = { questions: StudentQuestion[]; answers: Answers };
+
+/** Layar sebelum mengirim: soal mana yang sudah terisi dan mana yang kosong. */
+export function Review({ title, questions, answers, net, heading, onGo, onFinish }: Asked & { title: string; net: Net; heading: Heading; onGo: (n: number) => void; onFinish: () => void }) {
+  const t = useStudent();
+  const blank = questions.filter((q) => !answers[q.id]).length;
+  return (
+    <main className="sq">
+      <StudentTop title={title} onBack={() => onGo(questions.length - 1)} />
+      <div className="sq-body sq-slide">
+        <h1 ref={heading} tabIndex={-1}>{t("review")}</h1>
+        <p>{blank ? t("someBlank", { n: blank }) : t("allAnswered")}</p>
+        <div className="sq-review">
+          {questions.map((q, n) => (
+            <button key={q.id} type="button" className={answers[q.id] ? "" : "blank"} aria-label={`${t("goto", { n: n + 1 })}. ${t(answers[q.id] ? "answered" : "blank")}`} onClick={() => onGo(n)}>
+              {n + 1}<small>{t(answers[q.id] ? "answered" : "blank")}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="sq-foot">
+        <NetStatus net={net} />
+        <button type="button" className="btn" onClick={onFinish}>{t("finish")}</button>
+      </div>
+    </main>
+  );
+}
+
+/** Layar akhir: sedang mengirim, atau sudah terkirim. Tidak pernah menampilkan nilai. */
+export function Sent({ title, text, done, net, heading, onAgain, onRetry }: { title: string; text: string; done: boolean; net: Net; heading: Heading; onAgain: () => void; onRetry: () => void }) {
+  const t = useStudent();
+  return (
+    <main className="sq">
+      <StudentTop title={title} />
+      <div className="sq-body">
+        <h1 ref={heading} tabIndex={-1}>{t(done ? "done" : "sending")}</h1>
+        <p role="status">{done ? text : t(net === "offline" ? "sendingText" : "saving")}</p>
+      </div>
+      <div className="sq-foot">
+        {done ? (
+          <button type="button" className="btn light" onClick={onAgain}>{t("again")}</button>
+        ) : (
+          net === "offline" && <button type="button" className="btn" onClick={onRetry}>{t("retry")}</button>
+        )}
+      </div>
     </main>
   );
 }

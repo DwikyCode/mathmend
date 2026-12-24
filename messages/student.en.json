@@ -25,5 +25,8 @@
   "answer": "Answer",
   "sheetEnd": "You have reached the end of the sheet",
   "sheetEndText": "If a part is still unclear, go back and read it again, or ask your teacher.",
+  "checkQuestion": "Last questions",
+  "checkIntro": "Two short questions to finish. They are not graded. They help your teacher decide what to do next.",
+  "sheetDoneText": "Thank you. Your teacher will tell you what to do next. You can close this page.",
   "figure": "Number line from {min} to {max} with {parts} equal parts. Point {label} is {tick} parts from {min}."
 }

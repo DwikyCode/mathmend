@@ -6,9 +6,9 @@ import { Fragment, useState, useTransition } from "react";
 import { resetAttempt, resetSheet, setStartSkill } from "@/app/actions";
 import { pick, useLang } from "@/lib/i18n";
 import type { quizLabels } from "@/lib/labels";
-import { LEVELS, STATUSES, type ClassResult, type ResultRow, type Status } from "@/lib/results";
+import { LEVELS, OUTCOMES, STATUSES, type ClassResult, type ResultRow, type Status } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
-import type { Level, Tally } from "@/lib/support";
+import type { Level, Outcome, Tally } from "@/lib/support";
 import { Ask } from "./Ask";
 
 type Props = { classId: string; className: string; quizId: string; labels: ReturnType<typeof quizLabels>; result: ClassResult };
@@ -25,6 +25,21 @@ function useTopic(labels: Props["labels"]) {
   };
 }
 
+/** Warna hasil cek mengikuti tingkat bantuan; teksnya selalu tampil. */
+const TONE: Record<Outcome, Level> = { ready: "ready", other: "monitor", teacher: "help" };
+const OutcomeTag = ({ outcome }: { outcome: Outcome }) => <span className={`level ${TONE[outcome]}`}>{useSite()(`after.${outcome}`)}</span>;
+
+/** Nilai satu dasar di kuis dan di cek setelah jembatan. */
+function useBeforeAfter() {
+  const t = useSite();
+  return (row: ResultRow, { skill, check }: ResultRow["sheets"][number]) => {
+    const before = row.result?.scores.find((s) => s.skill === skill);
+    if (!check) return t("sheet.opened").toLowerCase();
+    const after = t("after.after", { n: check.correct, of: check.of });
+    return before ? `${t("after.before", { n: before.correct, of: before.of })} ${after}` : after;
+  };
+}
+
 function Bar({ tally }: { tally: Tally }) {
   return <span className="meter" aria-hidden="true"><i style={{ width: `${percent(tally)}%` }} /></span>;
 }
@@ -34,7 +49,8 @@ function Summary({ classId, quizId, labels, result }: Props) {
   const topic = useTopic(labels);
   const [busy, begin] = useTransition();
   const [failed, setFailed] = useState(false);
-  const { topics, start, chosen, levels, counts, rows } = result;
+  const { topics, start, chosen, levels, outcomes, counts, rows } = result;
+  const checked = OUTCOMES.some((o) => outcomes[o] > 0);
   const choose = (skill: string | null) => begin(async () => setFailed(Boolean((await setStartSkill(classId, quizId, skill)).problem)));
   const only = start.length === 1 ? topics.find((x) => x.skill === start[0]) : undefined;
 
@@ -79,21 +95,30 @@ function Summary({ classId, quizId, labels, result }: Props) {
           ))}
         </ul>
       </div>
+      {checked && (
+        <div className="class-after">
+          <h2>{t("after.title")}</h2>
+          <ul className="row">{OUTCOMES.map((o) => <li key={o}><strong className="num">{outcomes[o]}</strong><OutcomeTag outcome={o} /></li>)}</ul>
+          <p className="small">{t("after.note")}</p>
+        </div>
+      )}
       <p className="class-note small">{t("results.basedOn", { n: counts.finished, total: rows.length })}</p>
     </section>
   );
 }
 
-type Filters = { level?: Level; start?: string; status?: Status };
+type Filters = { level?: Level; start?: string; status?: Status; after?: Outcome };
 
 function Row({ row, result, labels, classId, quizId }: { row: ResultRow; result: ClassResult } & Pick<Props, "labels" | "classId" | "quizId">) {
   const t = useSite();
   const topic = useTopic(labels);
+  const beforeAfter = useBeforeAfter();
   const [opened, setOpen] = useState(false);
   // Setelah jawabannya dihapus, tidak ada lagi rincian untuk ditampilkan.
   const hasDetail = row.status !== "none" || row.sheets.length > 0;
   const open = opened && hasDetail;
   const r = row.result;
+  const last = row.sheets.at(-1);
   const why = r && [
     // Jumlah kosong cukup disebut sekali; kalau 2 atau lebih, muncul di baris "belum pasti".
     t(r.blank && !r.doubts.includes("blank") ? "why.blank" : "why.total", { n: r.correct, of: result.questions, b: r.blank }),
@@ -120,10 +145,16 @@ function Row({ row, result, labels, classId, quizId }: { row: ResultRow; result:
             <span className="doubt"><b>{t("doubt")}:</b> {r.doubts.map((d) => t(`doubt.${d}`, { n: r.blank })).join(", ")}</span>
           )}
         </td>
+        <td className="c-after">
+          {row.step.outcome && <OutcomeTag outcome={row.step.outcome} />}
+          {/* Nama dasar cukup disebut kalau berbeda dari titik mulai di kolom sebelahnya. */}
+          {last && <span className="after-line">{last.skill !== r?.start?.skill && `${topic(last.skill)}: `}{beforeAfter(row, last)}</span>}
+          {row.step.outcome === "other" && last?.check && row.step.sheet && <span className="after-line">{t("after.next", { topic: topic(row.step.sheet, true) })}</span>}
+        </td>
       </tr>
       {open && (
         <tr className="detail">
-          <td colSpan={6}>
+          <td colSpan={7}>
             <div className="detail-in">
               {r && (
                 <div>
@@ -137,7 +168,7 @@ function Row({ row, result, labels, classId, quizId }: { row: ResultRow; result:
                 <div>
                   <h3>{t("sheet.title")}</h3>
                   <ul className="topics">
-                    {row.sheets.map((s) => <li key={s.skill}><span>{topic(s.skill)}</span><span>{t(s.check ? "status.finished" : "sheet.opened")}</span></li>)}
+                    {row.sheets.map((s) => <li key={s.skill}><span>{topic(s.skill)}</span><span className="first-up">{beforeAfter(row, s)}</span></li>)}
                   </ul>
                   <Ask className="link" label="sheet.reset" ask="sheet.resetAsk" yes="sheet.resetYes" vars={{ name: row.name }} run={() => resetSheet(classId, quizId, row.id)} />
                 </div>
@@ -165,11 +196,13 @@ export function Results(props: Props) {
   const shown = rows.filter((r) =>
     (!filters.level || r.result?.level === filters.level) &&
     (!filters.start || r.result?.start?.skill === filters.start) &&
-    (!filters.status || r.status === filters.status));
+    (!filters.status || r.status === filters.status) &&
+    (!filters.after || r.step.outcome === filters.after));
   const groups = [
     { key: "level", name: t("col.level"), options: LEVELS.map((l) => [l, t(`level.${l}`)] as const) },
     { key: "start", name: t("col.start"), options: labels.skills.map((s) => [s.id, topic(s.id)] as const) },
     { key: "status", name: t("status"), options: STATUSES.map((s) => [s, t(`status.${s}`)] as const) },
+    { key: "after", name: t("col.after"), options: OUTCOMES.map((o) => [o, t(`after.${o}`)] as const) },
   ] as const;
   const base = `/classes/${classId}/quizzes/${quizId}`;
 
@@ -221,11 +254,11 @@ export function Results(props: Props) {
         )}
         <table className="results">
           <thead>
-            <tr><th>{t("students.name")}</th><th>{t("status")}</th><th>{t("col.level")}</th><th>{t("col.total")}</th><th>{t("col.start")}</th><th>{t("col.why")}</th></tr>
+            <tr><th>{t("students.name")}</th><th>{t("status")}</th><th>{t("col.level")}</th><th>{t("col.total")}</th><th>{t("col.start")}</th><th>{t("col.why")}</th><th>{t("col.after")}</th></tr>
           </thead>
           <tbody>
             {shown.map((r) => <Row key={r.id} row={r} result={result} labels={labels} classId={classId} quizId={quizId} />)}
-            {shown.length === 0 && <tr className="none"><td colSpan={6} className="muted">{t(rows.length ? "filter.empty" : "students.empty")}</td></tr>}
+            {shown.length === 0 && <tr className="none"><td colSpan={7} className="muted">{t(rows.length ? "filter.empty" : "students.empty")}</td></tr>}
           </tbody>
         </table>
         {rows.some((r) => r.result?.doubts.length) && <p className="muted small" style={{ marginTop: 16 }}>{t("doubt.note")}</p>}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cleanSheet, MAX_BLOCKS, originalSheet } from "@/lib/bridge";
-import { getBridge, readySkillIds } from "@/lib/content";
+import { forStudent, getBridge, getChecks, readySkillIds } from "@/lib/content";
 import type { Sheet } from "@/lib/types";
 
 const figure = { type: "number_line", min: 0, max: 80, parts: 8, label: "A", tick: 5 } as const;
@@ -23,6 +23,20 @@ describe("lembar jembatan bawaan", () => {
       expect(JSON.stringify(sheet)).not.toContain('"calc"');
     }
     expect(getBridge("tidak-ada", null)).toBeUndefined();
+  });
+});
+
+describe("soal cek di akhir jembatan", () => {
+  it("ada 2 untuk setiap dasar yang siap, berbeda dari soal kuis, dan tanpa kunci untuk siswa", () => {
+    for (const skill of readySkillIds(7)) {
+      const checks = getChecks(skill, "g7-ch1");
+      expect(checks.map((q) => [q.type, q.skill, q.order])).toEqual([["check", skill, 1], ["check", skill, 2]]);
+      const sent = JSON.stringify(checks.map(forStudent));
+      for (const secret of ["answer", "solution_steps", "skill", "value"]) expect(sent).not.toContain(`"${secret}"`);
+    }
+    // Kuis untuk bab lain memakai soal dari bab asalnya.
+    expect(getChecks("whole-add-subtract", "bab-lain")).toHaveLength(2);
+    expect(getChecks("tidak-ada", null)).toEqual([]);
   });
 });
 

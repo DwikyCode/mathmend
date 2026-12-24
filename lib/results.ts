@@ -1,7 +1,8 @@
 // Menyusun hasil kuis satu kelas dari pengerjaan siswa. Aturannya ada di support.ts.
-import { classOrder, classStart, doubts, nextStep, studentOrder, supportLevel, type Doubt, type Level, type SkillTally, type Step, type Tally } from "./support.ts";
+import { classOrder, classStart, doubts, nextStep, studentOrder, supportLevel, type Doubt, type Level, type Outcome, type SkillTally, type Step, type Tally } from "./support.ts";
 
 export const LEVELS = ["help", "monitor", "ready"] as const satisfies readonly Level[];
+export const OUTCOMES = ["ready", "other", "teacher"] as const satisfies readonly Outcome[];
 export const STATUSES = ["finished", "working", "none"] as const;
 export type Status = (typeof STATUSES)[number];
 
@@ -43,6 +44,8 @@ export type ClassResult = {
   questions: number;
   counts: Record<Status, number>;
   levels: Record<Level, number>;
+  /** Hasil cek terakhir setelah jembatan. */
+  outcomes: Record<Outcome, number>;
   /** Jumlah benar seluruh kelas per dasar, sesuai urutan di kuis. */
   topics: SkillTally[];
   /** Satu dasar, atau dua yang berdekatan dan belum dipilih guru. */
@@ -111,6 +114,7 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
     questions: quiz.question_ids.length,
     counts: count(STATUSES, (r) => r.status),
     levels: count(LEVELS, (r) => r.result?.level),
+    outcomes: count(OUTCOMES, (r) => r.step.outcome ?? undefined),
     topics, start, chosen, rows,
   };
 }

@@ -3,13 +3,12 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { deleteQuiz, setQuizOpen } from "@/app/actions";
-import { fill, pick, useLang } from "@/lib/i18n";
+import { pick, useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site-text";
 import type { quizLabels } from "@/lib/labels";
 import type { Item } from "@/lib/types";
 import { Ask } from "./Ask";
-import { NumberLine } from "./NumberLine";
-import { studentDicts } from "./SheetBody";
+import { QuestionKey } from "./QuestionKey";
 import { ShareLink } from "./ShareLink";
 
 type Props = {
@@ -53,20 +52,7 @@ export function QuizView({ classId, className, quizId, code, isOpen, labels, que
         <ol className="qlist">
           {questions.map((q, n) => {
             const skill = labels.skills.find((s) => s.id === q.skill);
-            const answer = q.options?.find((o) => o.id === q.answer);
-            return (
-              <li key={q.id}>
-                {skill && <span className="muted small">{pick(skill, "name", lang)}</span>}
-                <p><b>{n + 1}. {pick(q, "text", lang)}</b></p>
-                {q.figure && <NumberLine figure={q.figure} label={fill(studentDicts[lang].figure, q.figure)} />}
-                <ul className="opts">{q.options?.map((o) => <li key={o.id}>{o.id.toUpperCase()}. {pick(o, "text", lang)}</li>)}</ul>
-                <details>
-                  <summary>{t("quiz.how")}</summary>
-                  {q.solution_steps?.map((s) => <p key={s.expr}>{pick(s, "text", lang)}</p>)}
-                  {answer && <p><b>{t("quiz.answer")}: {answer.id.toUpperCase()}. {pick(answer, "text", lang)}</b></p>}
-                </details>
-              </li>
-            );
+            return <QuestionKey key={q.id} q={q} number={n + 1} topic={skill && pick(skill, "name", lang)} />;
           })}
         </ol>
       </section>

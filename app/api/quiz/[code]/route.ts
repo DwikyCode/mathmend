@@ -2,10 +2,9 @@
 import { getQuestions } from "@/lib/content";
 import { quizByCode } from "@/lib/data";
 import { hashKey } from "@/lib/device";
-import { scoreAnswers } from "@/lib/scoring";
+import { keepAnswers, scoreAnswers } from "@/lib/scoring";
 import { readStudent, reply } from "@/lib/student-request";
 import { db, must } from "@/lib/supabase";
-import type { Answers } from "@/lib/types";
 
 export async function POST(request: Request, { params }: { params: Promise<{ code: string }> }) {
   try {
@@ -18,12 +17,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cod
     if (!quiz) return reply({ ok: false, reason: "gone" }, 404);
 
     const questions = getQuestions(quiz.question_ids);
-    const given = (body.answers ?? {}) as Record<string, unknown>;
-    const answers: Answers = {};
-    for (const q of questions) {
-      const picked = given[q.id];
-      if (q.options?.some((o) => o.id === picked)) answers[q.id] = picked as string;
-    }
+    const answers = keepAnswers(questions, body.answers);
 
     const owner = hashKey(key);
     const now = new Date().toISOString();

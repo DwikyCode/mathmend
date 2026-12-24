@@ -45,6 +45,13 @@ export function getBridge(skillId: string, chapterId: string | null): Item | und
   return found.find((i) => i.chapter === chapterId) ?? found[0];
 }
 
+/** Soal cek di akhir jembatan untuk satu dasar. Yang ditulis untuk bab ini didahulukan. */
+export function getChecks(skillId: string, chapterId: string | null): Item[] {
+  const found = items.filter((i) => i.type === "check" && i.skill === skillId).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  const chapter = found.some((i) => i.chapter === chapterId) ? chapterId : found[0]?.chapter;
+  return found.filter((i) => i.chapter === chapter);
+}
+
 export function getQuestions(ids: string[]): Item[] {
   return ids.map((id) => items.find((i) => i.id === id)).filter((i) => i !== undefined);
 }

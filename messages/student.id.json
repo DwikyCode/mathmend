@@ -25,5 +25,8 @@
   "answer": "Jawaban",
   "sheetEnd": "Kamu sudah sampai di akhir lembar",
   "sheetEndText": "Kalau ada bagian yang belum jelas, kembali dan baca lagi, atau tanya gurumu.",
+  "checkQuestion": "Soal terakhir",
+  "checkIntro": "Dua soal pendek sebagai penutup. Soal ini tidak dinilai. Gurumu memakainya untuk menentukan langkah berikutnya.",
+  "sheetDoneText": "Terima kasih. Gurumu akan memberi tahu langkah berikutnya. Kamu boleh menutup halaman ini.",
   "figure": "Garis bilangan dari {min} sampai {max} dengan {parts} bagian yang sama. Titik {label} berjarak {tick} bagian dari {min}."
 }

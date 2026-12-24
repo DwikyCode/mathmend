@@ -92,6 +92,9 @@ describe("hasil kelas", () => {
     // Dasar a dan c sama-sama 2 dari 3 untuk Eko; hasil kelas di c lebih rendah.
     expect(row(r, "Eko")).toMatchObject({ sheet: "c", step: { outcome: "other" }, sheets: [{ skill: "b", check: { correct: 1, of: 2 } }] });
     expect(row(r, "Fajar")).toMatchObject({ sheet: null, step: { outcome: "teacher" } });
+    expect(r.outcomes).toEqual({ ready: 0, other: 1, teacher: 1 });
+    // Tingkat bantuan dari kuis tidak berubah oleh hasil cek ulang.
+    expect(row(r, "Fajar").result?.level).toBe("help");
   });
 
   it("kelas tanpa hasil, dan jawaban siswa yang sudah dihapus dari kelas", () => {

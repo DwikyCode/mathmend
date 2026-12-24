@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { StudentBridge } from "@/components/StudentBridge";
+import { forStudent } from "@/lib/content";
 import { listStudents, quizByCode } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
 import { quizSheets } from "@/lib/sheets";
@@ -16,7 +17,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
       code={quiz.code} isOpen={quiz.bridge_open} title={{ title_en, title_id }}
       students={students.map(({ id, name }) => ({ id, name }))}
       // Semua lembar ikut dimuat supaya tetap bisa dibaca saat koneksi putus.
-      sheets={quiz.bridge_open ? sheets.map(({ skill, sheet }) => ({ skill, sheet })) : []}
+      sheets={quiz.bridge_open ? sheets.map(({ skill, sheet, checks }) => ({ skill, sheet, checks: checks.map(forStudent) })) : []}
     />
   );
 }

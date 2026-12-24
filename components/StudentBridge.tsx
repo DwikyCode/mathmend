@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import { pick, useLang } from "@/lib/i18n";
 import { storeKey, useSync } from "@/lib/quiz-sync";
-import type { Sheet } from "@/lib/types";
+import type { Sheet, StudentQuestion } from "@/lib/types";
 import { SheetBody, useBlockTitle, useStudent } from "./SheetBody";
-import { PickName, StudentTop, useScreen } from "./StudentParts";
+import { NetStatus, PickName, Question, Review, Sent, StudentTop, useScreen } from "./StudentParts";
 
 type Props = {
   code: string; isOpen: boolean; title: { title_en: string; title_id: string };
-  students: { id: string; name: string }[]; sheets: { skill: string; sheet: Sheet }[];
+  students: { id: string; name: string }[]; sheets: { skill: string; sheet: Sheet; checks: StudentQuestion[] }[];
 };
 
 const WARNINGS = { taken: "taken", closed: "sheetClosedAsk", none: "sheetNone", goneName: "goneName" } as const;
@@ -18,7 +18,7 @@ export function StudentBridge({ code, isOpen, title, students, sheets }: Props) 
   const t = useStudent();
   const { lang } = useLang();
   const blockTitle = useBlockTitle();
-  const { state, net, refused, setRefused, update, retry } = useSync("bridge", code);
+  const { state, net, refused, setRefused, update, retry, restart } = useSync("bridge", code);
   const [picked, setPicked] = useState<string | null>(null);
   const [back, setBack] = useState(false);
   /** Bagian latihan yang jawabannya sudah dibuka. */
@@ -34,11 +34,22 @@ export function StudentBridge({ code, isOpen, title, students, sheets }: Props) 
     }
   }, [code]);
 
-  const sheet = sheets.find((s) => s.skill === state?.skill)?.sheet;
+  const mine = sheets.find((s) => s.skill === state?.skill);
+  const sheet = mine?.sheet;
+  const checks = mine?.checks ?? [];
   const index = state?.index ?? 0;
   const parts = sheet?.blocks.length ?? 0;
-  const step = !state?.studentId || (state.skill && !sheet) ? "name" : !sheet ? "opening" : index >= parts ? "end" : "part";
-  const heading = useScreen(`${step}:${step === "part" ? index : ""}`);
+  const total = parts + checks.length;
+  // Urutan layar: pilih nama, bagian lembar, soal cek, periksa jawaban, terkirim.
+  const step = !state?.studentId ? "name"
+    : state.done ? "done"
+    : state.finish ? "sending"
+    : state.skill && !sheet ? "name"
+    : !sheet ? "opening"
+    : index < parts ? "part"
+    : index < total ? "check"
+    : checks.length ? "review" : "end";
+  const heading = useScreen(`${step}:${step === "part" || step === "check" ? index : ""}`);
   const name = t("sheetTitle");
 
   if (step === "name") {
@@ -53,6 +64,15 @@ export function StudentBridge({ code, isOpen, title, students, sheets }: Props) 
       >
         <p>{t("sheetIntro")}</p>
       </PickName>
+    );
+  }
+
+  if (step === "done" || step === "sending") {
+    return (
+      <Sent
+        title={name} text={t("sheetDoneText")} done={step === "done"} net={net} heading={heading} onRetry={retry}
+        onAgain={() => { setPicked(null); setShown([]); restart(); }}
+      />
     );
   }
 
@@ -85,6 +105,33 @@ export function StudentBridge({ code, isOpen, title, students, sheets }: Props) 
     );
   }
 
+  const answers = state!.answers;
+  if (step === "review") {
+    return <Review title={name} questions={checks} answers={answers} net={net} heading={heading} onGo={(n) => go(parts + n)} onFinish={() => update({ finish: true }, 0)} />;
+  }
+
+  const bar = <div className="sq-bar" aria-hidden="true"><i style={{ transform: `scaleX(${(index + 1) / total})` }} /></div>;
+  if (step === "check") {
+    const at = index - parts;
+    return (
+      <main className="sq">
+        <StudentTop title={name} onBack={() => go(index - 1)} />
+        <div className="sq-body">
+          <p className="sq-count">{t("checkQuestion")}<strong>{at + 1}/{checks.length}</strong></p>
+          {bar}
+          <div key={index} className={back ? "sq-slide prev" : "sq-slide"}>
+            {at === 0 && <p className="sq-note sq-goal">{t("checkIntro")}</p>}
+            <Question q={checks[at]} answers={answers} onChange={(next) => update({ answers: next })} heading={heading} />
+          </div>
+        </div>
+        <div className="sq-foot">
+          <NetStatus net={net} />
+          <button type="button" className="btn" onClick={() => go(index + 1)}>{t("next")}</button>
+        </div>
+      </main>
+    );
+  }
+
   const block = sheet!.blocks[index];
   const hidden = block.kind === "try" && !shown.includes(index);
   return (
@@ -92,7 +139,7 @@ export function StudentBridge({ code, isOpen, title, students, sheets }: Props) 
       <StudentTop title={name} onBack={index > 0 ? () => go(index - 1) : undefined} />
       <div className="sq-body">
         <p className="sq-count">{t("part")}<strong>{index + 1}/{parts}</strong></p>
-        <div className="sq-bar" aria-hidden="true"><i style={{ transform: `scaleX(${(index + 1) / parts})` }} /></div>
+        {bar}
         <div key={index} className={back ? "sq-slide prev" : "sq-slide"}>
           {index === 0 && <p className="sq-note sq-goal">{pick(sheet!, "text", lang)}</p>}
           <h1 ref={heading} tabIndex={-1}>{blockTitle(block)}</h1>

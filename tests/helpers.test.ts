@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseNames } from "@/lib/names";
-import { scoreAnswers } from "@/lib/scoring";
+import { keepAnswers, scoreAnswers } from "@/lib/scoring";
 import siteEn from "@/messages/site.en.json";
 import siteId from "@/messages/site.id.json";
 import studentEn from "@/messages/student.en.json";
@@ -33,6 +33,15 @@ describe("nilai", () => {
   it("menghitung benar per dasar; kosong dihitung salah dan dicatat", () => {
     expect(scoreAnswers(q, { "1": "a", "2": "c", "3": "c" })).toEqual({ correctBySkill: { x: 1, y: 1 }, total: 2, blank: 1 });
     expect(scoreAnswers(q, {})).toEqual({ correctBySkill: { x: 0, y: 0 }, total: 0, blank: 4 });
+  });
+});
+
+describe("jawaban yang dikirim siswa", () => {
+  const options = ["a", "b"].map((id) => ({ id, value: 0, text_en: id, text_id: id }));
+  const questions = [{ id: "1", options }, { id: "2", options }];
+  it("hanya menyimpan pilihan yang ada di soal", () => {
+    expect(keepAnswers(questions, { "1": "a", "2": "z", "3": "a" })).toEqual({ "1": "a" });
+    for (const bad of [undefined, null, "a", 1, { "1": { id: "a" } }]) expect(keepAnswers(questions, bad)).toEqual({});
   });
 });
 

@@ -1,9 +1,10 @@
-// Membuka lembar jembatan untuk siswa. Lembarnya ditentukan server dari hasil kuis,
+// Membuka lembar jembatan untuk siswa dan menyimpan jawaban soal ceknya. Lembarnya ditentukan server dari hasil kuis,
 // dan browser siswa hanya menerima nama dasarnya.
-import { getBridge } from "@/lib/content";
+import { getBridge, getChecks } from "@/lib/content";
 import { listAttempts, listBridgeAttempts, listStudents, quizByCode } from "@/lib/data";
 import { hashKey } from "@/lib/device";
 import { classResult } from "@/lib/results";
+import { keepAnswers, scoreAnswers } from "@/lib/scoring";
 import { readStudent, reply } from "@/lib/student-request";
 import { db, must } from "@/lib/supabase";
 
@@ -37,8 +38,23 @@ export async function POST(request: Request, { params }: { params: Promise<{ cod
     if (!row) return reply({ ok: false, reason: "gone" }, 404);
     if (row.device_key_hash !== owner) return reply({ ok: false, reason: "taken" }, 409);
     if (row.submitted_at) return reply({ ok: true, finished: true, skill: row.skill_id }, 200);
-    must(await db().from("bridge_attempts").update({ saved_at: new Date().toISOString() }).eq("id", row.id));
-    return reply({ ok: true, finished: false, skill: row.skill_id }, 200);
+
+    const questions = getChecks(row.skill_id, quiz.chapter_id);
+    const answers = keepAnswers(questions, body.answers);
+    // Selesai hanya berlaku untuk lembar yang sedang terbuka di HP siswa.
+    const finish = body.finish === true && body.skill === row.skill_id && questions.length > 0;
+    const now = new Date().toISOString();
+    must(
+      await db()
+        .from("bridge_attempts")
+        .update({
+          answers, saved_at: now,
+          ...(finish && { submitted_at: now, correct: scoreAnswers(questions, answers).total, question_count: questions.length }),
+        })
+        .eq("id", row.id)
+        .is("submitted_at", null),
+    );
+    return reply({ ok: true, finished: finish, skill: row.skill_id }, 200);
   } catch (e) {
     console.error(e);
     return reply({ ok: false, reason: "server" }, 500);

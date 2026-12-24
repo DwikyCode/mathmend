@@ -9,6 +9,7 @@ import type { ClassResult, ResultRow } from "@/lib/results";
 import type { QuizSheet } from "@/lib/sheets";
 import { useSite } from "@/lib/site-text";
 import { Ask } from "./Ask";
+import { QuestionKey } from "./QuestionKey";
 import { SheetBody, useBlockTitle } from "./SheetBody";
 import { SheetEditor } from "./SheetEditor";
 import { ShareLink } from "./ShareLink";
@@ -44,6 +45,11 @@ function SheetCard({ classId, quizId, title, item, isStart, rows }: Ids & { titl
         <div className="sheet-read rise">
           <p className="muted">{pick(item.sheet, "text", lang)}</p>
           {item.sheet.blocks.map((b, i) => <section key={i}><h4>{blockTitle(b)}</h4><SheetBody block={b} answer /></section>)}
+          <section>
+            <h4>{t("bridge.checks")}</h4>
+            <p className="muted">{t("bridge.checksText")}</p>
+            <ol className="qlist">{item.checks.map((q, n) => <QuestionKey key={q.id} q={q} number={n + 1} />)}</ol>
+          </section>
         </div>
       )}
       {mode === "edit" && <SheetEditor classId={classId} quizId={quizId} skill={item.skill} sheet={item.sheet} onClose={() => setMode("read")} />}
