@@ -80,9 +80,7 @@ export function NewQuiz({ classId, className, chapters, skills, ready, perSkill 
           )}
           <div>
             <h2>{t("nq.step2")}</h2>
-            <p className="muted">
-              {chapter ? `${t("nq.step2text")} ${t(chapter.map_status === "approved" ? "nq.mapApproved" : "nq.mapDraft")}` : t("nq.otherText")}
-            </p>
+            <p className="muted">{t(chapter ? "nq.step2text" : "nq.otherText")}</p>
           </div>
           {chapter && !main.some(isReady) && <p className="hint">{t("nq.noneReady")}</p>}
           <fieldset aria-label={t("nq.step2")}>

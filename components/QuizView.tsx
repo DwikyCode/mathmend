@@ -48,7 +48,7 @@ export function QuizView({ classId, className, quizId, code, isOpen, labels, que
 
       <section className="section">
         <h2>{t("quiz.questions")}</h2>
-        {questions.some((q) => q.status !== "human_reviewed") && <p className="hint" style={{ margin: "12px 0" }}>{t("quiz.unreviewed")}</p>}
+        {questions.some((q) => q.status !== "human_reviewed") && <p className="muted small">{t("quiz.unreviewed")}</p>}
         <ol className="qlist">
           {questions.map((q, n) => {
             const skill = labels.skills.find((s) => s.id === q.skill);

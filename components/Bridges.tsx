@@ -91,7 +91,7 @@ export function Bridges({ classId, className, quizId, code, isOpen, labels, resu
       </section>
       <section className="section">
         <h2>{t("bridge.sheets")}</h2>
-        {sheets.some((s) => !s.reviewed) && <p className="hint" style={{ margin: "12px 0" }}>{t("bridge.unreviewed")}</p>}
+        {sheets.some((s) => !s.reviewed) && <p className="muted small">{t("quiz.unreviewed")}</p>}
         <ul>
           {ordered.map((s) => {
             const skill = labels.skills.find((x) => x.id === s.skill);
