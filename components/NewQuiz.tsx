@@ -41,7 +41,7 @@ export function NewQuiz({ classId, className, chapters, skills, ready, perSkill 
         />
         <span>
           <b>{pick(s, "name", lang)}</b>
-          <span className="muted small">{s.sources.map((x) => t(`source.${x}`)).join(", ")}{!isReady(s.id) && `. ${t("nq.notReady")}`}</span>
+          <span className="muted small">{s.sources.map((x) => t(`source.${x}`)).join(" · ")}{!isReady(s.id) && `. ${t("nq.notReady")}`}</span>
         </span>
       </label>
     );

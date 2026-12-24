@@ -35,7 +35,7 @@
   "nq.mapDraft": "This list is a draft and has not been reviewed yet.", "nq.mapApproved": "This list has been approved for this chapter.",
   "nq.noneReady": "The questions for this chapter are not written yet. Choose Chapter 1, or tick a ready topic from the other topics below.",
   "nq.swap": "Other basic topics", "nq.summary": "{q} questions, about {m} minutes", "nq.create": "Create quiz", "nq.pick": "Tick 1 to 4 topics",
-  "source.curriculum": "From the textbook", "source.ai_draft": "AI suggestion", "source.eedi_supported": "Also seen in data",
+  "source.curriculum": "From the textbook", "source.draft": "Draft, please check", "source.eedi_supported": "Also seen in data",
   "quiz.link": "Link for students", "quiz.linkText": "Share this link with your class. Students pick their name, no account needed.", "quiz.copy": "Copy link", "quiz.copied": "Copied", "quiz.preview": "Open as a student",
   "quiz.tip": "Best at the start of a lesson, about 5 minutes, with you in the room. It is a warm-up, not a graded test.",
   "quiz.close": "Close quiz", "quiz.reopen": "Open quiz again", "quiz.closedText": "The quiz is closed. New students cannot start it.",

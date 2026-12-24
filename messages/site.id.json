@@ -35,7 +35,7 @@
   "nq.mapDraft": "Daftar ini masih draf dan belum diperiksa.", "nq.mapApproved": "Daftar ini sudah disetujui untuk bab ini.",
   "nq.noneReady": "Soal untuk bab ini belum ditulis. Pilih Bab 1, atau centang materi yang sudah siap di daftar materi lain di bawah.",
   "nq.swap": "Materi dasar lain", "nq.summary": "{q} soal, sekitar {m} menit", "nq.create": "Buat kuis", "nq.pick": "Centang 1 sampai 4 materi",
-  "source.curriculum": "Dari buku pelajaran", "source.ai_draft": "Usulan AI", "source.eedi_supported": "Didukung data",
+  "source.curriculum": "Dari buku pelajaran", "source.draft": "Draf, mohon dicek", "source.eedi_supported": "Didukung data",
   "quiz.link": "Link untuk siswa", "quiz.linkText": "Bagikan link ini ke kelas. Siswa memilih namanya, tanpa akun.", "quiz.copy": "Salin link", "quiz.copied": "Tersalin", "quiz.preview": "Buka sebagai siswa",
   "quiz.tip": "Paling baik di awal pelajaran, sekitar 5 menit, dengan guru di kelas. Ini pemanasan, bukan ulangan yang dinilai.",
   "quiz.close": "Tutup kuis", "quiz.reopen": "Buka kuis lagi", "quiz.closedText": "Kuis ditutup. Siswa baru tidak bisa memulai.",

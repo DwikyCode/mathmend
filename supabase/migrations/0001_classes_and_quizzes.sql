@@ -1,4 +1,4 @@
--- MathMend, Chat 1: kelas, siswa, kuis, dan jawaban siswa.
+-- MathMend: kelas, siswa, kuis, dan jawaban siswa.
 -- Jalankan sekali di Supabase > SQL Editor. Kalau ada bagian yang gagal,
 -- seluruh perubahan dibatalkan (begin ... commit).
 
@@ -6,7 +6,7 @@ begin;
 
 -- 1. TABEL ------------------------------------------------------------------
 
--- owner_id masih kosong sampai akun guru dibuat (Chat 3).
+-- owner_id masih kosong sampai akun guru dibuat.
 -- Sebelum itu, kelas dikenali dari kunci acak di browser guru;
 -- yang disimpan di sini hanya sidik (hash) kuncinya.
 create table public.classes (

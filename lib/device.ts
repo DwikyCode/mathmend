@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, randomBytes, randomInt } from "node:crypto";
 import { cookies } from "next/headers";
 
-// Sebelum ada akun guru (Chat 3), browser guru memegang kunci acak dan
+// Sebelum ada akun guru, browser guru memegang kunci acak dan
 // database hanya menyimpan sidiknya (hash).
 const COOKIE = "mm_teacher";
 const YEAR = 60 * 60 * 24 * 365;

@@ -28,3 +28,10 @@ next-env.d.ts
 
 # dibuat ulang otomatis oleh next dev
 /AGENTS.md
+
+# dokumen kerja, hanya ada di laptop
+/CLAUDE.md
+/PRD.md
+/PROGRESS.md
+/PESAN-CHAT.md
+/AI_USAGE.md

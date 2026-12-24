@@ -40,7 +40,7 @@ export type Item = {
 
 export type ChapterFile = { grade: number; chapter: string; items: Item[] };
 
-export type Source = "curriculum" | "ai_draft" | "eedi_supported";
+export type Source = "curriculum" | "draft" | "eedi_supported";
 export type Skill = { id: string; name_en: string; name_id: string; sources: Source[] };
 export type Chapter = {
   id: string;

@@ -1,0 +1,53 @@
+# MathMend
+
+Check the foundations before the next chapter.
+
+MathMend is a website for junior high school math teachers in Indonesia who use Kurikulum Merdeka. Before a new chapter, the class takes a short quiz on the basic topics that the chapter builds on. The teacher sees how each student did and can prepare help before the chapter starts.
+
+## Features
+
+- **Classes and students.** Create a class and paste the student names from a spreadsheet. Nicknames or initials are fine.
+- **Chapter and basic topics.** Pick the next grade 7 chapter. MathMend suggests three or four basic topics for it, and the teacher can change them.
+- **Foundation quiz.** Nine questions, three for each basic topic, about five minutes.
+- **Student link.** Students open a link and pick their name. They do not need an account. Answers are kept on the phone and sent again when the connection comes back.
+- **Two languages.** English by default, with a switch to Indonesian on every page.
+- **Deleting data.** A teacher can delete a class together with all of its students, quizzes, and answers.
+
+Questions are ready for Chapter 1 (Integers). The other grade 7 chapters are listed, but their questions are not written yet.
+
+## Run it on your computer
+
+You need Node.js 22.18 or newer and a Supabase project.
+
+1. Install the packages: `npm install`
+2. Copy `.env.example` to `.env.local` and fill in the three Supabase values. Never commit `.env.local`.
+3. In the Supabase SQL Editor, run the files in `supabase/migrations/` in order.
+4. Check the connection: `npm run check:supabase`
+5. Start the website: `npm run dev`, then open http://localhost:3000
+
+Other commands:
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs the unit tests |
+| `npm run typecheck` | Checks the TypeScript types |
+| `npm run check:content` | Recalculates every answer key and checks that both languages are complete |
+| `npm run build` | Builds the production version |
+
+## How it is organized
+
+- `app/` pages, server actions, and the endpoint that saves student answers
+- `components/` interface parts
+- `content/` chapters, basic topics, quiz questions, and bridge sheets as JSON files
+- `lib/` scoring, content checks, and database access
+- `messages/` interface text in English and Indonesian
+- `supabase/migrations/` database tables and access rules
+- `tests/` unit tests
+
+## Limits
+
+- The quiz is short. Its result is a first hint for the teacher, not a diagnosis.
+- MathMend has not been tested in a classroom, so there is no evidence yet that it improves learning.
+- Every question passes an automatic check of its answer key. Questions that a person has not reviewed yet are marked that way for the teacher.
+- There are no teacher accounts yet. A class opens only in the browser that created it.
+- Only grade 7 is covered, following *Matematika untuk SMP/MTs Kelas VII* (Kemendikbudristek, 2022).

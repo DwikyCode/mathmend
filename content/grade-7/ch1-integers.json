@@ -17,7 +17,7 @@
           "text_en": "The thousands digits are the same, so compare the hundreds digits. The largest hundreds digit is 8, so the largest number is 4,807.",
           "text_id": "Angka ribuannya sama, jadi bandingkan angka ratusannya. Angka ratusan terbesar adalah 8, jadi bilangan terbesar adalah 4.807." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-cmp-q2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "quiz", "order": 2,
@@ -35,7 +35,7 @@
         { "expr": "50 / 10", "value": 5, "text_en": "One part is 50 ÷ 10 = 5.", "text_id": "Satu bagian bernilai 50 ÷ 10 = 5." },
         { "expr": "7 * 5", "value": 35, "text_en": "Point P is 7 parts from 0, so P is 7 × 5 = 35.", "text_id": "Titik P berjarak 7 bagian dari 0, jadi P adalah 7 × 5 = 35." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-cmp-q3", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "quiz", "order": 3,
@@ -53,7 +53,7 @@
           "text_en": "Numbers to the right are larger. The number must be larger than 295 and smaller than 308. Only 301 fits.",
           "text_id": "Bilangan di sebelah kanan lebih besar. Bilangan itu harus lebih besar dari 295 dan lebih kecil dari 308. Hanya 301 yang cocok." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-add-q1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "quiz", "order": 1,
@@ -70,7 +70,7 @@
           "text_en": "Add the ones, the tens, then the hundreds, and carry when a column reaches 10 or more. The result is 425.",
           "text_id": "Jumlahkan satuan, puluhan, lalu ratusan, dan simpan jika hasil satu kolom 10 atau lebih. Hasilnya 425." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-add-q2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "quiz", "order": 2,
@@ -87,7 +87,7 @@
           "text_en": "Borrow from the hundreds because the tens digit is 0. The result is 324.",
           "text_id": "Pinjam dari ratusan karena angka puluhannya 0. Hasilnya 324." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-add-q3", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "quiz", "order": 3,
@@ -104,7 +104,7 @@
         { "expr": "245 - 60", "value": 185, "text_en": "Borrowed books leave the library: 245 − 60 = 185.", "text_id": "Buku yang dipinjam keluar dari perpustakaan: 245 − 60 = 185." },
         { "expr": "185 + 35", "value": 220, "text_en": "Returned books come back: 185 + 35 = 220.", "text_id": "Buku yang dikembalikan masuk lagi: 185 + 35 = 220." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-mul-q1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "quiz", "order": 1,
@@ -119,7 +119,7 @@
       "solution_steps": [
         { "expr": "7 * 8", "value": 56, "text_en": "7 groups of 8 make 56.", "text_id": "7 kelompok berisi 8 menghasilkan 56." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-mul-q2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "quiz", "order": 2,
@@ -134,7 +134,7 @@
       "solution_steps": [
         { "expr": "96 / 4", "value": 24, "text_en": "Find the number that makes 96 when multiplied by 4. The result is 24.", "text_id": "Cari bilangan yang jika dikali 4 menghasilkan 96. Hasilnya 24." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-mul-q3", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "quiz", "order": 3,
@@ -151,7 +151,7 @@
         { "expr": "12 * 6", "value": 72, "text_en": "Find the total number of pencils: 12 × 6 = 72.", "text_id": "Cari jumlah semua pensil: 12 × 6 = 72." },
         { "expr": "72 / 9", "value": 8, "text_en": "Share them equally: 72 ÷ 9 = 8.", "text_id": "Bagi sama rata: 72 ÷ 9 = 8." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
 
     {
@@ -188,7 +188,7 @@
           "text_id": "Di bab Bilangan Bulat, garis bilangan berlanjut ke kiri 0 dengan bilangan negatif: −1, −2, −3, dan seterusnya. Aturannya tetap sama: bilangan yang lebih ke kanan lebih besar. Jadi −1 lebih besar dari −3.",
           "calc": [{ "expr": "max(-1, -3)", "value": -1 }] }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-cmp-c1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "check", "order": 1,
@@ -205,7 +205,7 @@
           "text_en": "Compare the hundreds first, then the tens. The order is 506, 560, 605.",
           "text_id": "Bandingkan ratusan dulu, lalu puluhan. Urutannya 506, 560, 605." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-cmp-c2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "check", "order": 2,
@@ -223,7 +223,7 @@
         { "expr": "(200 - 100) / 5", "value": 20, "text_en": "The line covers 200 − 100, and it has 5 parts, so one part is 20.", "text_id": "Panjang garis itu 200 − 100, dan ada 5 bagian, jadi satu bagian bernilai 20." },
         { "expr": "100 + 3 * 20", "value": 160, "text_en": "Point Q is 3 parts from 100, so Q is 100 + 3 × 20 = 160.", "text_id": "Titik Q berjarak 3 bagian dari 100, jadi Q adalah 100 + 3 × 20 = 160." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
 
     {
@@ -258,7 +258,7 @@
           "text_id": "Di bab Bilangan Bulat, hasil hitungan bisa kurang dari 0. Bayangkan bergerak pada garis bilangan: mengurangi 5 berarti bergerak 5 langkah ke kiri. Untuk 3 − 5, mulai dari 3 lalu bergerak 5 langkah ke kiri. Kamu melewati 0 dan berhenti di −2.",
           "calc": [{ "expr": "3 - 5", "value": -2 }] }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-add-c1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "check", "order": 1,
@@ -274,7 +274,7 @@
         { "expr": "600 - 245", "value": 355, "text_en": "Work from left to right: 600 − 245 = 355.", "text_id": "Kerjakan dari kiri ke kanan: 600 − 245 = 355." },
         { "expr": "355 + 38", "value": 393, "text_en": "Then 355 + 38 = 393.", "text_id": "Lalu 355 + 38 = 393." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-add-c2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "check", "order": 2,
@@ -289,7 +289,7 @@
       "solution_steps": [
         { "expr": "120 - 47", "value": 73, "text_en": "Undo the addition by subtracting: 120 − 47 = 73.", "text_id": "Balik penjumlahan dengan pengurangan: 120 − 47 = 73." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
 
     {
@@ -324,7 +324,7 @@
           "text_id": "Di bab Bilangan Bulat, kamu juga akan mengalikan bilangan negatif. Cara kelompok tetap berlaku: 4 × (−3) berarti 4 kelompok berisi −3, jadi hasilnya −12. Perkalian 4 × 3 = 12 tetap sama. Yang baru hanya tandanya.",
           "calc": [{ "expr": "4 * -3", "value": -12 }, { "expr": "4 * 3", "value": 12 }] }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-mul-c1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "check", "order": 1,
@@ -339,7 +339,7 @@
       "solution_steps": [
         { "expr": "23 * 6", "value": 138, "text_en": "Split 23 into tens and ones, multiply each part by 6, then add. The result is 138.", "text_id": "Pecah 23 menjadi puluhan dan satuan, kalikan setiap bagian dengan 6, lalu jumlahkan. Hasilnya 138." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-mul-c2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "check", "order": 2,
@@ -354,7 +354,7 @@
       "solution_steps": [
         { "expr": "84 / 7", "value": 12, "text_en": "Undo the multiplication by dividing: 84 ÷ 7 = 12.", "text_id": "Balik perkalian dengan pembagian: 84 ÷ 7 = 12." }
       ],
-      "status": "auto_passed", "source": "claude_code_draft"
+      "status": "auto_passed", "source": "draft"
     }
   ]
 }
