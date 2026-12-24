@@ -1,0 +1,46 @@
+/* Halaman siswa memakai huruf bawaan HP agar ringan. */
+.sq { display: flex; flex-direction: column; max-width: 520px; min-height: 100dvh; margin: 0 auto; padding: 14px 18px 0; background: var(--paper); }
+.sq-top { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.sq-top b { flex: 1; font-size: 17px; }
+.sq-back { width: 44px; height: 44px; margin-left: -12px; border: 0; border-radius: 50%; background: none; }
+.sq-back svg { display: block; width: 24px; height: 24px; margin: auto; }
+.sq-body { flex: 1; padding: 18px 0 28px; }
+.sq-body h1 { margin-bottom: 10px; font-size: 26px; line-height: 1.2; }
+.sq-body h2 { margin: 26px 0 12px; font-size: 19px; }
+.sq-body p + p { margin-top: 10px; }
+.sq-note { color: var(--muted); }
+.sq-warn { margin: 14px 0; padding: 12px 14px; border-radius: 12px; background: var(--marker-soft); }
+.sq-foot { position: sticky; bottom: 0; padding: 10px 0 calc(16px + env(safe-area-inset-bottom)); background: var(--paper); }
+.sq-foot .btn { width: 100%; min-height: 54px; border-radius: 14px; font-size: 18px; }
+.sq-net { min-height: 24px; margin-bottom: 6px; color: var(--muted); font-size: 14px; text-align: center; }
+.sq-net.off { color: #6b4e00; font-weight: 600; }
+
+.sq-names { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sq-names button { min-height: 50px; padding: 8px 12px; border: 1px solid transparent; border-radius: 12px; background: var(--wash); text-align: left; overflow-wrap: anywhere; }
+.sq-names button[aria-pressed="true"] { border-color: var(--navy); background: var(--tint); font-weight: 600; }
+
+.sq-count { font-size: 15px; }
+.sq-count strong { display: block; font-size: 26px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.sq-bar { height: 5px; margin: 12px 0 22px; overflow: hidden; border-radius: 5px; background: var(--tint); }
+.sq-bar i { display: block; height: 100%; border-radius: 5px; background: var(--navy); transform-origin: left; }
+.sq-card { padding: 22px 18px; border: 1px solid #f3dc8d; border-radius: 14px; background: var(--marker-soft); font-size: 20px; font-weight: 600; line-height: 1.4; }
+.sq-card svg { margin-top: 14px; }
+.sq-opts { display: grid; gap: 10px; margin-top: 20px; }
+.sq-opts button { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 14px; border: 2px solid transparent; border-radius: 12px; background: var(--wash); font-size: 18px; text-align: left; }
+.sq-opts span { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--paper); color: var(--navy); font-size: 15px; font-weight: 700; }
+.sq-opts button[aria-pressed="true"] { border-color: var(--navy); background: var(--tint); font-weight: 600; }
+.sq-opts button[aria-pressed="true"] span { background: var(--navy); color: #fff; }
+
+.sq-review { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+.sq-review button { min-height: 68px; border: 1px solid var(--navy); border-radius: 12px; background: var(--tint); font-size: 20px; font-weight: 600; }
+.sq-review button.blank { border: 1px dashed #8791b5; background: var(--paper); }
+.sq-review small { display: block; font-size: 14px; font-weight: 400; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sq-bar i { transition: transform 300ms ease-out; }
+  .sq-opts button, .sq-names button { transition: background-color 150ms, border-color 150ms; }
+  .sq-slide { animation: sq-next 180ms ease-out; }
+  .sq-slide.prev { animation-name: sq-prev; }
+  @keyframes sq-next { from { opacity: .2; transform: translateX(18px); } }
+  @keyframes sq-prev { from { opacity: .2; transform: translateX(-18px); } }
+}

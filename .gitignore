@@ -1,0 +1,27 @@
+# rahasia
+.env
+.env.*
+!.env.example
+
+# data Eedi
+/data/
+*.csv
+data.zip
+
+# hasil build
+node_modules/
+.next/
+out/
+.vercel/
+.DS_Store
+*.log
+
+# referensi desain milik orang lain
+/design/
+
+# dibuat otomatis
+next-env.d.ts
+*.tsbuildinfo
+
+# pengaturan alat di komputer ini
+.claude/

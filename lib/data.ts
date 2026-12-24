@@ -1,0 +1,85 @@
+import "server-only";
+import { cache } from "react";
+import { notFound } from "next/navigation";
+import { teacherHash } from "@/lib/device";
+import { db, must } from "@/lib/supabase";
+import type { Answers } from "@/lib/types";
+
+export type ClassRow = { id: string; name: string; grade: number; created_at: string };
+export type StudentRow = { id: string; name: string };
+export type QuizRow = {
+  id: string;
+  class_id: string;
+  code: string;
+  chapter_id: string | null;
+  custom_chapter: string | null;
+  skill_ids: string[];
+  question_ids: string[];
+  is_open: boolean;
+  created_at: string;
+};
+export type AttemptRow = {
+  id: string;
+  student_id: string;
+  device_key_hash: string | null;
+  answers: Answers;
+  total_correct: number | null;
+  blank_count: number | null;
+  submitted_at: string | null;
+};
+
+const CLASS = "id, name, grade, created_at";
+const QUIZ = "id, class_id, code, chapter_id, custom_chapter, skill_ids, question_ids, is_open, created_at";
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+export const isId = (id: unknown): id is string => typeof id === "string" && UUID.test(id);
+
+type Count = { count: number }[];
+
+export async function listClasses(): Promise<(ClassRow & { students: number; quizzes: number })[]> {
+  const owner = await teacherHash();
+  if (!owner) return [];
+  const rows = must(
+    await db().from("classes").select(`${CLASS}, students(count), quizzes(count)`).eq("device_key_hash", owner).order("created_at", { ascending: false }),
+  ) as unknown as (ClassRow & { students: Count; quizzes: Count })[];
+  return rows.map((r) => ({ ...r, students: r.students[0]?.count ?? 0, quizzes: r.quizzes[0]?.count ?? 0 }));
+}
+
+/** Kelas milik guru ini, atau null. Semua akses guru harus lewat sini. */
+export const findClass = cache(async (id: string): Promise<ClassRow | null> => {
+  const owner = await teacherHash();
+  if (!owner || !isId(id)) return null;
+  return must(await db().from("classes").select(CLASS).eq("id", id).eq("device_key_hash", owner).maybeSingle()) as ClassRow | null;
+});
+
+export async function requireClass(id: string): Promise<ClassRow> {
+  return (await findClass(id)) ?? notFound();
+}
+
+export const listStudents = cache(async (classId: string): Promise<StudentRow[]> => {
+  return must(await db().from("students").select("id, name").eq("class_id", classId).order("position").order("name")) as StudentRow[];
+});
+
+export async function listQuizzes(classId: string): Promise<(QuizRow & { finished: number })[]> {
+  const rows = must(
+    await db().from("quizzes").select(`${QUIZ}, quiz_attempts(submitted_at)`).eq("class_id", classId).order("created_at", { ascending: false }),
+  ) as unknown as (QuizRow & { quiz_attempts: { submitted_at: string | null }[] })[];
+  return rows.map(({ quiz_attempts, ...q }) => ({ ...q, finished: quiz_attempts.filter((a) => a.submitted_at).length }));
+}
+
+export async function requireQuiz(classId: string, quizId: string): Promise<QuizRow> {
+  await requireClass(classId);
+  if (!isId(quizId)) notFound();
+  const quiz = must(await db().from("quizzes").select(QUIZ).eq("id", quizId).eq("class_id", classId).maybeSingle()) as QuizRow | null;
+  return quiz ?? notFound();
+}
+
+export async function listAttempts(quizId: string): Promise<AttemptRow[]> {
+  return must(
+    await db().from("quiz_attempts").select("id, student_id, device_key_hash, answers, total_correct, blank_count, submitted_at").eq("quiz_id", quizId),
+  ) as AttemptRow[];
+}
+
+export async function quizByCode(code: string): Promise<QuizRow | null> {
+  if (!/^[a-z0-9]{8,16}$/.test(code)) return null;
+  return must(await db().from("quizzes").select(QUIZ).eq("code", code).maybeSingle()) as QuizRow | null;
+}

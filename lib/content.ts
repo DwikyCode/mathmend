@@ -1,0 +1,54 @@
+// Isi (peta dasar dan soal) dibaca dari file di folder content/.
+import map7 from "@/content/grade-7/map.json";
+import ch1 from "@/content/grade-7/ch1-integers.json";
+import type { Chapter, ChapterFile, GradeMap, Item, Skill, StudentQuestion } from "@/lib/types";
+
+const maps = [map7] as unknown as GradeMap[];
+const files = [ch1] as unknown as ChapterFile[];
+
+/** Hanya isi yang lolos cek otomatis atau audit manusia yang boleh dipakai. */
+const items: Item[] = files.flatMap((f) => f.items).filter((i) => i.status === "auto_passed" || i.status === "human_reviewed");
+
+export const QUESTIONS_PER_SKILL = 3;
+export const GRADES_READY = maps.map((m) => m.grade);
+
+export function getMap(grade: number): GradeMap | undefined {
+  return maps.find((m) => m.grade === grade);
+}
+
+export function getChapter(id: string | null): Chapter | undefined {
+  return maps.flatMap((m) => m.chapters).find((c) => c.id === id);
+}
+
+export function getSkill(id: string): Skill | undefined {
+  return maps.flatMap((m) => m.skills).find((s) => s.id === id);
+}
+
+function quizItems(skillId: string): Item[] {
+  return items.filter((i) => i.type === "quiz" && i.skill === skillId).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+
+/** Dasar yang soalnya sudah lengkap, jadi bisa dipilih untuk kuis. */
+export function readySkillIds(grade: number): string[] {
+  return (getMap(grade)?.skills ?? []).filter((s) => quizItems(s.id).length >= QUESTIONS_PER_SKILL).map((s) => s.id);
+}
+
+/** Soal diselang-seling antardasar: soal pertama tiap dasar, lalu soal kedua, dan seterusnya. */
+export function pickQuestionIds(skillIds: string[]): string[] {
+  const sets = skillIds.map((s) => quizItems(s).slice(0, QUESTIONS_PER_SKILL));
+  return Array.from({ length: QUESTIONS_PER_SKILL }, (_, n) => sets.map((set) => set[n]?.id)).flat().filter((id) => id !== undefined);
+}
+
+export function getQuestions(ids: string[]): Item[] {
+  return ids.map((id) => items.find((i) => i.id === id)).filter((i) => i !== undefined);
+}
+
+export function forStudent(q: Item): StudentQuestion {
+  return {
+    id: q.id,
+    text_en: q.text_en,
+    text_id: q.text_id,
+    figure: q.figure,
+    options: (q.options ?? []).map(({ id, text_en, text_id }) => ({ id, text_en, text_id })),
+  };
+}

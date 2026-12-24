@@ -1,0 +1,64 @@
+export type Lang = "en" | "id";
+export type Value = number | number[];
+
+export type Figure = { type: "number_line"; min: number; max: number; parts: number; label: string; tick: number };
+export type Option = { id: string; value: Value; text_en: string; text_id: string };
+export type Step = { expr: string; value: Value; text_en: string; text_id: string };
+export type Calc = { expr: string; value: Value };
+
+export type Block = {
+  kind: "explain" | "example" | "try" | "next";
+  heading_en?: string;
+  heading_id?: string;
+  text_en: string;
+  text_id: string;
+  answer_en?: string;
+  answer_id?: string;
+  figure?: Figure;
+  calc?: Calc[];
+};
+
+export type ItemStatus = "unchecked" | "auto_passed" | "human_reviewed" | "needs_fix";
+
+export type Item = {
+  id: string;
+  grade: number;
+  chapter: string;
+  skill: string;
+  type: "quiz" | "bridge" | "check";
+  order?: number;
+  text_en: string;
+  text_id: string;
+  figure?: Figure;
+  options?: Option[];
+  answer?: string;
+  solution_steps?: Step[];
+  blocks?: Block[];
+  status: ItemStatus;
+  source: string;
+};
+
+export type ChapterFile = { grade: number; chapter: string; items: Item[] };
+
+export type Source = "curriculum" | "ai_draft" | "eedi_supported";
+export type Skill = { id: string; name_en: string; name_id: string; sources: Source[] };
+export type Chapter = {
+  id: string;
+  number: number;
+  title_en: string;
+  title_id: string;
+  map_status: "approved" | "draft";
+  skills: string[];
+};
+export type GradeMap = { grade: number; book: string; chapters: Chapter[]; skills: Skill[] };
+
+/** Soal yang dikirim ke browser siswa: tanpa kunci, langkah, atau nama dasar. */
+export type StudentQuestion = {
+  id: string;
+  text_en: string;
+  text_id: string;
+  figure?: Figure;
+  options: { id: string; text_en: string; text_id: string }[];
+};
+
+export type Answers = Record<string, string>;

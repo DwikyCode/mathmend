@@ -1,0 +1,360 @@
+{
+  "grade": 7,
+  "chapter": "g7-ch1",
+  "items": [
+    {
+      "id": "g7-ch1-cmp-q1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "quiz", "order": 1,
+      "text_en": "Which number is the largest?", "text_id": "Bilangan mana yang paling besar?",
+      "options": [
+        { "id": "a", "value": 4780, "text_en": "4,780", "text_id": "4.780" },
+        { "id": "b", "value": 4807, "text_en": "4,807", "text_id": "4.807" },
+        { "id": "c", "value": 4087, "text_en": "4,087", "text_id": "4.087" },
+        { "id": "d", "value": 4708, "text_en": "4,708", "text_id": "4.708" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "max(4780, 4807, 4087, 4708)", "value": 4807,
+          "text_en": "The thousands digits are the same, so compare the hundreds digits. The largest hundreds digit is 8, so the largest number is 4,807.",
+          "text_id": "Angka ribuannya sama, jadi bandingkan angka ratusannya. Angka ratusan terbesar adalah 8, jadi bilangan terbesar adalah 4.807." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-cmp-q2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "quiz", "order": 2,
+      "text_en": "The number line from 0 to 50 is divided into 10 equal parts. Which number is at point P?",
+      "text_id": "Garis bilangan dari 0 sampai 50 dibagi menjadi 10 bagian yang sama. Bilangan berapa yang ada di titik P?",
+      "figure": { "type": "number_line", "min": 0, "max": 50, "parts": 10, "label": "P", "tick": 7 },
+      "options": [
+        { "id": "a", "value": 7, "text_en": "7", "text_id": "7" },
+        { "id": "b", "value": 30, "text_en": "30", "text_id": "30" },
+        { "id": "c", "value": 35, "text_en": "35", "text_id": "35" },
+        { "id": "d", "value": 40, "text_en": "40", "text_id": "40" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "50 / 10", "value": 5, "text_en": "One part is 50 ÷ 10 = 5.", "text_id": "Satu bagian bernilai 50 : 10 = 5." },
+        { "expr": "7 * 5", "value": 35, "text_en": "Point P is 7 parts from 0, so P is 7 × 5 = 35.", "text_id": "Titik P berjarak 7 bagian dari 0, jadi P adalah 7 × 5 = 35." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-cmp-q3", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "quiz", "order": 3,
+      "text_en": "On a number line, which number is to the right of 295 and to the left of 308?",
+      "text_id": "Pada garis bilangan, bilangan mana yang ada di sebelah kanan 295 dan di sebelah kiri 308?",
+      "options": [
+        { "id": "a", "value": 301, "text_en": "301", "text_id": "301" },
+        { "id": "b", "value": 290, "text_en": "290", "text_id": "290" },
+        { "id": "c", "value": 310, "text_en": "310", "text_id": "310" },
+        { "id": "d", "value": 285, "text_en": "285", "text_id": "285" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "between(295, 308, 301, 290, 310, 285)", "value": 301,
+          "text_en": "Numbers to the right are larger. The number must be larger than 295 and smaller than 308. Only 301 fits.",
+          "text_id": "Bilangan di sebelah kanan lebih besar. Bilangan itu harus lebih besar dari 295 dan lebih kecil dari 308. Hanya 301 yang cocok." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-add-q1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "quiz", "order": 1,
+      "text_en": "What is 268 + 157?", "text_id": "Berapa hasil 268 + 157?",
+      "options": [
+        { "id": "a", "value": 315, "text_en": "315", "text_id": "315" },
+        { "id": "b", "value": 415, "text_en": "415", "text_id": "415" },
+        { "id": "c", "value": 435, "text_en": "435", "text_id": "435" },
+        { "id": "d", "value": 425, "text_en": "425", "text_id": "425" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "268 + 157", "value": 425,
+          "text_en": "Add the ones, the tens, then the hundreds, and carry when a column reaches 10 or more. The result is 425.",
+          "text_id": "Jumlahkan satuan, puluhan, lalu ratusan, dan simpan jika hasil satu kolom 10 atau lebih. Hasilnya 425." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-add-q2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "quiz", "order": 2,
+      "text_en": "What is 502 − 178?", "text_id": "Berapa hasil 502 − 178?",
+      "options": [
+        { "id": "a", "value": 324, "text_en": "324", "text_id": "324" },
+        { "id": "b", "value": 476, "text_en": "476", "text_id": "476" },
+        { "id": "c", "value": 334, "text_en": "334", "text_id": "334" },
+        { "id": "d", "value": 424, "text_en": "424", "text_id": "424" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "502 - 178", "value": 324,
+          "text_en": "Borrow from the hundreds because the tens digit is 0. The result is 324.",
+          "text_id": "Pinjam dari ratusan karena angka puluhannya 0. Hasilnya 324." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-add-q3", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "quiz", "order": 3,
+      "text_en": "A library has 245 books. Then 60 books are borrowed and 35 books are returned. How many books are in the library now?",
+      "text_id": "Sebuah perpustakaan punya 245 buku. Lalu 60 buku dipinjam dan 35 buku dikembalikan. Berapa buku yang ada di perpustakaan sekarang?",
+      "options": [
+        { "id": "a", "value": 150, "text_en": "150", "text_id": "150" },
+        { "id": "b", "value": 220, "text_en": "220", "text_id": "220" },
+        { "id": "c", "value": 185, "text_en": "185", "text_id": "185" },
+        { "id": "d", "value": 340, "text_en": "340", "text_id": "340" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "245 - 60", "value": 185, "text_en": "Borrowed books leave the library: 245 − 60 = 185.", "text_id": "Buku yang dipinjam keluar dari perpustakaan: 245 − 60 = 185." },
+        { "expr": "185 + 35", "value": 220, "text_en": "Returned books come back: 185 + 35 = 220.", "text_id": "Buku yang dikembalikan masuk lagi: 185 + 35 = 220." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-mul-q1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "quiz", "order": 1,
+      "text_en": "What is 7 × 8?", "text_id": "Berapa hasil 7 × 8?",
+      "options": [
+        { "id": "a", "value": 54, "text_en": "54", "text_id": "54" },
+        { "id": "b", "value": 48, "text_en": "48", "text_id": "48" },
+        { "id": "c", "value": 56, "text_en": "56", "text_id": "56" },
+        { "id": "d", "value": 63, "text_en": "63", "text_id": "63" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "7 * 8", "value": 56, "text_en": "7 groups of 8 make 56.", "text_id": "7 kelompok berisi 8 menghasilkan 56." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-mul-q2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "quiz", "order": 2,
+      "text_en": "What is 96 ÷ 4?", "text_id": "Berapa hasil 96 : 4?",
+      "options": [
+        { "id": "a", "value": 22, "text_en": "22", "text_id": "22" },
+        { "id": "b", "value": 26, "text_en": "26", "text_id": "26" },
+        { "id": "c", "value": 92, "text_en": "92", "text_id": "92" },
+        { "id": "d", "value": 24, "text_en": "24", "text_id": "24" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "96 / 4", "value": 24, "text_en": "Find the number that makes 96 when multiplied by 4. The result is 24.", "text_id": "Cari bilangan yang jika dikali 4 menghasilkan 96. Hasilnya 24." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-mul-q3", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "quiz", "order": 3,
+      "text_en": "One box holds 12 pencils. A teacher has 6 boxes and shares all the pencils equally among 9 groups. How many pencils does each group get?",
+      "text_id": "Satu kotak berisi 12 pensil. Seorang guru punya 6 kotak dan membagikan semua pensil sama rata kepada 9 kelompok. Berapa pensil yang didapat setiap kelompok?",
+      "options": [
+        { "id": "a", "value": 72, "text_en": "72", "text_id": "72" },
+        { "id": "b", "value": 8, "text_en": "8", "text_id": "8" },
+        { "id": "c", "value": 9, "text_en": "9", "text_id": "9" },
+        { "id": "d", "value": 27, "text_en": "27", "text_id": "27" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "12 * 6", "value": 72, "text_en": "Find the total number of pencils: 12 × 6 = 72.", "text_id": "Cari jumlah semua pensil: 12 × 6 = 72." },
+        { "expr": "72 / 9", "value": 8, "text_en": "Share them equally: 72 ÷ 9 = 8.", "text_id": "Bagi sama rata: 72 : 9 = 8." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+
+    {
+      "id": "g7-ch1-cmp-b1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "bridge",
+      "text_en": "Goal: compare whole numbers and read points on a number line.",
+      "text_id": "Tujuan: membandingkan bilangan cacah dan membaca titik pada garis bilangan.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "Compare from the left", "heading_id": "Bandingkan dari kiri",
+          "text_en": "A whole number with more digits is larger. If two numbers have the same number of digits, start from the left. The first digit that is different tells you which number is larger.",
+          "text_id": "Bilangan cacah yang angkanya lebih banyak pasti lebih besar. Jika banyak angkanya sama, mulai dari kiri. Angka pertama yang berbeda menunjukkan bilangan mana yang lebih besar." },
+        { "kind": "example", "heading_en": "Example: 3,452 and 3,425", "heading_id": "Contoh: 3.452 dan 3.425",
+          "text_en": "The thousands are the same. The hundreds are the same. The tens are different: 5 and 2. Because 5 is more than 2, the larger number is 3,452.",
+          "text_id": "Angka ribuannya sama. Angka ratusannya sama. Angka puluhannya berbeda: 5 dan 2. Karena 5 lebih besar dari 2, bilangan yang lebih besar adalah 3.452.",
+          "calc": [{ "expr": "max(3452, 3425)", "value": 3452 }] },
+        { "kind": "explain", "heading_en": "Find the value of one part", "heading_id": "Cari nilai satu bagian",
+          "text_en": "Numbers on a number line get larger as you move to the right. To read a point, first find the value of one part. Subtract the two end numbers, then divide by the number of equal parts.",
+          "text_id": "Bilangan pada garis bilangan makin ke kanan makin besar. Untuk membaca sebuah titik, cari dulu nilai satu bagian. Kurangkan kedua bilangan di ujung, lalu bagi dengan banyaknya bagian yang sama." },
+        { "kind": "example", "heading_en": "Example: read point A", "heading_id": "Contoh: membaca titik A",
+          "figure": { "type": "number_line", "min": 0, "max": 80, "parts": 8, "label": "A", "tick": 5 },
+          "text_en": "The line goes from 0 to 80 and has 8 equal parts. One part is 80 ÷ 8 = 10. Point A is 5 parts from 0, so A is 5 × 10 = 50.",
+          "text_id": "Garis ini dari 0 sampai 80 dan punya 8 bagian yang sama. Satu bagian bernilai 80 : 8 = 10. Titik A berjarak 5 bagian dari 0, jadi A adalah 5 × 10 = 50.",
+          "calc": [{ "expr": "80 / 8", "value": 10 }, { "expr": "5 * 10", "value": 50 }] },
+        { "kind": "try", "text_en": "Which number is larger, 7,019 or 7,109?", "text_id": "Bilangan mana yang lebih besar, 7.019 atau 7.109?",
+          "answer_en": "7,109, because its hundreds digit is larger.", "answer_id": "7.109, karena angka ratusannya lebih besar.",
+          "calc": [{ "expr": "max(7019, 7109)", "value": 7109 }] },
+        { "kind": "try", "text_en": "A number line from 0 to 60 has 6 equal parts. Which number is 4 parts from 0?", "text_id": "Garis bilangan dari 0 sampai 60 punya 6 bagian yang sama. Bilangan berapa yang berjarak 4 bagian dari 0?",
+          "answer_en": "One part is 10, so the number is 40.", "answer_id": "Satu bagian bernilai 10, jadi bilangannya 40.",
+          "calc": [{ "expr": "60 / 6", "value": 10 }, { "expr": "4 * 10", "value": 40 }] },
+        { "kind": "try", "text_en": "Write 412, 214, and 421 in order from smallest to largest.", "text_id": "Urutkan 412, 214, dan 421 dari yang terkecil ke yang terbesar.",
+          "answer_en": "214, 412, 421", "answer_id": "214, 412, 421",
+          "calc": [{ "expr": "sort(412, 214, 421)", "value": [214, 412, 421] }] },
+        { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
+          "text_en": "In Integers, the number line continues to the left of 0 with negative numbers: −1, −2, −3, and so on. The rule stays the same: the number further to the right is larger. So −1 is larger than −3.",
+          "text_id": "Di bab Bilangan Bulat, garis bilangan berlanjut ke kiri 0 dengan bilangan negatif: −1, −2, −3, dan seterusnya. Aturannya tetap sama: bilangan yang lebih ke kanan lebih besar. Jadi −1 lebih besar dari −3.",
+          "calc": [{ "expr": "max(-1, -3)", "value": -1 }] }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-cmp-c1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "check", "order": 1,
+      "text_en": "Which list goes from smallest to largest?", "text_id": "Urutan mana yang dari terkecil ke terbesar?",
+      "options": [
+        { "id": "a", "value": [560, 506, 605], "text_en": "560, 506, 605", "text_id": "560, 506, 605" },
+        { "id": "b", "value": [605, 560, 506], "text_en": "605, 560, 506", "text_id": "605, 560, 506" },
+        { "id": "c", "value": [506, 605, 560], "text_en": "506, 605, 560", "text_id": "506, 605, 560" },
+        { "id": "d", "value": [506, 560, 605], "text_en": "506, 560, 605", "text_id": "506, 560, 605" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "sort(560, 506, 605)", "value": [506, 560, 605],
+          "text_en": "Compare the hundreds first, then the tens. The order is 506, 560, 605.",
+          "text_id": "Bandingkan ratusan dulu, lalu puluhan. Urutannya 506, 560, 605." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-cmp-c2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "check", "order": 2,
+      "text_en": "The number line from 100 to 200 is divided into 5 equal parts. Which number is at point Q?",
+      "text_id": "Garis bilangan dari 100 sampai 200 dibagi menjadi 5 bagian yang sama. Bilangan berapa yang ada di titik Q?",
+      "figure": { "type": "number_line", "min": 100, "max": 200, "parts": 5, "label": "Q", "tick": 3 },
+      "options": [
+        { "id": "a", "value": 130, "text_en": "130", "text_id": "130" },
+        { "id": "b", "value": 160, "text_en": "160", "text_id": "160" },
+        { "id": "c", "value": 103, "text_en": "103", "text_id": "103" },
+        { "id": "d", "value": 140, "text_en": "140", "text_id": "140" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "(200 - 100) / 5", "value": 20, "text_en": "The line covers 200 − 100, and it has 5 parts, so one part is 20.", "text_id": "Panjang garis itu 200 − 100, dan ada 5 bagian, jadi satu bagian bernilai 20." },
+        { "expr": "100 + 3 * 20", "value": 160, "text_en": "Point Q is 3 parts from 100, so Q is 100 + 3 × 20 = 160.", "text_id": "Titik Q berjarak 3 bagian dari 100, jadi Q adalah 100 + 3 × 20 = 160." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+
+    {
+      "id": "g7-ch1-add-b1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "bridge",
+      "text_en": "Goal: add and subtract whole numbers, including carrying and borrowing.",
+      "text_id": "Tujuan: menjumlahkan dan mengurangkan bilangan cacah, termasuk menyimpan dan meminjam.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "Line up the digits", "heading_id": "Luruskan angkanya",
+          "text_en": "Write ones under ones, tens under tens, and hundreds under hundreds. Start from the ones. When a column adds up to 10 or more, carry 1 to the next column on the left.",
+          "text_id": "Tulis satuan di bawah satuan, puluhan di bawah puluhan, dan ratusan di bawah ratusan. Mulai dari satuan. Jika hasil satu kolom 10 atau lebih, simpan 1 ke kolom sebelah kirinya." },
+        { "kind": "example", "heading_en": "Example: 376 + 158", "heading_id": "Contoh: 376 + 158",
+          "text_en": "Ones: 6 + 8 = 14. Write 4 and carry 1. Tens: 7 + 5 + 1 = 13. Write 3 and carry 1. Hundreds: 3 + 1 + 1 = 5. The result is 534.",
+          "text_id": "Satuan: 6 + 8 = 14. Tulis 4, simpan 1. Puluhan: 7 + 5 + 1 = 13. Tulis 3, simpan 1. Ratusan: 3 + 1 + 1 = 5. Hasilnya 534.",
+          "calc": [{ "expr": "6 + 8", "value": 14 }, { "expr": "7 + 5 + 1", "value": 13 }, { "expr": "3 + 1 + 1", "value": 5 }, { "expr": "376 + 158", "value": 534 }] },
+        { "kind": "example", "heading_en": "Example: 403 − 167", "heading_id": "Contoh: 403 − 167",
+          "text_en": "In the ones, 3 is less than 7, so you need to borrow. The tens digit is 0, so borrow from the hundreds first. Now 403 is 3 hundreds, 9 tens, and 13 ones. Ones: 13 − 7 = 6. Tens: 9 − 6 = 3. Hundreds: 3 − 1 = 2. The result is 236.",
+          "text_id": "Pada satuan, 3 lebih kecil dari 7, jadi perlu meminjam. Angka puluhannya 0, jadi pinjam dari ratusan dulu. Sekarang 403 menjadi 3 ratusan, 9 puluhan, dan 13 satuan. Satuan: 13 − 7 = 6. Puluhan: 9 − 6 = 3. Ratusan: 3 − 1 = 2. Hasilnya 236.",
+          "calc": [{ "expr": "3 * 100 + 9 * 10 + 13", "value": 403 }, { "expr": "13 - 7", "value": 6 }, { "expr": "9 - 6", "value": 3 }, { "expr": "3 - 1", "value": 2 }, { "expr": "403 - 167", "value": 236 }] },
+        { "kind": "explain", "heading_en": "Check your answer", "heading_id": "Periksa jawabanmu",
+          "text_en": "Adding and subtracting undo each other. To check 403 − 167 = 236, add back: 236 + 167 = 403.",
+          "text_id": "Penjumlahan dan pengurangan saling membalik. Untuk memeriksa 403 − 167 = 236, jumlahkan kembali: 236 + 167 = 403.",
+          "calc": [{ "expr": "236 + 167", "value": 403 }] },
+        { "kind": "try", "text_en": "What is 285 + 347?", "text_id": "Berapa hasil 285 + 347?", "answer_en": "632", "answer_id": "632",
+          "calc": [{ "expr": "285 + 347", "value": 632 }] },
+        { "kind": "try", "text_en": "What is 700 − 256?", "text_id": "Berapa hasil 700 − 256?", "answer_en": "444", "answer_id": "444",
+          "calc": [{ "expr": "700 - 256", "value": 444 }] },
+        { "kind": "try", "text_en": "A shop has 120 eggs. It sells 45 eggs, then receives 30 more. How many eggs are there now?", "text_id": "Sebuah toko punya 120 telur. Toko itu menjual 45 telur, lalu menerima 30 telur lagi. Berapa telur yang ada sekarang?",
+          "answer_en": "120 − 45 = 75, then 75 + 30 = 105.", "answer_id": "120 − 45 = 75, lalu 75 + 30 = 105.",
+          "calc": [{ "expr": "120 - 45", "value": 75 }, { "expr": "75 + 30", "value": 105 }] },
+        { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
+          "text_en": "In Integers, a result can go below 0. Think of moving on a number line: subtracting 5 means moving 5 steps to the left. For 3 − 5, start at 3 and move 5 steps to the left. You pass 0 and stop at −2.",
+          "text_id": "Di bab Bilangan Bulat, hasil hitungan bisa kurang dari 0. Bayangkan bergerak pada garis bilangan: mengurangi 5 berarti bergerak 5 langkah ke kiri. Untuk 3 − 5, mulai dari 3 lalu bergerak 5 langkah ke kiri. Kamu melewati 0 dan berhenti di −2.",
+          "calc": [{ "expr": "3 - 5", "value": -2 }] }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-add-c1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "check", "order": 1,
+      "text_en": "What is 600 − 245 + 38?", "text_id": "Berapa hasil 600 − 245 + 38?",
+      "options": [
+        { "id": "a", "value": 317, "text_en": "317", "text_id": "317" },
+        { "id": "b", "value": 355, "text_en": "355", "text_id": "355" },
+        { "id": "c", "value": 393, "text_en": "393", "text_id": "393" },
+        { "id": "d", "value": 403, "text_en": "403", "text_id": "403" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "600 - 245", "value": 355, "text_en": "Work from left to right: 600 − 245 = 355.", "text_id": "Kerjakan dari kiri ke kanan: 600 − 245 = 355." },
+        { "expr": "355 + 38", "value": 393, "text_en": "Then 355 + 38 = 393.", "text_id": "Lalu 355 + 38 = 393." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-add-c2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "check", "order": 2,
+      "text_en": "A number plus 47 is 120. What is the number?", "text_id": "Sebuah bilangan ditambah 47 hasilnya 120. Berapa bilangan itu?",
+      "options": [
+        { "id": "a", "value": 73, "text_en": "73", "text_id": "73" },
+        { "id": "b", "value": 83, "text_en": "83", "text_id": "83" },
+        { "id": "c", "value": 77, "text_en": "77", "text_id": "77" },
+        { "id": "d", "value": 167, "text_en": "167", "text_id": "167" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "120 - 47", "value": 73, "text_en": "Undo the addition by subtracting: 120 − 47 = 73.", "text_id": "Balik penjumlahan dengan pengurangan: 120 − 47 = 73." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+
+    {
+      "id": "g7-ch1-mul-b1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "bridge",
+      "text_en": "Goal: multiply and divide whole numbers by splitting them into easier parts.",
+      "text_id": "Tujuan: mengalikan dan membagi bilangan cacah dengan memecahnya menjadi bagian yang lebih mudah.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "Multiplying means equal groups", "heading_id": "Perkalian berarti kelompok yang sama besar",
+          "text_en": "4 × 6 means 4 groups of 6. So 4 × 6 = 6 + 6 + 6 + 6 = 24.",
+          "text_id": "4 × 6 berarti 4 kelompok yang masing-masing berisi 6. Jadi 4 × 6 = 6 + 6 + 6 + 6 = 24.",
+          "calc": [{ "expr": "6 + 6 + 6 + 6", "value": 24 }, { "expr": "4 * 6", "value": 24 }] },
+        { "kind": "example", "heading_en": "Example: 34 × 7", "heading_id": "Contoh: 34 × 7",
+          "text_en": "Split 34 into 30 and 4. Multiply each part: 30 × 7 = 210 and 4 × 7 = 28. Then add: 210 + 28 = 238.",
+          "text_id": "Pecah 34 menjadi 30 dan 4. Kalikan setiap bagian: 30 × 7 = 210 dan 4 × 7 = 28. Lalu jumlahkan: 210 + 28 = 238.",
+          "calc": [{ "expr": "30 * 7", "value": 210 }, { "expr": "4 * 7", "value": 28 }, { "expr": "210 + 28", "value": 238 }, { "expr": "34 * 7", "value": 238 }] },
+        { "kind": "explain", "heading_en": "Dividing undoes multiplying", "heading_id": "Pembagian membalik perkalian",
+          "text_en": "42 ÷ 6 asks: which number times 6 makes 42? Because 7 × 6 = 42, the answer is 7.",
+          "text_id": "42 : 6 menanyakan: bilangan berapa yang dikali 6 hasilnya 42? Karena 7 × 6 = 42, jawabannya 7.",
+          "calc": [{ "expr": "7 * 6", "value": 42 }, { "expr": "42 / 6", "value": 7 }] },
+        { "kind": "example", "heading_en": "Example: 92 ÷ 4", "heading_id": "Contoh: 92 : 4",
+          "text_en": "Split 92 into 80 and 12, because both are easy to divide by 4. Then 80 ÷ 4 = 20 and 12 ÷ 4 = 3. The result is 20 + 3 = 23.",
+          "text_id": "Pecah 92 menjadi 80 dan 12, karena keduanya mudah dibagi 4. Lalu 80 : 4 = 20 dan 12 : 4 = 3. Hasilnya 20 + 3 = 23.",
+          "calc": [{ "expr": "80 + 12", "value": 92 }, { "expr": "80 / 4", "value": 20 }, { "expr": "12 / 4", "value": 3 }, { "expr": "20 + 3", "value": 23 }, { "expr": "92 / 4", "value": 23 }] },
+        { "kind": "try", "text_en": "What is 9 × 6?", "text_id": "Berapa hasil 9 × 6?", "answer_en": "54", "answer_id": "54",
+          "calc": [{ "expr": "9 * 6", "value": 54 }] },
+        { "kind": "try", "text_en": "What is 45 × 3?", "text_id": "Berapa hasil 45 × 3?", "answer_en": "40 × 3 = 120 and 5 × 3 = 15, so the result is 135.", "answer_id": "40 × 3 = 120 dan 5 × 3 = 15, jadi hasilnya 135.",
+          "calc": [{ "expr": "40 * 3", "value": 120 }, { "expr": "5 * 3", "value": 15 }, { "expr": "120 + 15", "value": 135 }, { "expr": "45 * 3", "value": 135 }] },
+        { "kind": "try", "text_en": "What is 78 ÷ 6?", "text_id": "Berapa hasil 78 : 6?", "answer_en": "60 ÷ 6 = 10 and 18 ÷ 6 = 3, so the result is 13.", "answer_id": "60 : 6 = 10 dan 18 : 6 = 3, jadi hasilnya 13.",
+          "calc": [{ "expr": "60 / 6", "value": 10 }, { "expr": "18 / 6", "value": 3 }, { "expr": "78 / 6", "value": 13 }] },
+        { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
+          "text_en": "In Integers, you will multiply negative numbers too. Equal groups still work: 4 × (−3) means 4 groups of −3, so the result is −12. The multiplication 4 × 3 = 12 is the same. Only the sign is new.",
+          "text_id": "Di bab Bilangan Bulat, kamu juga akan mengalikan bilangan negatif. Cara kelompok tetap berlaku: 4 × (−3) berarti 4 kelompok berisi −3, jadi hasilnya −12. Perkalian 4 × 3 = 12 tetap sama. Yang baru hanya tandanya.",
+          "calc": [{ "expr": "4 * -3", "value": -12 }, { "expr": "4 * 3", "value": 12 }] }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-mul-c1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "check", "order": 1,
+      "text_en": "What is 23 × 6?", "text_id": "Berapa hasil 23 × 6?",
+      "options": [
+        { "id": "a", "value": 128, "text_en": "128", "text_id": "128" },
+        { "id": "b", "value": 138, "text_en": "138", "text_id": "138" },
+        { "id": "c", "value": 29, "text_en": "29", "text_id": "29" },
+        { "id": "d", "value": 148, "text_en": "148", "text_id": "148" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "23 * 6", "value": 138, "text_en": "Split 23 into tens and ones, multiply each part by 6, then add. The result is 138.", "text_id": "Pecah 23 menjadi puluhan dan satuan, kalikan setiap bagian dengan 6, lalu jumlahkan. Hasilnya 138." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    },
+    {
+      "id": "g7-ch1-mul-c2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "check", "order": 2,
+      "text_en": "Which number goes in the box? □ × 7 = 84", "text_id": "Bilangan berapa yang mengisi kotak? □ × 7 = 84",
+      "options": [
+        { "id": "a", "value": 14, "text_en": "14", "text_id": "14" },
+        { "id": "b", "value": 77, "text_en": "77", "text_id": "77" },
+        { "id": "c", "value": 11, "text_en": "11", "text_id": "11" },
+        { "id": "d", "value": 12, "text_en": "12", "text_id": "12" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "84 / 7", "value": 12, "text_en": "Undo the multiplication by dividing: 84 ÷ 7 = 12.", "text_id": "Balik perkalian dengan pembagian: 84 : 7 = 12." }
+      ],
+      "status": "auto_passed", "source": "claude_code_draft"
+    }
+  ]
+}

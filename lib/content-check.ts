@@ -1,0 +1,208 @@
+// Cek otomatis isi: kunci dihitung ulang, satu dasar per soal, dua bahasa lengkap.
+import type { Block, ChapterFile, Figure, GradeMap, Item, Value } from "./types.ts";
+
+type Lang = "en" | "id";
+const LANGS: Lang[] = ["en", "id"];
+
+/** Menghitung ekspresi sederhana: + - * / ( ) serta max, min, sort, between. */
+export function evaluate(expr: string): Value {
+  const tokens = expr.match(/\d+(?:\.\d+)?|[a-z]+|[-+*/(),]|\S/g) ?? [];
+  let i = 0;
+  const take = (t: string) => {
+    if (tokens[i] !== t) throw new Error(`"${t}" expected in "${expr}"`);
+    i++;
+  };
+  const num = (v: Value): number => {
+    if (typeof v !== "number" || !Number.isFinite(v)) throw new Error(`not a number in "${expr}"`);
+    return v;
+  };
+  function atom(): Value {
+    const t = tokens[i++];
+    if (t === undefined) throw new Error(`"${expr}" ends too early`);
+    if (t === "-") return -num(atom());
+    if (t === "(") {
+      const v = sum();
+      take(")");
+      return v;
+    }
+    if (/^\d/.test(t)) return Number(t);
+    if (/^[a-z]+$/.test(t)) {
+      take("(");
+      const args = [num(sum())];
+      while (tokens[i] === ",") {
+        i++;
+        args.push(num(sum()));
+      }
+      take(")");
+      if (t === "max") return Math.max(...args);
+      if (t === "min") return Math.min(...args);
+      if (t === "sort") return [...args].sort((a, b) => a - b);
+      if (t === "between") {
+        const [low, high, ...rest] = args;
+        const hits = rest.filter((n) => n > low && n < high);
+        if (hits.length !== 1) throw new Error(`between() needs exactly one match in "${expr}"`);
+        return hits[0];
+      }
+    }
+    throw new Error(`unknown "${t}" in "${expr}"`);
+  }
+  function product(): Value {
+    let v = atom();
+    while (tokens[i] === "*" || tokens[i] === "/") {
+      const op = tokens[i++];
+      const r = num(atom());
+      v = op === "*" ? num(v) * r : num(v) / r;
+    }
+    return v;
+  }
+  function sum(): Value {
+    let v = product();
+    while (tokens[i] === "+" || tokens[i] === "-") {
+      const op = tokens[i++];
+      const r = num(product());
+      v = op === "+" ? num(v) + r : num(v) - r;
+    }
+    return v;
+  }
+  const result = sum();
+  if (i !== tokens.length) throw new Error(`cannot read "${expr}"`);
+  return result;
+}
+
+/** Angka di dalam teks. Inggris menulis 4,807 dan Indonesia menulis 4.807. */
+export function numbersIn(text: string, lang: Lang): number[] {
+  const pattern = lang === "en" ? /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g : /\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g;
+  return (text.match(pattern) ?? []).map((n) =>
+    Number(lang === "en" ? n.replaceAll(",", "") : n.replaceAll(".", "").replace(",", ".")),
+  );
+}
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const flat = (v: Value) => (Array.isArray(v) ? v : [v]).map(Math.abs);
+const literals = (expr: string) => (expr.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+const sorted = (n: number[]) => [...n].sort((a, b) => a - b);
+
+function pair(o: object, key: string, problems: string[], where: string): Record<Lang, string> {
+  const rec = o as Record<string, unknown>;
+  const out = { en: "", id: "" };
+  for (const l of LANGS) {
+    const v = rec[`${key}_${l}`];
+    if (typeof v === "string" && v.trim()) out[l] = v;
+    else problems.push(`${where}: ${key}_${l} is missing`);
+  }
+  if (out.en && out.id && !same(sorted(numbersIn(out.en, "en")), sorted(numbersIn(out.id, "id"))))
+    problems.push(`${where}: numbers differ between English and Indonesian`);
+  return out;
+}
+
+const figureNumbers = (f?: Figure) => (f ? [f.min, f.max, f.parts, f.tick] : []);
+const figureValue = (f: Figure) => f.min + ((f.max - f.min) / f.parts) * f.tick;
+
+function checkCalc(expr: string, value: Value, problems: string[], where: string) {
+  try {
+    const got = evaluate(expr);
+    if (!same(got, value)) problems.push(`${where}: ${expr} is ${JSON.stringify(got)}, not ${JSON.stringify(value)}`);
+  } catch (e) {
+    problems.push(`${where}: ${(e as Error).message}`);
+  }
+}
+
+function checkQuestion(item: Item, problems: string[]) {
+  const text = pair(item, "text", problems, "text");
+  const options = item.options ?? [];
+  const steps = item.solution_steps ?? [];
+  if (options.length !== 4) problems.push("must have 4 options");
+  if (new Set(options.map((o) => o.id)).size !== options.length) problems.push("option ids repeat");
+  if (new Set(options.map((o) => JSON.stringify(o.value))).size !== options.length) problems.push("option values repeat");
+  for (const o of options) {
+    const t = pair(o, "text", problems, `option ${o.id}`);
+    for (const l of LANGS)
+      if (!same(numbersIn(t[l], l), flat(o.value))) problems.push(`option ${o.id}: text_${l} does not match its value`);
+  }
+
+  const known = new Set([...numbersIn(text.en, "en"), ...options.flatMap((o) => flat(o.value)), ...figureNumbers(item.figure)]);
+  if (!steps.length) problems.push("solution_steps are missing");
+  steps.forEach((s, n) => {
+    const where = `step ${n + 1}`;
+    checkCalc(s.expr, s.value, problems, where);
+    for (const x of literals(s.expr)) if (!known.has(x)) problems.push(`${where}: ${x} is not in the question`);
+    const t = pair(s, "text", problems, where);
+    for (const l of LANGS)
+      if (!flat(s.value).every((v) => numbersIn(t[l], l).includes(v))) problems.push(`${where}: text_${l} does not show the result`);
+    flat(s.value).forEach((v) => known.add(v));
+  });
+
+  const key = options.find((o) => o.id === item.answer);
+  if (!key) problems.push("answer does not match any option");
+  else if (!same(key.value, steps.at(-1)?.value)) problems.push("answer differs from the recalculated result");
+  if (item.figure && key && figureValue(item.figure) !== key.value) problems.push("figure does not show the answer");
+}
+
+function checkBridge(item: Item, problems: string[]) {
+  pair(item, "text", problems, "text");
+  const blocks: Block[] = item.blocks ?? [];
+  for (const kind of ["explain", "example", "try", "next"])
+    if (!blocks.some((b) => b.kind === kind)) problems.push(`has no "${kind}" block`);
+  blocks.forEach((b, n) => {
+    const where = `block ${n + 1}`;
+    const shown = { ...pair(b, "text", problems, where) };
+    if (b.kind === "try") {
+      const a = pair(b, "answer", problems, where);
+      for (const l of LANGS) shown[l] += ` ${a[l]}`;
+    } else pair(b, "heading", problems, where);
+    if ((b.kind === "example" || b.kind === "try") && !b.calc?.length) problems.push(`${where}: has no calc`);
+    for (const c of b.calc ?? []) {
+      checkCalc(c.expr, c.value, problems, where);
+      for (const l of LANGS)
+        if (!flat(c.value).every((v) => numbersIn(shown[l], l).includes(v)))
+          problems.push(`${where}: ${JSON.stringify(c.value)} is not shown in ${l}`);
+    }
+    if (b.figure && !b.calc?.some((c) => c.value === figureValue(b.figure!))) problems.push(`${where}: figure does not match`);
+  });
+}
+
+export function checkItem(item: Item, map: GradeMap): string[] {
+  const problems: string[] = [];
+  const chapter = map.chapters.find((c) => c.id === item.chapter);
+  if (item.grade !== map.grade) problems.push("wrong grade");
+  if (!chapter) problems.push("unknown chapter");
+  if (typeof item.skill !== "string" || !map.skills.some((s) => s.id === item.skill)) problems.push("must have exactly one known skill");
+  else if (chapter && !chapter.skills.includes(item.skill)) problems.push("skill is not in this chapter's map");
+  if (!item.source) problems.push("source is missing");
+  if (item.type === "quiz" || item.type === "check") checkQuestion(item, problems);
+  else if (item.type === "bridge") checkBridge(item, problems);
+  else problems.push("unknown type");
+  return problems;
+}
+
+/** Masalah tingkat bab: id ganda, jumlah butir per dasar, dan letak kunci. */
+export function checkChapter(file: ChapterFile, map: GradeMap): string[] {
+  const problems: string[] = [];
+  const ids = file.items.map((i) => i.id);
+  if (new Set(ids).size !== ids.length) problems.push("item ids repeat");
+  for (const skill of new Set(file.items.map((i) => i.skill))) {
+    const count = (type: string) => file.items.filter((i) => i.skill === skill && i.type === type).length;
+    if (count("quiz") !== 3 || count("bridge") !== 1 || count("check") !== 2)
+      problems.push(`${skill}: needs 3 quiz, 1 bridge, and 2 check items`);
+  }
+  const keys = file.items.filter((i) => i.type === "quiz").map((i) => i.answer);
+  for (const k of new Set(keys))
+    if (keys.filter((x) => x === k).length > Math.ceil(keys.length / 2)) problems.push(`answer "${k}" is used too often`);
+  return problems;
+}
+
+export function checkMap(map: GradeMap): string[] {
+  const problems: string[] = [];
+  const known = new Set(map.skills.map((s) => s.id));
+  if (known.size !== map.skills.length) problems.push("skill ids repeat");
+  for (const c of map.chapters) {
+    pair(c, "title", problems, c.id);
+    if (c.skills.length < 3 || c.skills.length > 4) problems.push(`${c.id}: needs 3-4 foundations`);
+    for (const s of c.skills) if (!known.has(s)) problems.push(`${c.id}: unknown skill ${s}`);
+  }
+  for (const s of map.skills) {
+    pair(s, "name", problems, s.id);
+    if (!s.sources.length) problems.push(`${s.id}: source is missing`);
+  }
+  return problems;
+}
