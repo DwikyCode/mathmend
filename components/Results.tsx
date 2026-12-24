@@ -129,7 +129,8 @@ function Details({ labels, result }: Pick<Props, "labels" | "result">) {
 
 type Filters = { level?: Level; start?: string; status?: Status; after?: Outcome };
 
-function Row({ row, result, labels, classId, quizId }: { row: ResultRow; result: ClassResult } & Pick<Props, "labels" | "classId" | "quizId">) {
+/** Satu siswa. Alasan dan nilai per materi muncul saat namanya ditekan. */
+function Row({ row, result, labels, classId, quizId, withAfter }: { row: ResultRow; result: ClassResult; withAfter: boolean } & Pick<Props, "labels" | "classId" | "quizId">) {
   const t = useSite();
   const topic = useTopic(labels);
   const beforeAfter = useBeforeAfter();
@@ -137,12 +138,14 @@ function Row({ row, result, labels, classId, quizId }: { row: ResultRow; result:
   // Setelah jawabannya dihapus, tidak ada lagi rincian untuk ditampilkan.
   const hasDetail = row.status !== "none" || row.sheets.length > 0;
   const open = opened && hasDetail;
-  const r = row.result;
-  const last = row.sheets.at(-1);
+  const { result: r, step } = row;
+  const checked = row.sheets.filter((s) => s.check).at(-1);
   const why = r && [
     // Jumlah kosong cukup disebut sekali; kalau 2 atau lebih, muncul di baris "belum pasti".
     t(r.blank && !r.doubts.includes("blank") ? "why.blank" : "why.total", { n: r.correct, of: result.questions, b: r.blank }),
     r.start && t("why.start", { topic: topic(r.start.skill, true), n: r.start.correct, of: r.start.of }),
+    // Setelah latihan, langkah berikutnya mengikuti hasil latihannya.
+    !step.outcome && t(`level.${r.level}Text`),
   ].filter(Boolean).join(" ");
   return (
     <Fragment>
@@ -155,30 +158,27 @@ function Row({ row, result, labels, classId, quizId }: { row: ResultRow; result:
             </button>
           )}
         </td>
-        <td className={`c-status ${row.status}`}><span className={`state ${row.status}`}>{t(`status.${row.status}`)}</span></td>
-        <td className="c-level">{r && <span className={`level ${r.level}`}>{t(`level.${r.level}`)}</span>}</td>
-        <td className="c-total num">{r && `${r.correct}/${result.questions}`}</td>
-        <td className="c-start">{r?.start && topic(r.start.skill)}</td>
-        <td className="c-why">
-          {why}
-          {r && r.doubts.length > 0 && (
-            <span className="doubt"><b>{t("doubt")}:</b> {r.doubts.map((d) => t(`doubt.${d}`, { n: r.blank })).join(", ")}</span>
-          )}
+        <td className="c-status">
+          {r ? <span className={`level ${r.level}`}>{t(`level.${r.level}`)}</span> : <span className={`state ${row.status}`}>{t(`status.${row.status}`)}</span>}
+          {r && r.doubts.length > 0 && <span className="doubt">{t("doubt")}</span>}
         </td>
-        <td className="c-after">
-          {row.step.outcome && <OutcomeTag outcome={row.step.outcome} />}
-          {/* Nama dasar cukup disebut kalau berbeda dari titik mulai di kolom sebelahnya. */}
-          {last && <span className="after-line">{last.skill !== r?.start?.skill && `${topic(last.skill)}: `}{beforeAfter(row, last)}</span>}
-          {row.step.outcome === "other" && last?.check && row.step.sheet && <span className="after-line">{t("after.next", { topic: topic(row.step.sheet, true) })}</span>}
-        </td>
+        <td className="c-start">{r?.start && <><span className="phone-only">{t("col.start")}: </span>{topic(r.start.skill, true)}</>}</td>
+        {withAfter && (
+          <td className="c-after">
+            {step.outcome ? <OutcomeTag outcome={step.outcome} /> : row.sheets.length > 0 && <span className="state working">{t("status.working")}</span>}
+            {/* Nama materi cukup disebut kalau berbeda dari kolom sebelahnya. */}
+            {checked && <span className="after-line">{checked.skill !== r?.start?.skill && `${topic(checked.skill)}: `}{beforeAfter(row, checked)}</span>}
+          </td>
+        )}
       </tr>
       {open && (
         <tr className="detail">
-          <td colSpan={7}>
+          <td colSpan={withAfter ? 4 : 3}>
             <div className="detail-in">
               {r && (
                 <div>
-                  <h3>{t("results.detail")}</h3>
+                  <p>{why}</p>
+                  {r.doubts.length > 0 && <p className="doubt"><b>{t("doubt")}:</b> {r.doubts.map((d) => t(`doubt.${d}`, { n: r.blank })).join(", ")}. {t("doubt.note")}</p>}
                   <ul className="topics">
                     {r.scores.map((s) => <li key={s.skill}><span>{topic(s.skill)}</span><span className="num">{t("quizzes.of", { n: s.correct, total: s.of })}</span><Bar tally={s} /></li>)}
                   </ul>
@@ -190,10 +190,11 @@ function Row({ row, result, labels, classId, quizId }: { row: ResultRow; result:
                   <ul className="topics">
                     {row.sheets.map((s) => <li key={s.skill}><span>{topic(s.skill)}</span><span className="first-up">{beforeAfter(row, s)}</span></li>)}
                   </ul>
+                  {step.outcome === "other" && row.sheets.every((s) => s.check) && step.sheet && <p>{t("after.next", { topic: topic(step.sheet, true) })}</p>}
                   <Ask className="link" label="sheet.reset" ask="sheet.resetAsk" yes="sheet.resetYes" vars={{ name: row.name }} run={() => resetSheet(classId, quizId, row.id)} />
                 </div>
               )}
-              <Ask className="btn light" label="quiz.reset" ask="quiz.resetAsk" yes="quiz.resetYes" vars={{ name: row.name }} run={() => resetAttempt(classId, quizId, row.id)} />
+              <Ask className="link" label="quiz.reset" ask="quiz.resetAsk" yes="quiz.resetYes" vars={{ name: row.name }} run={() => resetAttempt(classId, quizId, row.id)} />
             </div>
           </td>
         </tr>
@@ -212,6 +213,8 @@ export function Results(props: Props) {
   const [filters, setFilters] = useState<Filters>({});
   const [choosing, setChoosing] = useState(false);
   const { rows, counts } = result;
+  // Kolom hasil setelah latihan baru muncul setelah ada hasilnya.
+  const withAfter = OUTCOMES.some((o) => result.outcomes[o] > 0);
 
   const shown = rows.filter((r) =>
     (!filters.level || r.result?.level === filters.level) &&
@@ -222,7 +225,7 @@ export function Results(props: Props) {
     { key: "level", name: t("col.level"), options: LEVELS.map((l) => [l, t(`level.${l}`)] as const) },
     { key: "start", name: t("col.start"), options: labels.skills.map((s) => [s.id, topic(s.id)] as const) },
     { key: "status", name: t("col.quiz"), options: STATUSES.map((s) => [s, t(`status.${s}`)] as const) },
-    { key: "after", name: t("col.after"), options: OUTCOMES.map((o) => [o, t(`after.${o}`)] as const) },
+    { key: "after", name: t("col.after"), options: withAfter ? OUTCOMES.map((o) => [o, t(`after.${o}`)] as const) : [] },
   ] as const;
 
   return (
@@ -235,24 +238,29 @@ export function Results(props: Props) {
       <section className="section">
         <div className="list-head">
           <h2>{t("results.students")}</h2>
-          <p className="muted small">{(["working", "none"] as const).filter((s) => counts[s] > 0).map((s) => t(`count.${s}`, { n: counts[s] })).join(", ")}</p>
+          <p className="muted small" aria-live="polite">
+            {shown.length < rows.length
+              ? t("filter.count", { n: shown.length, total: rows.length })
+              : (["working", "none"] as const).filter((s) => counts[s] > 0).map((s) => t(`count.${s}`, { n: counts[s] })).join(", ")}
+          </p>
           <button type="button" className="chip add" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>{t("filter")}</button>
           <button type="button" className="link" disabled={busy} onClick={() => begin(() => router.refresh())}>{t("quiz.refresh")}</button>
         </div>
-        <div className="chips">
-          {groups.map(({ key, name, options }) => {
-            const label = options.find(([id]) => id === filters[key])?.[1];
-            return label && (
-              <button key={key} type="button" className="chip" aria-label={`${t("filter.clear")}: ${name}, ${label}`} onClick={() => setFilters({ ...filters, [key]: undefined })}>
-                <span><span className="muted">{name}:</span> {label}</span><span aria-hidden="true">×</span>
-              </button>
-            );
-          })}
-          <span className="muted small" aria-live="polite">{shown.length < rows.length && t("filter.count", { n: shown.length, total: rows.length })}</span>
-        </div>
+        {Object.values(filters).some(Boolean) && (
+          <div className="chips">
+            {groups.map(({ key, name, options }) => {
+              const label = options.find(([id]) => id === filters[key])?.[1];
+              return label && (
+                <button key={key} type="button" className="chip" aria-label={`${t("filter.clear")}: ${name}, ${label}`} onClick={() => setFilters({ ...filters, [key]: undefined })}>
+                  <span><span className="muted">{name}:</span> {label}</span><span aria-hidden="true">×</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
         {choosing && (
           <div className="filters rise">
-            {groups.map(({ key, name, options }) => (
+            {groups.filter((g) => g.options.length > 0).map(({ key, name, options }) => (
               <fieldset key={key}>
                 <legend className="muted small">{name}</legend>
                 <div className="chips">
@@ -266,14 +274,13 @@ export function Results(props: Props) {
         )}
         <table className="results">
           <thead>
-            <tr><th>{t("students.name")}</th><th>{t("col.quiz")}</th><th>{t("col.level")}</th><th>{t("col.total")}</th><th>{t("col.start")}</th><th>{t("col.why")}</th><th>{t("col.after")}</th></tr>
+            <tr><th>{t("students.name")}</th><th>{t("col.level")}</th><th>{t("col.start")}</th>{withAfter && <th>{t("col.after")}</th>}</tr>
           </thead>
           <tbody>
-            {shown.map((r) => <Row key={r.id} row={r} result={result} labels={labels} classId={classId} quizId={quizId} />)}
-            {shown.length === 0 && <tr className="none"><td colSpan={7} className="muted">{t(rows.length ? "filter.empty" : "students.empty")}</td></tr>}
+            {shown.map((r) => <Row key={r.id} row={r} result={result} labels={labels} classId={classId} quizId={quizId} withAfter={withAfter} />)}
+            {shown.length === 0 && <tr className="none"><td colSpan={withAfter ? 4 : 3} className="muted">{t(rows.length ? "filter.empty" : "students.empty")}</td></tr>}
           </tbody>
         </table>
-        {rows.some((r) => r.result?.doubts.length) && <p className="muted small" style={{ marginTop: 16 }}>{t("doubt.note")}</p>}
       </section>
     </div>
   );

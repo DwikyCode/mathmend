@@ -236,9 +236,9 @@ a.link { display: inline-flex; align-items: center; }
 .class-detail h3 { margin-bottom: 8px; font-size: 16px; font-weight: 600; }
 .class-detail .tallies + p { margin-top: 6px; }
 /* Judul daftar siswa, dengan filter dan tombol muat ulang di ujung kanan */
-.list-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.list-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 8px; }
 .list-head p { flex: 1 1 200px; }
-.list-head + .chips { min-height: 24px; margin: 4px 0; }
+.class-detail + .section { margin-top: 26px; }
 .topics { display: grid; gap: 12px; margin-top: 10px; }
 .topics li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 15px; }
 .topics mark { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--marker); color: var(--navy-deep); font-size: 13px; font-weight: 600; white-space: nowrap; }
@@ -249,19 +249,14 @@ a.link { display: inline-flex; align-items: center; }
 .filters .chips { margin: 6px 0 0; }
 .filters .chip { background: var(--paper); border-color: var(--line); }
 .filters .chip[aria-pressed="true"] { border-color: var(--navy); background: var(--tint); }
-.results td { vertical-align: top; }
-/* Lebar kolom: nama, status, tingkat, nilai, titik mulai, alasan, cek ulang */
+/* Empat kolom: nama, status, ulangi dulu, hasil setelah latihan */
 .results { table-layout: fixed; }
-.results th:nth-child(1) { width: 12.5%; }
-.results th:nth-child(2) { width: 13.5%; }
-.results th:nth-child(3) { width: 12.5%; }
-.results th:nth-child(4) { width: 8%; }
-.results th:nth-child(5) { width: 14.5%; }
-.results th:nth-child(6) { width: 21%; }
-.results th { padding-inline: 8px; vertical-align: bottom; white-space: normal; }
-.results td { padding-inline: 8px; }
-.results th:first-child, .results td:first-child { padding-left: 4px; }
-.results .state { align-items: baseline; white-space: normal; }
+.results td { padding-block: 12px; vertical-align: top; }
+.results th:first-child { width: 24%; }
+.results th:nth-child(4) { width: 30%; }
+.results .state { align-items: baseline; }
+.results .c-start::first-letter { text-transform: uppercase; }
+.phone-only { display: none; }
 .after-line { display: block; font-size: 15px; }
 .after-line::first-letter, .first-up::first-letter { text-transform: uppercase; }
 .first-up { display: inline-block; }
@@ -269,12 +264,16 @@ a.link { display: inline-flex; align-items: center; }
 .more { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; margin: -2px 0; padding: 0; border: 0; background: none; font-weight: 600; text-align: left; }
 .more svg { flex: none; width: 20px; height: 20px; color: var(--muted); }
 .more[aria-expanded="true"] svg { rotate: 180deg; }
-.doubt { display: block; margin-top: 4px; color: #6b4e00; font-size: 15px; }
+.doubt { color: #6b4e00; font-size: 15px; }
+.level + .doubt { margin-left: 8px; }
 .results .open td { border-bottom: 0; }
 .results .detail td { padding-top: 0; border-top: 0; }
-.detail-in { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; padding: 16px 18px; border-radius: 12px; background: var(--wash); }
-.detail-in > div:first-child { flex: 1 1 280px; max-width: 460px; }
-.detail-in h3 { font-size: 15px; font-weight: 600; }
+.detail-in { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 48px; padding: 18px 20px; border-radius: 12px; background: var(--wash); }
+.detail-in > div > .topics { margin-top: 14px; }
+.detail-in > div > .topics + p { margin-top: 10px; }
+.detail-in h3 { font-size: 16px; font-weight: 600; }
+.detail-in .link { margin-left: -10px; }
+.detail-in > .link, .detail-in > .ask { grid-column: 1 / -1; justify-self: start; }
 
 /* Lembar jembatan: daftar lembar dan formulir ubah */
 .sheet-card { padding: 20px 0; border-top: 1px solid var(--line); }
@@ -324,19 +323,23 @@ a.link { display: inline-flex; align-items: center; }
   .verdict { grid-template-columns: 1fr; }
   .verdict > .btn { margin: 0 28px 22px; }
 }
-/* HP dan tablet: tujuh kolom tidak muat, jadi tiap siswa menjadi satu blok. */
-@media (max-width: 920px) {
+/* HP: tiap siswa menjadi satu blok. */
+@media (max-width: 640px) {
   .results, .results tbody { display: block; }
-  .results thead, .results .c-total, .results .c-start, .results .c-status.finished { display: none; }
-  .results tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
-  .results td, .results td:first-child { padding: 0; border: 0; max-width: none; }
-  .results .c-level:empty, .results .c-why:empty, .results .c-after:empty { display: none; }
-  .results .c-why, .results .c-after { grid-column: 1 / -1; }
+  .results thead { display: none; }
+  .phone-only { display: inline; }
+  .results tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .results td, .results td:first-child { padding: 0; border: 0; }
+  .results .c-status { display: grid; justify-items: end; }
+  .results .c-status .doubt { margin: 0; }
+  .results .c-start, .results .c-after { grid-column: 1 / -1; }
+  .results .c-start:empty, .results .c-after:empty { display: none; }
   .results .c-after { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
   .results .c-after .after-line { margin: 0; }
   .results tr.detail, .results tr.none { display: block; }
   .results tr.detail { padding-top: 0; border-top: 0; }
   .results tr.detail td, .results tr.none td { display: block; }
+  .detail-in { grid-template-columns: 1fr; padding: 14px 16px; }
   .more { min-height: 32px; }
 }
 @media (max-width: 760px) {
