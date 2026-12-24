@@ -3,7 +3,7 @@
   "intro": "{n} soal pendek, sekitar {m} menit. Kuis ini tidak dinilai. Gurumu memakainya untuk menyiapkan bantuan yang tepat.",
   "introStay": "Kerjakan sendiri. Kalau belum tahu jawabannya, kosongkan saja. Kalau kamu keluar dari halaman ini saat mengerjakan, hasilnya ditandai “belum pasti”.",
   "who": "Ketuk namamu", "startAs": "Mulai sebagai {name}", "start": "Mulai",
-  "question": "Soal", "next": "Lanjut", "back": "Kembali", "review": "Periksa jawabanmu", "answered": "Terisi", "blank": "Kosong", "goto": "Ke soal {n}",
+  "question": "Soal", "next": "Lanjut", "back": "Kembali", "review": "Periksa jawabanmu", "answered": "Terisi", "blank": "Kosong", "goto": "Ke soal {n}", "numbers": "Nomor soal", "filled": "{n} dari {total} terisi", "toEnd": "Periksa",
   "allAnswered": "Semua soal sudah terisi.", "someBlank": "Soal yang masih kosong: {n}. Kamu bisa kembali, atau biarkan kosong kalau belum yakin.", "finish": "Selesai",
   "saved": "Tersimpan", "saving": "Menyimpan…", "offline": "Tidak ada koneksi. Jawabanmu aman di HP ini.",
   "sending": "Mengirim jawabanmu", "sendingText": "Menunggu internet. Jangan tutup halaman ini. Jawabanmu aman di HP ini.", "retry": "Coba sekarang",

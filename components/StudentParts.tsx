@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { holdBrackets, pick, useLang } from "@/lib/i18n";
 import type { Net } from "@/lib/quiz-sync";
 import type { Answers, StudentQuestion } from "@/lib/types";
@@ -120,6 +120,37 @@ export function Question({ q, answers, onChange, heading }: { q: StudentQuestion
 }
 
 type Asked = { questions: StudentQuestion[]; answers: Answers };
+
+/** Nomor soal yang sudah dan belum terisi. Selalu tampil di laptop; di HP dibuka dengan tombol. */
+export function QuestionNumbers({ questions, answers, index, onGo }: Asked & { index: number; onGo: (n: number) => void }) {
+  const t = useStudent();
+  const [open, setOpen] = useState(false);
+  const total = questions.length;
+  const filled = t("filled", { n: questions.filter((q) => answers[q.id]).length, total });
+  const jump = (n: number) => {
+    setOpen(false);
+    if (n !== index) onGo(n);
+  };
+  return (
+    <>
+      <div className="sq-head">
+        <p className="sq-count">{t("question")}<strong>{index + 1}/{total}</strong></p>
+        <p className="sq-filled">{filled}</p>
+        <button type="button" className="sq-more" aria-expanded={open} aria-controls="sq-nums" onClick={() => setOpen(!open)}>
+          {filled}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+      </div>
+      <nav id="sq-nums" className={open ? "sq-nums open" : "sq-nums"} aria-label={t("numbers")}>
+        {questions.map((q, n) => (
+          <button key={q.id} type="button" className={answers[q.id] ? "full" : undefined} aria-current={n === index ? "step" : undefined} aria-label={`${t("goto", { n: n + 1 })}. ${t(answers[q.id] ? "answered" : "blank")}`} onClick={() => jump(n)}>{n + 1}</button>
+        ))}
+        <button type="button" className="to-end" onClick={() => jump(total)}>{t("toEnd")}</button>
+      </nav>
+      <div className="sq-bar" aria-hidden="true"><i style={{ transform: `scaleX(${(index + 1) / total})` }} /></div>
+    </>
+  );
+}
 
 /** Layar sebelum mengirim: soal mana yang sudah terisi dan mana yang kosong. */
 export function Review({ title, questions, answers, net, heading, onGo, onFinish }: Asked & { title: string; net: Net; heading: Heading; onGo: (n: number) => void; onFinish: () => void }) {

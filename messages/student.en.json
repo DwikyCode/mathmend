@@ -3,7 +3,7 @@
   "intro": "{n} short questions, about {m} minutes. This is not graded. Your teacher uses it to prepare the right help.",
   "introStay": "Work on your own. If you do not know an answer, leave it blank. If you leave this page during the quiz, your result is marked as “not certain yet”.",
   "who": "Tap your name", "startAs": "Start as {name}", "start": "Start",
-  "question": "Question", "next": "Next", "back": "Back", "review": "Check your answers", "answered": "Answered", "blank": "Blank", "goto": "Go to question {n}",
+  "question": "Question", "next": "Next", "back": "Back", "review": "Check your answers", "answered": "Answered", "blank": "Blank", "goto": "Go to question {n}", "numbers": "Question numbers", "filled": "{n} of {total} answered", "toEnd": "Review",
   "allAnswered": "All questions are answered.", "someBlank": "Blank questions: {n}. You can go back, or leave them blank if you are not sure.", "finish": "Finish",
   "saved": "Saved", "saving": "Saving…", "offline": "No connection. Your answers are safe on this phone.",
   "sending": "Sending your answers", "sendingText": "Waiting for the internet. Keep this page open. Your answers are safe on this phone.", "retry": "Try now",

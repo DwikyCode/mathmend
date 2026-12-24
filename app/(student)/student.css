@@ -22,6 +22,18 @@
 
 .sq-count { font-size: 15px; }
 .sq-count strong { display: block; font-size: 26px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+/* Nomor soal: di HP terlipat di balik tombol, di laptop selalu tampil dan menggantikan garis kemajuan. */
+.sq-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+.sq-body .sq-filled { display: none; margin: 0; color: var(--muted); }
+.sq-more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--navy); font-size: 15px; font-weight: 600; }
+.sq-more svg { width: 18px; height: 18px; }
+.sq-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.sq-nums { display: none; gap: 10px; margin-top: 14px; }
+.sq-nums.open { display: grid; grid-template-columns: repeat(5, 1fr); }
+.sq-nums button { min-width: 0; min-height: 46px; padding: 0; border: 1px dashed #8791b5; border-radius: 10px; background: var(--paper); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sq-nums .full { border: 1px solid var(--navy); background: var(--navy); color: #fff; }
+.sq-nums [aria-current] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--navy); }
+.sq-nums .to-end { grid-column-end: -1; border: 0; background: var(--tint); color: var(--navy); font-size: 14px; }
 .sq-bar { height: 5px; margin: 12px 0 22px; overflow: hidden; border-radius: 5px; background: var(--tint); }
 .sq-bar i { display: block; height: 100%; border-radius: 5px; background: var(--navy); transform-origin: left; }
 .sq-card { padding: 22px 18px; border: 1px solid #f3dc8d; border-radius: 14px; background: var(--marker-soft); font-size: 20px; font-weight: 600; line-height: 1.4; }
@@ -44,6 +56,13 @@
 .sq-review button.blank { border: 1px dashed #8791b5; background: var(--paper); }
 .sq-review small { display: block; font-size: 14px; font-weight: 400; }
 
+@media (min-width: 700px) {
+  .sq-more, .sq-nums + .sq-bar { display: none; }
+  .sq-body .sq-filled { display: block; }
+  .sq-nums, .sq-nums.open { display: flex; gap: 8px; margin: 14px 0 22px; }
+  .sq-nums button { flex: 1; min-height: 40px; }
+  .sq-nums .to-end { flex: 0 0 auto; padding: 0 14px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .sq-bar i { transition: transform 300ms ease-out; }
   .sq-opts button, .sq-names button { transition: background-color 150ms, border-color 150ms; }

@@ -5,7 +5,7 @@ import { pick, useLang } from "@/lib/i18n";
 import { useSync } from "@/lib/quiz-sync";
 import type { StudentQuestion } from "@/lib/types";
 import { useStudent } from "./SheetBody";
-import { NetStatus, PickName, Question, Review, Sent, StudentTop, useScreen } from "./StudentParts";
+import { NetStatus, PickName, Question, QuestionNumbers, Review, Sent, StudentTop, useScreen } from "./StudentParts";
 
 type Props = {
   code: string; isOpen: boolean; isSample: boolean; title: { title_en: string; title_id: string };
@@ -56,8 +56,7 @@ export function StudentQuiz({ code, isOpen, isSample, title, students, questions
     <main className="sq">
       <StudentTop title={t("title")} onBack={index > 0 ? () => go(index - 1) : undefined} />
       <div className="sq-body">
-        <p className="sq-count">{t("question")}<strong>{index + 1}/{questions.length}</strong></p>
-        <div className="sq-bar" aria-hidden="true"><i style={{ transform: `scaleX(${(index + 1) / questions.length})` }} /></div>
+        <QuestionNumbers questions={questions} answers={answers} index={index} onGo={go} />
         <div key={q.id} className={back ? "sq-slide prev" : "sq-slide"}>
           <Question q={q} answers={answers} onChange={(next) => update({ answers: next })} heading={heading} />
         </div>
