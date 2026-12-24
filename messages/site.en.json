@@ -48,7 +48,7 @@
   "results.near": "Almost the same result: {topics}.",
   "results.change": "Change topic",
   "results.allCorrect": "Every answer was correct",
-  "results.topic": "{p}% correct",
+  "results.more": "See details per topic", "results.topic": "{p}% correct",
   "results.estimate": "This is an estimate from a short quiz. You know your students best.",
   "level.helpText": "Practice sheet, done together with you",
   "level.monitorText": "Practice sheet, done alone. Then you check the result.",

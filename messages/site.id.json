@@ -48,7 +48,7 @@
   "results.near": "Hasil {topics} hampir sama.",
   "results.change": "Ganti materi",
   "results.allCorrect": "Semua jawaban benar",
-  "results.topic": "{p}% benar",
+  "results.more": "Lihat rincian per materi", "results.topic": "{p}% benar",
   "results.estimate": "Ini perkiraan dari kuis pendek. Anda yang paling mengenal siswa.",
   "level.helpText": "Lembar latihan dikerjakan bersama Anda",
   "level.monitorText": "Lembar latihan dikerjakan sendiri, lalu Anda lihat hasilnya",

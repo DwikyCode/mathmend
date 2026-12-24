@@ -230,7 +230,9 @@ a.link { display: inline-flex; align-items: center; }
 .tallies li { display: flex; align-items: center; gap: 10px; }
 .tallies strong { font-size: 22px; font-weight: 600; line-height: 1.1; }
 .tallies .level { font-size: 14px; }
-.class-detail { display: grid; gap: 18px; max-width: 720px; padding: 6px 0 14px; }
+.class-detail { max-width: 720px; margin-top: 8px; }
+.class-detail[open] { padding-bottom: 12px; }
+.class-detail > div { margin-top: 22px; }
 .class-detail h3 { margin-bottom: 8px; font-size: 16px; font-weight: 600; }
 .class-detail .tallies + p { margin-top: 6px; }
 /* Judul daftar siswa, dengan filter dan tombol muat ulang di ujung kanan */

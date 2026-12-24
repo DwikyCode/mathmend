@@ -98,13 +98,15 @@ function Waiting({ classId, quizId, code, isOpen, result: { counts, rows } }: Pr
   );
 }
 
-/** Angka di balik kesimpulan kelas. */
+/** Angka di balik kesimpulan kelas, tertutup sampai guru membukanya. */
 function Details({ labels, result }: Pick<Props, "labels" | "result">) {
   const t = useSite();
   const topic = useTopic(labels);
   const { topics, outcomes } = result;
   return (
-    <section className="class-detail">
+    <details className="fold class-detail">
+      <summary>{t("results.more")}</summary>
+      <p>{t("results.estimate")}</p>
       <ul className="topics">
         {topics.map((x) => (
           <li key={x.skill}>
@@ -121,8 +123,7 @@ function Details({ labels, result }: Pick<Props, "labels" | "result">) {
           <p className="muted small">{t("after.note")}</p>
         </div>
       )}
-      <p className="muted small">{t("results.estimate")}</p>
-    </section>
+    </details>
   );
 }
 
