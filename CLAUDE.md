@@ -114,6 +114,13 @@ Pembangunan dibagi ke beberapa chat. Agar chat berikutnya bisa melanjutkan tanpa
 - Commit semua perubahan, lalu **push ke GitHub** sebelum chat ditutup.
 - Sebelum push, pastikan file rahasia (`.env`, `.env.local`, kunci API) dan data Eedi tidak ikut: semuanya harus tercantum di `.gitignore`. Kalau ragu, tanyakan ke pemilik proyek dulu.
 
+## Aturan git (wajib)
+
+- **Selalu pakai skill `/git-tanpa-atribusi`** sebelum commit, push, membuat branch, tag, merge, atau pull request.
+- Kalau skill itu tidak tersedia, tetap ikuti aturannya: penulis dan committer hanya identitas git pemilik proyek; jangan menambahkan `Co-Authored-By`, "Generated with Claude Code", atau penyebutan Claude di pesan commit, branch, tag, dan pull request.
+- Jangan mengubah `git config` nama atau email. Kalau belum diatur, tanyakan ke pemilik proyek.
+- Aturan ini hanya untuk riwayat git. Pemakaian AI tetap dicatat jujur di `AI_USAGE.md` dan di tulisan Devpost.
+
 ## Catatan pemakaian AI
 
 Simpan file `AI_USAGE.md` yang mencatat secara singkat apa saja yang dibangun atau ditulis Claude Code, dan apa yang diaudit atau diubah pemilik proyek. Catatan ini dipakai untuk bagian pengungkapan pemakaian AI di tulisan Devpost.
