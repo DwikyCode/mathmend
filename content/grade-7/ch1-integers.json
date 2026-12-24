@@ -125,7 +125,7 @@
       "id": "g7-ch1-mul-q2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "quiz", "order": 2,
       "text_en": "What is 96 ÷ 4?", "text_id": "Berapa hasil 96 ÷ 4?",
       "options": [
-        { "id": "a", "value": 22, "text_en": "22", "text_id": "22" },
+        { "id": "a", "value": 21, "text_en": "21", "text_id": "21" },
         { "id": "b", "value": 26, "text_en": "26", "text_id": "26" },
         { "id": "c", "value": 92, "text_en": "92", "text_id": "92" },
         { "id": "d", "value": 24, "text_en": "24", "text_id": "24" }

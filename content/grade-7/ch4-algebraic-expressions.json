@@ -104,7 +104,7 @@
       "options": [
         { "id": "a", "value": 4, "text_en": "4", "text_id": "4" },
         { "id": "b", "value": 10, "text_en": "10", "text_id": "10" },
-        { "id": "c", "value": 14, "text_en": "14", "text_id": "14" },
+        { "id": "c", "value": 6, "text_en": "6", "text_id": "6" },
         { "id": "d", "value": 24, "text_en": "24", "text_id": "24" }
       ],
       "answer": "a",
@@ -130,16 +130,16 @@
     },
     {
       "id": "g7-ch4-dis-q3", "grade": 7, "chapter": "g7-ch4", "skill": "distributive-property", "type": "quiz", "order": 3,
-      "text_en": "Which number goes in the box?\n8 × (50 − 1) = 8 × 50 − □", "text_id": "Bilangan berapa yang mengisi kotak?\n8 × (50 − 1) = 8 × 50 − □",
+      "text_en": "Which number goes in the box?\n8 × (50 − 2) = 8 × 50 − □", "text_id": "Bilangan berapa yang mengisi kotak?\n8 × (50 − 2) = 8 × 50 − □",
       "options": [
-        { "id": "a", "value": 1, "text_en": "1", "text_id": "1" },
-        { "id": "b", "value": 8, "text_en": "8", "text_id": "8" },
-        { "id": "c", "value": 49, "text_en": "49", "text_id": "49" },
+        { "id": "a", "value": 2, "text_en": "2", "text_id": "2" },
+        { "id": "b", "value": 16, "text_en": "16", "text_id": "16" },
+        { "id": "c", "value": 8, "text_en": "8", "text_id": "8" },
         { "id": "d", "value": 50, "text_en": "50", "text_id": "50" }
       ],
       "answer": "b",
       "solution_steps": [
-        { "expr": "8 * 50 - 8 * (50 - 1)", "value": 8, "text_en": "8 also multiplies 1: 8 × (50 − 1) = 8 × 50 − 8 × 1. The box is 8 × 1 = 8.", "text_id": "8 juga mengalikan 1: 8 × (50 − 1) = 8 × 50 − 8 × 1. Isi kotaknya 8 × 1 = 8." }
+        { "expr": "8 * 50 - 8 * (50 - 2)", "value": 16, "text_en": "8 also multiplies 2: 8 × (50 − 2) = 8 × 50 − 8 × 2. The box is 8 × 2 = 16.", "text_id": "8 juga mengalikan 2: 8 × (50 − 2) = 8 × 50 − 8 × 2. Isi kotaknya 8 × 2 = 16." }
       ],
       "status": "auto_passed", "source": "draft"
     },
