@@ -4,6 +4,7 @@ import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
 import map from "@/content/grade-7/map.json";
 import { checkChapter, checkItem, checkMap, evaluate, numbersIn, wrongEquations } from "@/lib/content-check";
 import { forStudent, getQuestions, pickQuestionIds, readySkillIds } from "@/lib/content";
+import { stillReviewed } from "@/lib/review";
 import type { ChapterFile, GradeMap, Item } from "@/lib/types";
 
 const file = ch1 as unknown as ChapterFile;
@@ -19,7 +20,8 @@ describe.each([["Bab 1", file], ["Bab 4", file4]] as const)("isi %s", (_, chapte
   });
   it.each(chapter.items.map((i) => [i.id, i] as const))("%s lolos cek", (_, item) => {
     expect(checkItem(item, grade7)).toEqual([]);
-    expect(["auto_passed", "human_reviewed"]).toContain(item.status);
+    expect(["auto_passed", "human_reviewed"], item.review_note).toContain(item.status);
+    if (item.status === "human_reviewed") expect(stillReviewed(item), "isi berubah setelah diperiksa").toBe(true);
   });
 });
 

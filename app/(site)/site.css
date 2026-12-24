@@ -158,6 +158,16 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
 .qlist .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 4px 16px; }
 .qlist summary { min-height: 32px; color: var(--navy); font-weight: 500; cursor: pointer; }
 
+/* Halaman pengaudit isi (hanya di laptop) */
+.review-item { display: grid; gap: 14px; padding: 22px 0; border-top: 1px solid var(--line); }
+.review-item h4 { font-size: 17px; font-weight: 600; }
+.review-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+.review-sides > div { min-width: 0; }
+.review-sides .qlist > li { padding: 8px 0; border-top: 0; }
+.review-sheet { display: grid; gap: 16px; margin-top: 6px; }
+.review-sheet h4 { margin-bottom: 4px; font-size: 16px; }
+.review-topics { padding-left: 20px; list-style: decimal; }
+
 /* Kelas contoh: pita di semua halaman dan panduan singkat di halaman hasil */
 .sample-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 10px; padding: 6px 18px; border-radius: var(--radius); background: var(--marker-soft); font-size: 15px; }
 .sample-bar .tag { margin: 0; background: var(--marker); }
@@ -272,6 +282,7 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
   }
 }
 @media (max-width: 860px) {
+  .review-sides { grid-template-columns: 1fr; }
   .class-card { grid-template-columns: 1fr; }
   .class-levels { border-left: 0; border-top: 1px solid var(--line); }
 }

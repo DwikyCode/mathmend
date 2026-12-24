@@ -34,7 +34,9 @@ export function AppShell({ room, children }: Props) {
         {/* Menu utama selalu sama di semua halaman guru. */}
         <nav className="tabs" aria-label={t("nav.menu")}>
           <Link href="/" className="to-home">{t("nav.home")}</Link>
-          <Link href="/classes" aria-current={room ? undefined : "page"}>{t("nav.classes")}</Link>
+          <Link href="/classes" aria-current={!room && path.startsWith("/classes") ? "page" : undefined}>{t("nav.classes")}</Link>
+          {/* Hanya untuk pemeriksa isi di laptop; tidak ada di website online. */}
+          {process.env.NODE_ENV === "development" && <Link href="/review" className="to-home" aria-current={path === "/review" ? "page" : undefined}>{t("nav.review")}</Link>}
         </nav>
         <Link href="/" className="brand" aria-label="MathMend"><Mark /><span>MathMend</span></Link>
         <LangToggle label={t("lang.label")} />

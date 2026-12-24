@@ -38,6 +38,8 @@ Other commands:
 | `npm run check:content` | Recalculates every answer key and checks that both languages are complete |
 | `npm run build` | Builds the production version |
 
+While `npm run dev` is running, http://localhost:3000/review lists every question and bridge sheet in both languages with its answer key and review status. A reviewer can mark an item as correct or write what needs fixing. The page does not exist in the production version.
+
 ## How it is organized
 
 - `app/` pages, server actions, and the endpoint that saves student answers

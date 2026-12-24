@@ -148,6 +148,7 @@
   "demo.step4": "Take the 5-minute quiz as {name}.",
   "demo.step4link": "Open the quiz",
   "nav.home": "Home",
+  "nav.review": "Content review",
   "nav.class": "Menu for {name}",
   "classes.open": "Open class",
   "quizzes.open": "Open quiz",

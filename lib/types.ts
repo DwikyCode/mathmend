@@ -36,6 +36,10 @@ export type Item = {
   solution_steps?: Step[];
   blocks?: Block[];
   status: ItemStatus;
+  /** Catatan pemeriksa untuk butir yang perlu diperbaiki. */
+  review_note?: string;
+  /** Sidik isi saat diperiksa manusia; lihat lib/review.ts. */
+  review_hash?: string;
   source: string;
 };
 

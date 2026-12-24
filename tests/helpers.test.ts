@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { parseNames } from "@/lib/names";
 import { keepAnswers, scoreAnswers } from "@/lib/scoring";
+import reviewEn from "@/messages/review.en.json";
+import reviewId from "@/messages/review.id.json";
 import siteEn from "@/messages/site.en.json";
 import siteId from "@/messages/site.id.json";
 import studentEn from "@/messages/student.en.json";
@@ -47,7 +49,7 @@ describe("jawaban yang dikirim siswa", () => {
 
 describe("dua bahasa", () => {
   const holes = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
-  it.each([["site", siteEn, siteId], ["student", studentEn, studentId]] as const)("%s lengkap di kedua bahasa", (_, en, id) => {
+  it.each([["site", siteEn, siteId], ["student", studentEn, studentId], ["review", reviewEn, reviewId]] as const)("%s lengkap di kedua bahasa", (_, en, id) => {
     expect(Object.keys(id).sort()).toEqual(Object.keys(en).sort());
     for (const [key, text] of Object.entries(en)) {
       const other = (id as Record<string, string>)[key];

@@ -1,0 +1,15 @@
+{
+  "title": "Content review",
+  "intro": "This page works only on your computer. It is not part of the online website. Your marks are saved in the content files.",
+  "criteria": "Check each item: the answer is right, it tests the right topic, a junior high student can understand it, and the Indonesian sounds natural.",
+  "auto_passed": "Automatic check passed", "human_reviewed": "Reviewed by a person", "needs_fix": "Needs fixing", "unchecked": "Not checked yet",
+  "progress": "{n} of {total} items reviewed by a person",
+  "chapter": "Chapter {n}: {title}", "noItems": "No questions yet",
+  "list": "Basic topics for this chapter", "listDraft": "Draft, please check", "listApproved": "Approved", "approve": "Approve this list", "unapprove": "Back to draft",
+  "show": "Show", "all": "All", "none": "No items with this status.",
+  "quiz": "Quiz question {n}", "bridge": "Bridge sheet", "check": "Check question {n}",
+  "okay": "This is correct", "fix": "Needs fixing", "undo": "Remove mark",
+  "note": "What needs to change?", "save": "Save note", "cancel": "Cancel", "saving": "Saving…",
+  "errorNote": "Write a short note first.", "errorFailed": "Could not save. Reload the page and try again.",
+  "fixInfo": "Items that need fixing are not used in new quizzes until they are fixed."
+}

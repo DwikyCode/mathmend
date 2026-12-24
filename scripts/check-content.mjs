@@ -1,6 +1,7 @@
 // Cek otomatis semua isi. Pakai --write untuk menyimpan statusnya ke file isi.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { checkChapter, checkItem, checkMap } from "../lib/content-check.ts";
+import { flaggedByPerson, markItem, stillReviewed } from "../lib/review.ts";
 
 const root = new URL("../content/", import.meta.url);
 const write = process.argv.includes("--write");
@@ -25,19 +26,21 @@ for (const dir of readdirSync(root).filter((d) => d.startsWith("grade-"))) {
     let passed = 0;
     for (const item of file.items) {
       const problems = checkItem(item, map);
-      const status = problems.length ? "needs_fix" : item.status === "human_reviewed" ? "human_reviewed" : "auto_passed";
+      // Tanda manusia dipertahankan, kecuali isinya diubah setelah diperiksa.
+      const status = problems.length || flaggedByPerson(item) ? "needs_fix" : stillReviewed(item) ? "human_reviewed" : "auto_passed";
       if (problems.length) {
         failed++;
         console.log(`GAGAL ${item.id}: ${problems.join("; ")}`);
+      } else if (flaggedByPerson(item)) {
+        failed++;
+        console.log(`CATATAN PEMERIKSA ${item.id}: ${item.review_note}`);
       } else passed++;
       if (status !== item.status) {
         if (!write) {
           failed++;
           console.log(`STATUS ${item.id}: tertulis ${item.status}, seharusnya ${status} (jalankan dengan --write)`);
         }
-        // Ganti hanya status butir ini agar susunan file tetap mudah dibaca.
-        const at = text.indexOf(`"id": "${item.id}"`);
-        text = text.slice(0, at) + text.slice(at).replace(/"status": "\w+"/, `"status": "${status}"`);
+        text = markItem(text, item.id, status, { note: item.review_note });
       }
     }
     if (write) writeFileSync(url, text);
