@@ -25,6 +25,18 @@ describe.each([["Bab 1", file], ["Bab 4", file4]] as const)("isi %s", (_, chapte
   });
 });
 
+describe("contoh angka setiap materi", () => {
+  const squeeze = (s: string) => s.replace(/\s/g, "");
+  const quizzed = [...file.items, ...file4.items].filter((i) => i.type !== "bridge").flatMap((i) => [i.text_id, ...i.options!.map((o) => o.text_id)]).map(squeeze);
+  it.each(readySkillIds(7))("%s punya contoh yang benar dan bukan soal kuis", (id) => {
+    const { example } = grade7.skills.find((s) => s.id === id)!;
+    expect(example).toBeTruthy();
+    expect(wrongEquations(example!, "id")).toEqual([]);
+    // Guru bisa membuka halaman ini di depan kelas, jadi contohnya tidak boleh membocorkan soal.
+    for (const text of quizzed) expect(text).not.toContain(squeeze(example!));
+  });
+});
+
 describe("huruf aljabar di Bab 4", () => {
   // Huruf tunggal seperti x, atau yang menempel pada angka seperti 3x. "a" adalah kata dalam bahasa Inggris, "A" nama titik.
   const letter = /\d[a-z]|(?<![a-z])[b-z](?![a-z])/i;

@@ -121,15 +121,30 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
 .problem { padding: 10px 14px; border-radius: 10px; background: var(--danger-soft); color: var(--danger); font-weight: 500; }
 .hint { padding: 12px 14px; border-radius: 10px; background: var(--marker-soft); }
 
-.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
-.choice { display: grid; align-content: start; gap: 3px; min-height: 104px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); text-align: left; }
-.choice b { font-size: 17px; font-weight: 600; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+.choice { display: grid; align-content: start; justify-items: start; gap: 3px; min-height: 84px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); text-align: left; }
+.choice b { font-size: 18px; font-weight: 600; }
+.choice .tag { margin: 4px 0 0; }
+.choices.later .choice { min-height: 0; padding: 11px 14px; background: none; }
+.choices.later b { font-size: 16px; }
+.choices.later .choice:has(.tag) b { color: var(--muted); }
+.choices.later .choice[aria-pressed="true"] { background: var(--tint); }
+/* Isi kuis untuk bab yang dipilih; tombol "Buat kuis" selalu terlihat di bawahnya. */
+.pick { display: grid; gap: 12px; margin-top: 12px; padding: 18px 20px 0; border: 1px solid var(--line); border-radius: var(--radius); }
+.pick-topics { display: grid; gap: 6px; }
+.pick-topics b { margin-right: 6px; font-weight: 600; }
+.pick-topics .small { display: inline-block; }
+.topic-more { padding: 18px 4px 8px; color: var(--muted); font-size: 15px; }
 .choice[aria-pressed="true"] { border-color: var(--navy); background: var(--tint); box-shadow: inset 0 0 0 1px var(--navy); }
-.topic { display: flex; gap: 14px; align-items: flex-start; padding: 14px 4px; border-top: 1px solid var(--line); }
+.topic { display: flex; gap: 14px; align-items: flex-start; padding: 12px 4px; border-top: 1px solid var(--line); }
 .topic input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--navy); }
 .topic.off { color: var(--muted); }
 .topic b { display: block; font-weight: 600; }
-.swap summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); font-weight: 600; cursor: pointer; }
+/* Bagian tertutup, dengan panah yang berbalik saat dibuka */
+.fold summary { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding-right: 6px; color: var(--navy); font-weight: 600; cursor: pointer; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: ""; width: 8px; height: 8px; border: solid; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.fold[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .bottom { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); background: var(--paper); }
 
 .share { display: grid; gap: 12px; padding: 20px; border-radius: var(--radius); background: var(--wash); }

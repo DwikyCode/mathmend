@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { createQuiz, type Problem } from "@/app/actions";
 import { pick, useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site-text";
 import type { Chapter, Skill } from "@/lib/types";
 
 const OTHER = "other";
+/** Jumlah materi yang dipilihkan, dan paling banyak yang boleh dipilih guru. */
+const [CHOSEN, MOST] = [3, 4];
 type Props = { classId: string; className: string; chapters: Chapter[]; skills: Skill[]; ready: string[]; perSkill: number };
 
+/** Guru cukup memilih bab. Materinya sudah dipilihkan; menggantinya ada di bagian tertutup. */
 export function NewQuiz({ classId, className, chapters, skills, ready, perSkill }: Props) {
   const t = useSite();
   const { lang } = useLang();
@@ -18,96 +21,115 @@ export function NewQuiz({ classId, className, chapters, skills, ready, perSkill 
   const [ticked, setTicked] = useState<string[]>([]);
   const [problem, setProblem] = useState<Problem>();
   const [busy, start] = useTransition();
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    // Di HP, pilihan di bagian bawah membuka isinya di luar layar.
+    panel.current?.scrollIntoView({ block: "nearest" });
+  }, [choice]);
 
-  const chapter = chapters.find((c) => c.id === choice);
   const isReady = (id: string) => ready.includes(id);
-  const main = chapter ? chapter.skills : [];
-  const others = skills.filter((s) => !main.includes(s.id)).sort((a, b) => Number(isReady(b.id)) - Number(isReady(a.id)));
+  const chapterReady = (c: Chapter) => c.skills.slice(0, CHOSEN).every(isReady);
+  const chapter = chapters.find((c) => c.id === choice);
+  const main = chapter?.skills ?? [];
+  const others = ready.filter((id) => !main.includes(id));
+  // Urutan mengikuti daftar di layar, bukan urutan mencentang.
+  const chosen = [...main, ...others].filter((id) => ticked.includes(id));
+  const questions = chosen.length * perSkill;
+  const find = (ids: string[]) => ids.map((id) => skills.find((s) => s.id === id)).filter((s) => s !== undefined);
 
   function choose(id: string) {
     setChoice(id);
     setProblem(undefined);
-    // Tiga dasar teratas langsung tercentang.
-    setTicked((chapters.find((c) => c.id === id)?.skills ?? []).slice(0, 3).filter(isReady));
+    const own = chapters.find((c) => c.id === id);
+    setTicked(own && chapterReady(own) ? own.skills.slice(0, CHOSEN) : []);
   }
 
-  function topic(s: Skill) {
+  function create() {
+    setProblem(undefined);
+    start(async () => {
+      const r = await createQuiz({ classId, chapterId: chapter?.id ?? null, customChapter: custom, skillIds: chosen });
+      if (r?.problem) setProblem(r.problem);
+    });
+  }
+
+  const card = (c: Chapter) => (
+    <button key={c.id} type="button" className="choice" aria-pressed={choice === c.id} onClick={() => choose(c.id)}>
+      <span className="muted small">{t("nq.chapter", { n: c.number })}</span>
+      <b>{pick(c, "title", lang)}</b>
+      {!chapterReady(c) && <span className="tag">{t("nq.notReady")}</span>}
+    </button>
+  );
+
+  const example = (s: Skill) => s.example && <span className="muted small">{t("nq.example", { x: s.example })}</span>;
+  const topic = (s: Skill) => {
     const on = ticked.includes(s.id);
     return (
       <label key={s.id} className={isReady(s.id) ? "topic" : "topic off"}>
         <input
-          type="checkbox" checked={on} disabled={!isReady(s.id) || (!on && ticked.length >= 4)}
+          type="checkbox" checked={on} disabled={!isReady(s.id) || (!on && ticked.length >= MOST)}
           onChange={() => setTicked(on ? ticked.filter((x) => x !== s.id) : [...ticked, s.id])}
         />
         <span>
-          <b>{pick(s, "name", lang)}</b>
-          <span className="muted small">{s.sources.map((x) => t(`source.${x}`)).join(" · ")}{!isReady(s.id) && `. ${t("nq.notReady")}`}</span>
+          <b>{pick(s, "short", lang)}</b>
+          <span className="muted small">{[...s.sources.map((x) => t(`source.${x}`)), ...(isReady(s.id) ? [] : [t("nq.notReady")])].join(" · ")}</span>
         </span>
       </label>
     );
-  }
+  };
+  const topics = (
+    <fieldset aria-label={t("nq.change")}>
+      {find(main).map(topic)}
+      {main.length > 0 && others.length > 0 && <p className="topic-more">{t("nq.swap")}</p>}
+      {find(others).map(topic)}
+    </fieldset>
+  );
 
-  // Urutan mengikuti daftar di layar, bukan urutan mencentang.
-  const chosen = [...main, ...others.map((s) => s.id)].filter((id) => ticked.includes(id));
-  const questions = chosen.length * perSkill;
-  return (
-    <div className="rise">
-      <Link href={`/classes/${classId}`} className="crumb">← {className}</Link>
-      <h1>{t("nq.title")}</h1>
-      <section style={{ marginTop: 24 }}>
-        <h2>{t("nq.step1")}</h2>
-        <div className="choices">
-          {chapters.map((c) => (
-            <button key={c.id} type="button" className="choice" aria-pressed={choice === c.id} onClick={() => choose(c.id)}>
-              <span className="muted small">{t("nq.chapter", { n: c.number })}</span>
-              <b>{pick(c, "title", lang)}</b>
-              <span className="muted small">{t(c.skills.slice(0, 3).every(isReady) ? "nq.ready" : "nq.notReady")}</span>
-            </button>
-          ))}
-          <button type="button" className="choice" aria-pressed={choice === OTHER} onClick={() => choose(OTHER)}>
-            <b>{t("nq.other")}</b>
-            <span className="muted small">{t("nq.otherHint")}</span>
-          </button>
-        </div>
-      </section>
-      {choice && (
-        <section key={choice} className="section stack rise">
+  // Selalu tepat di bawah kelompok yang baru ditekan.
+  const details = choice && (
+    <section key={choice} ref={panel} className="pick rise">
+      {chapter && chapterReady(chapter) ? (
+        <>
+          <h2>{t("nq.step2")}</h2>
+          <ul className="pick-topics">{find(chosen).map((s) => <li key={s.id}><b>{pick(s, "short", lang)}</b> {example(s)}</li>)}</ul>
+          <details className="fold"><summary>{t("nq.change")}</summary>{topics}</details>
+        </>
+      ) : (
+        <>
           {choice === OTHER && (
             <div className="field">
               <label htmlFor="custom">{t("nq.otherHint")}</label>
               <input id="custom" value={custom} maxLength={120} autoFocus onChange={(e) => setCustom(e.target.value)} />
             </div>
           )}
-          <div>
-            <h2>{t("nq.step2")}</h2>
-            <p className="muted">{t(chapter ? "nq.step2text" : "nq.otherText")}</p>
-          </div>
-          {chapter && !main.some(isReady) && <p className="hint">{t("nq.noneReady")}</p>}
-          <fieldset aria-label={t("nq.step2")}>
-            {main.map((id) => skills.find((s) => s.id === id)).filter((s) => s !== undefined).map(topic)}
-            <details className="swap" open={!main.some(isReady)}>
-              <summary>{t("nq.swap")}</summary>
-              {others.map(topic)}
-            </details>
-          </fieldset>
-          {problem && <p className="problem" role="alert">{t(`errors.${problem}`)}</p>}
-          <div className="bottom">
-            <p aria-live="polite">{questions ? t("nq.summary", { q: questions, m: Math.max(1, Math.round((questions * 5) / 9)) }) : t("nq.pick")}</p>
-            <button
-              type="button" className="btn" disabled={busy || !questions}
-              onClick={() => {
-                setProblem(undefined);
-                start(async () => {
-                  const r = await createQuiz({ classId, chapterId: chapter?.id ?? null, customChapter: custom, skillIds: chosen });
-                  if (r?.problem) setProblem(r.problem);
-                });
-              }}
-            >
-              {busy ? t("saving") : t("nq.create")}
-            </button>
-          </div>
-        </section>
+          <p>{t(choice === OTHER ? "nq.otherText" : "nq.noneReady")}</p>
+          {topics}
+        </>
       )}
+      {problem && <p className="problem" role="alert">{t(`errors.${problem}`)}</p>}
+      <div className="bottom">
+        <p aria-live="polite">{questions ? t("nq.summary", { q: questions, m: Math.max(1, Math.round((questions * 5) / 9)) }) : t("nq.pick")}</p>
+        <button type="button" className="btn" disabled={busy || !questions} onClick={create}>{busy ? t("saving") : t("nq.create")}</button>
+      </div>
+    </section>
+  );
+
+  const first = chapters.filter(chapterReady);
+  const isFirst = first.some((c) => c.id === choice);
+  return (
+    <div className="rise">
+      <Link href={`/classes/${classId}`} className="crumb">← {className}</Link>
+      <h1>{t("nq.step1")}</h1>
+      <p className="muted">{t("nq.step1text")}</p>
+      <div className="choices">{first.map(card)}</div>
+      {isFirst && details}
+      <div className="choices later">
+        {chapters.filter((c) => !chapterReady(c)).map(card)}
+        <button type="button" className="choice" aria-pressed={choice === OTHER} onClick={() => choose(OTHER)}>
+          <b>{t("nq.other")}</b>
+          <span className="muted small">{t("nq.otherHint")}</span>
+        </button>
+      </div>
+      {!isFirst && details}
     </div>
   );
 }

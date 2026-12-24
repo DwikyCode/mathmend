@@ -98,7 +98,7 @@ export function Bridges({ classId, className, quizId, code, isOpen, labels, resu
             return (
               <SheetCard
                 key={s.skill} classId={classId} quizId={quizId} item={s} isStart={start.includes(s.skill)}
-                title={skill ? pick(skill, "name", lang) : s.skill} rows={rows.filter((r) => r.sheet === s.skill)}
+                title={skill ? pick(skill, "short", lang) : s.skill} rows={rows.filter((r) => r.sheet === s.skill)}
               />
             );
           })}

@@ -50,10 +50,6 @@ export function NewClass() {
         <label htmlFor="class-name">{t("new.name")}</label>
         <input id="class-name" value={name} maxLength={80} placeholder={t("new.nameHint")} onChange={(e) => setName(e.target.value)} autoComplete="off" />
       </div>
-      <div className="field">
-        <b>{t("new.grade")}</b>
-        <p>{t("grade", { n: 7 })} <span className="muted small">{t("new.gradeSoon")}</span></p>
-      </div>
       <NamesField value={names} onChange={setNames} />
       {problem && <p className="problem" role="alert">{t(`errors.${problem}`)}</p>}
       <div className="row"><button className="btn" disabled={busy}>{busy ? t("saving") : t("new.create")}</button></div>

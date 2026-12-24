@@ -46,7 +46,8 @@ export type Item = {
 export type ChapterFile = { grade: number; chapter: string; items: Item[] };
 
 export type Source = "curriculum" | "draft" | "eedi_supported";
-export type Skill = { id: string; name_en: string; name_id: string; short_en: string; short_id: string; sources: Source[] };
+/** `name` lengkap untuk pemeriksa isi, `short` yang dipakai di semua halaman, `example` contoh angka yang bukan soal kuis. */
+export type Skill = { id: string; name_en: string; name_id: string; short_en: string; short_id: string; example?: string; sources: Source[] };
 export type Chapter = {
   id: string;
   number: number;

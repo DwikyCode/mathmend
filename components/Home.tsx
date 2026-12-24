@@ -57,8 +57,8 @@ export function Home() {
             <h1 className="rise"><Both text="home.title" /></h1>
             <Folder side="left" label={t("home.folderQuiz")} icon={<Sheet />}>
               <div className="sheet-row top"><span>4/9</span><span>{t("sample")}</span></div>
-              <div className="sheet-row question"><mark>96 ÷ 4 = ?</mark></div>
-              {["22", "26", "92", "24"].map((n, i) => (
+              <div className="sheet-row question"><mark>72 ÷ 3 = ?</mark></div>
+              {["21", "26", "69", "24"].map((n, i) => (
                 <div key={n} className="sheet-row option">
                   <b>{"ABCD"[i]}</b>{n}
                   {i === 3 && <svg viewBox="0 0 90 40"><path d="M60 5C34 0 5 6 4 20s26 17 48 14 36-14 30-22S52 3 32 8" /></svg>}
