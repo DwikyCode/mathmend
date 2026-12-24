@@ -82,6 +82,7 @@
   "bridge.teacher": "Help in person: {names}",
   "bridge.view": "See content",
   "bridge.edit": "Edit content",
+  "bridge.why": "Why this way?", "bridge.whyNote": "MathMend’s own sheets have not been tested in a classroom yet.",
   "bridge.editing": "You are editing the English version. For the Indonesian version, press ID at the top.",
   "bridge.goal": "Goal",
   "bridge.heading": "Heading",

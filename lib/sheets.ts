@@ -1,12 +1,12 @@
 import "server-only";
 import { originalSheet } from "@/lib/bridge";
-import { forStudent, getBridge, getChecks } from "@/lib/content";
+import { forStudent, getBridge, getChecks, getReason } from "@/lib/content";
 import { listBridgeEdits, type QuizRow } from "@/lib/data";
-import type { Item, Sheet, StudentSheet } from "@/lib/types";
+import type { Item, Reason, Sheet, StudentSheet } from "@/lib/types";
 
-export type QuizSheet = { skill: string; sheet: Sheet; edited: boolean; reviewed: boolean; checks: Item[] };
+export type QuizSheet = { skill: string; sheet: Sheet; edited: boolean; reviewed: boolean; checks: Item[]; reason?: Reason };
 
-/** Semua lembar jembatan untuk satu kuis, dengan perubahan guru jika ada. Berisi kunci soal cek: untuk siswa pakai studentSheets. */
+/** Semua lembar jembatan untuk satu kuis, dengan perubahan guru jika ada. Berisi kunci soal cek dan alasan untuk guru: untuk siswa pakai studentSheets. */
 export async function quizSheets(quiz: QuizRow): Promise<QuizSheet[]> {
   const edits = await listBridgeEdits(quiz.id);
   return quiz.skill_ids.flatMap((skill) => {
@@ -15,7 +15,7 @@ export async function quizSheets(quiz: QuizRow): Promise<QuizSheet[]> {
     const edit = edits.find((e) => e.skill_id === skill);
     const checks = getChecks(skill, quiz.chapter_id);
     return [{
-      skill, checks, sheet: edit?.content ?? originalSheet(item), edited: edit !== undefined,
+      skill, checks, sheet: edit?.content ?? originalSheet(item), edited: edit !== undefined, reason: getReason(skill),
       reviewed: [item, ...checks].every((i) => i.status === "human_reviewed"),
     }];
   });

@@ -9,6 +9,7 @@ import { sheetScreens } from "@/lib/screens";
 import type { ClassResult, ResultRow } from "@/lib/results";
 import type { QuizSheet } from "@/lib/sheets";
 import { useSite } from "@/lib/site-text";
+import type { Reason } from "@/lib/types";
 import { Ask } from "./Ask";
 import { CopyButton } from "./CopyButton";
 import { QuestionKey } from "./QuestionKey";
@@ -53,6 +54,20 @@ function SheetContent({ classId, quizId, item }: Ids & { item: QuizSheet }) {
   );
 }
 
+/** Alasan cara mengajar di lembar ini, dengan sumbernya. Tidak tampil di halaman siswa. */
+function Why({ reason }: { reason: Reason }) {
+  const t = useSite();
+  const { lang } = useLang();
+  return (
+    <details className="fold line">
+      <summary>{t("bridge.why")}</summary>
+      <p>{pick(reason, "text", lang)}</p>
+      <ul className="refs">{reason.references.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer">{pick(r, "label", lang)}</a></li>)}</ul>
+      <p className="muted small">{t("bridge.whyNote")}</p>
+    </details>
+  );
+}
+
 /** Halaman lembar latihan: lembar yang dipakai kelas di atas dengan satu tombol, sisanya tertutup. */
 export function Bridges({ classId, className, quizId, code, isOpen, labels, result, sheets }: Props) {
   const t = useSite();
@@ -84,6 +99,7 @@ export function Bridges({ classId, className, quizId, code, isOpen, labels, resu
             <h3>{title(s.skill)}</h3>
             <p className="muted">{forWhom(s.skill)}</p>
             <SheetContent classId={classId} quizId={quizId} item={s} />
+            {s.reason && <Why reason={s.reason} />}
           </li>
         ))}
       </ul>
@@ -121,6 +137,7 @@ export function Bridges({ classId, className, quizId, code, isOpen, labels, resu
         <div className="folds">
           <p className="muted">{forWhom(main.skill)}</p>
           <SheetContent key={main.skill} classId={classId} quizId={quizId} item={main} />
+          {main.reason && <Why reason={main.reason} />}
           {others.length > 0 && <details className="fold line"><summary>{t("bridge.others")}</summary>{list}</details>}
         </div>
       ) : <section className="section">{list}</section>}

@@ -1,0 +1,40 @@
+{
+  "references": {
+    "A": { "label_en": "Barbieri et al. (2023), Educational Psychology Review", "label_id": "Barbieri dkk. (2023), Educational Psychology Review",
+      "url": "https://doi.org/10.1007/s10648-023-09745-1", "read": "abstract" },
+    "B": { "label_en": "Nurnberger-Haag (2018), Springer book chapter", "label_id": "Nurnberger-Haag (2018), bab buku Springer",
+      "url": "https://doi.org/10.1007/978-3-319-90692-8_5", "read": "abstract" },
+    "C": { "label_en": "Bye et al. (2024), Journal of Numerical Cognition", "label_id": "Bye dkk. (2024), Journal of Numerical Cognition",
+      "url": "https://doi.org/10.5964/jnc.14103", "read": "full" },
+    "D": { "label_en": "Clerjuste et al. (2024), Journal of Experimental Child Psychology", "label_id": "Clerjuste dkk. (2024), Journal of Experimental Child Psychology",
+      "url": "https://par.nsf.gov/servlets/purl/10520291", "read": "full" },
+    "E": { "label_en": "IES practice guide (2021), kindergarten to grade 6", "label_id": "Panduan IES (2021), TK sampai kelas 6",
+      "url": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/WWC2021006-Math-PG.pdf", "read": "full" }
+  },
+  "reasons": {
+    "whole-compare-line": {
+      "text_en": "Students see numbers on a number line, where numbers further right are larger. Worked examples come before practice.",
+      "text_id": "Siswa melihat bilangan di garis bilangan: makin ke kanan makin besar. Contoh dikerjakan bertahap sebelum siswa berlatih.",
+      "references": ["E", "A"] },
+    "whole-add-subtract": {
+      "text_en": "Carrying and borrowing are shown step by step before students practice. On average, worked examples like these help students learn math.",
+      "text_id": "Cara menyimpan dan meminjam ditunjukkan langkah demi langkah sebelum siswa berlatih. Rata-rata, contoh seperti ini membantu siswa belajar matematika.",
+      "references": ["A", "E"] },
+    "whole-multiply-divide": {
+      "text_en": "Multiplication starts with equal groups, then splits into parts that are easy to calculate. Easy numbers let students focus on the method.",
+      "text_id": "Perkalian mulai dari kelompok yang sama besar, lalu dipecah menjadi bagian yang mudah. Angka yang mudah membuat siswa fokus pada caranya.",
+      "references": ["E"] },
+    "integer-operations": {
+      "text_en": "Adding and subtracting are shown as moves on a number line. In the study, grade 5 and 6 students acted out the moves, while this sheet uses drawings.",
+      "text_id": "Menambah dan mengurangi ditunjukkan sebagai gerakan di garis bilangan. Di penelitiannya, siswa kelas 5 dan 6 memperagakan gerakan itu, sedangkan lembar ini memakai gambar.",
+      "references": ["B"] },
+    "order-of-operations": {
+      "text_en": "Students make more mistakes when the leftmost operation does not come first, as in 5 + 2 × 4. So this sheet starts with that kind of example.",
+      "text_id": "Siswa lebih sering salah kalau operasi paling kiri bukan yang dihitung dulu, seperti 5 + 2 × 4. Karena itu lembar ini mulai dari contoh seperti itu.",
+      "references": ["C"] },
+    "distributive-property": {
+      "text_en": "This sheet starts with marbles in bags, then moves to numbers. Linking real objects to numbers is recommended for teaching the distributive property.",
+      "text_id": "Lembar ini mulai dari kelereng di dalam kantong, lalu angkanya. Menghubungkan benda nyata dengan angka disarankan untuk mengajarkan sifat distributif.",
+      "references": ["D", "E"] }
+  }
+}

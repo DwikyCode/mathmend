@@ -284,9 +284,11 @@ a.link { display: inline-flex; align-items: center; }
 .fold.line > summary { min-height: 56px; }
 .fold.line[open] { padding-bottom: 18px; }
 .fold .tag { margin-left: 0; }
+.refs { margin: 8px 0 10px; }
+.refs a { display: inline-block; padding: 3px 0; font-weight: 500; }
 .sheet-card { margin-top: 18px; }
 .sheet-card h3 { font-size: 18px; font-weight: 600; }
-.sheet-card .fold.line { margin-top: 8px; border: 0; }
+.sheet-card .fold.line { border: 0; }
 .sheet-card .fold.line > summary { min-height: 40px; }
 .tag { margin-left: 10px; padding: 1px 9px; border-radius: 999px; background: var(--tint); color: var(--navy-deep); font-size: 13px; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
 /* Dua kolom; satu kotak sama dengan satu layar di HP siswa */

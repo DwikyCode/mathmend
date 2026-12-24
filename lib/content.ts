@@ -2,7 +2,8 @@
 import map7 from "@/content/grade-7/map.json";
 import ch1 from "@/content/grade-7/ch1-integers.json";
 import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
-import type { Chapter, ChapterFile, GradeMap, Item, Skill, StudentQuestion } from "@/lib/types";
+import why from "@/content/why.json";
+import type { Chapter, ChapterFile, GradeMap, Item, Reason, Reference, Skill, StudentQuestion } from "@/lib/types";
 
 const maps = [map7] as unknown as GradeMap[];
 const files = [ch1, ch4] as unknown as ChapterFile[];
@@ -44,6 +45,13 @@ export function pickQuestionIds(skillIds: string[]): string[] {
 export function getBridge(skillId: string, chapterId: string | null): Item | undefined {
   const found = items.filter((i) => i.type === "bridge" && i.skill === skillId);
   return found.find((i) => i.chapter === chapterId) ?? found[0];
+}
+
+/** Alasan cara mengajar di lembar satu dasar, beserta sumbernya. */
+export function getReason(skillId: string): Reason | undefined {
+  const found = (why.reasons as Record<string, { text_en: string; text_id: string; references: string[] }>)[skillId];
+  const all = why.references as Record<string, Reference>;
+  return found && { ...found, references: found.references.map((code) => all[code]) };
 }
 
 /** Soal cek di akhir jembatan untuk satu dasar. Yang ditulis untuk bab ini didahulukan. */

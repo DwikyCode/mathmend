@@ -58,6 +58,11 @@ export type Chapter = {
 };
 export type GradeMap = { grade: number; book: string; chapters: Chapter[]; skills: Skill[] };
 
+/** Sumber penelitian. `read` mencatat apakah yang terbaca seluruh isinya atau hanya abstraknya. */
+export type Reference = { label_en: string; label_id: string; url: string; read: "full" | "abstract" };
+/** Alasan memakai cara mengajar di satu lembar. Hanya untuk guru. */
+export type Reason = { text_en: string; text_id: string; references: Reference[] };
+
 /** Soal yang dikirim ke browser siswa: tanpa kunci, langkah, atau nama dasar. */
 export type StudentQuestion = {
   id: string;
