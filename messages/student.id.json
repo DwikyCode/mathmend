@@ -1,7 +1,7 @@
 {
   "lang.label": "Bahasa", "title": "Kuis pemanasan", "before": "Sebelum {chapter}",
   "intro": "{n} soal, sekitar {m} menit. Tidak dinilai. Hasilnya hanya dipakai gurumu untuk menyiapkan bantuan.",
-  "introStay": "Kerjakan sendiri. Kalau belum tahu, kosongkan saja. Kalau kamu keluar dari halaman ini, gurumu bisa melihatnya.",
+  "introStay": "Kerjakan sendiri. Kalau belum tahu, kosongkan saja. Kalau kamu keluar dari halaman ini, gurumu akan diberi tahu.",
   "who": "Pilih namamu", "startAs": "Mulai sebagai {name}", "start": "Mulai",
   "question": "Soal", "next": "Lanjut", "back": "Kembali", "review": "Periksa jawabanmu", "answered": "Terisi", "blank": "Kosong", "goto": "Ke soal {n}", "numbers": "Nomor soal",
   "someBlank": "Masih ada {n} soal kosong. Tekan nomornya untuk mengisi, atau langsung tekan “Selesai”.", "finish": "Selesai",

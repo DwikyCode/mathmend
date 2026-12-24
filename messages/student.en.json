@@ -1,7 +1,7 @@
 {
   "lang.label": "Language", "title": "Warm-up quiz", "before": "Before {chapter}",
   "intro": "{n} questions, about {m} minutes. Not graded. Your teacher only uses the result to prepare help.",
-  "introStay": "Work on your own. If you do not know, leave it blank. If you leave this page, your teacher can see it.",
+  "introStay": "Work on your own. If you do not know, leave it blank. If you leave this page, your teacher will be told.",
   "who": "Pick your name", "startAs": "Start as {name}", "start": "Start",
   "question": "Question", "next": "Next", "back": "Back", "review": "Check your answers", "answered": "Answered", "blank": "Blank", "goto": "Go to question {n}", "numbers": "Question numbers",
   "someBlank": "Blank questions: {n}. Press a number to answer it, or press “Finish”.", "finish": "Finish",
