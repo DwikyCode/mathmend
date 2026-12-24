@@ -44,65 +44,61 @@ function Bar({ tally }: { tally: Tally }) {
   return <span className="meter" aria-hidden="true"><i style={{ width: `${percent(tally)}%` }} /></span>;
 }
 
-function Summary({ classId, quizId, labels, result }: Props) {
+/** Kesimpulan kelas: apa yang diulang, berapa yang perlu dibantu, dan satu tombol. */
+function Verdict({ classId, quizId, labels, result }: Props) {
   const t = useSite();
   const topic = useTopic(labels);
   const [busy, begin] = useTransition();
   const [failed, setFailed] = useState(false);
-  const { topics, start, chosen, levels, outcomes, counts, rows } = result;
-  const checked = OUTCOMES.some((o) => outcomes[o] > 0);
+  const { start, chosen, levels, counts, rows } = result;
   const choose = (skill: string | null) => begin(async () => setFailed(Boolean((await setStartSkill(classId, quizId, skill)).problem)));
-  const only = start.length === 1 ? topics.find((x) => x.skill === start[0]) : undefined;
 
   return (
-    <section className="class-card">
-      <div className="class-start">
-        <h2>{t("results.class")}</h2>
-        {start.length === 0 && <><p className="start-name">{t("results.allCorrect")}</p><p>{t("results.allCorrectText")}</p></>}
-        {only && (
-          <>
-            <p className="start-name">{topic(only.skill)}</p>
-            <p>
-              {t(chosen ? "results.chosen" : "results.startWhy", { p: percent(only) })}
-              {chosen && <button type="button" className="link" disabled={busy} onClick={() => choose(null)}>{t("results.change")}</button>}
-            </p>
-          </>
-        )}
+    <section className="verdict">
+      <div className="verdict-text">
+        <p className="muted">{t("classes.done", { n: counts.finished, total: rows.length })}</p>
+        <h2>{start.length ? <>{t("results.first")} <mark>{topic(start[0], true)}</mark></> : t("results.allCorrect")}</h2>
+        <p className="verdict-help">{levels.help ? t(levels.help === 1 ? "results.helpOne" : "results.help", { n: levels.help }) : t("results.helpNone")}</p>
         {start.length === 2 && (
-          <>
-            <p>{t("results.close")}</p>
-            <div className="row">
-              {start.map((s) => <button key={s} type="button" className="btn light" disabled={busy} onClick={() => choose(s)}>{t("results.choose", { topic: topic(s, true) })}</button>)}
-            </div>
-          </>
+          <div className="row">
+            {start.map((s) => <button key={s} type="button" className="btn light" disabled={busy} onClick={() => choose(s)}>{t("results.choose", { topic: topic(s, true) })}</button>)}
+          </div>
         )}
+        {chosen && <p><button type="button" className="link" disabled={busy} onClick={() => choose(null)}>{t("results.change")}</button></p>}
         {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
-        <ul className="topics">
-          {topics.map((x) => (
-            <li key={x.skill}>
-              <span>{topic(x.skill)}{start.includes(x.skill) && <mark>{t("results.start")}</mark>}</span>
-              <span className="num">{t("results.topic", { p: percent(x) })}</span>
-              <Bar tally={x} />
-            </li>
-          ))}
-        </ul>
       </div>
-      <div className="class-levels">
-        <h2>{t("results.levels")}</h2>
-        <ul>
-          {LEVELS.map((l) => (
-            <li key={l}><strong className="num">{levels[l]}</strong><div><span className={`level ${l}`}>{t(`level.${l}`)}</span><p className="small">{t(`level.${l}Text`)}</p></div></li>
-          ))}
-        </ul>
-      </div>
-      {checked && (
-        <div className="class-after">
-          <h2>{t("after.title")}</h2>
-          <ul className="row">{OUTCOMES.map((o) => <li key={o}><strong className="num">{outcomes[o]}</strong><OutcomeTag outcome={o} /></li>)}</ul>
-          <p className="small">{t("after.note")}</p>
+      <Link href={`/classes/${classId}/quizzes/${quizId}/bridges`} className="btn">{t("results.bridge")}</Link>
+      <ul className="tallies">
+        {LEVELS.filter((l) => levels[l] > 0).map((l) => <li key={l}><strong className="num">{levels[l]}</strong><span className={`level ${l}`}>{t(`level.${l}`)}</span></li>)}
+      </ul>
+    </section>
+  );
+}
+
+/** Angka di balik kesimpulan kelas. */
+function Details({ labels, result }: Pick<Props, "labels" | "result">) {
+  const t = useSite();
+  const topic = useTopic(labels);
+  const { topics, start, outcomes } = result;
+  return (
+    <section className="class-detail">
+      <ul className="topics">
+        {topics.map((x) => (
+          <li key={x.skill}>
+            <span>{topic(x.skill)}{start.includes(x.skill) && <mark>{t("results.start")}</mark>}</span>
+            <span className="num">{t("results.topic", { p: percent(x) })}</span>
+            <Bar tally={x} />
+          </li>
+        ))}
+      </ul>
+      {OUTCOMES.some((o) => outcomes[o] > 0) && (
+        <div>
+          <h3>{t("after.title")}</h3>
+          <ul className="tallies">{OUTCOMES.filter((o) => outcomes[o] > 0).map((o) => <li key={o}><strong className="num">{outcomes[o]}</strong><OutcomeTag outcome={o} /></li>)}</ul>
+          <p className="muted small">{t("after.note")}</p>
         </div>
       )}
-      <p className="class-note small">{t("results.basedOn", { n: counts.finished, total: rows.length })}</p>
+      <p className="muted small">{t("results.estimate")}</p>
     </section>
   );
 }
@@ -209,24 +205,20 @@ export function Results(props: Props) {
   return (
     <div className="rise">
       <Link href={`/classes/${classId}`} className="crumb">← {className}</Link>
-      <div className="head">
-        <div>
-          <h1>{pick(labels, "title", lang)}</h1>
-          <p className="muted">{t("results.counts", counts)}</p>
-        </div>
-        <div className="row head-actions">
-          <button type="button" className="btn light" disabled={busy} onClick={() => begin(() => router.refresh())}>{t("quiz.refresh")}</button>
-          {counts.finished > 0 && <Link href={`${base}/bridges`} className="btn">{t("results.bridge")}</Link>}
-        </div>
-      </div>
+      <h1>{pick(labels, "title", lang)}</h1>
 
-      {counts.finished > 0 ? <Summary {...props} /> : (
+      {counts.finished > 0 ? <><Verdict {...props} /><Details labels={labels} result={result} /></> : (
         <div className="empty"><h2>{t("results.empty")}</h2><p className="muted">{t("results.emptyText")}</p><Link href={`${base}/share`} className="btn">{t("results.share")}</Link></div>
       )}
 
       <section className="section">
-        <h2>{t("results.students")}</h2>
-        <div className="chips" style={{ marginTop: 12 }}>
+        <div className="list-head">
+          <h2>{t("results.students")}</h2>
+          <p className="muted small">{(["working", "none"] as const).filter((s) => counts[s] > 0).map((s) => t(`count.${s}`, { n: counts[s] })).join(", ")}</p>
+          <button type="button" className="chip add" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>{t("filter")}</button>
+          <button type="button" className="link" disabled={busy} onClick={() => begin(() => router.refresh())}>{t("quiz.refresh")}</button>
+        </div>
+        <div className="chips">
           {groups.map(({ key, name, options }) => {
             const label = options.find(([id]) => id === filters[key])?.[1];
             return label && (
@@ -235,7 +227,6 @@ export function Results(props: Props) {
               </button>
             );
           })}
-          <button type="button" className="chip add" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>{t("filter")}</button>
           <span className="muted small" aria-live="polite">{shown.length < rows.length && t("filter.count", { n: shown.length, total: rows.length })}</span>
         </div>
         {choosing && (

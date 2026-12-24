@@ -214,29 +214,27 @@ a.link { display: inline-flex; align-items: center; }
 .sample-guide ol { display: grid; gap: 6px; margin-top: 8px; padding-left: 20px; list-style: decimal; }
 .sample-guide a { font-weight: 600; white-space: nowrap; }
 
-/* Hasil kuis: kartu ringkasan kelas dan tabel siswa */
+/* Kesimpulan di atas halaman: satu kalimat besar, satu tombol, lalu satu baris jumlah */
 .head-actions { flex: none; }
 .head > .head-actions { flex: 0 1 auto; }
-.class-card { display: grid; grid-template-columns: 1.35fr 1fr; border: 1px solid var(--line); border-radius: var(--radius); background: var(--wash); }
-.class-card > div { padding: 22px 24px; }
-.class-card h2 { color: var(--muted); font-size: 16px; font-weight: 500; }
-.class-start { display: grid; align-content: start; gap: 8px; }
-.start-name { font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; line-height: 1.2; }
-/* Area sentuh tetap 40px tanpa merenggangkan baris teksnya. */
-.class-start p .link { margin: -9px 0; }
-.class-levels { border-left: 1px solid var(--line); }
-.class-levels ul { display: grid; gap: 14px; margin-top: 12px; }
-.class-levels li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; }
-.class-levels strong { font-size: 26px; font-weight: 600; line-height: 1.1; text-align: right; }
-.class-levels .level { font-size: 14px; }
-.class-levels p { margin-top: 3px; }
-.class-after { grid-column: 1 / -1; display: grid; gap: 8px; border-top: 1px solid var(--line); }
-.class-after ul { gap: 10px 26px; }
-.class-after li { display: flex; align-items: center; gap: 10px; }
-.class-after strong { font-size: 24px; font-weight: 600; line-height: 1.1; }
-.class-after .level { font-size: 14px; }
-.class-after p { color: var(--muted); }
-.class-card > .class-note { grid-column: 1 / -1; padding: 12px 24px; border-top: 1px solid var(--line); color: var(--muted); }
+.verdict { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--wash); }
+.verdict-text { display: grid; gap: 6px; padding: 22px 28px; }
+.verdict h2 { font-size: clamp(25px, 2.8vw, 34px); font-weight: 600; line-height: 1.25; }
+.verdict mark { padding: 0 .1em; background: linear-gradient(transparent 56%, var(--marker) 56%, var(--marker) 93%, transparent 93%); color: inherit; }
+.verdict-help { font-size: 20px; font-weight: 500; }
+.verdict > .btn { min-height: 52px; margin-right: 28px; padding: 12px 28px; font-size: 17px; }
+.verdict > .tallies { grid-column: 1 / -1; padding: 14px 28px; border-top: 1px solid var(--line); }
+.tallies { display: flex; flex-wrap: wrap; gap: 10px 32px; }
+.tallies li { display: flex; align-items: center; gap: 10px; }
+.tallies strong { font-size: 22px; font-weight: 600; line-height: 1.1; }
+.tallies .level { font-size: 14px; }
+.class-detail { display: grid; gap: 18px; max-width: 720px; padding: 6px 0 14px; }
+.class-detail h3 { margin-bottom: 8px; font-size: 16px; font-weight: 600; }
+.class-detail .tallies + p { margin-top: 6px; }
+/* Judul daftar siswa, dengan filter dan tombol muat ulang di ujung kanan */
+.list-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.list-head p { flex: 1 1 200px; }
+.list-head + .chips { min-height: 24px; margin: 4px 0; }
 .topics { display: grid; gap: 12px; margin-top: 10px; }
 .topics li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 15px; }
 .topics mark { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--marker); color: var(--navy-deep); font-size: 13px; font-weight: 600; white-space: nowrap; }
@@ -319,8 +317,8 @@ a.link { display: inline-flex; align-items: center; }
   }
 }
 @media (max-width: 860px) {
-  .class-card { grid-template-columns: 1fr; }
-  .class-levels { border-left: 0; border-top: 1px solid var(--line); }
+  .verdict { grid-template-columns: 1fr; }
+  .verdict > .btn { margin: 0 28px 22px; }
 }
 /* HP dan tablet: tujuh kolom tidak muat, jadi tiap siswa menjadi satu blok. */
 @media (max-width: 920px) {
@@ -387,5 +385,11 @@ a.link { display: inline-flex; align-items: center; }
   .share .btn { flex: 1 1 100%; }
   .share a.link { margin-left: -10px; }
   .panel { padding: 20px 16px; border-width: 1px 0 0; border-radius: 18px 18px 0 0; }
+  .verdict-text { padding: 18px 16px 16px; }
+  .verdict > .btn { margin: 0 16px 18px; }
+  /* Tetap satu baris di HP: angka di atas, statusnya di bawah. */
+  .verdict > .tallies { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 12px 10px; }
+  .verdict > .tallies li { flex-direction: column; gap: 4px; }
+  .verdict > .tallies .level { font-size: 12px; }
   .summary div { padding: 12px; }
 }
