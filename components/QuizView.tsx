@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { deleteQuiz, resetAttempt, setQuizOpen } from "@/app/actions";
+import { deleteQuiz, setQuizOpen } from "@/app/actions";
 import { fill, pick, useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site-text";
 import type { quizLabels } from "@/lib/labels";
@@ -13,30 +12,22 @@ import studentId from "@/messages/student.id.json";
 import { Ask } from "./Ask";
 import { NumberLine } from "./NumberLine";
 
-const STATUSES = ["finished", "working", "none"] as const;
-type Status = (typeof STATUSES)[number];
-type Row = { id: string; name: string; status: Status; correct: number | null; blank: number | null };
 type Props = {
   classId: string; className: string; quizId: string; code: string; isOpen: boolean;
-  labels: ReturnType<typeof quizLabels>; rows: Row[]; questions: Item[];
+  labels: ReturnType<typeof quizLabels>; questions: Item[];
 };
 
-export function QuizView({ classId, className, quizId, code, isOpen, labels, rows, questions }: Props) {
+export function QuizView({ classId, className, quizId, code, isOpen, labels, questions }: Props) {
   const t = useSite();
   const { lang } = useLang();
-  const router = useRouter();
   const [busy, start] = useTransition();
   const [origin, setOrigin] = useState("");
   const [copied, setCopied] = useState(false);
-  const [filter, setFilter] = useState<Status | null>(null);
-  const [choosing, setChoosing] = useState(false);
   const [failed, setFailed] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => setOrigin(window.location.origin), []);
 
   const link = `${origin}/q/${code}`;
-  const count = (s: Status) => rows.filter((r) => r.status === s).length;
-  const shown = filter ? rows.filter((r) => r.status === filter) : rows;
 
   async function copy() {
     input.current?.select();
@@ -75,49 +66,6 @@ export function QuizView({ classId, className, quizId, code, isOpen, labels, row
           <a className="btn light" href={`/q/${code}`} target="_blank" rel="noreferrer">{t("quiz.preview")}</a>
         </div>
         <p className="muted small">{t("quiz.tip")}</p>
-      </section>
-
-      <section className="section">
-        <div className="head" style={{ marginBottom: 0 }}>
-          <h2>{t("quiz.progress")}</h2>
-          <button type="button" className="btn light" disabled={busy} onClick={() => start(() => router.refresh())}>{t("quiz.refresh")}</button>
-        </div>
-        <dl className="summary">
-          {STATUSES.map((s) => <div key={s}><dt>{t(`status.${s}`)}</dt><dd>{count(s)}</dd></div>)}
-        </dl>
-        <div className="chips">
-          {filter ? (
-            <button type="button" className="chip" onClick={() => setFilter(null)} aria-label={`${t("filter.clear")}: ${t(`status.${filter}`)}`}>
-              <span><span className="muted">{t("status")}:</span> {t(`status.${filter}`)}</span><span aria-hidden="true">×</span>
-            </button>
-          ) : (
-            <button type="button" className="chip add" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>{t("filter")}</button>
-          )}
-          {!filter && choosing && STATUSES.map((s) => (
-            <button key={s} type="button" className="chip" onClick={() => { setFilter(s); setChoosing(false); }}>{t(`status.${s}`)}</button>
-          ))}
-        </div>
-        <div className="table-wrap">
-          <table>
-            <thead><tr><th>{t("students.name")}</th><th>{t("status")}</th><th>{t("quiz.correct")}</th><th className="hide-s">{t("quiz.blank")}</th><th /></tr></thead>
-            <tbody>
-              {shown.map((r) => (
-                <tr key={r.id}>
-                  <td>{r.name}</td>
-                  <td><span className={`state ${r.status}`}>{t(`status.${r.status}`)}</span></td>
-                  <td className="num">{r.correct !== null && t("quizzes.of", { n: r.correct, total: questions.length })}</td>
-                  <td className="num hide-s">{r.blank}</td>
-                  <td>
-                    {r.status !== "none" && (
-                      <div className="row"><Ask className="link" label="quiz.reset" ask="quiz.resetAsk" yes="quiz.resetYes" vars={{ name: r.name }} run={() => resetAttempt(classId, quizId, r.id)} /></div>
-                    )}
-                  </td>
-                </tr>
-              ))}
-              {shown.length === 0 && <tr><td colSpan={5} className="muted">{t(filter ? "filter.empty" : "students.empty")}</td></tr>}
-            </tbody>
-          </table>
-        </div>
       </section>
 
       <section className="section">

@@ -1,0 +1,100 @@
+// Menyusun hasil kuis satu kelas dari pengerjaan siswa. Aturannya ada di support.ts.
+import { classOrder, classStart, doubts, studentOrder, supportLevel, type Doubt, type Level, type SkillTally } from "./support.ts";
+
+export const LEVELS = ["help", "monitor", "ready"] as const satisfies readonly Level[];
+export const STATUSES = ["finished", "working", "none"] as const;
+export type Status = (typeof STATUSES)[number];
+
+type Quiz = { skill_ids: string[]; question_ids: string[]; start_skill: string | null };
+type Attempt = {
+  student_id: string;
+  correct_by_skill: Record<string, number> | null;
+  total_correct: number | null;
+  blank_count: number | null;
+  left_page_count: number;
+  started_at: string;
+  submitted_at: string | null;
+};
+
+export type ResultRow = {
+  id: string;
+  name: string;
+  status: Status;
+  /** Hanya ada setelah siswa menekan Selesai. */
+  result: null | {
+    level: Level;
+    correct: number;
+    blank: number;
+    doubts: Doubt[];
+    scores: SkillTally[];
+    /** Titik mulai; kosong untuk siswa yang siap lanjut. */
+    start: SkillTally | null;
+  };
+};
+
+export type ClassResult = {
+  questions: number;
+  counts: Record<Status, number>;
+  levels: Record<Level, number>;
+  /** Jumlah benar seluruh kelas per dasar, sesuai urutan di kuis. */
+  topics: SkillTally[];
+  /** Satu dasar, atau dua yang berdekatan dan belum dipilih guru. */
+  start: string[];
+  /** Benar jika guru sudah memilih salah satu dari dua dasar yang berdekatan. */
+  chosen: boolean;
+  rows: ResultRow[];
+};
+
+const seconds = (a: Attempt) => (a.submitted_at ? Math.max(0, (Date.parse(a.submitted_at) - Date.parse(a.started_at)) / 1000) : null);
+
+export function classResult(quiz: Quiz, students: { id: string; name: string }[], attempts: Attempt[]): ClassResult {
+  // Setiap dasar di satu kuis punya jumlah soal yang sama.
+  const perSkill = quiz.question_ids.length / quiz.skill_ids.length;
+  const scoresOf = (a: Attempt): SkillTally[] => quiz.skill_ids.map((skill) => ({ skill, correct: a.correct_by_skill?.[skill] ?? 0, of: perSkill }));
+
+  const here = new Set(students.map((s) => s.id));
+  const finished = attempts.filter((a) => a.submitted_at && here.has(a.student_id));
+  const topics = quiz.skill_ids.map((skill) => ({
+    skill,
+    correct: finished.reduce((sum, a) => sum + (a.correct_by_skill?.[skill] ?? 0), 0),
+    of: finished.length * perSkill,
+  }));
+
+  const suggested = classStart(topics);
+  // Pilihan guru hanya berlaku selama kedua dasar itu masih berdekatan.
+  const chosen = suggested.length > 1 && quiz.start_skill !== null && suggested.includes(quiz.start_skill);
+  const start = chosen ? [quiz.start_skill as string] : suggested;
+  const order = classOrder(topics, chosen ? quiz.start_skill : null);
+  const times = finished.map(seconds).filter((s) => s !== null);
+
+  const rows = students.map((s): ResultRow => {
+    const a = attempts.find((x) => x.student_id === s.id);
+    if (!a?.submitted_at) return { id: s.id, name: s.name, status: a ? "working" : "none", result: null };
+    const scores = scoresOf(a);
+    const correct = a.total_correct ?? 0;
+    const blank = a.blank_count ?? 0;
+    const level = supportLevel({ correct, of: quiz.question_ids.length });
+    const first = studentOrder(scores, order)[0];
+    return {
+      id: s.id, name: s.name, status: "finished",
+      result: {
+        level, correct, blank, scores,
+        doubts: doubts({ blank, left: a.left_page_count, seconds: seconds(a) }, times),
+        start: level === "ready" ? null : (scores.find((x) => x.skill === first) ?? null),
+      },
+    };
+  });
+
+  // Yang paling perlu dibantu di atas; yang belum selesai di bawah.
+  const place = (r: ResultRow) => (r.result ? LEVELS.indexOf(r.result.level) : LEVELS.length + STATUSES.indexOf(r.status));
+  rows.sort((a, b) => place(a) - place(b) || (a.result?.correct ?? 0) - (b.result?.correct ?? 0));
+
+  const count = <K extends string>(keys: readonly K[], of: (r: ResultRow) => K | undefined) =>
+    Object.fromEntries(keys.map((k) => [k, rows.filter((r) => of(r) === k).length])) as Record<K, number>;
+  return {
+    questions: quiz.question_ids.length,
+    counts: count(STATUSES, (r) => r.status),
+    levels: count(LEVELS, (r) => r.result?.level),
+    topics, start, chosen, rows,
+  };
+}

@@ -7,7 +7,7 @@ for (const line of readFileSync(new URL("../.env.local", import.meta.url), "utf8
   if (m) env[m[1]] = m[2].trim();
 }
 const base = env.NEXT_PUBLIC_SUPABASE_URL;
-const tables = ["classes", "students", "quizzes", "quiz_attempts"];
+const tables = ["classes", "students", "quizzes", "quiz_attempts", "bridge_edits", "bridge_attempts"];
 
 async function get(path, key) {
   try {

@@ -15,6 +15,7 @@ export type QuizRow = {
   custom_chapter: string | null;
   skill_ids: string[];
   question_ids: string[];
+  start_skill: string | null;
   is_open: boolean;
   created_at: string;
 };
@@ -23,13 +24,17 @@ export type AttemptRow = {
   student_id: string;
   device_key_hash: string | null;
   answers: Answers;
+  correct_by_skill: Record<string, number> | null;
   total_correct: number | null;
   blank_count: number | null;
+  left_page_count: number;
+  started_at: string;
   submitted_at: string | null;
 };
 
 const CLASS = "id, name, grade, created_at";
-const QUIZ = "id, class_id, code, chapter_id, custom_chapter, skill_ids, question_ids, is_open, created_at";
+const QUIZ = "id, class_id, code, chapter_id, custom_chapter, skill_ids, question_ids, start_skill, is_open, created_at";
+const ATTEMPT = "id, student_id, device_key_hash, answers, correct_by_skill, total_correct, blank_count, left_page_count, started_at, submitted_at";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export const isId = (id: unknown): id is string => typeof id === "string" && UUID.test(id);
 
@@ -75,7 +80,7 @@ export async function requireQuiz(classId: string, quizId: string): Promise<Quiz
 
 export async function listAttempts(quizId: string): Promise<AttemptRow[]> {
   return must(
-    await db().from("quiz_attempts").select("id, student_id, device_key_hash, answers, total_correct, blank_count, submitted_at").eq("quiz_id", quizId),
+    await db().from("quiz_attempts").select(ATTEMPT).eq("quiz_id", quizId),
   ) as AttemptRow[];
 }
 

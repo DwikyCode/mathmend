@@ -202,6 +202,7 @@ export function checkMap(map: GradeMap): string[] {
   }
   for (const s of map.skills) {
     pair(s, "name", problems, s.id);
+    pair(s, "short", problems, s.id);
     if (!s.sources.length) problems.push(`${s.id}: source is missing`);
   }
   return problems;

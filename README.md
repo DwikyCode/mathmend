@@ -2,7 +2,7 @@
 
 Check the foundations before the next chapter.
 
-MathMend is a website for junior high school math teachers in Indonesia who use Kurikulum Merdeka. Before a new chapter, the class takes a short quiz on the basic topics that the chapter builds on. The teacher sees how each student did and can prepare help before the chapter starts.
+MathMend is a website for junior high school math teachers in Indonesia who use Kurikulum Merdeka. Before a new chapter, the class takes a short quiz on the basic topics that the chapter builds on. The teacher sees who needs help first and which basic topic to start with.
 
 ## Features
 
@@ -10,6 +10,7 @@ MathMend is a website for junior high school math teachers in Indonesia who use 
 - **Chapter and basic topics.** Pick the next grade 7 chapter. MathMend suggests three or four basic topics for it, and the teacher can change them.
 - **Foundation quiz.** Nine questions, three for each basic topic, about five minutes.
 - **Student link.** Students open a link and pick their name. They do not need an account. Answers are kept on the phone and sent again when the connection comes back.
+- **Results.** Each student gets a support level from the total score: help first, monitor, or ready. The class and each student also get a basic topic to start with, with the reason in one sentence.
 - **Two languages.** English by default, with a switch to Indonesian on every page.
 - **Deleting data.** A teacher can delete a class together with all of its students, quizzes, and answers.
 
@@ -46,7 +47,7 @@ Other commands:
 
 ## Limits
 
-- The quiz is short. Its result is a first hint for the teacher, not a diagnosis.
+- The quiz is short. Its result is a first hint for the teacher, not a diagnosis. Results with two or more blank answers, a quiz page that was left, or a much longer time are marked “not certain yet”.
 - MathMend has not been tested in a classroom, so there is no evidence yet that it improves learning.
 - Every question passes an automatic check of its answer key. Questions that a person has not reviewed yet are marked that way for the teacher.
 - There are no teacher accounts yet. A class opens only in the browser that created it.

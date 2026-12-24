@@ -124,7 +124,7 @@ export async function createQuiz(input: { classId: string; chapterId: string | n
         .single(),
     ) as { id: string };
     refreshClass(owned.id);
-    path = `/classes/${owned.id}/quizzes/${row.id}`;
+    path = `/classes/${owned.id}/quizzes/${row.id}/share`;
     return {};
   });
   if (result.problem) return result;
@@ -136,6 +136,20 @@ export async function setQuizOpen(classId: string, quizId: string, isOpen: boole
     const owned = await findClass(classId);
     if (!owned || !isId(quizId)) return { problem: "gone" };
     must(await db().from("quizzes").update({ is_open: isOpen === true }).eq("id", quizId).eq("class_id", owned.id));
+    refreshClass(owned.id);
+    return {};
+  });
+}
+
+/** Titik mulai pilihan guru saat dua dasar berdekatan; null untuk memilih ulang. */
+export async function setStartSkill(classId: string, quizId: string, skill: string | null): Promise<Result> {
+  return attempt(async () => {
+    const owned = await findClass(classId);
+    if (!owned || !isId(quizId)) return { problem: "gone" };
+    const quiz = must(await db().from("quizzes").select("skill_ids").eq("id", quizId).eq("class_id", owned.id).maybeSingle()) as { skill_ids: string[] } | null;
+    if (!quiz) return { problem: "gone" };
+    if (skill !== null && !quiz.skill_ids.includes(skill)) return { problem: "skills" };
+    must(await db().from("quizzes").update({ start_skill: skill }).eq("id", quizId));
     refreshClass(owned.id);
     return {};
   });
