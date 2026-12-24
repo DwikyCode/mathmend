@@ -50,21 +50,20 @@ function Verdict({ classId, quizId, labels, result }: Props) {
   const topic = useTopic(labels);
   const [busy, begin] = useTransition();
   const [failed, setFailed] = useState(false);
-  const { start, chosen, levels, counts, rows } = result;
-  const choose = (skill: string | null) => begin(async () => setFailed(Boolean((await setStartSkill(classId, quizId, skill)).problem)));
+  const { lang } = useLang();
+  const { start, levels, counts, rows } = result;
+  const change = () => begin(async () => setFailed(Boolean((await setStartSkill(classId, quizId, start.near[0])).problem)));
+  const near = new Intl.ListFormat(lang).format(start.near.map((s) => topic(s, true)));
 
   return (
     <section className="verdict">
       <div className="verdict-text">
         <p className="muted">{t("classes.done", { n: counts.finished, total: rows.length })}</p>
-        <h2>{start.length ? <>{t("results.first")} <mark>{topic(start[0], true)}</mark></> : t("results.allCorrect")}</h2>
-        <p className="verdict-help">{levels.help ? t(levels.help === 1 ? "results.helpOne" : "results.help", { n: levels.help }) : t("results.helpNone")}</p>
-        {start.length === 2 && (
-          <div className="row">
-            {start.map((s) => <button key={s} type="button" className="btn light" disabled={busy} onClick={() => choose(s)}>{t("results.choose", { topic: topic(s, true) })}</button>)}
-          </div>
+        <h2>{start.skill ? <>{t("results.first")} <mark>{topic(start.skill, true)}</mark></> : t("results.allCorrect")}</h2>
+        {start.near.length > 0 && (
+          <p className="verdict-near">{t("results.near", { topics: near })} <button type="button" className="link" disabled={busy} onClick={change}>{t("results.change")}</button></p>
         )}
-        {chosen && <p><button type="button" className="link" disabled={busy} onClick={() => choose(null)}>{t("results.change")}</button></p>}
+        <p className="verdict-help">{levels.help ? t(levels.help === 1 ? "results.helpOne" : "results.help", { n: levels.help }) : t("results.helpNone")}</p>
         {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
       </div>
       <Link href={`/classes/${classId}/quizzes/${quizId}/bridges`} className="btn">{t("results.bridge")}</Link>
@@ -79,13 +78,13 @@ function Verdict({ classId, quizId, labels, result }: Props) {
 function Details({ labels, result }: Pick<Props, "labels" | "result">) {
   const t = useSite();
   const topic = useTopic(labels);
-  const { topics, start, outcomes } = result;
+  const { topics, outcomes } = result;
   return (
     <section className="class-detail">
       <ul className="topics">
         {topics.map((x) => (
           <li key={x.skill}>
-            <span>{topic(x.skill)}{start.includes(x.skill) && <mark>{t("results.start")}</mark>}</span>
+            <span>{topic(x.skill)}</span>
             <span className="num">{t("results.topic", { p: percent(x) })}</span>
             <Bar tally={x} />
           </li>

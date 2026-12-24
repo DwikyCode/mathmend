@@ -33,28 +33,36 @@ describe("tingkat bantuan", () => {
 
 describe("titik mulai kelas", () => {
   it("dasar dengan persentase terendah", () => {
-    expect(classStart(tally([20, 9, 25], 30))).toEqual(["b"]);
+    expect(classStart(tally([20, 9, 25], 30))).toEqual({ skill: "b", near: [] });
   });
-  it("selisih kurang dari 10 poin menampilkan keduanya, terendah dulu", () => {
-    expect(classStart(tally([18, 25, 16], 30))).toEqual(["c", "a"]);
-    expect(classStart(tally([15, 15, 28], 30))).toEqual(["a", "b"]);
+  it("kalau sama persis, website memilih yang urutannya lebih dulu di bab", () => {
+    expect(classStart(tally([15, 15, 28], 30))).toEqual({ skill: "a", near: ["b"] });
+    expect(classStart(tally([28, 15, 15], 30))).toEqual({ skill: "b", near: ["c"] });
   });
-  it("selisih tepat 10 poin menampilkan satu", () => {
-    expect(classStart(tally([15, 18, 30], 30))).toEqual(["a"]);
-    expect(classStart(tally([18, 21, 30], 30))).toEqual(["a"]);
+  it("selisih kurang dari 10 poin: tetap satu pilihan, dan yang berdekatan boleh dipilih guru", () => {
+    expect(classStart(tally([18, 25, 16], 30))).toEqual({ skill: "c", near: ["a"] });
   });
-  it("paling banyak dua dasar, juga saat semuanya sama", () => {
-    expect(classStart(tally([12, 12, 12], 30))).toEqual(["a", "b"]);
+  it("selisih tepat 10 poin tidak dianggap berdekatan", () => {
+    expect(classStart(tally([15, 18, 30], 30))).toEqual({ skill: "a", near: [] });
+    expect(classStart(tally([18, 21, 30], 30))).toEqual({ skill: "a", near: [] });
+  });
+  it("semua dasar yang berdekatan bisa dipilih bergiliran", () => {
+    const all = tally([12, 13, 12], 30);
+    expect(classStart(all)).toEqual({ skill: "a", near: ["c", "b"] });
+    expect(classStart(all, "c")).toEqual({ skill: "c", near: ["b", "a"] });
+    expect(classStart(all, "b")).toEqual({ skill: "b", near: ["a", "c"] });
+  });
+  it("pilihan guru diabaikan kalau dasarnya tidak berdekatan atau tidak ada di kuis", () => {
+    expect(classStart(tally([18, 25, 16], 30), "b")).toEqual({ skill: "c", near: ["a"] });
+    expect(classStart(tally([18, 25, 16], 30), "tidak-ada")).toEqual({ skill: "c", near: ["a"] });
   });
   it("kosong jika belum ada hasil atau semua benar", () => {
-    expect(classStart(tally([0, 0, 0], 0))).toEqual([]);
-    expect(classStart(tally([30, 30, 30], 30))).toEqual([]);
-    expect(classStart([])).toEqual([]);
+    for (const none of [tally([0, 0, 0], 0), tally([30, 30, 30], 30), []]) expect(classStart(none, "a")).toEqual({ skill: null, near: [] });
   });
-  it("kuis dengan satu dasar", () => expect(classStart(tally([12], 30))).toEqual(["a"]));
-  it("pilihan guru menjadi yang pertama", () => {
+  it("kuis dengan satu dasar", () => expect(classStart(tally([12], 30))).toEqual({ skill: "a", near: [] }));
+  it("titik mulai menjadi yang pertama saat memutus nilai seri siswa", () => {
     const all = tally([18, 25, 16], 30);
-    expect(classOrder(all)).toEqual(["c", "a", "b"]);
+    expect(classOrder(all, null)).toEqual(["c", "a", "b"]);
     expect(classOrder(all, "a")).toEqual(["a", "c", "b"]);
     expect(classOrder(all, "tidak-ada")).toEqual(["c", "a", "b"]);
   });

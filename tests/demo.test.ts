@@ -19,7 +19,7 @@ describe("kelas contoh", () => {
   it("hasilnya beragam: semua status, tingkat bantuan, tanda belum pasti, dan hasil cek ulang", () => {
     expect(result.counts).toEqual({ finished: 21, working: 1, none: 2 });
     expect(result.levels).toEqual({ help: 6, monitor: 10, ready: 5 });
-    expect(result.start).toEqual(["distributive-property"]);
+    expect(result.start).toEqual({ skill: "distributive-property", near: [] });
     expect(result.outcomes).toEqual({ ready: 9, other: 3, teacher: 2 });
     expect(new Set(result.rows.flatMap((r) => r.result?.doubts ?? []))).toEqual(new Set(["blank", "left", "slow"]));
     expect(new Set(result.rows.flatMap((r) => r.result?.start?.skill ?? []))).toEqual(new Set(demo.quiz.skill_ids));

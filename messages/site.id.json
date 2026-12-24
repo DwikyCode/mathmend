@@ -47,7 +47,7 @@
   "results.first": "Ulangi dulu:",
   "results.help": "{n} siswa perlu dibantu", "results.helpOne": "{n} siswa perlu dibantu", "results.helpNone": "Tidak ada siswa yang perlu dibantu",
   "results.start": "Ulangi dulu",
-  "results.choose": "Ulangi {topic}",
+  "results.near": "Hasil {topics} hampir sama.",
   "results.change": "Ganti materi",
   "results.allCorrect": "Semua jawaban benar",
   "results.topic": "{p}% benar",

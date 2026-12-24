@@ -1,5 +1,5 @@
 // Menyusun hasil kuis satu kelas dari pengerjaan siswa. Aturannya ada di support.ts.
-import { classOrder, classStart, doubts, nextStep, studentOrder, supportLevel, type Doubt, type Level, type Outcome, type SkillTally, type Step, type Tally } from "./support.ts";
+import { classOrder, classStart, doubts, nextStep, studentOrder, supportLevel, type Doubt, type Level, type Outcome, type SkillTally, type Start, type Step, type Tally } from "./support.ts";
 
 export const LEVELS = ["help", "monitor", "ready"] as const satisfies readonly Level[];
 export const OUTCOMES = ["ready", "other", "teacher"] as const satisfies readonly Outcome[];
@@ -48,10 +48,7 @@ export type ClassResult = {
   outcomes: Record<Outcome, number>;
   /** Jumlah benar seluruh kelas per dasar, sesuai urutan di kuis. */
   topics: SkillTally[];
-  /** Satu dasar, atau dua yang berdekatan dan belum dipilih guru. */
-  start: string[];
-  /** Benar jika guru sudah memilih salah satu dari dua dasar yang berdekatan. */
-  chosen: boolean;
+  start: Start;
   rows: ResultRow[];
 };
 
@@ -70,11 +67,8 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
     of: finished.length * perSkill,
   }));
 
-  const suggested = classStart(topics);
-  // Pilihan guru hanya berlaku selama kedua dasar itu masih berdekatan.
-  const chosen = suggested.length > 1 && quiz.start_skill !== null && suggested.includes(quiz.start_skill);
-  const start = chosen ? [quiz.start_skill as string] : suggested;
-  const order = classOrder(topics, chosen ? quiz.start_skill : null);
+  const start = classStart(topics, quiz.start_skill);
+  const order = classOrder(topics, start.skill);
   const times = finished.map(seconds).filter((s) => s !== null);
 
   const rows = students.map((s): ResultRow => {
@@ -115,7 +109,7 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
     counts: count(STATUSES, (r) => r.status),
     levels: count(LEVELS, (r) => r.result?.level),
     outcomes: count(OUTCOMES, (r) => r.step.outcome ?? undefined),
-    topics, start, chosen, rows,
+    topics, start, rows,
   };
 }
 

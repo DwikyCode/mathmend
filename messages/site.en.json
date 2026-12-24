@@ -47,7 +47,7 @@
   "results.first": "Review first:",
   "results.help": "{n} students need help", "results.helpOne": "{n} student needs help", "results.helpNone": "No students need help",
   "results.start": "Review first",
-  "results.choose": "Review {topic}",
+  "results.near": "Almost the same result: {topics}.",
   "results.change": "Change topic",
   "results.allCorrect": "Every answer was correct",
   "results.topic": "{p}% correct",

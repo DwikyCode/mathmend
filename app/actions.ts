@@ -198,14 +198,14 @@ export async function setQuizOpen(classId: string, quizId: string, isOpen: boole
   });
 }
 
-/** Titik mulai pilihan guru saat dua dasar berdekatan; null untuk memilih ulang. */
-export async function setStartSkill(classId: string, quizId: string, skill: string | null): Promise<Result> {
+/** Titik mulai pilihan guru, untuk dasar yang hasilnya berdekatan. */
+export async function setStartSkill(classId: string, quizId: string, skill: string): Promise<Result> {
   return attempt(async () => {
     const owned = await findClass(classId);
     if (!owned || !isId(quizId)) return { problem: "gone" };
     const quiz = must(await db().from("quizzes").select("skill_ids").eq("id", quizId).eq("class_id", owned.id).maybeSingle()) as { skill_ids: string[] } | null;
     if (!quiz) return { problem: "gone" };
-    if (skill !== null && !quiz.skill_ids.includes(skill)) return { problem: "skills" };
+    if (!quiz.skill_ids.includes(skill)) return { problem: "skills" };
     must(await db().from("quizzes").update({ start_skill: skill }).eq("id", quizId));
     refreshClass(owned.id);
     return {};

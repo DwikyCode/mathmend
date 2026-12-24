@@ -29,19 +29,28 @@ export function rankSkills(tallies: SkillTally[]): SkillTally[] {
   return [...tallies].sort(byShare);
 }
 
-/** Titik mulai kelas: dasar terendah, atau dua dasar jika selisihnya kurang dari 10 poin. */
-export function classStart(tallies: SkillTally[]): string[] {
-  const [low, next] = rankSkills(tallies);
+/** Titik mulai kelas, dan dasar lain yang hasilnya berdekatan. */
+export type Start = { skill: string | null; near: string[] };
+
+/**
+ * Titik mulai kelas: dasar terendah; kalau sama persis, yang urutannya lebih dulu di bab.
+ * `near` berisi dasar lain yang selisihnya dengan dasar terendah kurang dari 10 poin, dimulai dari pilihan berikutnya.
+ * Pilihan guru (`chosen`) hanya berlaku selama dasar itu masih berdekatan.
+ */
+export function classStart(tallies: SkillTally[], chosen?: string | null): Start {
+  const ranked = rankSkills(tallies);
+  const low = ranked[0];
   // Belum ada hasil, atau semua jawaban benar: tidak ada yang perlu dimulai.
-  if (!low || low.of === 0 || low.correct === low.of) return [];
-  const close = next && byShare(next, low) * 100 < CLOSE * low.of * next.of;
-  return close ? [low.skill, next.skill] : [low.skill];
+  if (!low || low.of === 0 || low.correct === low.of) return { skill: null, near: [] };
+  const close = ranked.filter((t) => byShare(t, low) * 100 < CLOSE * low.of * t.of).map((t) => t.skill);
+  const at = Math.max(0, close.indexOf(chosen ?? ""));
+  return { skill: close[at], near: [...close.slice(at + 1), ...close.slice(0, at)] };
 }
 
-/** Urutan dasar untuk memutus nilai seri: pilihan guru dulu, lalu dari persentase kelas terendah. */
-export function classOrder(tallies: SkillTally[], chosen?: string | null): string[] {
+/** Urutan dasar untuk memutus nilai seri: titik mulai kelas dulu, lalu dari persentase kelas terendah. */
+export function classOrder(tallies: SkillTally[], start: string | null): string[] {
   const order = rankSkills(tallies).map((t) => t.skill);
-  return chosen && order.includes(chosen) ? [chosen, ...order.filter((s) => s !== chosen)] : order;
+  return start && order.includes(start) ? [start, ...order.filter((s) => s !== start)] : order;
 }
 
 /** Urutan dasar untuk satu siswa: nilai terendah dulu; kalau seri, ikuti urutan kelas. */

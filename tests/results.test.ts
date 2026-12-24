@@ -35,7 +35,7 @@ describe("hasil kelas", () => {
     expect(r.counts).toEqual({ finished: 3, working: 1, none: 1 });
     expect(r.levels).toEqual({ help: 1, monitor: 1, ready: 1 });
     expect(r.topics).toEqual([{ skill: "a", correct: 9, of: 9 }, { skill: "b", correct: 3, of: 9 }, { skill: "c", correct: 7, of: 9 }]);
-    expect(r.start).toEqual(["b"]);
+    expect(r.start).toEqual({ skill: "b", near: [] });
     expect(row(r, "Ayu").result).toMatchObject({ level: "help", correct: 4, start: { skill: "b", correct: 0, of: 3 } });
     expect(row(r, "Bima").result?.start).toEqual({ skill: "b", correct: 1, of: 3 });
     expect(row(r, "Citra").result?.start).toBeNull();
@@ -50,17 +50,17 @@ describe("hasil kelas", () => {
 
   it("nilai seri mengikuti titik mulai kelas", () => {
     const r = result([["Ayu", [1, 1, 1]], ["Bima", [3, 3, 0]], ["Citra", [3, 3, 1]]]);
-    expect(r.start).toEqual(["c"]);
+    expect(r.start.skill).toBe("c");
     expect(row(r, "Ayu").result?.start?.skill).toBe("c");
   });
 
-  it("dua dasar berdekatan menunggu pilihan guru, lalu nilai seri mengikuti pilihan itu", () => {
+  it("dua dasar berdekatan: website memilih satu, lalu nilai seri mengikuti pilihan guru", () => {
     const list: Parameters<typeof room>[0] = [["Ayu", [1, 1, 3]], ["Bima", [1, 1, 3]], ["Citra", [1, 2, 3]], ["Dewi", [2, 1, 3]]];
     const open = result(list);
-    expect([open.start, open.chosen]).toEqual([["a", "b"], false]);
+    expect(open.start).toEqual({ skill: "a", near: ["b"] });
     expect(row(open, "Ayu").result?.start?.skill).toBe("a");
     const picked = result(list, "b");
-    expect([picked.start, picked.chosen]).toEqual([["b"], true]);
+    expect(picked.start).toEqual({ skill: "b", near: ["a"] });
     expect(row(picked, "Ayu").result?.start?.skill).toBe("b");
     // Nilai siswa sendiri tetap lebih penting daripada pilihan untuk kelas.
     expect(row(picked, "Citra").result?.start?.skill).toBe("a");
@@ -68,7 +68,7 @@ describe("hasil kelas", () => {
 
   it("pilihan guru diabaikan jika kedua dasar tidak lagi berdekatan", () => {
     const r = result([["Ayu", [3, 0, 3]], ["Bima", [3, 0, 3]]], "a");
-    expect([r.start, r.chosen]).toEqual([["b"], false]);
+    expect(r.start).toEqual({ skill: "b", near: [] });
   });
 
   it("menandai belum pasti tanpa mengubah tingkat bantuan", () => {
@@ -83,7 +83,7 @@ describe("hasil kelas", () => {
     const sheet = (student_id: string, skill_id: string, correct: number | null) =>
       ({ student_id, skill_id, correct, question_count: correct === null ? null : 2, submitted_at: correct === null ? null : at(20) });
     const r = classResult(quiz, students, attempts, [sheet("Bima", "b", null), sheet("Eko", "b", 1), sheet("Fajar", "b", 0)]);
-    expect(r.start).toEqual(["b"]);
+    expect(r.start.skill).toBe("b");
     expect(row(r, "Ayu")).toMatchObject({ sheet: "b", sheets: [] });
     // Lembar yang sudah dibuka tidak berganti di tengah jalan.
     expect(row(r, "Bima")).toMatchObject({ sheet: "b", sheets: [{ skill: "b", check: null }], step: { sheet: "a" } });
@@ -98,8 +98,8 @@ describe("hasil kelas", () => {
   });
 
   it("kelas tanpa hasil, dan jawaban siswa yang sudah dihapus dari kelas", () => {
-    expect(result([["Ayu"]])).toMatchObject({ start: [], chosen: false, counts: { finished: 0, working: 0, none: 1 } });
+    expect(result([["Ayu"]])).toMatchObject({ start: { skill: null, near: [] }, counts: { finished: 0, working: 0, none: 1 } });
     const { attempts } = room([["Ayu", [0, 0, 0]]]);
-    expect(classResult(quiz, [], attempts)).toMatchObject({ rows: [], start: [], counts: { finished: 0 } });
+    expect(classResult(quiz, [], attempts)).toMatchObject({ rows: [], start: { skill: null, near: [] }, counts: { finished: 0 } });
   });
 });

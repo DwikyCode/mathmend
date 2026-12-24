@@ -70,8 +70,7 @@ export function Bridges({ classId, className, quizId, code, isOpen, labels, resu
   const ready = rows.filter((r) => !r.sheet && (r.step.outcome ?? r.result?.level) === "ready");
   const teacher = rows.filter((r) => !r.sheet && r.step.outcome === "teacher");
   // Titik mulai kelas di atas (yang terendah dulu), lalu urutan di kuis.
-  const place = (skill: string) => (start.includes(skill) ? start.indexOf(skill) : start.length);
-  const ordered = [...sheets].sort((a, b) => place(a.skill) - place(b.skill));
+  const ordered = [...sheets].sort((a, b) => Number(b.skill === start.skill) - Number(a.skill === start.skill));
 
   return (
     <div className="rise">
@@ -97,7 +96,7 @@ export function Bridges({ classId, className, quizId, code, isOpen, labels, resu
             const skill = labels.skills.find((x) => x.id === s.skill);
             return (
               <SheetCard
-                key={s.skill} classId={classId} quizId={quizId} item={s} isStart={start.includes(s.skill)}
+                key={s.skill} classId={classId} quizId={quizId} item={s} isStart={s.skill === start.skill}
                 title={skill ? pick(skill, "short", lang) : s.skill} rows={rows.filter((r) => r.sheet === s.skill)}
               />
             );
