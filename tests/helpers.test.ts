@@ -61,4 +61,16 @@ describe("dua bahasa", () => {
     const all = JSON.stringify([siteEn, siteId, studentEn, studentId]).toLowerCase();
     for (const label of ["celah tersembunyi", "lemah umum", "perlu dicek", "hidden gap", "general weakness"]) expect(all).not.toContain(label);
   });
+  it("istilah lama tidak muncul di layar", () => {
+    const old = {
+      id: /\b(audit|butir|draf|dasar|jembatan|titik mulai|diagnosis|tingkat bantuan|mulai dari sini|bantu dulu|pantau|siap lanjut|cek ulang|perlu guru|izinkan|perbarui)\b/i,
+      en: /\b(audit|draft|bridge|diagnosis|support level|basic topic|start here|help first|monitor|re-?check|refresh)\b/i,
+    };
+    for (const texts of [siteId, studentId, reviewId]) for (const [key, text] of Object.entries(texts)) expect(text, key).not.toMatch(old.id);
+    for (const texts of [siteEn, studentEn, reviewEn]) for (const [key, text] of Object.entries(texts)) expect(text, key).not.toMatch(old.en);
+  });
+  it("siswa disapa kamu, guru disapa Anda", () => {
+    for (const [key, text] of Object.entries(studentId)) expect(text, key).not.toMatch(/\bAnda\b/);
+    for (const [key, text] of Object.entries(siteId)) expect(text, key).not.toMatch(/\b(kamu|\w+mu)\b/);
+  });
 });

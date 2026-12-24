@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { pick, useLang } from "@/lib/i18n";
+import { nextStop } from "@/lib/quiz-steps";
 import { useSync } from "@/lib/quiz-sync";
 import type { StudentQuestion } from "@/lib/types";
 import { useStudent } from "./SheetBody";
@@ -18,22 +19,29 @@ export function StudentQuiz({ code, isOpen, isSample, title, students, questions
   const { state, net, refused, setRefused, update, retry, restart } = useSync("quiz", code);
   const [picked, setPicked] = useState<string | null>(null);
   const [back, setBack] = useState(false);
+  /** Benar setelah siswa memilih nomor dari layar periksa. */
+  const [checking, setChecking] = useState(false);
 
-  const step = !state?.studentId ? "name" : state.done ? "done" : state.finish ? "sending" : state.index >= questions.length ? "review" : "question";
-  const index = state?.index ?? 0;
+  const answered = questions.map((q) => Boolean(state?.answers[q.id]));
+  const total = questions.length;
+  // Nomor setelah soal terakhir berarti layar periksa, yang hanya ada kalau masih ada soal kosong.
+  const reviewing = (state?.index ?? 0) >= total && answered.includes(false);
+  const index = reviewing ? total : Math.min(state?.index ?? 0, total - 1);
+  const step = !state?.studentId ? "name" : state.done ? "done" : state.finish ? "sending" : reviewing ? "review" : "question";
   const heading = useScreen(`${step}:${step === "question" ? index : ""}`);
 
   const go = (to: number) => {
     setBack(to < index);
     update({ index: to });
   };
+  const finish = () => update({ finish: true }, 0);
   if (step === "name") {
     return (
       <PickName
         title={t("title")} before={t("before", { chapter: pick(title, "title", lang) })} heading={heading} ready={state !== null}
         warning={refused && refused !== "none" ? t(refused) : undefined}
         isSample={isSample} students={students} picked={picked} onPick={setPicked}
-        onStart={() => { setRefused(null); update({ studentId: picked, index: 0 }, 0); }}
+        onStart={() => { setRefused(null); setChecking(false); update({ studentId: picked, index: 0 }, 0); }}
         closed={!isOpen && !state?.finish ? { title: t("closedTitle"), text: t("closedAsk") } : undefined}
       >
         <p>{t("intro", { n: questions.length, m: Math.max(1, Math.round((questions.length * 5) / 9)) })}</p>
@@ -48,10 +56,11 @@ export function StudentQuiz({ code, isOpen, isSample, title, students, questions
 
   const answers = state!.answers;
   if (step === "review") {
-    return <Review title={t("title")} questions={questions} answers={answers} net={net} heading={heading} onGo={go} onFinish={() => update({ finish: true }, 0)} />;
+    return <Review title={t("title")} questions={questions} answers={answers} net={net} heading={heading} onGo={(n) => { setChecking(true); go(n); }} onFinish={finish} />;
   }
 
   const q = questions[index];
+  const next = nextStop(answered, index, checking);
   return (
     <main className="sq">
       <StudentTop title={t("title")} onBack={index > 0 ? () => go(index - 1) : undefined} />
@@ -63,7 +72,9 @@ export function StudentQuiz({ code, isOpen, isSample, title, students, questions
       </div>
       <div className="sq-foot">
         <NetStatus net={net} />
-        <button type="button" className="btn" onClick={() => go(index + 1)}>{t("next")}</button>
+        <button type="button" className="btn" onClick={() => (next === "finish" ? finish() : go(next === "review" ? total : next))}>
+          {t(next === "finish" ? "finish" : "next")}
+        </button>
       </div>
     </main>
   );
