@@ -2,8 +2,9 @@ import { QuizView } from "@/components/QuizView";
 import { getQuestions } from "@/lib/content";
 import { requireClass, requireQuiz } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
+import { pageTitle } from "@/lib/lang";
 
-export const metadata = { title: "Quiz" };
+export const generateMetadata = pageTitle("tab.quiz");
 
 export default async function Page({ params }: { params: Promise<{ id: string; quizId: string }> }) {
   const { id, quizId } = await params;

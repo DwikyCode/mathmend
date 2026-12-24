@@ -1,10 +1,11 @@
 import { Bridges } from "@/components/Bridges";
 import { listAttempts, listBridgeAttempts, listStudents, requireClass, requireQuiz } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
+import { pageTitle } from "@/lib/lang";
 import { classResult } from "@/lib/results";
 import { quizSheets } from "@/lib/sheets";
 
-export const metadata = { title: "Bridge sheets" };
+export const generateMetadata = pageTitle("tab.bridge");
 
 export default async function Page({ params }: { params: Promise<{ id: string; quizId: string }> }) {
   const { id, quizId } = await params;

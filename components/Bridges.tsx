@@ -85,7 +85,7 @@ export function Bridges({ classId, className, quizId, code, isOpen, labels, resu
       <section className="share">
         <h2>{t("bridge.shareTitle")}</h2>
         <p>{t(isOpen ? "bridge.openText" : "bridge.closedText")}</p>
-        {isOpen && <ShareLink path={`/b/${code}`} label={t("quiz.link")} />}
+        {isOpen && <ShareLink path={`/b/${code}`} label={t("bridge.shareTitle")} copyLabel="bridge.copy" />}
         {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
         <div className="row"><button type="button" className={isOpen ? "link" : "btn"} disabled={busy} onClick={() => share(!isOpen)}>{t(isOpen ? "bridge.close" : "bridge.open")}</button></div>
       </section>

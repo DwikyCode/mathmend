@@ -42,7 +42,7 @@ export function QuizView({ classId, className, quizId, code, isOpen, labels, que
       <section className="share">
         <h2>{t("quiz.link")}</h2>
         <p>{t(isOpen ? "quiz.linkText" : "quiz.closedText")}</p>
-        <ShareLink path={`/q/${code}`} label={t("quiz.link")} />
+        <ShareLink path={`/q/${code}`} label={t("quiz.link")} copyLabel="quiz.copy" />
         <p className="muted small">{t("quiz.tip")}</p>
       </section>
 

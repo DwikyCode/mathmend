@@ -1,7 +1,8 @@
 import { AppShell } from "@/components/AppShell";
 import { NewClass } from "@/components/NewClass";
+import { pageTitle } from "@/lib/lang";
 
-export const metadata = { title: "New class" };
+export const generateMetadata = pageTitle("new.title");
 
 export default function Page() {
   return <AppShell><NewClass /></AppShell>;

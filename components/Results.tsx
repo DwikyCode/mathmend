@@ -201,7 +201,7 @@ export function Results(props: Props) {
   const groups = [
     { key: "level", name: t("col.level"), options: LEVELS.map((l) => [l, t(`level.${l}`)] as const) },
     { key: "start", name: t("col.start"), options: labels.skills.map((s) => [s.id, topic(s.id)] as const) },
-    { key: "status", name: t("status"), options: STATUSES.map((s) => [s, t(`status.${s}`)] as const) },
+    { key: "status", name: t("col.quiz"), options: STATUSES.map((s) => [s, t(`status.${s}`)] as const) },
     { key: "after", name: t("col.after"), options: OUTCOMES.map((o) => [o, t(`after.${o}`)] as const) },
   ] as const;
   const base = `/classes/${classId}/quizzes/${quizId}`;
@@ -254,7 +254,7 @@ export function Results(props: Props) {
         )}
         <table className="results">
           <thead>
-            <tr><th>{t("students.name")}</th><th>{t("status")}</th><th>{t("col.level")}</th><th>{t("col.total")}</th><th>{t("col.start")}</th><th>{t("col.why")}</th><th>{t("col.after")}</th></tr>
+            <tr><th>{t("students.name")}</th><th>{t("col.quiz")}</th><th>{t("col.level")}</th><th>{t("col.total")}</th><th>{t("col.start")}</th><th>{t("col.why")}</th><th>{t("col.after")}</th></tr>
           </thead>
           <tbody>
             {shown.map((r) => <Row key={r.id} row={r} result={result} labels={labels} classId={classId} quizId={quizId} />)}

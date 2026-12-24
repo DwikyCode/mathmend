@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { useSite, type SiteKey } from "@/lib/site-text";
 import { Mark } from "./Icons";
@@ -10,7 +10,7 @@ import { SampleBar } from "./Sample";
 
 type Tab = [href: string, label: SiteKey];
 
-/** Tab kelas (Kuis, Siswa), atau tab satu kuis (Hasil, Jembatan, Kuis, Siswa) saat kuisnya dibuka. */
+/** Tab kelas (Kuis, Siswa), atau tab satu kuis (Hasil, Lembar latihan, Kuis, Siswa) saat kuisnya dibuka. */
 function tabsFor(path: string, base: string): Tab[] {
   const students: Tab = [`${base}/students`, "tab.students"];
   const [, kind, quizId] = path.slice(base.length).split("/");
@@ -24,6 +24,7 @@ type Props = { room?: { id: string; name: string; is_sample: boolean }; children
 export function AppShell({ room, children }: Props) {
   const t = useSite();
   const path = usePathname();
+  const router = useRouter();
   const base = `/classes/${room?.id}`;
   const tabs = room ? tabsFor(path, base) : [];
   // Halaman lain di dalam kelas (misalnya kuis baru) termasuk tab pertama.
@@ -35,11 +36,10 @@ export function AppShell({ room, children }: Props) {
         <nav className="tabs" aria-label={t("nav.menu")}>
           <Link href="/" className="to-home">{t("nav.home")}</Link>
           <Link href="/classes" aria-current={!room && path.startsWith("/classes") ? "page" : undefined}>{t("nav.classes")}</Link>
-          {/* Hanya untuk pemeriksa isi di laptop; tidak ada di website online. */}
-          {process.env.NODE_ENV === "development" && <Link href="/review" className="to-home" aria-current={path === "/review" ? "page" : undefined}>{t("nav.review")}</Link>}
         </nav>
         <Link href="/" className="brand" aria-label="MathMend"><Mark /><span>MathMend</span></Link>
-        <LangToggle label={t("lang.label")} />
+        {/* Judul tab browser berasal dari server, jadi halamannya dimuat ulang di belakang layar. */}
+        <LangToggle label={t("lang.label")} onChange={() => router.refresh()} />
       </header>
       {room && (
         <nav className="class-nav" aria-label={t("nav.class", { name: room.name })}>

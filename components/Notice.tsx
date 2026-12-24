@@ -6,12 +6,12 @@ import { LangToggle } from "./LangToggle";
 
 const TEXT = {
   notFound: {
-    en: ["This page is not here", "The link may be wrong, or the class or quiz was deleted. Students: ask your teacher for the link again."],
-    id: ["Halaman ini tidak ada", "Link-nya mungkin salah, atau kelas atau kuisnya sudah dihapus. Siswa: minta link lagi ke gurumu."],
+    en: ["Page not found", "The link is wrong, or the quiz was deleted. Students, ask your teacher for a new link."],
+    id: ["Halaman tidak ditemukan", "Link-nya salah, atau kuisnya sudah dihapus. Siswa, minta link baru ke gurumu."],
   },
   error: {
-    en: ["Something went wrong", "Your data is safe. Check your internet connection, then try again."],
-    id: ["Ada yang tidak beres", "Data Anda aman. Periksa koneksi internet, lalu coba lagi."],
+    en: ["This page did not load", "Check your internet connection, then try again."],
+    id: ["Halaman gagal dibuka", "Periksa koneksi internet, lalu coba lagi."],
   },
 };
 
@@ -26,7 +26,7 @@ export function Notice({ kind, retry }: { kind: keyof typeof TEXT; retry?: () =>
       {retry ? (
         <button type="button" className="btn" onClick={retry}>{lang === "en" ? "Try again" : "Coba lagi"}</button>
       ) : (
-        <Link className="btn" href="/">{lang === "en" ? "Go to MathMend" : "Ke halaman MathMend"}</Link>
+        <Link className="btn" href="/">{lang === "en" ? "Go to the home page" : "Ke halaman depan"}</Link>
       )}
     </main>
   );

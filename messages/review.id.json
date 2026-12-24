@@ -1,12 +1,12 @@
 {
-  "title": "Audit isi",
+  "title": "Periksa isi",
   "progress": "{n} dari {total} sudah ditandai",
   "guide": "Cek jawaban, materi, dan bahasanya. Satu tanda berlaku untuk versi Indonesia dan Inggris.",
   "chapter": "Bab {n}: {title}", "chapterShort": "Bab {n}",
-  "list": "Materi dasar untuk bab ini", "listShort": "Materi", "approve": "Setujui daftar ini", "approved": "Disetujui", "noItems": "belum ada soal",
-  "quiz": "Soal kuis {n}", "bridge": "Lembar jembatan", "check": "Soal cek {n}", "key": "Kunci",
-  "okay": "Sudah benar", "fix": "Perlu diperbaiki", "undo": "Hapus tanda", "prev": "Butir sebelumnya", "next": "Butir berikutnya",
+  "list": "Materi lama untuk bab ini", "listShort": "Materi", "approve": "Setujui daftar ini", "approved": "Disetujui", "noItems": "belum ada soal",
+  "quiz": "Soal kuis {n}", "bridge": "Lembar latihan", "check": "Soal terakhir {n}", "key": "Kunci",
+  "okay": "Sudah benar", "fix": "Perlu diperbaiki", "undo": "Hapus tanda", "prev": "Sebelumnya", "next": "Berikutnya",
   "note": "Apa yang perlu diubah?", "save": "Simpan catatan", "cancel": "Batal", "saving": "Menyimpan…",
-  "end": "Semua butir sudah ditandai", "endText": "{ok} sudah benar, {fix} perlu diperbaiki.",
+  "end": "Semua sudah ditandai", "endText": "{ok} sudah benar, {fix} perlu diperbaiki.",
   "errorNote": "Tulis catatan singkat dulu.", "errorFailed": "Belum tersimpan. Muat ulang halaman, lalu coba lagi."
 }

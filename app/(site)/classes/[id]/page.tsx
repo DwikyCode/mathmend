@@ -1,8 +1,9 @@
 import { QuizList } from "@/components/QuizList";
 import { quizLabels } from "@/lib/labels";
+import { pageTitle } from "@/lib/lang";
 import { listQuizzes, listStudents, requireClass } from "@/lib/data";
 
-export const metadata = { title: "Quizzes" };
+export const generateMetadata = pageTitle("tab.quizzes");
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const room = await requireClass((await params).id);

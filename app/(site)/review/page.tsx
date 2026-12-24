@@ -3,7 +3,7 @@ import { AppShell } from "@/components/AppShell";
 import { Review, type ReviewChapter } from "@/components/Review";
 import { stillReviewed } from "@/lib/review";
 
-export const metadata = { title: "Content review", robots: { index: false } };
+export const metadata = { title: "Check content", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 /** Halaman pengaudit isi. Memuat semua kunci jawaban, jadi hanya hidup di laptop saat npm run dev. */

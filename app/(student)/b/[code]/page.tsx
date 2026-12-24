@@ -3,11 +3,12 @@ import { StudentBridge } from "@/components/StudentBridge";
 import { forStudent } from "@/lib/content";
 import { listAttempts, listBridgeAttempts, listStudents, quizByCode } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
+import { pageTitle } from "@/lib/lang";
 import { canOpenSheet, classResult } from "@/lib/results";
 import { quizSheets } from "@/lib/sheets";
 import "../../student.css";
 
-export const metadata = { title: "Bridge sheet", robots: { index: false } };
+export const generateMetadata = pageTitle("tab.bridge", { robots: { index: false } });
 
 export default async function Page({ params }: { params: Promise<{ code: string }> }) {
   const quiz = (await quizByCode((await params).code)) ?? notFound();

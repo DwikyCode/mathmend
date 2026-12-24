@@ -1,12 +1,12 @@
 {
-  "title": "Content review",
+  "title": "Check content",
   "progress": "{n} of {total} marked",
   "guide": "Check the answer, the topic, and the wording. One mark covers both the Indonesian and English versions.",
   "chapter": "Chapter {n}: {title}", "chapterShort": "Chapter {n}",
-  "list": "Basic topics for this chapter", "listShort": "Topics", "approve": "Approve this list", "approved": "Approved", "noItems": "no questions yet",
-  "quiz": "Quiz question {n}", "bridge": "Bridge sheet", "check": "Check question {n}", "key": "Answer",
-  "okay": "Correct", "fix": "Needs fixing", "undo": "Remove mark", "prev": "Previous item", "next": "Next item",
+  "list": "Earlier topics for this chapter", "listShort": "Topics", "approve": "Approve this list", "approved": "Approved", "noItems": "no questions yet",
+  "quiz": "Quiz question {n}", "bridge": "Practice sheet", "check": "Last question {n}", "key": "Answer",
+  "okay": "Correct", "fix": "Needs fixing", "undo": "Remove mark", "prev": "Previous", "next": "Next",
   "note": "What needs to change?", "save": "Save note", "cancel": "Cancel", "saving": "Saving…",
-  "end": "All items are marked", "endText": "{ok} correct, {fix} to fix.",
+  "end": "Everything is marked", "endText": "{ok} correct, {fix} to fix.",
   "errorNote": "Write a short note first.", "errorFailed": "Could not save. Reload the page and try again."
 }

@@ -2,8 +2,9 @@ import { AppShell } from "@/components/AppShell";
 import { ClassList } from "@/components/ClassList";
 import { listClasses } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
+import { pageTitle } from "@/lib/lang";
 
-export const metadata = { title: "Classes" };
+export const generateMetadata = pageTitle("classes.title");
 
 export default async function Page() {
   const rows = (await listClasses()).map(({ latest, ...room }) => ({ ...room, latest: latest && { id: latest.id, finished: latest.finished, ...quizLabels(latest) } }));

@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 import { LangProvider } from "@/lib/i18n";
-import type { Lang } from "@/lib/types";
+import { readLang } from "@/lib/lang";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1d2b64" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const lang: Lang = (await cookies()).get("mm_lang")?.value === "id" ? "id" : "en";
+  const lang = await readLang();
   return (
     <html lang={lang}>
       <body>

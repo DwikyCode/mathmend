@@ -2,9 +2,10 @@ import { Results } from "@/components/Results";
 import { SampleGuide } from "@/components/Sample";
 import { listAttempts, listBridgeAttempts, listStudents, requireClass, requireQuiz } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
+import { pageTitle } from "@/lib/lang";
 import { classResult } from "@/lib/results";
 
-export const metadata = { title: "Results" };
+export const generateMetadata = pageTitle("tab.results");
 
 export default async function Page({ params }: { params: Promise<{ id: string; quizId: string }> }) {
   const { id, quizId } = await params;

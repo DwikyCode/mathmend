@@ -3,10 +3,11 @@ import { StudentQuiz } from "@/components/StudentQuiz";
 import { forStudent, getQuestions } from "@/lib/content";
 import { listAttempts, listStudents, quizByCode } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
+import { pageTitle } from "@/lib/lang";
 import { canTakeQuiz, classResult } from "@/lib/results";
 import "../../student.css";
 
-export const metadata = { title: "Quiz", robots: { index: false } };
+export const generateMetadata = pageTitle("tab.quiz", { robots: { index: false } });
 
 export default async function Page({ params }: { params: Promise<{ code: string }> }) {
   const quiz = (await quizByCode((await params).code)) ?? notFound();
