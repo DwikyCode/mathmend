@@ -147,6 +147,10 @@
   "demo.step3link": "Buka halaman siswa",
   "demo.step4": "Kerjakan kuis 5 menit sebagai {name}.",
   "demo.step4link": "Buka kuis",
+  "nav.home": "Beranda",
+  "nav.class": "Menu {name}",
+  "classes.open": "Buka kelas",
+  "quizzes.open": "Buka kuis",
   "errors.name": "Tulis namanya dulu.", "errors.grade": "Saat ini baru tersedia untuk kelas 7.", "errors.students": "Tambahkan minimal satu nama siswa baru.", "errors.tooMany": "Satu kelas maksimal 60 siswa.",
   "errors.duplicate": "Nama itu sudah dipakai siswa lain.", "errors.chapter": "Pilih bab, atau ketik namanya.", "errors.skills": "Centang 1 sampai 4 materi yang soalnya sudah siap.",
   "errors.gone": "Kelas atau kuis ini tidak tersedia lagi di browser ini.", "errors.server": "Belum bisa menyimpan. Periksa koneksi internet, lalu coba lagi."

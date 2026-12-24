@@ -6,6 +6,7 @@ import { pick, useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site-text";
 import type { Skill } from "@/lib/types";
 import { useDate } from "./ClassList";
+import { OpenRow } from "./OpenRow";
 
 export type QuizCard = { id: string; isOpen: boolean; createdAt: string; finished: number; title_en: string; title_id: string; skills: Skill[] };
 
@@ -30,17 +31,17 @@ export function QuizList({ room, total, quizzes }: { room: ClassRow; total: numb
         <div className="table-wrap">
           <table>
             <thead>
-              <tr><th>{t("quizzes.chapter")}</th><th className="hide-s">{t("quizzes.topics")}</th><th>{t("quizzes.finished")}</th><th>{t("status")}</th><th className="hide-s">{t("table.created")}</th></tr>
+              <tr><th>{t("quizzes.chapter")}</th><th className="hide-s">{t("quizzes.topics")}</th><th>{t("quizzes.finished")}</th><th className="hide-s">{t("status")}</th><th className="hide-s">{t("table.created")}</th><th /></tr>
             </thead>
             <tbody>
               {quizzes.map((q) => (
-                <tr key={q.id}>
-                  <td><Link href={`/classes/${room.id}/quizzes/${q.id}`}>{pick(q, "title", lang)}</Link></td>
+                <OpenRow key={q.id} href={`/classes/${room.id}/quizzes/${q.id}`} label={t("quizzes.open")} name={pick(q, "title", lang)}>
+                  <td><b>{pick(q, "title", lang)}</b></td>
                   <td className="hide-s small">{q.skills.map((s) => <div key={s.id}>{pick(s, "name", lang)}</div>)}</td>
                   <td className="num">{t("quizzes.of", { n: q.finished, total })}</td>
-                  <td>{t(q.isOpen ? "quiz.open" : "quiz.closed")}</td>
+                  <td className="hide-s">{t(q.isOpen ? "quiz.open" : "quiz.closed")}</td>
                   <td className="hide-s">{date(q.createdAt)}</td>
-                </tr>
+                </OpenRow>
               ))}
             </tbody>
           </table>

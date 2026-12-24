@@ -147,6 +147,10 @@
   "demo.step3link": "Open the student page",
   "demo.step4": "Take the 5-minute quiz as {name}.",
   "demo.step4link": "Open the quiz",
+  "nav.home": "Home",
+  "nav.class": "Menu for {name}",
+  "classes.open": "Open class",
+  "quizzes.open": "Open quiz",
   "errors.name": "Write a name first.", "errors.grade": "Only grade 7 is available for now.", "errors.students": "Add at least one new student name.", "errors.tooMany": "A class can have up to 60 students.",
   "errors.duplicate": "Another student already uses that name.", "errors.chapter": "Pick a chapter, or type its name.", "errors.skills": "Tick 1 to 4 topics that have questions.",
   "errors.gone": "This class or quiz is no longer available in this browser.", "errors.server": "Could not save. Check your internet connection and try again."

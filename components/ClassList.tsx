@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ClassRow } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site-text";
+import { OpenRow } from "./OpenRow";
 
 export function useDate() {
   const { lang } = useLang();
@@ -32,17 +33,17 @@ export function ClassList({ classes }: { classes: (ClassRow & { students: number
           <div className="table-wrap">
             <table>
               <thead>
-                <tr><th>{t("table.class")}</th><th className="hide-s">{t("table.grade")}</th><th>{t("table.students")}</th><th>{t("table.quizzes")}</th><th className="hide-s">{t("table.created")}</th></tr>
+                <tr><th>{t("table.class")}</th><th className="hide-s">{t("table.grade")}</th><th>{t("table.students")}</th><th className="hide-s">{t("table.quizzes")}</th><th className="hide-s">{t("table.created")}</th><th /></tr>
               </thead>
               <tbody>
                 {classes.map((c) => (
-                  <tr key={c.id}>
-                    <td><Link href={`/classes/${c.id}`}>{c.name}</Link>{c.is_sample && <span className="tag">{t("sample")}</span>}</td>
+                  <OpenRow key={c.id} href={`/classes/${c.id}`} label={t("classes.open")} name={c.name}>
+                    <td><b>{c.name}</b>{c.is_sample && <span className="tag">{t("sample")}</span>}</td>
                     <td className="hide-s">{c.grade}</td>
                     <td className="num">{c.students}</td>
-                    <td className="num">{c.quizzes}</td>
+                    <td className="num hide-s">{c.quizzes}</td>
                     <td className="hide-s">{date(c.created_at)}</td>
-                  </tr>
+                  </OpenRow>
                 ))}
               </tbody>
             </table>

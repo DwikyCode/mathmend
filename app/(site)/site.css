@@ -85,6 +85,8 @@
 .tabs { display: flex; gap: 4px; min-width: 0; overflow-x: auto; }
 .tabs a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 999px; color: var(--muted); font-weight: 500; text-decoration: none; }
 .tabs a[aria-current] { background: var(--tint); color: var(--navy); font-weight: 600; }
+.class-nav { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 0 4px; }
+.class-name { flex: none; max-width: 220px; overflow: hidden; padding: 8px 14px 8px 4px; border-right: 1px solid var(--line); color: var(--navy); font-size: 17px; font-weight: 600; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
 .panel { min-height: calc(100dvh - 90px); padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
 .crumb { display: inline-flex; align-items: center; min-height: 32px; margin-bottom: 6px; color: var(--muted); font-size: 15px; text-decoration: none; }
 .panel h1 { font-size: clamp(24px, 3vw, 32px); font-weight: 600; }
@@ -106,6 +108,10 @@ th:first-child, td:first-child { padding-left: 4px; }
 td.num, th.num { font-variant-numeric: tabular-nums; }
 td a { font-weight: 600; text-decoration: none; }
 td a:hover { text-decoration: underline; }
+/* Baris daftar kelas dan kuis: seluruhnya bisa diklik */
+.open-row { cursor: pointer; }
+.open-row b { font-weight: 600; }
+.open-cell { width: 1%; white-space: nowrap; text-align: right; }
 td:last-child:not(:first-child) .row { justify-content: flex-end; }
 .link { min-height: 40px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: var(--navy); font-weight: 500; }
 .link.red { color: var(--danger); }
@@ -197,11 +203,11 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
 .results td { vertical-align: top; }
 /* Lebar kolom: nama, status, tingkat, nilai, titik mulai, alasan, cek ulang */
 .results { table-layout: fixed; }
-.results th:nth-child(1) { width: 13%; }
-.results th:nth-child(2) { width: 12%; }
-.results th:nth-child(3) { width: 13%; }
+.results th:nth-child(1) { width: 12.5%; }
+.results th:nth-child(2) { width: 13.5%; }
+.results th:nth-child(3) { width: 12.5%; }
 .results th:nth-child(4) { width: 8%; }
-.results th:nth-child(5) { width: 15%; }
+.results th:nth-child(5) { width: 14.5%; }
 .results th:nth-child(6) { width: 21%; }
 .results th { padding-inline: 8px; }
 .results td { padding-inline: 8px; }
@@ -248,6 +254,9 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
   .choice:hover { border-color: var(--navy); }
   .tabs a:hover, .link:hover, .chip:hover { background: var(--tint); }
   tbody tr:hover { background: #fafbfe; }
+  tbody .open-row:hover { background: var(--wash); }
+  .open-row:hover .btn.light { border-color: var(--navy); background: var(--tint); }
+  .class-name:hover { text-decoration: underline; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .rise { animation: rise 260ms ease-out backwards; }
@@ -308,8 +317,16 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
   .level { padding: 2px 8px; font-size: 12px; }
   .app { padding: 0 0 0; }
   .sample-bar { margin: 0 14px 10px; padding: 8px 14px; }
-  .app-top { grid-template-columns: 1fr auto; padding: 10px 14px; }
-  .app-top .tabs { grid-row: 2; grid-column: 1 / -1; }
+  /* HP: logo, Kelas saya, dan bahasa di satu baris; logo menjadi jalan ke beranda. */
+  .app-top { grid-template-columns: auto 1fr auto; padding: 10px 14px; }
+  .app-top .brand { grid-row: 1; grid-column: 1; }
+  .app-top .brand span, .tabs .to-home { display: none; }
+  .class-nav { margin: 0 0 8px; padding: 0 14px; }
+  /* Nama kelas sudah ada di judul atau di tautan kembali, jadi tabnya mendapat seluruh lebar. */
+  .class-name { display: none; }
+  table:has(.open-row) :is(th, td) { padding-inline: 5px; }
+  .open-cell .btn { padding: 8px 12px; font-size: 14px; }
+  .open-row .tag { margin-left: 6px; }
   .tabs { gap: 2px; }
   .tabs a { padding: 8px 13px; }
   .sheet-read { padding: 18px 16px; }
