@@ -5,14 +5,15 @@ import { useState, useTransition } from "react";
 import { saveSheet, setBridgeOpen } from "@/app/actions";
 import { pick, useLang } from "@/lib/i18n";
 import type { quizLabels } from "@/lib/labels";
+import { sheetScreens } from "@/lib/screens";
 import type { ClassResult, ResultRow } from "@/lib/results";
 import type { QuizSheet } from "@/lib/sheets";
 import { useSite } from "@/lib/site-text";
 import { Ask } from "./Ask";
+import { CopyButton } from "./CopyButton";
 import { QuestionKey } from "./QuestionKey";
 import { SheetBody, useBlockTitle } from "./SheetBody";
 import { SheetEditor } from "./SheetEditor";
-import { ShareLink } from "./ShareLink";
 
 type Ids = { classId: string; quizId: string };
 type Props = Ids & {
@@ -22,89 +23,108 @@ type Props = Ids & {
 
 const names = (rows: ResultRow[]) => rows.map((r) => r.name).join(", ");
 
-function SheetCard({ classId, quizId, title, item, isStart, rows }: Ids & { title: string; item: QuizSheet; isStart: boolean; rows: ResultRow[] }) {
+/** Isi satu lembar latihan, tertutup sampai guru membukanya. Mengubahnya dilakukan dari dalam sini. */
+function SheetContent({ classId, quizId, item }: Ids & { item: QuizSheet }) {
   const t = useSite();
   const { lang } = useLang();
   const blockTitle = useBlockTitle();
-  const [mode, setMode] = useState<"closed" | "read" | "edit">("closed");
+  const [editing, setEditing] = useState(false);
   return (
-    <li className="sheet-card">
-      <div className="head">
-        <div>
-          <h3>{title}{isStart && <mark>{t("results.start")}</mark>}{item.edited && <span className="tag">{t("bridge.edited")}</span>}</h3>
-          <p className="muted">{rows.length ? t("bridge.for", { n: rows.length, names: names(rows) }) : t("bridge.forNone")}</p>
-        </div>
-        {mode !== "edit" && (
-          <div className="row head-actions">
-            <button type="button" className="btn light" aria-expanded={mode === "read"} onClick={() => setMode(mode === "read" ? "closed" : "read")}>{t(mode === "read" ? "bridge.hide" : "bridge.view")}</button>
-            <button type="button" className="btn light" onClick={() => setMode("edit")}>{t("bridge.edit")}</button>
+    <details className="fold line">
+      <summary>{t("bridge.view")}{item.edited && <span className="tag">{t("bridge.edited")}</span>}</summary>
+      {editing ? <SheetEditor classId={classId} quizId={quizId} skill={item.skill} sheet={item.sheet} onClose={() => setEditing(false)} /> : (
+        <>
+          <div className="sheet-read">
+            <p className="wide muted">{pick(item.sheet, "text", lang)}</p>
+            {/* Satu kotak sama dengan satu layar di HP siswa. */}
+            {sheetScreens(item.sheet.blocks).map((blocks, i) => (
+              <section key={i}>{blocks.map((b, n) => <div key={n}><h4>{blockTitle(b)}</h4><SheetBody block={b} answer /></div>)}</section>
+            ))}
+            <p className="wide"><b>{t("bridge.checks")}</b> <span className="muted">{t("bridge.checksText")}</span></p>
+            {item.checks.map((q, n) => <ol key={q.id} className="qlist"><QuestionKey q={q} number={n + 1} /></ol>)}
           </div>
-        )}
-      </div>
-      {mode === "read" && (
-        <div className="sheet-read rise">
-          <p className="muted">{pick(item.sheet, "text", lang)}</p>
-          {item.sheet.blocks.map((b, i) => <section key={i}><h4>{blockTitle(b)}</h4><SheetBody block={b} answer /></section>)}
-          <section>
-            <h4>{t("bridge.checks")}</h4>
-            <p className="muted">{t("bridge.checksText")}</p>
-            <ol className="qlist">{item.checks.map((q, n) => <QuestionKey key={q.id} q={q} number={n + 1} />)}</ol>
-          </section>
-        </div>
+          <div className="row quiet">
+            <button type="button" className="link" onClick={() => setEditing(true)}>{t("bridge.edit")}</button>
+            {item.edited && <Ask label="bridge.restore" ask="bridge.restoreAsk" yes="bridge.restoreYes" className="link" run={() => saveSheet(classId, quizId, item.skill, null)} />}
+          </div>
+        </>
       )}
-      {mode === "edit" && <SheetEditor classId={classId} quizId={quizId} skill={item.skill} sheet={item.sheet} onClose={() => setMode("read")} />}
-      {item.edited && mode === "read" && (
-        <Ask label="bridge.restore" ask="bridge.restoreAsk" yes="bridge.restoreYes" className="link" run={() => saveSheet(classId, quizId, item.skill, null)} />
-      )}
-    </li>
+    </details>
   );
 }
 
+/** Halaman lembar latihan: lembar yang dipakai kelas di atas dengan satu tombol, sisanya tertutup. */
 export function Bridges({ classId, className, quizId, code, isOpen, labels, result, sheets }: Props) {
   const t = useSite();
   const { lang } = useLang();
   const [busy, begin] = useTransition();
   const [failed, setFailed] = useState(false);
   const share = (open: boolean) => begin(async () => setFailed(Boolean((await setBridgeOpen(classId, quizId, open)).problem)));
-  const { rows, start } = result;
+  const { rows, start, counts, enough } = result;
+  const title = (id: string) => {
+    const skill = labels.skills.find((x) => x.id === id);
+    return skill ? pick(skill, "short", lang) : id;
+  };
+  const main = enough ? sheets.find((s) => s.skill === start.skill) : undefined;
+  const others = sheets.filter((s) => s !== main);
+  const readers = (skill: string) => rows.filter((r) => r.sheet === skill);
+  const forWhom = (skill: string) => {
+    const list = readers(skill);
+    return list.length ? t("bridge.for", { n: list.length, names: names(list) }) : t("bridge.forNone");
+  };
   const ready = rows.filter((r) => !r.sheet && (r.step.outcome ?? r.result?.level) === "ready");
   const teacher = rows.filter((r) => !r.sheet && r.step.outcome === "teacher");
-  // Titik mulai kelas di atas (yang terendah dulu), lalu urutan di kuis.
-  const ordered = [...sheets].sort((a, b) => Number(b.skill === start.skill) - Number(a.skill === start.skill));
+
+  const list = (
+    <>
+      <p className="muted">{t(main ? "bridge.othersText" : "bridge.each")}</p>
+      <ul>
+        {others.map((s) => (
+          <li key={s.skill} className="sheet-card">
+            <h3>{title(s.skill)}</h3>
+            <p className="muted">{forWhom(s.skill)}</p>
+            <SheetContent classId={classId} quizId={quizId} item={s} />
+          </li>
+        ))}
+      </ul>
+      {teacher.length > 0 && <p className="muted section-note">{t("bridge.teacher", { names: names(teacher) })}</p>}
+      {ready.length > 0 && <p className="muted section-note">{t("bridge.ready", { names: names(ready) })}</p>}
+    </>
+  );
 
   return (
     <div className="rise">
       <Link href={`/classes/${classId}`} className="crumb">← {className}</Link>
-      <div className="head">
-        <div>
-          <h1>{pick(labels, "title", lang)}</h1>
-          <p className="muted">{t("bridge.intro")}</p>
+      <h1>{pick(labels, "title", lang)}</h1>
+      <section className="verdict">
+        <div className="verdict-text">
+          <p>{isOpen ? <span className="state finished">{t("bridge.shared")}</span> : <span className="muted">{t("bridge.main")}</span>}</p>
+          <h2>
+            {main ? <mark>{title(main.skill)}</mark>
+              : enough ? t("results.allCorrect")
+              : counts.finished ? t("results.few", { n: counts.finished, total: rows.length }) : t("classes.none")}
+          </h2>
+          <p>{t(isOpen ? "bridge.openText" : "bridge.sameLink")}</p>
+          {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
         </div>
-      </div>
-      <section className="share">
-        <h2>{t("bridge.shareTitle")}</h2>
-        <p>{t(isOpen ? "bridge.openText" : "bridge.closedText")}</p>
-        {isOpen && <ShareLink path={`/b/${code}`} label={t("bridge.shareTitle")} copyLabel="bridge.copy" />}
-        {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
-        <div className="row"><button type="button" className={isOpen ? "link" : "btn"} disabled={busy} onClick={() => share(!isOpen)}>{t(isOpen ? "bridge.close" : "bridge.open")}</button></div>
+        {isOpen ? <CopyButton path={`/q/${code}`} label="quiz.copy" />
+          : rows.some((r) => r.sheet) && <button type="button" className="btn" disabled={busy} onClick={() => share(true)}>{t("bridge.open")}</button>}
+        {isOpen && (
+          <div className="row quiet">
+            <a className="link" href={`/q/${code}`} target="_blank" rel="noreferrer">{t("quiz.preview")}</a>
+            <button type="button" className="link" disabled={busy} onClick={() => share(false)}>{t("bridge.close")}</button>
+          </div>
+        )}
       </section>
-      <section className="section">
-        <h2>{t("bridge.sheets")}</h2>
-        {sheets.some((s) => !s.reviewed) && <p className="muted small">{t("quiz.unreviewed")}</p>}
-        <ul>
-          {ordered.map((s) => {
-            const skill = labels.skills.find((x) => x.id === s.skill);
-            return (
-              <SheetCard
-                key={s.skill} classId={classId} quizId={quizId} item={s} isStart={s.skill === start.skill}
-                title={skill ? pick(skill, "short", lang) : s.skill} rows={rows.filter((r) => r.sheet === s.skill)}
-              />
-            );
-          })}
-        </ul>
-        {teacher.length > 0 && <p className="muted section-note">{t("bridge.teacher", { names: names(teacher) })}</p>}
-        {ready.length > 0 && <p className="muted section-note">{t("bridge.ready", { names: names(ready) })}</p>}
-      </section>
+
+      {main ? (
+        <div className="folds">
+          <p className="muted">{forWhom(main.skill)}</p>
+          <SheetContent key={main.skill} classId={classId} quizId={quizId} item={main} />
+          {others.length > 0 && <details className="fold line"><summary>{t("bridge.others")}</summary>{list}</details>}
+        </div>
+      ) : <section className="section">{list}</section>}
+      {sheets.some((s) => !s.reviewed) && <p className="muted small folds-note">{t("quiz.unreviewed")}</p>}
     </div>
   );
 }

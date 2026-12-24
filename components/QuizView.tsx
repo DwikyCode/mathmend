@@ -40,7 +40,7 @@ export function QuizView({ classId, className, quizId, code, isOpen, labels, que
         {isOpen ? (
           <>
             <ShareLink path={`/q/${code}`} label={t("quiz.link")} copyLabel="quiz.copy" />
-            <p className="muted small">{t("quiz.tip")}</p>
+            <p className="muted small">{t("quiz.once")} {t("quiz.tip")}</p>
           </>
         ) : (
           <div className="row"><button type="button" className="btn" disabled={busy} onClick={() => setOpen(true)}>{t("quiz.reopen")}</button></div>

@@ -275,19 +275,35 @@ a.link { display: inline-flex; align-items: center; }
 .detail-in .link { margin-left: -10px; }
 .detail-in > .link, .detail-in > .ask { grid-column: 1 / -1; justify-self: start; }
 
-/* Lembar jembatan: daftar lembar dan formulir ubah */
-.sheet-card { padding: 20px 0; border-top: 1px solid var(--line); }
-.sheet-card .head { margin-bottom: 0; }
+/* Lembar latihan: isi, alasan, dan lembar lain ada di baris yang bisa dibuka */
+.folds { margin-top: 18px; }
+.folds > p { margin-bottom: 12px; }
+.folds-note { margin-top: 18px; }
+.fold.line { border-top: 1px solid var(--line); }
+.fold.line:last-child { border-bottom: 1px solid var(--line); }
+.fold.line > summary { min-height: 56px; }
+.fold.line[open] { padding-bottom: 18px; }
+.fold .tag { margin-left: 0; }
+.sheet-card { margin-top: 18px; }
 .sheet-card h3 { font-size: 18px; font-weight: 600; }
-.sheet-card mark, .tag { margin-left: 10px; padding: 1px 9px; border-radius: 999px; background: var(--marker); color: var(--navy-deep); font-size: 13px; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
-.tag { background: var(--tint); }
-.sheet-read { display: grid; gap: 20px; max-width: 720px; margin-top: 18px; padding: 22px 24px; border-radius: var(--radius); background: var(--wash); }
+.sheet-card .fold.line { margin-top: 8px; border: 0; }
+.sheet-card .fold.line > summary { min-height: 40px; }
+.tag { margin-left: 10px; padding: 1px 9px; border-radius: 999px; background: var(--tint); color: var(--navy-deep); font-size: 13px; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+/* Dua kolom; satu kotak sama dengan satu layar di HP siswa */
+.sheet-read { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; padding: 20px; border-radius: var(--radius); background: var(--wash); }
+.sheet-read .wide { grid-column: 1 / -1; }
+.sheet-read section { display: grid; align-content: start; gap: 16px; min-width: 0; padding: 16px 18px; border-radius: 12px; background: var(--paper); }
 .sheet-read h4 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
-.sheet-read .sheet.example, .sheet-read .sheet.next { background: var(--paper); }
-.sheet-card > .link, .sheet-card > .ask { margin-top: 12px; }
-.section-note { padding-top: 16px; border-top: 1px solid var(--line); }
-.section-note + .section-note { margin-top: 0; padding-top: 6px; border-top: 0; }
-.editor { display: grid; justify-items: start; gap: 14px; max-width: 760px; margin-top: 18px; }
+.sheet-read .qlist { padding: 0 18px; border-radius: 12px; background: var(--paper); }
+.sheet-read .qlist > li { border: 0; }
+.sheet-read .qlist .opts { grid-template-columns: 1fr 1fr; }
+/* Kotak terakhir yang tidak punya pasangan memakai lebar penuh. */
+.sheet-read section:has(.next):nth-child(even) { grid-column: 1 / -1; }
+.verdict > .quiet { grid-column: 1 / -1; margin: -10px 0 14px 18px; }
+.quiet a.link { text-decoration: none; }
+.section-note { margin-top: 20px; }
+.section-note + .section-note { margin-top: 6px; }
+.editor { display: grid; justify-items: start; gap: 14px; max-width: 760px; margin: 12px auto 0; scroll-margin-top: 16px; }
 .editor > * { width: 100%; }
 .editor > .chip { width: auto; }
 .editor .field textarea { min-height: 0; field-sizing: content; }
@@ -387,13 +403,14 @@ a.link { display: inline-flex; align-items: center; }
   .tabs { gap: 2px; }
   .tabs a { padding: 8px 10px; }
   .class-nav .tabs a { padding-inline: 8px; font-size: 15px; }
-  .sheet-read { padding: 18px 16px; }
+  .sheet-read { grid-template-columns: 1fr; padding: 12px; }
   .share { padding: 18px 16px; }
   .share .btn { flex: 1 1 100%; }
   .share a.link { margin-left: -10px; }
   .panel { padding: 20px 16px; border-width: 1px 0 0; border-radius: 18px 18px 0 0; }
   .verdict-text { padding: 18px 16px 16px; }
   .verdict > .btn { margin: 0 16px 18px; }
+  .verdict > .quiet { margin: -8px 0 10px 6px; }
   /* Tetap satu baris di HP: angka di atas, statusnya di bawah. */
   .verdict > .tallies { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 12px 10px; }
   .verdict > .tallies li { flex-direction: column; gap: 4px; }

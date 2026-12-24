@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState, useTransition } from "react";
+import { Fragment, useEffect, useRef, useState, useTransition } from "react";
 import { saveSheet, type Problem } from "@/app/actions";
 import { MAX_BLOCKS } from "@/lib/bridge";
 import { useLang } from "@/lib/i18n";
@@ -19,6 +19,11 @@ export function SheetEditor({ classId, quizId, skill, sheet, onClose }: Props) {
   const [next, setNext] = useState(sheet.blocks.length);
   const [problem, setProblem] = useState<Problem>();
   const [busy, begin] = useTransition();
+  // Tombol "Ubah isi" ada di bawah isi lembar, jadi layarnya dikembalikan ke awal formulir.
+  const top = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    top.current?.scrollIntoView({ block: "start" });
+  }, []);
 
   const set = (key: number, change: Partial<Block>) => setBlocks(blocks.map((b) => (b.key === key ? { ...b, ...change } : b)));
   function addAfter(at: number) {
@@ -29,7 +34,7 @@ export function SheetEditor({ classId, quizId, skill, sheet, onClose }: Props) {
 
   return (
     <form
-      className="editor rise"
+      ref={top} className="editor"
       onSubmit={(e) => {
         e.preventDefault();
         setProblem(undefined);
