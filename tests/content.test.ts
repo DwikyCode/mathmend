@@ -1,26 +1,71 @@
 import { describe, expect, it } from "vitest";
 import ch1 from "@/content/grade-7/ch1-integers.json";
+import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
 import map from "@/content/grade-7/map.json";
-import { checkChapter, checkItem, checkMap, evaluate, numbersIn } from "@/lib/content-check";
+import { checkChapter, checkItem, checkMap, evaluate, numbersIn, wrongEquations } from "@/lib/content-check";
 import { forStudent, getQuestions, pickQuestionIds, readySkillIds } from "@/lib/content";
 import type { ChapterFile, GradeMap, Item } from "@/lib/types";
 
 const file = ch1 as unknown as ChapterFile;
 const grade7 = map as unknown as GradeMap;
-const copy = (id: string) => structuredClone(file.items.find((i) => i.id === id)) as Item;
+const file4 = ch4 as unknown as ChapterFile;
+const copy = (id: string) => structuredClone([...file.items, ...file4.items].find((i) => i.id === id)) as Item;
 
-describe("isi Bab 1", () => {
+describe.each([["Bab 1", file], ["Bab 4", file4]] as const)("isi %s", (_, chapter) => {
   it("peta dasar dan susunan bab lengkap", () => {
     expect(checkMap(grade7)).toEqual([]);
-    expect(checkChapter(file, grade7)).toEqual([]);
+    expect(checkChapter(chapter, grade7)).toEqual([]);
+    expect(chapter.items).toHaveLength(18);
   });
-  it.each(file.items.map((i) => [i.id, i] as const))("%s lolos cek", (_, item) => {
+  it.each(chapter.items.map((i) => [i.id, i] as const))("%s lolos cek", (_, item) => {
     expect(checkItem(item, grade7)).toEqual([]);
     expect(["auto_passed", "human_reviewed"]).toContain(item.status);
   });
 });
 
+describe("huruf aljabar di Bab 4", () => {
+  // Huruf tunggal seperti x, atau yang menempel pada angka seperti 3x. "a" adalah kata dalam bahasa Inggris, "A" nama titik.
+  const letter = /\d[a-z]|(?<![a-z])[b-z](?![a-z])/i;
+  const shown = (o: { text_en: string; text_id: string }) => Object.entries(o).filter(([k]) => /_(en|id)$/.test(k)).map(([, v]) => v as unknown as string);
+  it("tidak ada di soal kuis dan soal cek", () => {
+    for (const q of file4.items.filter((i) => i.type !== "bridge"))
+      for (const o of [q, ...q.options!, ...q.solution_steps!]) for (const s of shown(o)) expect(s, q.id).not.toMatch(letter);
+  });
+  it("di jembatan hanya ada di bagian akhir yang mengaitkan ke bab baru", () => {
+    for (const b of file4.items.filter((i) => i.type === "bridge")) {
+      expect(b.blocks!.map((x) => x.kind).indexOf("next"), b.id).toBe(b.blocks!.length - 1);
+      for (const s of shown(b)) expect(s, b.id).not.toMatch(letter);
+      for (const block of b.blocks!) {
+        if (block.kind === "next") for (const s of [block.text_en, block.text_id]) expect(s, b.id).toMatch(letter);
+        else for (const s of shown(block)) expect(s, b.id).not.toMatch(letter);
+      }
+    }
+  });
+});
+
 describe("pemeriksa menangkap kesalahan", () => {
+  it("tanda minus hilang atau salah tempat", () => {
+    const option = copy("g7-ch4-int-q1");
+    option.options![1].text_id = "3";
+    expect(checkItem(option, grade7).join()).toContain("option b: text_id does not match");
+    const question = { ...copy("g7-ch4-int-q3"), text_en: "What is 3 × 7?", text_id: "Berapa hasil 3 × 7?" };
+    expect(checkItem(question, grade7).join()).toContain("step 1: -3 is not in the question");
+    const step = copy("g7-ch4-int-q3");
+    step.solution_steps![0].text_id = "Hasilnya 21.";
+    expect(checkItem(step, grade7).join()).toContain("text_id does not show the result");
+  });
+  it("persamaan salah di teks penjelasan", () => {
+    const item = copy("g7-ch4-dis-b1");
+    item.blocks![1].text_id = item.blocks![1].text_id.replace("80 + 12 = 92", "80 + 13 = 92");
+    expect(checkItem(item, grade7).join()).toContain("is not true (id)");
+  });
+  it("pilihan berupa hitungan tidak cocok dengan nilainya", () => {
+    const item = copy("g7-ch4-dis-q2");
+    item.options![0].text_en = "5 × 20 − 3";
+    expect(checkItem(item, grade7).join()).toContain("option a: text_en does not match");
+    item.options![2].value = 116;
+    expect(checkItem(item, grade7).join()).toContain("5 * 20 + 5 * 3 is 115, not 116");
+  });
   it("kunci salah", () => {
     expect(checkItem({ ...copy("g7-ch1-add-q1"), answer: "a" }, grade7).join()).toContain("answer differs");
   });
@@ -63,18 +108,30 @@ describe("alat hitung", () => {
     expect(numbersIn("4,807 and 1.5", "en")).toEqual([4807, 1.5]);
     expect(numbersIn("4.807 dan 1,5", "id")).toEqual([4807, 1.5]);
   });
+  it("membedakan bilangan negatif dan pengurangan", () => {
+    expect(numbersIn("4 − (−6) = 10", "id")).toEqual([4, -6, 10]);
+    expect(numbersIn("−8 + 5 = −3.", "en")).toEqual([-8, 5, -3]);
+    expect(numbersIn("5 − 3", "en")).toEqual([5, 3]);
+  });
+  it("menghitung ulang persamaan di teks", () => {
+    expect(wrongEquations("Jadi 4 × 20 + 4 × 3 = 80 + 12 = 92. Lalu 1.000 ÷ 4 = 250.", "id")).toEqual([]);
+    expect(wrongEquations("6 × 10 + 6 × □ = 84, 3x − 5x = −2x, and x = 5, so 2 × 5 = 10.", "en")).toEqual([]);
+    expect(wrongEquations("Then −3 × 7 = 21.", "en")).toEqual(['"−3 × 7 = 21" is not true']);
+  });
 });
 
-describe("kuis", () => {
-  const ids = pickQuestionIds(readySkillIds(7));
+describe.each(["g7-ch1", "g7-ch4"])("kuis %s", (id) => {
+  const picked = grade7.chapters.find((c) => c.id === id)!.skills.slice(0, 3);
+  const ids = pickQuestionIds(picked);
+  it("tiga dasar teratasnya siap", () => expect(readySkillIds(7)).toEqual(expect.arrayContaining(picked)));
   it("berisi 9 soal, 3 untuk setiap dasar", () => {
     const skills = getQuestions(ids).map((q) => q.skill);
     expect(ids).toHaveLength(9);
     expect(new Set(ids).size).toBe(9);
-    for (const s of readySkillIds(7)) expect(skills.filter((x) => x === s)).toHaveLength(3);
+    for (const s of picked) expect(skills.filter((x) => x === s)).toHaveLength(3);
   });
   it("tidak mengirim kunci, langkah, atau nama dasar ke siswa", () => {
     const sent = JSON.stringify(getQuestions(ids).map(forStudent));
-    for (const secret of ["answer", "solution_steps", "skill", "value", "status"]) expect(sent).not.toContain(`"${secret}"`);
+    for (const secret of ["answer", "solution_steps", "skill", "value", "expr", "status"]) expect(sent).not.toContain(`"${secret}"`);
   });
 });

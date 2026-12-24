@@ -1,6 +1,6 @@
 "use client";
 
-import { pick, useDict, useLang } from "@/lib/i18n";
+import { holdBrackets, pick, useDict, useLang } from "@/lib/i18n";
 import type { Block } from "@/lib/types";
 import en from "@/messages/student.en.json";
 import id from "@/messages/student.id.json";
@@ -25,8 +25,8 @@ export function SheetBody({ block, answer }: { block: Block; answer: boolean }) 
   return (
     <div className={`sheet ${block.kind}`}>
       {block.figure && <NumberLine figure={block.figure} label={t("figure", block.figure)} />}
-      <p>{pick(block, "text", lang)}</p>
-      {answer && reply && <p className="sheet-answer"><b>{t("answer")}:</b> {reply}</p>}
+      <p>{holdBrackets(pick(block, "text", lang))}</p>
+      {answer && reply && <p className="sheet-answer"><b>{t("answer")}:</b> {holdBrackets(reply)}</p>}
     </div>
   );
 }

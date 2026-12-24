@@ -1,10 +1,11 @@
 // Isi (peta dasar dan soal) dibaca dari file di folder content/.
 import map7 from "@/content/grade-7/map.json";
 import ch1 from "@/content/grade-7/ch1-integers.json";
+import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
 import type { Chapter, ChapterFile, GradeMap, Item, Skill, StudentQuestion } from "@/lib/types";
 
 const maps = [map7] as unknown as GradeMap[];
-const files = [ch1] as unknown as ChapterFile[];
+const files = [ch1, ch4] as unknown as ChapterFile[];
 
 /** Hanya isi yang lolos cek otomatis atau audit manusia yang boleh dipakai. */
 const items: Item[] = files.flatMap((f) => f.items).filter((i) => i.status === "auto_passed" || i.status === "human_reviewed");

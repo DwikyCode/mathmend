@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
-import { pick, useLang } from "@/lib/i18n";
+import { holdBrackets, pick, useLang } from "@/lib/i18n";
 import type { Net } from "@/lib/quiz-sync";
 import type { Answers, StudentQuestion } from "@/lib/types";
 import { LangToggle } from "./LangToggle";
@@ -94,7 +94,7 @@ export function Question({ q, answers, onChange, heading }: { q: StudentQuestion
   return (
     <>
       <div className="sq-card">
-        <h1 ref={heading} tabIndex={-1} style={{ margin: 0, font: "inherit", outline: "none", boxShadow: "none" }}>{pick(q, "text", lang)}</h1>
+        <h1 ref={heading} tabIndex={-1} style={{ margin: 0, font: "inherit", outline: "none", boxShadow: "none" }}>{holdBrackets(pick(q, "text", lang))}</h1>
         {q.figure && <NumberLine figure={q.figure} label={t("figure", q.figure)} />}
       </div>
       <div className="sq-opts">

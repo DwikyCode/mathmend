@@ -16,7 +16,7 @@ MathMend is a website for junior high school math teachers in Indonesia who use 
 - **Two languages.** English by default, with a switch to Indonesian on every page.
 - **Deleting data.** A teacher can delete a class together with all of its students, quizzes, and answers.
 
-Questions are ready for Chapter 1 (Integers). The other grade 7 chapters are listed, but their questions are not written yet.
+Questions and bridge sheets are ready for Chapter 1 (Integers) and Chapter 4 (Algebraic Expressions). The other grade 7 chapters are listed, but their questions are not written yet.
 
 ## Run it on your computer
 

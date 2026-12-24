@@ -69,17 +69,52 @@ export function evaluate(expr: string): Value {
   return result;
 }
 
-/** Angka di dalam teks. Inggris menulis 4,807 dan Indonesia menulis 4.807. */
+const NUMBER: Record<Lang, string> = {
+  en: String.raw`\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?`,
+  id: String.raw`\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?`,
+};
+const toNumber = (n: string, lang: Lang) => Number(lang === "en" ? n.replaceAll(",", "") : n.replaceAll(".", "").replace(",", "."));
+
+/**
+ * Angka di dalam teks. Inggris menulis 4,807 dan Indonesia menulis 4.807.
+ * Minus yang menempel di depan angka adalah tanda negatif (−3); minus yang diapit spasi adalah pengurangan (5 − 3).
+ */
 export function numbersIn(text: string, lang: Lang): number[] {
-  const pattern = lang === "en" ? /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g : /\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g;
-  return (text.match(pattern) ?? []).map((n) =>
-    Number(lang === "en" ? n.replaceAll(",", "") : n.replaceAll(".", "").replace(",", ".")),
-  );
+  const found = text.matchAll(new RegExp(String.raw`(?<![\d)])([−-]?)(${NUMBER[lang]})`, "g"));
+  return [...found].map(([, minus, n]) => (minus ? -toNumber(n, lang) : toNumber(n, lang)));
+}
+
+/** Mengubah hitungan di teks (5 × 20 − 3) menjadi ekspresi untuk evaluate(). */
+const toExpr = (text: string, lang: Lang) =>
+  text.replace(new RegExp(NUMBER[lang], "g"), (n) => String(toNumber(n, lang))).replaceAll("×", "*").replaceAll("÷", "/").replaceAll("−", "-");
+
+/** Memeriksa setiap persamaan yang tertulis di teks, misalnya "4 × 20 + 4 × 3 = 80 + 12 = 92". */
+export function wrongEquations(text: string, lang: Lang): string[] {
+  const wrong: string[] = [];
+  for (const m of text.matchAll(/[\d\s+−×÷()=.,-]*=[\d\s+−×÷()=.,-]*/g)) {
+    // Titik atau koma yang diikuti spasi mengakhiri kalimat, bukan bagian dari angka.
+    for (const part of m[0].split(/[.,](?=\s|$)/)) {
+      if (!part.includes("=")) continue;
+      let sides: number[];
+      try {
+        sides = part.split("=").map((side) => evaluate(toExpr(side.trim(), lang)) as number);
+      } catch {
+        // Persamaan dengan kotak kosong atau huruf (3x) tidak bisa dihitung dari teksnya saja.
+        const around = text.slice(Math.max(0, m.index - 1), m.index) + text.slice(m.index + m[0].length, m.index + m[0].length + 1);
+        if (!/[□a-z]/i.test(around)) wrong.push(`cannot read "${part.trim()}"`);
+        continue;
+      }
+      if (sides.some((s) => s !== sides[0])) wrong.push(`"${part.trim()}" is not true`);
+    }
+  }
+  return wrong;
 }
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-const flat = (v: Value) => (Array.isArray(v) ? v : [v]).map(Math.abs);
+const flat = (v: Value) => (Array.isArray(v) ? v : [v]);
 const literals = (expr: string) => (expr.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+/** Angka di ekspresi beserta tanda negatifnya: "4 - (-6)" berisi 4 dan -6. */
+const signed = (expr: string) => [...expr.matchAll(/(?<![\d)]\s*)-\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)/g)].map(([, minus, plain]) => (minus ? -Number(minus) : Number(plain)));
 const sorted = (n: number[]) => [...n].sort((a, b) => a - b);
 
 function pair(o: object, key: string, problems: string[], where: string): Record<Lang, string> {
@@ -92,6 +127,7 @@ function pair(o: object, key: string, problems: string[], where: string): Record
   }
   if (out.en && out.id && !same(sorted(numbersIn(out.en, "en")), sorted(numbersIn(out.id, "id"))))
     problems.push(`${where}: numbers differ between English and Indonesian`);
+  for (const l of LANGS) for (const w of wrongEquations(out[l], l)) problems.push(`${where}: ${w} (${l})`);
   return out;
 }
 
@@ -116,11 +152,17 @@ function checkQuestion(item: Item, problems: string[]) {
   if (new Set(options.map((o) => JSON.stringify(o.value))).size !== options.length) problems.push("option values repeat");
   for (const o of options) {
     const t = pair(o, "text", problems, `option ${o.id}`);
-    for (const l of LANGS)
-      if (!same(numbersIn(t[l], l), flat(o.value))) problems.push(`option ${o.id}: text_${l} does not match its value`);
+    if (o.expr) checkCalc(o.expr, o.value, problems, `option ${o.id}`);
+    for (const l of LANGS) {
+      const ok = o.expr ? toExpr(t[l], l).replace(/\s/g, "") === o.expr.replace(/\s/g, "") : same(numbersIn(t[l], l), flat(o.value));
+      if (!ok) problems.push(`option ${o.id}: text_${l} does not match its value`);
+    }
   }
 
-  const known = new Set([...numbersIn(text.en, "en"), ...options.flatMap((o) => flat(o.value)), ...figureNumbers(item.figure)]);
+  // Langkah pertama harus memakai angka soal lengkap dengan tandanya; langkah berikutnya boleh memakai −6 sebagai 6.
+  const given = new Set([...numbersIn(text.en, "en"), ...options.flatMap((o) => flat(o.value)), ...figureNumbers(item.figure)]);
+  const known = new Set([...given].flatMap((n) => [n, Math.abs(n)]));
+  for (const x of signed(steps[0]?.expr ?? "")) if (!given.has(x)) problems.push(`step 1: ${x} is not in the question`);
   if (!steps.length) problems.push("solution_steps are missing");
   steps.forEach((s, n) => {
     const where = `step ${n + 1}`;
@@ -129,7 +171,7 @@ function checkQuestion(item: Item, problems: string[]) {
     const t = pair(s, "text", problems, where);
     for (const l of LANGS)
       if (!flat(s.value).every((v) => numbersIn(t[l], l).includes(v))) problems.push(`${where}: text_${l} does not show the result`);
-    flat(s.value).forEach((v) => known.add(v));
+    flat(s.value).forEach((v) => known.add(v).add(Math.abs(v)));
   });
 
   const key = options.find((o) => o.id === item.answer);

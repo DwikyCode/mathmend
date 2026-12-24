@@ -2,6 +2,7 @@ import type { Figure } from "@/lib/types";
 
 /** Garis bilangan. Hanya kedua ujung yang diberi angka agar tidak membocorkan jawaban. */
 export function NumberLine({ figure, label }: { figure: Figure; label: string }) {
+  const show = (n: number) => String(n).replace("-", "−");
   const x = (tick: number) => 24 + (272 / figure.parts) * tick;
   return (
     <svg className="numberline" viewBox="0 0 320 84" role="img" aria-label={label}>
@@ -9,8 +10,8 @@ export function NumberLine({ figure, label }: { figure: Figure; label: string })
       {Array.from({ length: figure.parts + 1 }, (_, i) => (
         <path key={i} d={`M${x(i)} ${i === 0 || i === figure.parts ? 36 : 40}V${i === 0 || i === figure.parts ? 56 : 52}`} className="nl-axis" />
       ))}
-      <text x={x(0)} y="76" className="nl-text">{figure.min}</text>
-      <text x={x(figure.parts)} y="76" className="nl-text">{figure.max}</text>
+      <text x={x(0)} y="76" className="nl-text">{show(figure.min)}</text>
+      <text x={x(figure.parts)} y="76" className="nl-text">{show(figure.max)}</text>
       <circle cx={x(figure.tick)} cy="46" r="6" className="nl-point" />
       <text x={x(figure.tick)} y="26" className="nl-text nl-label">{figure.label}</text>
     </svg>

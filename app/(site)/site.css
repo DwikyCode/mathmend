@@ -146,6 +146,7 @@ td:last-child:not(:first-child) .row { justify-content: flex-end; }
 .state.finished::before { border-color: var(--ok); background: var(--ok); }
 .state.working::before { border-color: #b98300; background: var(--marker); }
 .qlist > li { padding: 18px 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.qlist p { white-space: pre-line; }
 .qlist .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 4px 16px; }
 .qlist summary { min-height: 32px; color: var(--navy); font-weight: 500; cursor: pointer; }
 

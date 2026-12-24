@@ -2,7 +2,8 @@ export type Lang = "en" | "id";
 export type Value = number | number[];
 
 export type Figure = { type: "number_line"; min: number; max: number; parts: number; label: string; tick: number };
-export type Option = { id: string; value: Value; text_en: string; text_id: string };
+/** `expr` hanya untuk pilihan berupa hitungan, misalnya 5 × 20 + 5 × 3. */
+export type Option = { id: string; value: Value; expr?: string; text_en: string; text_id: string };
 export type Step = { expr: string; value: Value; text_en: string; text_id: string };
 export type Calc = { expr: string; value: Value };
 
