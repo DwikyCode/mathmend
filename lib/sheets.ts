@@ -1,12 +1,12 @@
 import "server-only";
 import { originalSheet } from "@/lib/bridge";
-import { getBridge, getChecks } from "@/lib/content";
+import { forStudent, getBridge, getChecks } from "@/lib/content";
 import { listBridgeEdits, type QuizRow } from "@/lib/data";
-import type { Item, Sheet } from "@/lib/types";
+import type { Item, Sheet, StudentSheet } from "@/lib/types";
 
 export type QuizSheet = { skill: string; sheet: Sheet; edited: boolean; reviewed: boolean; checks: Item[] };
 
-/** Semua lembar jembatan untuk satu kuis, dengan perubahan guru jika ada. Berisi kunci soal cek: jangan dikirim utuh ke siswa. */
+/** Semua lembar jembatan untuk satu kuis, dengan perubahan guru jika ada. Berisi kunci soal cek: untuk siswa pakai studentSheets. */
 export async function quizSheets(quiz: QuizRow): Promise<QuizSheet[]> {
   const edits = await listBridgeEdits(quiz.id);
   return quiz.skill_ids.flatMap((skill) => {
@@ -19,4 +19,10 @@ export async function quizSheets(quiz: QuizRow): Promise<QuizSheet[]> {
       reviewed: [item, ...checks].every((i) => i.status === "human_reviewed"),
     }];
   });
+}
+
+/** Lembar untuk HP siswa; null selama guru belum membagikannya. Semuanya ikut dikirim supaya tetap bisa dibaca saat koneksi putus. */
+export async function studentSheets(quiz: QuizRow): Promise<StudentSheet[] | null> {
+  if (!quiz.bridge_open) return null;
+  return (await quizSheets(quiz)).map(({ skill, sheet, checks }) => ({ skill, sheet, checks: checks.map(forStudent) }));
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition, type RefObject } from "react";
 import { saveMapStatus, saveMark, type ReviewResult } from "@/app/(site)/review/actions";
-import { fill, holdBrackets, pick, useDict, useLang } from "@/lib/i18n";
+import { fill, holdMath, pick, useDict, useLang } from "@/lib/i18n";
 import type { Mark } from "@/lib/review";
 import type { Chapter, Item, Skill } from "@/lib/types";
 import en from "@/messages/review.en.json";
@@ -28,7 +28,7 @@ function Question({ item }: { item: Item }) {
   const { lang } = useLang();
   return (
     <>
-      <p className="review-ask">{holdBrackets(pick(item, "text", lang))}</p>
+      <p className="review-ask">{holdMath(pick(item, "text", lang))}</p>
       {item.figure && <NumberLine figure={item.figure} label={fill(studentDicts[lang].figure, item.figure)} />}
       <ul className="review-opts">
         {item.options?.map((o) => (

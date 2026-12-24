@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
-import { holdBrackets, pick, useLang } from "@/lib/i18n";
+import { holdMath, pick, useLang } from "@/lib/i18n";
 import type { Net } from "@/lib/quiz-sync";
 import type { Answers, StudentQuestion } from "@/lib/types";
 import { LangToggle } from "./LangToggle";
@@ -23,10 +23,10 @@ export function StudentTop({ title, onBack }: { title: string; onBack?: () => vo
   );
 }
 
-/** Saat pindah layar: kembali ke atas dan beri tahu pembaca layar lewat judulnya. */
-export function useScreen(place: string): RefObject<HTMLHeadingElement | null> {
+/** Saat pindah layar: kembali ke atas dan beri tahu pembaca layar lewat judulnya. `late` untuk tahap yang muncul setelah tahap lain. */
+export function useScreen(place: string, late = false): RefObject<HTMLHeadingElement | null> {
   const heading = useRef<HTMLHeadingElement>(null);
-  const first = useRef(place);
+  const first = useRef(late ? "" : place);
   useEffect(() => {
     if (first.current === place) return;
     first.current = place;
@@ -99,7 +99,7 @@ export function Question({ q, answers, onChange, heading }: { q: StudentQuestion
   return (
     <>
       <div className="sq-card">
-        <h1 ref={heading} tabIndex={-1} style={{ margin: 0, font: "inherit", outline: "none", boxShadow: "none" }}>{holdBrackets(text)}</h1>
+        <h1 ref={heading} tabIndex={-1} style={{ margin: 0, font: "inherit", outline: "none", boxShadow: "none" }}>{holdMath(text)}</h1>
         {q.figure && <NumberLine figure={q.figure} label={t("figure", q.figure)} />}
       </div>
       <div className={tight ? "sq-opts tight" : "sq-opts"}>
@@ -150,7 +150,7 @@ export function Review({ title, questions, answers, net, heading, onGo, onFinish
       <StudentTop title={title} onBack={() => onGo(questions.length - 1)} />
       <div className="sq-body sq-slide">
         <h1 ref={heading} tabIndex={-1}>{t("review")}</h1>
-        <p>{blank ? t("someBlank", { n: blank }) : t("allAnswered")}</p>
+        <p>{t("someBlank", { n: blank })}</p>
         <div className="sq-review">
           {questions.map((q, n) => (
             <button key={q.id} type="button" className={answers[q.id] ? "" : "blank"} aria-label={`${t("goto", { n: n + 1 })}. ${t(answers[q.id] ? "answered" : "blank")}`} onClick={() => onGo(n)}>
@@ -167,23 +167,32 @@ export function Review({ title, questions, answers, net, heading, onGo, onFinish
   );
 }
 
-/** Layar akhir: sedang mengirim, atau sudah terkirim. Tidak pernah menampilkan nilai. */
-export function Sent({ title, text, done, net, heading, onAgain, onRetry }: { title: string; text: string; done: boolean; net: Net; heading: Heading; onAgain: () => void; onRetry: () => void }) {
+/** Jawaban sedang dikirim. Kalau internet putus, siswa tetap di layar ini sampai jawabannya sampai. */
+export function Sending({ title, net, heading, onRetry }: { title: string; net: Net; heading: Heading; onRetry: () => void }) {
   const t = useStudent();
   return (
     <main className="sq">
       <StudentTop title={title} />
       <div className="sq-body">
-        <h1 ref={heading} tabIndex={-1}>{t(done ? "done" : "sending")}</h1>
-        <p role="status">{done ? text : t(net === "offline" ? "sendingText" : "saving")}</p>
+        <h1 ref={heading} tabIndex={-1}>{t("sending")}</h1>
+        <p role="status">{t(net === "offline" ? "sendingText" : "saving")}</p>
       </div>
-      <div className="sq-foot">
-        {done ? (
-          <button type="button" className="btn light" onClick={onAgain}>{t("again")}</button>
-        ) : (
-          net === "offline" && <button type="button" className="btn" onClick={onRetry}>{t("retry")}</button>
-        )}
+      <div className="sq-foot">{net === "offline" && <button type="button" className="btn" onClick={onRetry}>{t("retry")}</button>}</div>
+    </main>
+  );
+}
+
+/** Layar tanpa tugas: sudah terkirim, menunggu guru, atau tidak ada lembar. Tidak pernah menampilkan nilai. */
+export function Rest({ title, head, heading, onAgain, children }: { title: string; head: string; heading: Heading; onAgain: () => void; children: ReactNode }) {
+  const t = useStudent();
+  return (
+    <main className="sq">
+      <StudentTop title={title} />
+      <div className="sq-body">
+        <h1 ref={heading} tabIndex={-1}>{head}</h1>
+        {children}
       </div>
+      <div className="sq-foot"><button type="button" className="sq-again" onClick={onAgain}>{t("again")}</button></div>
     </main>
   );
 }

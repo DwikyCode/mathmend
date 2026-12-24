@@ -29,7 +29,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ cod
 
     let row = await find();
     if (!row) {
-      if (!quiz.is_open) return reply({ ok: false, reason: "closed" }, 403);
+      // Kuis sudah ditutup tetapi lembar latihannya sudah dibagikan: siswa langsung ke lembar latihan.
+      if (!quiz.is_open) return quiz.bridge_open ? reply({ ok: true, finished: true }, 200) : reply({ ok: false, reason: "closed" }, 403);
       const student = must(await db().from("students").select("id").eq("id", studentId).eq("class_id", quiz.class_id).maybeSingle());
       if (!student) return reply({ ok: false, reason: "gone" }, 404);
       const { error } = await table().insert({ quiz_id: quiz.id, student_id: studentId, device_key_hash: owner });
@@ -38,7 +39,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ cod
       row = await find();
     }
     if (!row) return reply({ ok: false, reason: "gone" }, 404);
-    if (row.device_key_hash !== owner) return reply({ ok: false, reason: "taken" }, 409);
+    if (row.device_key_hash !== owner) {
+      // Siswa yang pindah HP setelah kuisnya selesai melanjutkan ke lembar latihan.
+      return row.submitted_at && quiz.bridge_open ? reply({ ok: true, finished: true }, 200) : reply({ ok: false, reason: "taken" }, 409);
+    }
     if (row.submitted_at) return reply({ ok: true, finished: true }, 200);
 
     const score = scoreAnswers(questions, answers);

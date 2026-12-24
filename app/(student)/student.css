@@ -15,6 +15,11 @@
 .sq-foot .btn { width: 100%; min-height: 54px; border-radius: 14px; font-size: 18px; }
 .sq-net { min-height: 24px; margin-bottom: 6px; color: var(--muted); font-size: 14px; text-align: center; }
 .sq-net.off { color: #6b4e00; font-weight: 600; }
+.sq-body .sq-net { margin-top: 18px; text-align: left; }
+/* Tiga titik yang bergantian menyala: halamannya masih menunggu, bukan macet. */
+.sq-wait { display: flex; gap: 8px; padding: 18px 0 10px; }
+.sq-wait i { width: 11px; height: 11px; border-radius: 50%; background: var(--navy); opacity: .35; }
+.sq-again { width: 100%; min-height: 48px; border: 0; background: none; color: var(--muted); text-decoration: underline; }
 
 .sq-names { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .sq-names button { min-height: 50px; padding: 8px 12px; border: 1px solid transparent; border-radius: 12px; background: var(--wash); text-align: left; overflow-wrap: anywhere; }
@@ -64,6 +69,10 @@
   .sq-bar i { transition: transform 300ms ease-out; }
   .sq-opts button, .sq-names button { transition: background-color 150ms, border-color 150ms; }
   .sq-slide { animation: sq-next 180ms ease-out; }
+  .sq-wait i { animation: sq-wait 1.5s ease-in-out infinite; }
+  .sq-wait i:nth-child(2) { animation-delay: .2s; }
+  .sq-wait i:nth-child(3) { animation-delay: .4s; }
+  @keyframes sq-wait { 40% { opacity: 1; } }
   .sq-slide.prev { animation-name: sq-prev; }
   @keyframes sq-next { from { opacity: .2; transform: translateX(18px); } }
   @keyframes sq-prev { from { opacity: .2; transform: translateX(-18px); } }

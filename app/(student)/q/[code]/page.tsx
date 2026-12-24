@@ -1,28 +1,32 @@
 import { notFound } from "next/navigation";
-import { StudentQuiz } from "@/components/StudentQuiz";
+import { StudentPage } from "@/components/StudentPage";
 import { forStudent, getQuestions } from "@/lib/content";
-import { listAttempts, listStudents, quizByCode } from "@/lib/data";
+import { listAttempts, listBridgeAttempts, listStudents, quizByCode } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
 import { pageTitle } from "@/lib/lang";
-import { canTakeQuiz, classResult } from "@/lib/results";
+import { canOpenSheet, canTakeQuiz, classResult } from "@/lib/results";
+import { studentSheets } from "@/lib/sheets";
 import "../../student.css";
 
 export const generateMetadata = pageTitle("tab.quiz", { robots: { index: false } });
 
+/** Satu link untuk siswa: kuis, lalu lembar latihan setelah guru membagikannya. */
 export default async function Page({ params }: { params: Promise<{ code: string }> }) {
   const quiz = (await quizByCode((await params).code)) ?? notFound();
   const { title_en, title_id } = quizLabels(quiz);
   const isSample = quiz.classes.is_sample;
-  let students = await listStudents(quiz.class_id);
+  const [everyone, sheets] = await Promise.all([listStudents(quiz.class_id), studentSheets(quiz)]);
+  let students = everyone;
   if (isSample) {
-    const free = classResult(quiz, students, await listAttempts(quiz.id)).rows.filter(canTakeQuiz).map((r) => r.id);
-    students = students.filter((s) => free.includes(s.id));
+    const [attempts, opened] = await Promise.all([listAttempts(quiz.id), listBridgeAttempts(quiz.id)]);
+    const free = classResult(quiz, everyone, attempts, opened).rows.filter((r) => canTakeQuiz(r) || (sheets && canOpenSheet(r))).map((r) => r.id);
+    students = everyone.filter((s) => free.includes(s.id));
   }
   return (
-    <StudentQuiz
+    <StudentPage
       code={quiz.code} isOpen={quiz.is_open} isSample={isSample} title={{ title_en, title_id }}
       students={students.map(({ id, name }) => ({ id, name }))}
-      questions={getQuestions(quiz.question_ids).map(forStudent)}
+      questions={getQuestions(quiz.question_ids).map(forStudent)} sheets={sheets}
     />
   );
 }

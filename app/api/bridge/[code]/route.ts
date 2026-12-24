@@ -1,14 +1,29 @@
-// Membuka lembar jembatan untuk siswa dan menyimpan jawaban soal ceknya. Lembarnya ditentukan server dari hasil kuis,
-// dan browser siswa hanya menerima nama dasarnya.
-import { getBridge, getChecks } from "@/lib/content";
+// Membuka lembar jembatan untuk siswa dan menyimpan jawaban soal ceknya. Lembarnya ditentukan server dari hasil kuis.
+import { getChecks } from "@/lib/content";
 import { listAttempts, listBridgeAttempts, listStudents, quizByCode } from "@/lib/data";
 import { hashKey } from "@/lib/device";
 import { classResult } from "@/lib/results";
 import { keepAnswers, scoreAnswers } from "@/lib/scoring";
+import { studentSheets } from "@/lib/sheets";
+import { openingFor } from "@/lib/stage";
 import { readStudent, reply } from "@/lib/student-request";
 import { db, must } from "@/lib/supabase";
 
-export async function POST(request: Request, { params }: { params: Promise<{ code: string }> }) {
+type Context = { params: Promise<{ code: string }> };
+
+/** HP siswa menanyakan sesekali apakah lembar latihan sudah dibagikan. Tidak menerima atau mengirim nama siswa. */
+export async function GET(_request: Request, { params }: Context) {
+  try {
+    const quiz = await quizByCode((await params).code);
+    const sheets = quiz && (await studentSheets(quiz));
+    return Response.json({ sheets }, { status: quiz ? 200 : 404, headers: { "Cache-Control": "no-store" } });
+  } catch (e) {
+    console.error(e);
+    return Response.json({ sheets: null }, { status: 500 });
+  }
+}
+
+export async function POST(request: Request, { params }: Context) {
   try {
     const sent = await readStudent(request);
     if (!sent) return reply({ ok: false, reason: "invalid" }, 400);
@@ -28,9 +43,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ cod
       const [students, attempts] = await Promise.all([listStudents(quiz.class_id), listAttempts(quiz.id)]);
       const me = classResult(quiz, students, attempts, mine).rows.find((r) => r.id === studentId);
       if (!me) return reply({ ok: false, reason: "gone" }, 404);
-      const skill = me.step.sheet;
-      if (!skill || !getBridge(skill, quiz.chapter_id)) return reply({ ok: false, reason: "none" }, 404);
-      const { error } = await db().from("bridge_attempts").insert({ quiz_id: quiz.id, student_id: studentId, skill_id: skill, device_key_hash: owner });
+      const last = mine.at(-1);
+      const next = openingFor(me, quiz.is_open, last?.device_key_hash === owner);
+      if ("stop" in next) {
+        if (next.stop === "finished") return reply({ ok: true, finished: true, skill: last!.skill_id }, 200);
+        return reply({ ok: false, reason: next.stop }, next.stop === "none" ? 404 : 409);
+      }
+      const { error } = await db().from("bridge_attempts").insert({ quiz_id: quiz.id, student_id: studentId, skill_id: next.open, device_key_hash: owner });
       // 23505: perangkat lain memilih nama yang sama pada saat bersamaan.
       if (error && error.code !== "23505") throw new Error(error.message);
       ({ row } = await find());

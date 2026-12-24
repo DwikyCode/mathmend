@@ -29,8 +29,8 @@ export function SampleGuide({ base, code, bridgeOpen, result }: { base: string; 
       <ol>
         <li>{t("demo.step1")}</li>
         <li>{t("demo.step2")} <Link href={`${base}/bridges`}>{t("demo.step2link")}</Link></li>
-        {reader && <li>{t("demo.step3", { name: reader.name })} <a href={`/b/${code}`} target="_blank" rel="noreferrer">{t("demo.step3link")}</a></li>}
-        {quizTaker && <li>{t("demo.step4", { name: quizTaker.name })} <a href={`/q/${code}`} target="_blank" rel="noreferrer">{t("demo.step4link")}</a></li>}
+        {reader && <li>{t("demo.step3", { name: reader.name })} <a href={`/q/${code}#${reader.id}`} target="_blank" rel="noreferrer">{t("demo.step3link")}</a></li>}
+        {quizTaker && <li>{t("demo.step4", { name: quizTaker.name })} <a href={`/q/${code}#${quizTaker.id}`} target="_blank" rel="noreferrer">{t("demo.step4link")}</a></li>}
       </ol>
     </section>
   );

@@ -1,26 +1,38 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { pick, useLang } from "@/lib/i18n";
 import { nextStop } from "@/lib/quiz-steps";
 import { useSync } from "@/lib/quiz-sync";
 import type { StudentQuestion } from "@/lib/types";
 import { useStudent } from "./SheetBody";
-import { NetStatus, PickName, Question, QuestionNumbers, Review, Sent, StudentTop, useScreen } from "./StudentParts";
+import { NetStatus, PickName, Question, QuestionNumbers, Review, Sending, StudentTop, useScreen } from "./StudentParts";
 
-type Props = {
+export type QuizProps = {
   code: string; isOpen: boolean; isSample: boolean; title: { title_en: string; title_id: string };
   students: { id: string; name: string }[]; questions: StudentQuestion[];
+  /** Lembar latihannya sudah dibagikan guru. */
+  sheetOpen: boolean;
+  /** Nama yang sudah terpilih sejak awal. */
+  suggested: string | null;
+  /** Kuis siswa ini sudah selesai, jadi tahap berikutnya lembar latihan. */
+  onDone: (studentId: string) => void;
 };
 
-export function StudentQuiz({ code, isOpen, isSample, title, students, questions }: Props) {
+export function StudentQuiz({ code, isOpen, isSample, title, students, questions, sheetOpen, suggested, onDone }: QuizProps) {
   const t = useStudent();
   const { lang } = useLang();
-  const { state, net, refused, setRefused, update, retry, restart } = useSync("quiz", code);
-  const [picked, setPicked] = useState<string | null>(null);
+  const { state, net, refused, setRefused, update, retry } = useSync("quiz", code);
+  const [chosen, setChosen] = useState<string | null>(null);
   const [back, setBack] = useState(false);
   /** Benar setelah siswa memilih nomor dari layar periksa. */
   const [checking, setChecking] = useState(false);
+  const picked = chosen ?? suggested;
+
+  const finished = state?.done ? state.studentId : null;
+  useEffect(() => {
+    if (finished) onDone(finished);
+  }, [finished, onDone]);
 
   const answered = questions.map((q) => Boolean(state?.answers[q.id]));
   const total = questions.length;
@@ -28,7 +40,7 @@ export function StudentQuiz({ code, isOpen, isSample, title, students, questions
   const full = total > 0 && answered.every(Boolean);
   const reviewing = (state?.index ?? 0) >= total && !full;
   const index = reviewing ? total : Math.min(state?.index ?? 0, total - 1);
-  const step = !state?.studentId ? "name" : state.done ? "done" : state.finish ? "sending" : reviewing ? "review" : "question";
+  const step = !state?.studentId ? "name" : state.done || state.finish ? "sending" : reviewing ? "review" : "question";
   const heading = useScreen(`${step}:${step === "question" ? index : ""}`);
 
   const go = (to: number) => {
@@ -39,21 +51,19 @@ export function StudentQuiz({ code, isOpen, isSample, title, students, questions
   if (step === "name") {
     return (
       <PickName
-        title={t("title")} before={t("before", { chapter: pick(title, "title", lang) })} heading={heading} ready={state !== null}
-        warning={refused && refused !== "none" ? t(refused) : undefined}
-        isSample={isSample} students={students} picked={picked} onPick={setPicked}
+        title={t(isOpen || !sheetOpen ? "title" : "sheetTitle")} before={t("before", { chapter: pick(title, "title", lang) })} heading={heading} ready={state !== null}
+        warning={refused === "taken" || refused === "closed" || refused === "goneName" ? t(refused) : undefined}
+        isSample={isSample} students={students} picked={picked} onPick={setChosen}
         onStart={() => { setRefused(null); setChecking(false); update({ studentId: picked, index: 0 }, 0); }}
-        closed={!isOpen && !state?.finish ? { title: t("closedTitle"), text: t("closedAsk") } : undefined}
+        closed={!isOpen && !sheetOpen && !state?.finish ? { title: t("closedTitle"), text: t("closedAsk") } : undefined}
       >
-        <p>{t("intro", { n: questions.length, m: Math.max(1, Math.round((questions.length * 5) / 9)) })}</p>
-        <p>{t("introStay")}</p>
+        <p>{isOpen ? t(sheetOpen ? "introBoth" : "intro", { n: total, m: Math.max(1, Math.round((total * 5) / 9)) }) : t("sheetIntro")}</p>
+        {isOpen && <p>{t("introStay")}</p>}
       </PickName>
     );
   }
 
-  if (step === "done" || step === "sending") {
-    return <Sent title={t("title")} text={t("doneText")} done={step === "done"} net={net} heading={heading} onAgain={() => { setPicked(null); restart(); }} onRetry={retry} />;
-  }
+  if (step === "sending") return <Sending title={t("title")} net={net} heading={heading} onRetry={retry} />;
 
   const answers = state!.answers;
   if (step === "review") {

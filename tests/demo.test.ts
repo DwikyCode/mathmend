@@ -47,6 +47,7 @@ describe("kelas contoh", () => {
   it("masih ada siswa yang bisa dicoba untuk kuis dan jembatan", () => {
     const names = (ok: typeof canTakeQuiz) => result.rows.filter(ok).map((r) => r.name).sort();
     expect(names(canTakeQuiz)).toEqual(["Yuni", "Zaki"]);
-    expect(names(canOpenSheet)).toEqual(["Hadi", "Nanda", "Putri", "Wahyu", "Yuni", "Zaki"]);
+    // Yang belum selesai kuis mengerjakan kuisnya dulu.
+    expect(names(canOpenSheet)).toEqual(["Hadi", "Nanda", "Putri"]);
   });
 });

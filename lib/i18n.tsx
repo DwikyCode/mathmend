@@ -29,8 +29,9 @@ export function useDict<K extends string>(dicts: Record<Lang, Record<K, string>>
   return useCallback((key: K, vars?: Vars) => fill(dicts[lang][key], vars), [dicts, lang]);
 }
 
-/** Spasi di dalam kurung pendek, misalnya (x + 2), dibuat tetap supaya tidak terpotong di ujung baris. */
-export const holdBrackets = (text: string) => text.replace(/\([^()]{1,14}\)/g, (m) => m.replaceAll(" ", "\u00a0"));
+/** Spasi di dalam kurung pendek, misalnya (x + 2), dan di sekitar × dan ÷ dibuat tetap supaya tidak terpotong di ujung baris. */
+export const holdMath = (text: string) =>
+  text.replace(/\([^()]{1,14}\)/g, (m) => m.replaceAll(" ", "\u00a0")).replace(/ ([×÷]) /g, "\u00a0$1\u00a0");
 
 /** Memilih versi bahasa dari isi, misalnya text_en atau text_id. */
 export function pick<F extends string>(o: { [P in `${F}_en` | `${F}_id`]?: string }, field: F, lang: Lang): string {

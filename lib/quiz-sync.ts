@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Answers, SaveReply } from "@/lib/types";
+import type { Answers, SaveReply, StudentSheet } from "@/lib/types";
 
 export type Saved = {
   /** Kunci acak perangkat ini, supaya HP lain tidak bisa menimpa jawaban. */
@@ -16,11 +16,34 @@ export type Saved = {
   done: boolean;
 };
 export type Net = "saved" | "saving" | "offline";
-export type Refused = "taken" | "closed" | "none" | "goneName";
+export type Refused = "taken" | "closed" | "none" | "quiz" | "goneName";
 export type Kind = "quiz" | "bridge";
 
 /** Tempat menyimpan pengerjaan di HP ini. */
-export const storeKey = (kind: Kind, code: string) => `mm:${kind}:${code}`;
+const storeKey = (kind: Kind, code: string) => `mm:${kind}:${code}`;
+
+/** Pengerjaan yang tersimpan di HP ini, atau null kalau belum ada atau datanya rusak. */
+export function readSaved(kind: Kind, code: string): Saved | null {
+  try {
+    const raw = JSON.parse(localStorage.getItem(storeKey(kind, code)) ?? "null");
+    if (raw && typeof raw.key === "string" && raw.answers && typeof raw.answers === "object") return { ...fresh(), ...raw };
+  } catch {
+    // Data lama rusak, atau penyimpanan HP dimatikan.
+  }
+  return null;
+}
+
+/** Mengosongkan kuis dan lembar latihan di HP ini. Kuncinya tetap, supaya siswa yang memilih namanya lagi dikenali sebagai HP yang sama. */
+export function forget(code: string) {
+  try {
+    for (const kind of ["quiz", "bridge"] as const) {
+      const old = readSaved(kind, code);
+      if (old) localStorage.setItem(storeKey(kind, code), JSON.stringify({ ...fresh(), key: old.key }));
+    }
+  } catch {
+    // Penyimpanan HP dimatikan: tidak ada yang perlu dikosongkan.
+  }
+}
 
 function fresh(): Saved {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -76,7 +99,7 @@ export function useSync(kind: Kind, code: string) {
           // Lembar baru dari server: mulai dari bagian pertama.
           if (reply.skill && reply.skill !== now.current.skill) write({ ...now.current, skill: reply.skill, index: 0, answers: {}, finish: false });
           if (reply.finished) write({ ...now.current, done: true });
-        } else if (reply.reason === "taken" || reply.reason === "closed" || reply.reason === "none" || reply.reason === "gone") {
+        } else if (reply.reason !== "invalid" && reply.reason !== "server") {
           // Nama harus dipilih ulang; jawaban di HP tidak dihapus.
           sent.current = version.current;
           setNet("saved");
@@ -111,21 +134,8 @@ export function useSync(kind: Kind, code: string) {
     void send();
   }, [send]);
 
-  const restart = useCallback(() => {
-    version.current = sent.current = 0;
-    setRefused(null);
-    write(fresh());
-  }, [write]);
-
   useEffect(() => {
-    let saved: Saved | null = null;
-    try {
-      const raw = JSON.parse(localStorage.getItem(store) ?? "null");
-      if (raw && typeof raw.key === "string" && raw.answers && typeof raw.answers === "object") saved = { ...fresh(), ...raw };
-    } catch {
-      // Data lama rusak: mulai dari awal.
-    }
-    now.current = saved ?? fresh();
+    now.current = readSaved(kind, code) ?? fresh();
     setState(now.current);
     if (now.current.studentId && !now.current.done) {
       // Memuat ulang halaman tidak dihitung keluar; membuka lagi dari tempat lain dihitung.
@@ -152,7 +162,50 @@ export function useSync(kind: Kind, code: string) {
       document.removeEventListener("visibilitychange", leave);
       clearTimeout(timer.current);
     };
-  }, [kind, store, send, retry, update, write]);
+  }, [kind, code, send, retry, update, write]);
 
-  return { state, net, refused, setRefused, update, retry, restart };
+  return { state, net, refused, setRefused, update, retry };
+}
+
+/** Jeda antarpengecekan: 15 detik selama 10 menit pertama, lalu 1 menit supaya tetap ringan. */
+const [SOON, LATER, SOON_CHECKS] = [15_000, 60_000, 40];
+
+/** Mengecek sesekali apakah lembar latihan sudah dibagikan. Berhenti selama halamannya tidak terlihat. `onOpen` harus tetap sama. */
+export function useSheetWait(code: string, onOpen: (sheets: StudentSheet[]) => void): Net {
+  const [net, setNet] = useState<Net>("saved");
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let checks = 0;
+    let busy = false;
+    let left = false;
+    async function check() {
+      if (busy || left || document.visibilityState === "hidden") return;
+      busy = true;
+      clearTimeout(timer);
+      const stop = new AbortController();
+      const limit = setTimeout(() => stop.abort(), 12_000);
+      try {
+        const res = await fetch(`/api/bridge/${code}`, { signal: stop.signal });
+        const { sheets } = (await res.json()) as { sheets: StudentSheet[] | null };
+        if (!left) setNet("saved");
+        if (!left && sheets) return onOpen(sheets);
+      } catch {
+        if (!left) setNet("offline");
+      } finally {
+        clearTimeout(limit);
+        busy = false;
+      }
+      if (!left) timer = setTimeout(check, ++checks < SOON_CHECKS ? SOON : LATER);
+    }
+    void check();
+    document.addEventListener("visibilitychange", check);
+    window.addEventListener("online", check);
+    return () => {
+      left = true;
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", check);
+      window.removeEventListener("online", check);
+    };
+  }, [code, onOpen]);
+  return net;
 }

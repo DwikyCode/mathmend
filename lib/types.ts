@@ -72,7 +72,10 @@ export type Answers = Record<string, string>;
 /** Isi lembar jembatan yang ditampilkan: isi bawaan, atau versi yang sudah diubah guru. */
 export type Sheet = { text_en: string; text_id: string; blocks: Block[] };
 
-/** Balasan server ke halaman siswa (kuis dan jembatan). */
+/** Lembar yang dikirim ke HP siswa, beserta soal ceknya tanpa kunci. */
+export type StudentSheet = { skill: string; sheet: Sheet; checks: StudentQuestion[] };
+
+/** Balasan server ke halaman siswa (kuis dan jembatan). `quiz`: siswa perlu mengerjakan kuis dulu. */
 export type SaveReply =
   | { ok: true; finished: boolean; skill?: string }
-  | { ok: false; reason: "gone" | "closed" | "taken" | "none" | "invalid" | "server" };
+  | { ok: false; reason: "gone" | "closed" | "taken" | "none" | "quiz" | "invalid" | "server" };

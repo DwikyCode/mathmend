@@ -118,4 +118,4 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
 
 /** Di kelas contoh, hanya siswa ini yang bisa dicoba pengunjung; nama lain sudah dipakai data karangan. */
 export const canTakeQuiz = (r: ResultRow) => r.status === "none";
-export const canOpenSheet = (r: ResultRow) => r.sheet !== null && r.sheets.every((s) => s.check !== null);
+export const canOpenSheet = (r: ResultRow) => r.status === "finished" && r.sheet !== null && r.sheets.every((s) => s.check !== null);

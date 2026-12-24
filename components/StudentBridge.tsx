@@ -1,81 +1,76 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pick, useLang } from "@/lib/i18n";
-import { storeKey, useSync } from "@/lib/quiz-sync";
-import type { Sheet, StudentQuestion } from "@/lib/types";
+import { nextStop } from "@/lib/quiz-steps";
+import { useSync } from "@/lib/quiz-sync";
+import { sheetScreens } from "@/lib/screens";
+import type { StudentSheet } from "@/lib/types";
 import { SheetBody, useBlockTitle, useStudent } from "./SheetBody";
-import { NetStatus, PickName, Question, Review, Sent, StudentTop, useScreen } from "./StudentParts";
+import { NetStatus, Question, Rest, Review, Sending, StudentTop, useScreen } from "./StudentParts";
 
 type Props = {
-  code: string; isOpen: boolean; isSample: boolean; title: { title_en: string; title_id: string };
-  students: { id: string; name: string }[]; sheets: { skill: string; sheet: Sheet; checks: StudentQuestion[] }[];
+  code: string; studentId: string; sheets: StudentSheet[];
+  /** Guru menutup lembar latihan sebelum siswa ini membukanya. */
+  onClosed: () => void;
+  /** Siswa ini perlu mengerjakan kuis dulu, misalnya karena guru meminta kuisnya diulang. */
+  onQuiz: () => void;
+  onAgain: () => void;
 };
 
-const WARNINGS = { taken: "taken", closed: "sheetClosedAsk", none: "sheetNone", goneName: "goneName" } as const;
-
-export function StudentBridge({ code, isOpen, isSample, title, students, sheets }: Props) {
+/** Lembar latihan satu siswa, terbuka tanpa memilih nama lagi. */
+export function StudentBridge({ code, studentId, sheets, onClosed, onQuiz, onAgain }: Props) {
   const t = useStudent();
   const { lang } = useLang();
   const blockTitle = useBlockTitle();
-  const { state, net, refused, setRefused, update, retry, restart } = useSync("bridge", code);
-  const [picked, setPicked] = useState<string | null>(null);
+  const { state, net, refused, update, retry } = useSync("bridge", code);
   const [back, setBack] = useState(false);
-  /** Bagian latihan yang jawabannya sudah dibuka. */
+  /** Benar setelah siswa memilih nomor dari layar periksa. */
+  const [checking, setChecking] = useState(false);
+  /** Layar latihan yang jawabannya sudah dibuka. */
   const [shown, setShown] = useState<number[]>([]);
 
+  const asked = useRef(false);
   useEffect(() => {
-    // Di HP yang tadi dipakai untuk kuis, namanya langsung terpilih.
-    try {
-      const before = JSON.parse(localStorage.getItem(storeKey("quiz", code)) ?? "null")?.studentId;
-      if (typeof before === "string") setPicked((now) => now ?? before);
-    } catch {
-      // Data lama rusak: siswa memilih namanya sendiri.
-    }
-  }, [code]);
+    if (!state || asked.current) return;
+    asked.current = true;
+    // Siswa baru di HP ini, atau lembar terakhirnya sudah selesai: server menentukan lembar berikutnya.
+    if (state.studentId !== studentId || state.done) update({ studentId, skill: null, answers: {}, index: 0, finish: false, done: false }, 0);
+  }, [state, studentId, update]);
+  useEffect(() => {
+    if (refused === "closed") onClosed();
+    if (refused === "quiz") onQuiz();
+  }, [refused, onClosed, onQuiz]);
 
   const mine = sheets.find((s) => s.skill === state?.skill);
-  const sheet = mine?.sheet;
+  const screens = mine ? sheetScreens(mine.sheet.blocks) : [];
   const checks = mine?.checks ?? [];
-  const index = state?.index ?? 0;
-  const parts = sheet?.blocks.length ?? 0;
+  const parts = screens.length;
   const total = parts + checks.length;
-  // Urutan layar: pilih nama, bagian lembar, soal cek, periksa jawaban, terkirim.
-  const step = !state?.studentId ? "name"
-    : state.done ? "done"
-    : state.finish ? "sending"
-    : state.skill && !sheet ? "name"
-    : !sheet ? "opening"
+  const answered = checks.map((q) => Boolean(state?.answers[q.id]));
+  // Nomor setelah soal terakhir berarti layar periksa, yang hanya ada selama belum semua soal terisi.
+  const last = checks.length > 0 && answered.every(Boolean) ? total - 1 : total;
+  const index = Math.min(state?.index ?? 0, last);
+  // Urutan layar: bagian lembar, soal cek, periksa jawaban kalau ada yang kosong, terkirim.
+  const step = refused === "taken" || refused === "goneName" || refused === "none" ? "stop"
+    : state?.done ? "done"
+    : state?.finish ? "sending"
+    : !mine ? "opening"
     : index < parts ? "part"
     : index < total ? "check"
     : checks.length ? "review" : "end";
-  const heading = useScreen(`${step}:${step === "part" || step === "check" ? index : ""}`);
+  const heading = useScreen(`${step}:${step === "part" || step === "check" ? index : ""}`, true);
   const name = t("sheetTitle");
 
-  if (step === "name") {
-    const missing = Boolean(state?.skill) && isOpen;
+  if (step === "stop") {
     return (
-      <PickName
-        title={name} before={t("before", { chapter: pick(title, "title", lang) })} heading={heading} ready={state !== null}
-        warning={refused ? t(WARNINGS[refused]) : missing ? t("sheetNone") : undefined}
-        isSample={isSample} students={students} picked={picked} onPick={setPicked}
-        onStart={() => { setRefused(null); setShown([]); update({ studentId: picked, skill: null, index: 0 }, 0); }}
-        closed={isOpen ? undefined : { title: t("sheetClosedTitle"), text: t("sheetClosedAsk") }}
-      >
-        <p>{t("sheetIntro")}</p>
-      </PickName>
+      <Rest title={name} head={t(refused === "none" ? "done" : "sheetBlocked")} heading={heading} onAgain={onAgain}>
+        <p>{t(refused === "none" ? "sheetNone" : refused === "taken" ? "taken" : "goneName")}</p>
+      </Rest>
     );
   }
-
-  if (step === "done" || step === "sending") {
-    return (
-      <Sent
-        title={name} text={t("sheetDoneText")} done={step === "done"} net={net} heading={heading} onRetry={retry}
-        onAgain={() => { setPicked(null); setShown([]); restart(); }}
-      />
-    );
-  }
-
+  if (step === "done") return <Rest title={name} head={t("done")} heading={heading} onAgain={onAgain}><p>{t("sheetDoneText")}</p></Rest>;
+  if (step === "sending") return <Sending title={name} net={net} heading={heading} onRetry={retry} />;
   if (step === "opening") {
     return (
       <main className="sq">
@@ -93,6 +88,7 @@ export function StudentBridge({ code, isOpen, isSample, title, students, sheets 
     setBack(to < index);
     update({ index: to });
   };
+  const finish = () => update({ finish: true }, 0);
   if (step === "end") {
     return (
       <main className="sq">
@@ -107,12 +103,13 @@ export function StudentBridge({ code, isOpen, isSample, title, students, sheets 
 
   const answers = state!.answers;
   if (step === "review") {
-    return <Review title={name} questions={checks} answers={answers} net={net} heading={heading} onGo={(n) => go(parts + n)} onFinish={() => update({ finish: true }, 0)} />;
+    return <Review title={name} questions={checks} answers={answers} net={net} heading={heading} onGo={(n) => { setChecking(true); go(parts + n); }} onFinish={finish} />;
   }
 
   const bar = <div className="sq-bar" aria-hidden="true"><i style={{ transform: `scaleX(${(index + 1) / total})` }} /></div>;
   if (step === "check") {
     const at = index - parts;
+    const next = nextStop(answered, at, checking);
     return (
       <main className="sq">
         <StudentTop title={name} onBack={() => go(index - 1)} />
@@ -121,19 +118,21 @@ export function StudentBridge({ code, isOpen, isSample, title, students, sheets 
           {bar}
           <div key={index} className={back ? "sq-slide prev" : "sq-slide"}>
             {at === 0 && <p className="sq-note sq-goal">{t("checkIntro")}</p>}
-            <Question q={checks[at]} answers={answers} onChange={(next) => update({ answers: next })} heading={heading} />
+            <Question q={checks[at]} answers={answers} onChange={(given) => update({ answers: given })} heading={heading} />
           </div>
         </div>
         <div className="sq-foot">
           <NetStatus net={net} />
-          <button type="button" className="btn" onClick={() => go(index + 1)}>{t("next")}</button>
+          <button type="button" className="btn" onClick={() => (next === "finish" ? finish() : go(next === "review" ? total : parts + next))}>
+            {t(next === "finish" ? "finish" : "next")}
+          </button>
         </div>
       </main>
     );
   }
 
-  const block = sheet!.blocks[index];
-  const hidden = block.kind === "try" && !shown.includes(index);
+  const [first, ...examples] = screens[index];
+  const hidden = first.kind === "try" && !shown.includes(index);
   return (
     <main className="sq">
       <StudentTop title={name} onBack={index > 0 ? () => go(index - 1) : undefined} />
@@ -141,13 +140,14 @@ export function StudentBridge({ code, isOpen, isSample, title, students, sheets 
         <p className="sq-count">{t("part")}<strong>{index + 1}/{parts}</strong></p>
         {bar}
         <div key={index} className={back ? "sq-slide prev" : "sq-slide"}>
-          {index === 0 && <p className="sq-note sq-goal">{pick(sheet!, "text", lang)}</p>}
-          <h1 ref={heading} tabIndex={-1}>{blockTitle(block)}</h1>
-          {block.kind === "try" && <p className="sq-note">{t("tryHint")}</p>}
-          <SheetBody block={block} answer={!hidden} />
-          {hidden && pick(block, "answer", lang) && (
+          {index === 0 && <p className="sq-note sq-goal">{pick(mine!.sheet, "text", lang)} {t("sheetStart")}</p>}
+          <h1 ref={heading} tabIndex={-1}>{blockTitle(first)}</h1>
+          {first.kind === "try" && <p className="sq-note">{t("tryHint")}</p>}
+          <SheetBody block={first} answer={!hidden} />
+          {hidden && pick(first, "answer", lang) && (
             <button type="button" className="btn light sq-show" onClick={() => setShown([...shown, index])}>{t("showAnswer")}</button>
           )}
+          {examples.map((b, i) => <section key={i}><h2>{blockTitle(b)}</h2><SheetBody block={b} answer /></section>)}
         </div>
       </div>
       <div className="sq-foot">
