@@ -1,4 +1,5 @@
 import { Results } from "@/components/Results";
+import { SampleGuide } from "@/components/Sample";
 import { listAttempts, listBridgeAttempts, listStudents, requireClass, requireQuiz } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
 import { classResult } from "@/lib/results";
@@ -9,5 +10,13 @@ export default async function Page({ params }: { params: Promise<{ id: string; q
   const { id, quizId } = await params;
   const quiz = await requireQuiz(id, quizId);
   const [room, students, attempts, opened] = await Promise.all([requireClass(id), listStudents(id), listAttempts(quiz.id), listBridgeAttempts(quiz.id)]);
-  return <Results classId={room.id} className={room.name} quizId={quiz.id} labels={quizLabels(quiz)} result={classResult(quiz, students, attempts, opened)} />;
+  const result = classResult(quiz, students, attempts, opened);
+  return (
+    <>
+      {room.is_sample && result.counts.finished > 0 && (
+        <SampleGuide base={`/classes/${room.id}/quizzes/${quiz.id}`} code={quiz.code} bridgeOpen={quiz.bridge_open} result={result} />
+      )}
+      <Results classId={room.id} className={room.name} quizId={quiz.id} labels={quizLabels(quiz)} result={result} />
+    </>
+  );
 }

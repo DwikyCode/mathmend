@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useSite } from "@/lib/site-text";
 import { Both } from "./Both";
+import { DemoButton } from "./DemoButton";
 import { Clock, Levels, Mark, Sheet, Tick } from "./Icons";
 import { LangToggle } from "./LangToggle";
 
@@ -74,7 +75,11 @@ export function Home() {
                   </ul>
                 )}
               </Both>
-              <Link href="/classes/new" className="btn"><Both text="home.cta" /></Link>
+              <div className="hero-actions">
+                <DemoButton><Both text="home.demo" /></DemoButton>
+                <Link href="/classes/new" className="btn light"><Both text="home.cta" /></Link>
+              </div>
+              <p className="muted small"><Both text="home.demoNote" /></p>
               <p><Both text="home.lead" /></p>
               <Hops label={t("home.line")} start={t("home.lineStart")} next={t("home.lineNext")} />
             </div>

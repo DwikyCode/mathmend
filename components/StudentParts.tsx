@@ -42,18 +42,20 @@ type PickProps = {
   heading: RefObject<HTMLHeadingElement | null>;
   /** Diisi jika belum atau tidak lagi dibuka guru. */
   closed?: { title: string; text: string };
+  /** Kelas contoh: hanya siswa yang masih bisa dicoba yang ditampilkan. */
+  isSample?: boolean;
   children: ReactNode;
 };
 
 /** Layar pertama siswa: penjelasan singkat lalu memilih nama. */
-export function PickName({ title, before, warning, ready, students, picked, onPick, onStart, heading, closed, children }: PickProps) {
+export function PickName({ title, before, warning, ready, students, picked, onPick, onStart, heading, closed, isSample = false, children }: PickProps) {
   const t = useStudent();
   const chosen = students.find((s) => s.id === picked);
   return (
     <main className="sq">
       <StudentTop title={title} />
       <div className="sq-body">
-        <p className="sq-note">{before}</p>
+        <p className="sq-note">{isSample && <><b className="sq-sample">{t("sample")}</b>{" "}</>}{before}</p>
         <h1 ref={heading} tabIndex={-1}>{closed?.title ?? title}</h1>
         {warning && <p className="sq-warn" role="alert">{warning}</p>}
         {closed ? (
@@ -62,7 +64,7 @@ export function PickName({ title, before, warning, ready, students, picked, onPi
           <>
             {children}
             <h2>{t("who")}</h2>
-            {students.length === 0 && <p>{t("noStudents")}</p>}
+            {isSample ? <p className="sq-note sq-goal">{t(students.length ? "sampleNames" : "sampleDone")}</p> : students.length === 0 && <p>{t("noStudents")}</p>}
             <div className="sq-names">
               {students.map((s) => (
                 <button key={s.id} type="button" disabled={!ready} aria-pressed={picked === s.id} onClick={() => onPick(s.id)}>{s.name}</button>

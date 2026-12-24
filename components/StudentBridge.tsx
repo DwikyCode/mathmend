@@ -8,13 +8,13 @@ import { SheetBody, useBlockTitle, useStudent } from "./SheetBody";
 import { NetStatus, PickName, Question, Review, Sent, StudentTop, useScreen } from "./StudentParts";
 
 type Props = {
-  code: string; isOpen: boolean; title: { title_en: string; title_id: string };
+  code: string; isOpen: boolean; isSample: boolean; title: { title_en: string; title_id: string };
   students: { id: string; name: string }[]; sheets: { skill: string; sheet: Sheet; checks: StudentQuestion[] }[];
 };
 
 const WARNINGS = { taken: "taken", closed: "sheetClosedAsk", none: "sheetNone", goneName: "goneName" } as const;
 
-export function StudentBridge({ code, isOpen, title, students, sheets }: Props) {
+export function StudentBridge({ code, isOpen, isSample, title, students, sheets }: Props) {
   const t = useStudent();
   const { lang } = useLang();
   const blockTitle = useBlockTitle();
@@ -58,7 +58,7 @@ export function StudentBridge({ code, isOpen, title, students, sheets }: Props) 
       <PickName
         title={name} before={t("before", { chapter: pick(title, "title", lang) })} heading={heading} ready={state !== null}
         warning={refused ? t(WARNINGS[refused]) : missing ? t("sheetNone") : undefined}
-        students={students} picked={picked} onPick={setPicked}
+        isSample={isSample} students={students} picked={picked} onPick={setPicked}
         onStart={() => { setRefused(null); setShown([]); update({ studentId: picked, skill: null, index: 0 }, 0); }}
         closed={isOpen ? undefined : { title: t("sheetClosedTitle"), text: t("sheetClosedAsk") }}
       >

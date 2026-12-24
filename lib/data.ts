@@ -5,7 +5,7 @@ import { teacherHash } from "@/lib/device";
 import { db, must } from "@/lib/supabase";
 import type { Answers, Sheet } from "@/lib/types";
 
-export type ClassRow = { id: string; name: string; grade: number; created_at: string };
+export type ClassRow = { id: string; name: string; grade: number; is_sample: boolean; created_at: string };
 export type StudentRow = { id: string; name: string };
 export type QuizRow = {
   id: string;
@@ -45,7 +45,7 @@ export type BridgeAttemptRow = {
   submitted_at: string | null;
 };
 
-const CLASS = "id, name, grade, created_at";
+const CLASS = "id, name, grade, is_sample, created_at";
 const QUIZ = "id, class_id, code, chapter_id, custom_chapter, skill_ids, question_ids, start_skill, bridge_open, is_open, created_at";
 const ATTEMPT = "id, student_id, device_key_hash, answers, correct_by_skill, total_correct, blank_count, left_page_count, started_at, submitted_at";
 const BRIDGE = "id, student_id, skill_id, device_key_hash, answers, correct, question_count, started_at, submitted_at";
@@ -108,7 +108,9 @@ export async function listBridgeEdits(quizId: string): Promise<{ skill_id: strin
   return must(await db().from("bridge_edits").select("skill_id, content").eq("quiz_id", quizId)) as { skill_id: string; content: Sheet }[];
 }
 
-export async function quizByCode(code: string): Promise<QuizRow | null> {
+export async function quizByCode(code: string): Promise<(QuizRow & { classes: { is_sample: boolean } }) | null> {
   if (!/^[a-z0-9]{8,16}$/.test(code)) return null;
-  return must(await db().from("quizzes").select(QUIZ).eq("code", code).maybeSingle()) as QuizRow | null;
+  return must(await db().from("quizzes").select(`${QUIZ}, classes(is_sample)`).eq("code", code).maybeSingle()) as unknown as
+    | (QuizRow & { classes: { is_sample: boolean } })
+    | null;
 }

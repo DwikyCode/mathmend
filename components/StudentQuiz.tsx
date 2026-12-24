@@ -8,11 +8,11 @@ import { useStudent } from "./SheetBody";
 import { NetStatus, PickName, Question, Review, Sent, StudentTop, useScreen } from "./StudentParts";
 
 type Props = {
-  code: string; isOpen: boolean; title: { title_en: string; title_id: string };
+  code: string; isOpen: boolean; isSample: boolean; title: { title_en: string; title_id: string };
   students: { id: string; name: string }[]; questions: StudentQuestion[];
 };
 
-export function StudentQuiz({ code, isOpen, title, students, questions }: Props) {
+export function StudentQuiz({ code, isOpen, isSample, title, students, questions }: Props) {
   const t = useStudent();
   const { lang } = useLang();
   const { state, net, refused, setRefused, update, retry, restart } = useSync("quiz", code);
@@ -32,7 +32,7 @@ export function StudentQuiz({ code, isOpen, title, students, questions }: Props)
       <PickName
         title={t("title")} before={t("before", { chapter: pick(title, "title", lang) })} heading={heading} ready={state !== null}
         warning={refused && refused !== "none" ? t(refused) : undefined}
-        students={students} picked={picked} onPick={setPicked}
+        isSample={isSample} students={students} picked={picked} onPick={setPicked}
         onStart={() => { setRefused(null); update({ studentId: picked, index: 0 }, 0); }}
         closed={!isOpen && !state?.finish ? { title: t("closedTitle"), text: t("closedAsk") } : undefined}
       >

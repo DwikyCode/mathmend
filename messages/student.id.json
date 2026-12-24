@@ -28,5 +28,8 @@
   "checkQuestion": "Soal terakhir",
   "checkIntro": "Dua soal pendek sebagai penutup. Soal ini tidak dinilai. Gurumu memakainya untuk menentukan langkah berikutnya.",
   "sheetDoneText": "Terima kasih. Gurumu akan memberi tahu langkah berikutnya. Kamu boleh menutup halaman ini.",
+  "sample": "Contoh",
+  "sampleNames": "Kelas contoh. Siswa karangan ini masih punya tugas.",
+  "sampleDone": "Semua siswa di kelas contoh ini sudah selesai. Di halaman guru, tekan “Mulai dari awal” untuk mencoba lagi.",
   "figure": "Garis bilangan dari {min} sampai {max} dengan {parts} bagian yang sama. Titik {label} berjarak {tick} bagian dari {min}."
 }

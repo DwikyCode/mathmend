@@ -37,7 +37,7 @@ export function ClassList({ classes }: { classes: (ClassRow & { students: number
               <tbody>
                 {classes.map((c) => (
                   <tr key={c.id}>
-                    <td><Link href={`/classes/${c.id}`}>{c.name}</Link></td>
+                    <td><Link href={`/classes/${c.id}`}>{c.name}</Link>{c.is_sample && <span className="tag">{t("sample")}</span>}</td>
                     <td className="hide-s">{c.grade}</td>
                     <td className="num">{c.students}</td>
                     <td className="num">{c.quizzes}</td>

@@ -1,0 +1,128 @@
+// Kelas contoh untuk tombol "Try the demo". Semua nama siswa dan jawabannya karangan.
+import { getChecks, getMap, getQuestions, pickQuestionIds, readySkillIds } from "@/lib/content";
+import { classResult } from "@/lib/results";
+import { scoreAnswers } from "@/lib/scoring";
+import type { Answers, Item } from "@/lib/types";
+
+export const DEMO_GRADE = 7;
+/** Bab kedua hanya dipakai jika soal bab pertama sedang diperbaiki. */
+const CHAPTERS = ["g7-ch4", "g7-ch1"];
+
+type Plan = {
+  name: string;
+  /** Jumlah benar per dasar, sesuai urutan dasar di kuis. Kosong: belum membuka kuis. */
+  quiz?: [number, number, number];
+  /** Kuisnya sudah dibuka tetapi belum dikirim. */
+  working?: true;
+  blank?: number;
+  left?: number;
+  minutes?: number;
+  /** Jumlah benar di soal cek untuk setiap lembar jembatan yang sudah dikirim. */
+  checks?: number[];
+  /** Sedang membaca lembar berikutnya. */
+  reading?: true;
+};
+
+const CLASS: Plan[] = [
+  { name: "Ayu", quiz: [1, 0, 0], checks: [0] },
+  { name: "Bima", quiz: [2, 1, 0], checks: [2] },
+  { name: "Citra", quiz: [2, 1, 1], checks: [1, 2] },
+  { name: "Dewi", quiz: [1, 1, 1], blank: 4, checks: [1], reading: true },
+  { name: "Eko", quiz: [3, 1, 0], checks: [2] },
+  { name: "Fajar", quiz: [2, 0, 1], checks: [0] },
+  { name: "Gita", quiz: [3, 1, 1], checks: [2] },
+  { name: "Hadi", quiz: [3, 2, 0], checks: [1] },
+  { name: "Indah", quiz: [2, 2, 1], blank: 1, checks: [2] },
+  { name: "Joko", quiz: [1, 2, 2], checks: [2] },
+  { name: "Kirana", quiz: [3, 2, 1], left: 2, checks: [2] },
+  { name: "Lukman", quiz: [3, 1, 2], checks: [2] },
+  { name: "Maya", quiz: [2, 2, 2], reading: true },
+  { name: "Nanda", quiz: [3, 2, 1] },
+  { name: "Oki", quiz: [3, 3, 1], checks: [2] },
+  { name: "Putri", quiz: [3, 2, 2], minutes: 21, checks: [1] },
+  { name: "Raka", quiz: [3, 3, 2] },
+  { name: "Sari", quiz: [3, 3, 3] },
+  { name: "Tono", quiz: [3, 3, 2] },
+  { name: "Umar", quiz: [3, 2, 3] },
+  { name: "Vina", quiz: [3, 3, 3] },
+  { name: "Wahyu", quiz: [1, 1, 0], working: true },
+  { name: "Yuni" },
+  { name: "Zaki" },
+];
+
+/** Jawaban karangan: `right` benar, lalu `blank` kosong, sisanya pilihan yang salah. */
+function answer(questions: Item[], right: number, blank: number, vary: number): Answers {
+  const answers: Answers = {};
+  questions.forEach((q, n) => {
+    if (n < right) answers[q.id] = q.answer!;
+    else if (n >= right + blank) {
+      const wrong = q.options!.filter((o) => o.id !== q.answer);
+      answers[q.id] = wrong[(vary + n) % wrong.length].id;
+    }
+  });
+  return answers;
+}
+
+/** Semua baris untuk satu salinan kelas contoh. Hasilnya dihitung dengan aturan yang sama seperti kelas sungguhan. */
+export function buildDemo(newId: () => string, now: Date) {
+  const ready = readySkillIds(DEMO_GRADE);
+  const chapters = CHAPTERS.map((id) => getMap(DEMO_GRADE)!.chapters.find((c) => c.id === id)!);
+  const chapter = chapters.find((c) => c.skills.slice(0, 3).every((s) => ready.includes(s))) ?? chapters[0];
+  const skill_ids = chapter.skills.slice(0, 3);
+  const quiz = { chapter_id: chapter.id, skill_ids, question_ids: pickQuestionIds(skill_ids), start_skill: null };
+  const questions = getQuestions(quiz.question_ids);
+
+  const begin = now.getTime() - 2 * 60 * 60 * 1000;
+  const at = (minutes: number) => new Date(begin + minutes * 60 * 1000).toISOString();
+
+  const students = CLASS.map((p, position) => ({ id: newId(), name: p.name, position }));
+  const attempts = CLASS.flatMap((p, i) => {
+    if (!p.quiz) return [];
+    let blank = p.blank ?? 0;
+    const answers = skill_ids.reduce<Answers>((all, skill, s) => {
+      const right = p.quiz![s];
+      const empty = Math.min(blank, 3 - right);
+      blank -= empty;
+      return { ...all, ...answer(questions.filter((q) => q.skill === skill), right, empty, i) };
+    }, {});
+    const score = scoreAnswers(questions, answers);
+    const started = i * 0.1;
+    const done = !p.working;
+    return [{
+      student_id: students[i].id,
+      answers,
+      correct_by_skill: done ? score.correctBySkill : null,
+      total_correct: done ? score.total : null,
+      blank_count: done ? score.blank : null,
+      left_page_count: p.left ?? 0,
+      started_at: at(started),
+      submitted_at: done ? at(started + (p.minutes ?? 3.5 + (i % 6) * 0.5)) : null,
+    }];
+  });
+
+  type Bridge = { student_id: string; skill_id: string; answers: Answers; correct: number | null; question_count: number | null; started_at: string; submitted_at: string | null };
+  const bridges: Bridge[] = [];
+  const rounds = Math.max(...CLASS.map((p) => (p.checks?.length ?? 0) + (p.reading ? 1 : 0)));
+  for (let round = 0; round < rounds; round++) {
+    // Lembar berikutnya ditentukan aturan, bukan ditulis tangan.
+    const { rows } = classResult(quiz, students, attempts, [...bridges]);
+    CLASS.forEach((p, i) => {
+      const right = p.checks?.[round];
+      const reading = right === undefined && p.reading === true && round === (p.checks?.length ?? 0);
+      const skill = rows.find((r) => r.id === students[i].id)?.step.sheet;
+      if (!skill || (right === undefined && !reading)) return;
+      const checks = getChecks(skill, quiz.chapter_id);
+      const started = 30 + round * 15 + i * 0.1;
+      bridges.push({
+        student_id: students[i].id,
+        skill_id: skill,
+        answers: reading ? {} : answer(checks, right!, 0, i),
+        correct: reading ? null : right!,
+        question_count: reading ? null : checks.length,
+        started_at: at(started),
+        submitted_at: reading ? null : at(started + 9),
+      });
+    });
+  }
+  return { quiz, students, attempts, bridges };
+}

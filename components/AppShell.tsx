@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { useSite, type SiteKey } from "@/lib/site-text";
 import { Mark } from "./Icons";
 import { LangToggle } from "./LangToggle";
+import { SampleBar } from "./Sample";
 
 /** Tab kelas (Kuis, Siswa), atau tab satu kuis (Hasil, Jembatan, Kuis, Siswa) saat kuisnya dibuka. */
 function tabsFor(path: string, classId?: string): [string, SiteKey][] {
@@ -18,7 +19,7 @@ function tabsFor(path: string, classId?: string): [string, SiteKey][] {
   return [[quiz, "tab.results"], [`${quiz}/bridges`, "tab.bridge"], [`${quiz}/share`, "tab.quiz"], students];
 }
 
-export function AppShell({ classId, children }: { classId?: string; children: ReactNode }) {
+export function AppShell({ classId, isSample = false, children }: { classId?: string; isSample?: boolean; children: ReactNode }) {
   const t = useSite();
   const path = usePathname();
   const tabs = tabsFor(path, classId);
@@ -33,6 +34,7 @@ export function AppShell({ classId, children }: { classId?: string; children: Re
         <Link href="/" className="brand"><Mark />MathMend</Link>
         <LangToggle label={t("lang.label")} />
       </header>
+      {isSample && <SampleBar />}
       <main className="panel">{children}</main>
     </div>
   );

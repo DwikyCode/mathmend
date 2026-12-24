@@ -13,6 +13,7 @@ MathMend is a website for junior high school math teachers in Indonesia who use 
 - **Results.** Each student gets a support level from the total score: help first, monitor, or ready. The class and each student also get a basic topic to start with, with the reason in one sentence.
 - **Bridge sheets.** A sheet of about 10 minutes for each basic topic, with explanations, examples, and practice. The teacher can edit a sheet before sharing it. Each student opens one link, picks their name, and gets the sheet for their own starting topic.
 - **Re-check.** Two questions at the end of each bridge sheet are scored automatically. The teacher sees the result before and after, and one of three next steps: ready, try another topic, or needs the teacher.
+- **Try the demo.** The button on the home page opens a sample class with 24 made-up students, quiz results, bridge sheets, and re-check results. No sign-up. Every visitor gets a separate copy, and copies older than 7 days are deleted.
 - **Two languages.** English by default, with a switch to Indonesian on every page.
 - **Deleting data.** A teacher can delete a class together with all of its students, quizzes, and answers.
 
