@@ -1,17 +1,45 @@
 import { describe, expect, it } from "vitest";
-import { nextAction } from "@/lib/next-action";
+import { nextAction, stepPath, stepsDone } from "@/lib/next-action";
 
-describe("tindakan berikutnya sebuah kelas", () => {
-  const quiz = (finished: number, isOpen = true) => ({ finished, isOpen });
+const quiz = (finished: number, more: { isOpen?: boolean; shared?: boolean } = {}) => ({ finished, isOpen: true, shared: false, ...more });
+
+describe("yang perlu dikerjakan guru sekarang", () => {
   it("kelas tanpa siswa: tambah siswa dulu", () => {
     expect(nextAction(0, null)).toBe("students");
     expect(nextAction(0, quiz(0))).toBe("students");
   });
   it("belum ada kuis: buat kuis", () => expect(nextAction(24, null)).toBe("quiz"));
-  it("belum ada siswa yang selesai: salin link kuis", () => expect(nextAction(24, quiz(0))).toBe("copy"));
-  it("sudah ada yang selesai: lihat hasil", () => {
-    expect(nextAction(24, quiz(1))).toBe("results");
-    expect(nextAction(24, quiz(24, false))).toBe("results");
+  it("belum setengah kelas selesai: bagikan kuis", () => {
+    for (const n of [0, 1, 11]) expect(nextAction(24, quiz(n))).toBe(1);
   });
-  it("link kuis yang sudah ditutup tidak ditawarkan", () => expect(nextAction(24, quiz(0, false))).toBe("results"));
+  it("setengah kelas selesai: lihat hasil", () => {
+    for (const n of [12, 24]) expect(nextAction(24, quiz(n))).toBe(2);
+  });
+  it("kuis yang ditutup: lihat hasil kalau sudah ada yang selesai", () => {
+    expect(nextAction(24, quiz(1, { isOpen: false }))).toBe(2);
+    expect(nextAction(24, quiz(0, { isOpen: false }))).toBe(1);
+  });
+  it("latihan sudah dibagikan: kembali melihat hasil", () => {
+    expect(nextAction(24, quiz(3, { shared: true }))).toBe(2);
+    expect(nextAction(24, quiz(24, { shared: true }))).toBe(2);
+  });
+});
+
+describe("langkah yang diberi centang", () => {
+  it("langkah 1 setelah setengah kelas selesai", () => {
+    expect(stepsDone(24, quiz(11), 1)).toEqual([]);
+    expect(stepsDone(24, quiz(12), 1)).toEqual([1]);
+    expect(stepsDone(24, quiz(12), 2)).toEqual([1]);
+  });
+  it("langkah 2 begitu guru berada di langkah 3, asalkan kuisnya sudah cukup dikerjakan", () => {
+    expect(stepsDone(24, quiz(12), 3)).toEqual([1, 2]);
+    expect(stepsDone(24, quiz(3), 3)).toEqual([]);
+  });
+  it("semuanya setelah latihan dibagikan", () => {
+    for (const at of [1, 2, 3, null] as const) expect(stepsDone(24, quiz(21, { shared: true }), at)).toEqual([1, 2, 3]);
+  });
+});
+
+it("alamat setiap langkah", () => {
+  expect(([1, 2, 3] as const).map((n) => stepPath("a", "b", n))).toEqual(["/classes/a/quizzes/b/share", "/classes/a/quizzes/b", "/classes/a/quizzes/b/bridges"]);
 });

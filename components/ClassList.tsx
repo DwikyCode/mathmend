@@ -3,11 +3,12 @@
 import Link from "next/link";
 import type { ClassRow } from "@/lib/data";
 import { pick, useLang } from "@/lib/i18n";
-import { nextAction } from "@/lib/next-action";
+import type { QuizCard } from "@/lib/labels";
+import { nextAction, stepPath } from "@/lib/next-action";
 import { useSite, type SiteKey } from "@/lib/site-text";
 import { OpenRow } from "./OpenRow";
 
-export type ClassCard = ClassRow & { students: number; latest: { id: string; code: string; isOpen: boolean; finished: number; title_en: string; title_id: string } | null };
+export type ClassCard = ClassRow & { students: number; latest: QuizCard | null };
 
 export function ClassList({ classes }: { classes: ClassCard[] }) {
   const t = useSite();
@@ -35,9 +36,9 @@ export function ClassList({ classes }: { classes: ClassCard[] }) {
                 const [href, label]: [string, SiteKey] =
                   next === "students" ? [`${base}/students`, "students.add"]
                   : next === "quiz" ? [`${base}/new-quiz`, "nq.create"]
-                  : [`${base}/quizzes/${latest!.id}`, "classes.results"];
+                  : [stepPath(c.id, latest!.id, next), `home.step${next}`];
                 return (
-                  <OpenRow key={c.id} name={c.name} main href={href} label={t(label)} copy={next === "copy" ? `/q/${latest!.code}` : undefined} more={{ href: base, label: t("classes.open") }}>
+                  <OpenRow key={c.id} name={c.name} href={href} label={t(label)}>
                     <td><b>{c.name}</b>{c.is_sample && <span className="tag">{t("sample")}</span>}<span className="muted small">{t("students.count", { n: c.students })}</span></td>
                     <td>
                       {latest ? (

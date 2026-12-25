@@ -64,7 +64,7 @@ function answer(questions: Item[], right: number, blank: number, vary: number): 
   return answers;
 }
 
-/** Semua baris untuk satu salinan kelas contoh. Versi soal dan hasilnya dihitung dengan aturan yang sama seperti kelas sungguhan. */
+/** Siswa dan hasil kuis untuk satu salinan kelas contoh; latihannya belum dibagikan. Versi soal dan hasilnya dihitung dengan aturan yang sama seperti kelas sungguhan. */
 export function buildDemo(newId: () => string, now: Date, code: string) {
   const ready = readySkillIds(DEMO_GRADE);
   const chapters = CHAPTERS.map((id) => getMap(DEMO_GRADE)!.chapters.find((c) => c.id === id)!);
@@ -101,8 +101,19 @@ export function buildDemo(newId: () => string, now: Date, code: string) {
       submitted_at: done ? at(started + (p.minutes ?? 3.5 + (i % 6) * 0.5)) : null,
     }];
   });
+  return { quiz, students, attempts };
+}
 
-  type Bridge = { student_id: string; skill_id: string; answers: Answers; correct: number | null; question_count: number | null; started_at: string; submitted_at: string | null };
+type Bridge = { student_id: string; skill_id: string; answers: Answers; correct: number | null; question_count: number | null; started_at: string; submitted_at: string | null };
+type Quiz = Parameters<typeof classResult>[0] & { chapter_id: string | null };
+
+/**
+ * Latihan siswa contoh, dibuat saat pengunjung menekan "Bagikan latihan soal" supaya perubahannya terlihat.
+ * Siswa dicari dari namanya; nama yang sudah diganti, dihapus, atau belum selesai kuis dilewati.
+ */
+export function demoPractice(quiz: Quiz, students: { id: string; name: string }[], attempts: Parameters<typeof classResult>[2], now: Date): Bridge[] {
+  const begin = now.getTime() - 60 * 60 * 1000;
+  const at = (minutes: number) => new Date(begin + minutes * 60 * 1000).toISOString();
   const bridges: Bridge[] = [];
   const rounds = Math.max(...CLASS.map((p) => (p.checks?.length ?? 0) + (p.reading ? 1 : 0)));
   for (let round = 0; round < rounds; round++) {
@@ -111,12 +122,13 @@ export function buildDemo(newId: () => string, now: Date, code: string) {
     CLASS.forEach((p, i) => {
       const right = p.checks?.[round];
       const reading = right === undefined && p.reading === true && round === (p.checks?.length ?? 0);
-      const skill = rows.find((r) => r.id === students[i].id)?.step.sheet;
-      if (!skill || (right === undefined && !reading)) return;
+      const row = rows.find((r) => r.name === p.name && r.status === "finished");
+      const skill = row?.step.sheet;
+      if (!row || !skill || (right === undefined && !reading)) return;
       const checks = getChecks(skill, quiz.chapter_id);
-      const started = 30 + round * 15 + i * 0.1;
+      const started = round * 15 + i * 0.1;
       bridges.push({
-        student_id: students[i].id,
+        student_id: row.id,
         skill_id: skill,
         answers: reading ? {} : answer(checks, right!, 0, i),
         correct: reading ? null : right!,
@@ -126,5 +138,5 @@ export function buildDemo(newId: () => string, now: Date, code: string) {
       });
     });
   }
-  return { quiz, students, attempts, bridges };
+  return bridges;
 }

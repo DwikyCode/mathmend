@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { useSite, type SiteKey } from "@/lib/site-text";
+import { useSite } from "@/lib/site-text";
 import { Both } from "./Both";
 import { DemoButton } from "./DemoButton";
 import { Levels, Mark, Sheet } from "./Icons";
 import { LangToggle } from "./LangToggle";
+import { STEPS, StepArt } from "./StepArt";
 
 /** Map kertas. Sisi kiri dan kanan saling bercermin dengan ukuran yang sama. */
 function Folder({ side, label, icon, children }: { side: "left" | "right"; label: string; icon: ReactNode; children: ReactNode }) {
@@ -23,19 +24,8 @@ function Folder({ side, label, icon, children }: { side: "left" | "right"; label
   );
 }
 
-/** Satu langkah guru: nomor, judul, satu dua kalimat, dan gambar kecil. */
-function Step({ n, title, text, children }: { n: number; title: SiteKey; text: SiteKey; children: ReactNode }) {
-  return (
-    <li className="card reveal">
-      <div>
-        <span className="step-no" aria-hidden="true">{n}</span>
-        <h3><Both text={title} /></h3>
-        <p><Both text={text} /></p>
-      </div>
-      <svg viewBox="0 0 240 130" aria-hidden="true">{children}</svg>
-    </li>
-  );
-}
+/** Penjelasan setiap langkah; nama dan gambarnya sama dengan di dashboard. */
+const STEP_TEXT = { 1: "home.step1text", 2: "home.step2text", 3: "home.step3text" } as const;
 
 export function Home() {
   const t = useSite();
@@ -88,33 +78,16 @@ export function Home() {
               <p><Both text="home.stepsText" /></p>
             </div>
             <ol className="cards">
-              <Step n={1} title="home.step1" text="home.step1text">
-                {[0, 1, 2].map((r) => [0, 1, 2].map((c) => (
-                  <g key={`${r}${c}`} transform={`translate(${30 + c * 66} ${4 + r * 42})`}>
-                    <rect width="48" height="34" rx="9" fill="#fff" />
-                    {(r + c) % 3 !== 1 && <path d="M16 18l6 6 11-13" fill="none" stroke="#1d2b64" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />}
-                  </g>
-                )))}
-              </Step>
-              <Step n={2} title="home.step2" text="home.step2text">
-                {["#d4574b", "#ffd34d", "#3f9a75"].map((color, r) => (
-                  <g key={color} transform={`translate(20 ${4 + r * 42})`}>
-                    <rect width="200" height="34" rx="9" fill="#fff" />
-                    <path d="M18 17h64" stroke="#1d2b64" strokeWidth="5" strokeLinecap="round" />
-                    <rect x="126" y="9" width="58" height="16" rx="8" fill={color} />
-                  </g>
-                ))}
-              </Step>
-              <Step n={3} title="home.step3" text="home.step3text">
-                <rect x="58" y="2" width="124" height="126" rx="10" fill="#fff" opacity=".14" />
-                <path d="M78 24h84M78 40h58" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".55" />
-                {[68, 100].map((y) => (
-                  <g key={y}>
-                    <circle cx="87" cy={y} r="9" fill="#ffd34d" />
-                    <path d={`M108 ${y}h54`} stroke="#fff" strokeWidth="5" strokeLinecap="round" />
-                  </g>
-                ))}
-              </Step>
+              {STEPS.map(([n, title]) => (
+                <li key={n} className="card reveal">
+                  <div>
+                    <span className="step-no" aria-hidden="true">{n}</span>
+                    <h3><Both text={title} /></h3>
+                    <p><Both text={STEP_TEXT[n]} /></p>
+                  </div>
+                  <StepArt step={n} />
+                </li>
+              ))}
             </ol>
           </section>
           <footer className="home-foot"><Both text="home.note" /></footer>

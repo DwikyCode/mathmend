@@ -1,13 +1,12 @@
-import { QuizList } from "@/components/QuizList";
-import { quizLabels } from "@/lib/labels";
-import { pageTitle } from "@/lib/lang";
+import { redirect } from "next/navigation";
 import { listQuizzes, listStudents, requireClass } from "@/lib/data";
+import { quizCard } from "@/lib/labels";
+import { nextAction, stepPath } from "@/lib/next-action";
 
-export const generateMetadata = pageTitle("tab.quizzes");
-
+/** Membuka kelas berarti langsung ke hal yang perlu dikerjakan sekarang. */
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const room = await requireClass((await params).id);
-  const [quizzes, students] = await Promise.all([listQuizzes(room.id), listStudents(room.id)]);
-  const rows = quizzes.map((q) => ({ id: q.id, code: q.code, isOpen: q.is_open, createdAt: q.created_at, finished: q.finished, ...quizLabels(q) }));
-  return <QuizList room={room} total={students.length} quizzes={rows} />;
+  const [[latest], students] = await Promise.all([listQuizzes(room.id), listStudents(room.id)]);
+  const next = nextAction(students.length, latest ? quizCard(latest) : null);
+  redirect(typeof next === "number" ? stepPath(room.id, latest.id, next) : `/classes/${room.id}/${next === "quiz" ? "new-quiz" : "students"}`);
 }

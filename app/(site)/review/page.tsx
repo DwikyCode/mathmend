@@ -23,7 +23,7 @@ export default async function Page() {
         }),
       };
     });
-    return <AppShell><Review chapters={chapters} /></AppShell>;
+    return <AppShell><main className="panel"><Review chapters={chapters} /></main></AppShell>;
   }
   notFound();
 }

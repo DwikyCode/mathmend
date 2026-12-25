@@ -54,7 +54,7 @@ export const isId = (id: unknown): id is string => typeof id === "string" && UUI
 
 type Count = { count: number }[];
 
-type LatestQuiz = Pick<QuizRow, "id" | "code" | "is_open" | "chapter_id" | "custom_chapter" | "skill_ids"> & { finished: number };
+type LatestQuiz = Pick<QuizRow, "id" | "is_open" | "bridge_open" | "chapter_id" | "custom_chapter" | "skill_ids"> & { finished: number };
 
 /** Semua kelas guru ini beserta kuis terbarunya, supaya tindakan berikutnya bisa dilakukan langsung dari daftar kelas. */
 export async function listClasses(): Promise<(ClassRow & { students: number; latest: LatestQuiz | null })[]> {
@@ -62,7 +62,7 @@ export async function listClasses(): Promise<(ClassRow & { students: number; lat
   if (!owner) return [];
   const rows = must(
     await db().from("classes")
-      .select(`${CLASS}, students(count), quizzes(id, code, is_open, chapter_id, custom_chapter, skill_ids, quiz_attempts(submitted_at))`)
+      .select(`${CLASS}, students(count), quizzes(id, is_open, bridge_open, chapter_id, custom_chapter, skill_ids, quiz_attempts(submitted_at))`)
       .eq("device_key_hash", owner).order("created_at", { ascending: false })
       .order("created_at", { referencedTable: "quizzes", ascending: false }).limit(1, { referencedTable: "quizzes" }),
   ) as unknown as (ClassRow & { students: Count; quizzes: (Omit<LatestQuiz, "finished"> & { quiz_attempts: { submitted_at: string | null }[] })[] })[];
@@ -88,12 +88,13 @@ export const listStudents = cache(async (classId: string): Promise<StudentRow[]>
   return must(await db().from("students").select("id, name").eq("class_id", classId).order("position").order("name")) as StudentRow[];
 });
 
-export async function listQuizzes(classId: string): Promise<(QuizRow & { finished: number })[]> {
+/** Semua kuis satu kelas, yang terbaru di depan. */
+export const listQuizzes = cache(async (classId: string): Promise<(QuizRow & { finished: number })[]> => {
   const rows = must(
     await db().from("quizzes").select(`${QUIZ}, quiz_attempts(submitted_at)`).eq("class_id", classId).order("created_at", { ascending: false }),
   ) as unknown as (QuizRow & { quiz_attempts: { submitted_at: string | null }[] })[];
   return rows.map(({ quiz_attempts, ...q }) => ({ ...q, finished: quiz_attempts.filter((a) => a.submitted_at).length }));
-}
+});
 
 export async function requireQuiz(classId: string, quizId: string): Promise<QuizRow> {
   await requireClass(classId);

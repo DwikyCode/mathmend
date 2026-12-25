@@ -5,8 +5,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { cleanSheet, originalSheet } from "@/lib/bridge";
 import { getBridge, getMap, GRADES_READY, pickQuestionIds, readySkillIds } from "@/lib/content";
-import { findClass, isId, listBridgeAttempts, listBridgeEdits, listStudents } from "@/lib/data";
-import { buildDemo, DEMO_GRADE } from "@/lib/demo";
+import { findClass, isId, listAttempts, listBridgeAttempts, listBridgeEdits, listStudents, requireQuiz } from "@/lib/data";
+import { buildDemo, DEMO_GRADE, demoPractice } from "@/lib/demo";
 import { ensureTeacherHash, newQuizCode } from "@/lib/device";
 import { MAX_STUDENTS, parseNames } from "@/lib/names";
 import { db, must } from "@/lib/supabase";
@@ -82,14 +82,10 @@ export async function openDemo(fresh = false): Promise<Result> {
     try {
       const saved = await Promise.all([
         db().from("students").insert(demo.students.map((s) => ({ ...s, class_id: classId }))),
-        db().from("quizzes").insert({ ...demo.quiz, id: quizId, class_id: classId, bridge_open: true }),
+        db().from("quizzes").insert({ ...demo.quiz, id: quizId, class_id: classId }),
       ]);
       saved.forEach(must);
-      const filled = await Promise.all([
-        db().from("quiz_attempts").insert(demo.attempts.map((a) => ({ ...a, quiz_id: quizId }))),
-        db().from("bridge_attempts").insert(demo.bridges.map((b) => ({ ...b, quiz_id: quizId }))),
-      ]);
-      filled.forEach(must);
+      must(await db().from("quiz_attempts").insert(demo.attempts.map((a) => ({ ...a, quiz_id: quizId }))));
     } catch (e) {
       await classes().delete().eq("id", classId);
       throw e;
@@ -224,11 +220,20 @@ export async function deleteQuiz(classId: string, quizId: string): Promise<Resul
   redirect(`/classes/${classId}`);
 }
 
+/** Siswa contoh langsung mengerjakan latihannya, sekali saja, saat pengunjung demo membagikannya. */
+async function fillDemoPractice(classId: string, quizId: string) {
+  const [quiz, students, attempts, opened] = await Promise.all([requireQuiz(classId, quizId), listStudents(classId), listAttempts(quizId), listBridgeAttempts(quizId)]);
+  if (opened.length) return;
+  const rows = demoPractice(quiz, students, attempts, new Date());
+  if (rows.length) must(await db().from("bridge_attempts").insert(rows.map((b) => ({ ...b, quiz_id: quizId }))));
+}
+
 /** Siswa baru bisa membuka lembar jembatan setelah guru membagikannya. */
 export async function setBridgeOpen(classId: string, quizId: string, isOpen: boolean): Promise<Result> {
   return attempt(async () => {
     const owned = await findClass(classId);
     if (!owned || !isId(quizId)) return { problem: "gone" };
+    if (owned.is_sample && isOpen === true) await fillDemoPractice(owned.id, quizId);
     must(await db().from("quizzes").update({ bridge_open: isOpen === true }).eq("id", quizId).eq("class_id", owned.id));
     refreshClass(owned.id);
     return {};

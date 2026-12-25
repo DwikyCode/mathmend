@@ -2,20 +2,8 @@
 
 import { canOpenSheet, type ClassResult } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
-import { DemoButton } from "./DemoButton";
 
-/** Pita di atas setiap halaman kelas contoh. */
-export function SampleBar() {
-  const t = useSite();
-  return (
-    <div className="sample-bar">
-      <p><b className="tag">{t("sample")}</b> {t("demo.bar")}</p>
-      <DemoButton fresh className="link">{t("demo.again")}</DemoButton>
-    </div>
-  );
-}
-
-/** Tiga langkah untuk mencoba kelas contoh, tepat di bawah kesimpulan kelas. */
+/** Tiga langkah untuk mencoba kelas contoh, di bawah daftar siswa. */
 export function SampleGuide({ code, result }: { code: string; result: ClassResult }) {
   const t = useSite();
   // Contoh terbaik adalah siswa yang sudah punya hasil kuis tetapi belum pernah membuka lembarnya.

@@ -26,7 +26,7 @@ export function Students({ room, students }: { room: ClassRow; students: Student
     <div className="rise">
       <div className="head">
         <div>
-          <h1>{t("students.title", { name: room.name })}</h1>
+          <h1>{t("nav.students")}</h1>
           <p className="muted">{t("students.count", { n: students.length })}</p>
         </div>
         {!adding && <button type="button" className="btn" onClick={() => setAdding(true)}>{t("students.add")}</button>}

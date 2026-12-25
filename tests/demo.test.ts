@@ -1,12 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { getChecks, getVersions } from "@/lib/content";
-import { buildDemo } from "@/lib/demo";
+import { buildDemo, demoPractice } from "@/lib/demo";
 import { canOpenSheet, canTakeQuiz, classResult } from "@/lib/results";
 import { scoreAnswers } from "@/lib/scoring";
 import { versionsFor } from "@/lib/versions";
 
 let n = 0;
-const demo = buildDemo(() => `id-${n++}`, new Date("2026-12-24T03:00:00Z"), "contoh01");
+const now = new Date("2026-12-24T03:00:00Z");
+/** Kelas demo setelah pengunjung membagikan latihannya. */
+const build = (code: string) => {
+  const made = buildDemo(() => `id-${n++}`, now, code);
+  return { ...made, bridges: demoPractice(made.quiz, made.students, made.attempts, now) };
+};
+const demo = build("contoh01");
+const start = classResult(demo.quiz, demo.students, demo.attempts);
 const result = classResult(demo.quiz, demo.students, demo.attempts, demo.bridges);
 
 describe("kelas contoh", () => {
@@ -19,7 +26,8 @@ describe("kelas contoh", () => {
 
   it("hasilnya beragam: semua status, tingkat bantuan, tanda belum pasti, dan hasil cek ulang", () => {
     expect(result.counts).toEqual({ finished: 21, working: 1, none: 2 });
-    expect(result.levels).toEqual({ help: 6, monitor: 10, ready: 5 });
+    expect(start.groups).toEqual({ help: 6, practice: 10, ready: 5, unfinished: 3 });
+    expect(result.groups).toEqual({ help: 2, practice: 5, ready: 14, unfinished: 3 });
     expect(result.start).toEqual({ skill: "distributive-property", near: [] });
     expect(result.outcomes).toEqual({ ready: 9, other: 3, teacher: 2 });
     expect(new Set(result.rows.flatMap((r) => r.result?.doubts ?? []))).toEqual(new Set(["blank", "left", "slow"]));
@@ -45,7 +53,7 @@ describe("kelas contoh", () => {
     const used = demo.attempts.flatMap((a) => Object.keys(a.answers));
     expect([used.some((id) => id.endsWith("b")), used.some((id) => !id.endsWith("b"))]).toEqual([true, true]);
     for (const code of ["contoh02", "contoh03"]) {
-      const again = buildDemo(() => `id-${n++}`, new Date("2026-12-24T03:00:00Z"), code);
+      const again = build(code);
       const { rows: _, ...same } = classResult(again.quiz, again.students, again.attempts, again.bridges);
       expect(same).toEqual({ ...result, rows: undefined });
     }
@@ -54,6 +62,15 @@ describe("kelas contoh", () => {
   it("satu siswa tidak punya lembar yang sama dua kali", () => {
     const keys = demo.bridges.map((b) => `${b.student_id} ${b.skill_id}`);
     expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it("latihan contoh melewati siswa yang dihapus, diganti namanya, atau kuisnya diulang pengunjung", () => {
+    const [ayu, bima, citra] = ["Ayu", "Bima", "Citra"].map((name) => demo.students.find((s) => s.name === name)!.id);
+    const students = demo.students.filter((s) => s.id !== ayu).map((s) => (s.id === bima ? { ...s, name: "Budi" } : s));
+    const made = demoPractice(demo.quiz, students, demo.attempts.filter((a) => a.student_id !== citra), now);
+    expect(made.length).toBeGreaterThan(0);
+    for (const id of [ayu, bima, citra]) expect(made.some((b) => b.student_id === id)).toBe(false);
+    for (const b of made.filter((x) => x.submitted_at)) expect(Date.parse(b.submitted_at!)).toBeLessThan(now.getTime());
   });
 
   it("masih ada siswa yang bisa dicoba untuk kuis dan jembatan", () => {

@@ -5,5 +5,5 @@ import { pageTitle } from "@/lib/lang";
 export const generateMetadata = pageTitle("new.title");
 
 export default function Page() {
-  return <AppShell><NewClass /></AppShell>;
+  return <AppShell><main className="panel"><NewClass /></main></AppShell>;
 }

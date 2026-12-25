@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { createQuiz, type Problem } from "@/app/actions";
 import { pick, useLang } from "@/lib/i18n";
@@ -10,10 +9,10 @@ import type { Chapter, Skill } from "@/lib/types";
 const OTHER = "other";
 /** Jumlah materi yang dipilihkan, dan paling banyak yang boleh dipilih guru. */
 const [CHOSEN, MOST] = [3, 4];
-type Props = { classId: string; className: string; chapters: Chapter[]; skills: Skill[]; ready: string[]; perSkill: number };
+type Props = { classId: string; chapters: Chapter[]; skills: Skill[]; ready: string[]; perSkill: number };
 
 /** Guru cukup memilih bab. Materinya sudah dipilihkan; menggantinya ada di bagian tertutup. */
-export function NewQuiz({ classId, className, chapters, skills, ready, perSkill }: Props) {
+export function NewQuiz({ classId, chapters, skills, ready, perSkill }: Props) {
   const t = useSite();
   const { lang } = useLang();
   const [choice, setChoice] = useState<string | null>(null);
@@ -117,7 +116,6 @@ export function NewQuiz({ classId, className, chapters, skills, ready, perSkill 
   const isFirst = first.some((c) => c.id === choice);
   return (
     <div className="rise">
-      <Link href={`/classes/${classId}`} className="crumb">← {className}</Link>
       <h1>{t("nq.step1")}</h1>
       <p className="muted">{t("nq.step1text")}</p>
       <div className="choices">{first.map(card)}</div>

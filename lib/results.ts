@@ -1,10 +1,12 @@
 // Menyusun hasil kuis satu kelas dari pengerjaan siswa. Aturannya ada di support.ts.
 import { classOrder, classStart, doubts, enoughFinished, nextStep, studentOrder, supportLevel, type Doubt, type Level, type Outcome, type SkillTally, type Start, type Step, type Tally } from "./support.ts";
 
-export const LEVELS = ["help", "monitor", "ready"] as const satisfies readonly Level[];
 export const OUTCOMES = ["ready", "other", "teacher"] as const satisfies readonly Outcome[];
 export const STATUSES = ["finished", "working", "none"] as const;
 export type Status = (typeof STATUSES)[number];
+/** Kelompok siswa menurut tindakan guru: dampingi, latihan sendiri, lanjut ke bab baru, atau tunggu kuisnya. */
+export const GROUPS = ["help", "practice", "ready", "unfinished"] as const;
+export type Group = (typeof GROUPS)[number];
 
 type Quiz = { skill_ids: string[]; question_ids: string[]; start_skill: string | null };
 type Attempt = {
@@ -23,6 +25,7 @@ export type ResultRow = {
   id: string;
   name: string;
   status: Status;
+  group: Group;
   /** Lembar jembatan yang sudah dibuka, dari yang paling awal; check kosong selama belum dikirim. */
   sheets: { skill: string; check: Tally | null }[];
   step: Step;
@@ -45,7 +48,7 @@ export type ClassResult = {
   counts: Record<Status, number>;
   /** Sudah cukup banyak yang selesai untuk menampilkan kesimpulan kelas. */
   enough: boolean;
-  levels: Record<Level, number>;
+  groups: Record<Group, number>;
   /** Hasil cek terakhir setelah jembatan. */
   outcomes: Record<Outcome, number>;
   /** Jumlah benar seluruh kelas per dasar, sesuai urutan di kuis. */
@@ -53,6 +56,15 @@ export type ClassResult = {
   start: Start;
   rows: ResultRow[];
 };
+
+const AFTER_QUIZ: Record<Level, Group> = { help: "help", monitor: "practice", ready: "ready" };
+const AFTER_PRACTICE: Record<Outcome, Group> = { teacher: "help", other: "practice", ready: "ready" };
+
+/** Satu siswa hanya punya satu kelompok. Hasil latihan terakhir menggantikan hasil kuis. */
+export function groupOf(level: Level | null, outcome: Outcome | null): Group {
+  if (outcome) return AFTER_PRACTICE[outcome];
+  return level ? AFTER_QUIZ[level] : "unfinished";
+}
 
 const seconds = (a: Attempt) => (a.submitted_at ? Math.max(0, (Date.parse(a.submitted_at) - Date.parse(a.started_at)) / 1000) : null);
 
@@ -81,7 +93,7 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
     const checks = sheets.flatMap(({ skill, check }) => (check ? [{ skill, ...check }] : []));
     const bridge = (level: Level | null, own: string[]) => {
       const step = nextStep(level, own, checks);
-      return { sheets, step, sheet: sheets.find((b) => !b.check)?.skill ?? step.sheet };
+      return { sheets, step, group: groupOf(level, step.outcome), sheet: sheets.find((b) => !b.check)?.skill ?? step.sheet };
     };
     // Siswa yang belum punya hasil kuis mendapat titik mulai kelas.
     if (!a?.submitted_at) return { id: s.id, name: s.name, status: a ? "working" : "none", result: null, ...bridge(null, order) };
@@ -100,8 +112,8 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
     };
   });
 
-  // Yang paling perlu dibantu di atas; yang belum selesai di bawah.
-  const place = (r: ResultRow) => (r.result ? LEVELS.indexOf(r.result.level) : LEVELS.length + STATUSES.indexOf(r.status));
+  // Urutan kelompok, lalu yang nilai kuisnya paling rendah; di kelompok terakhir, yang sedang mengerjakan lebih dulu.
+  const place = (r: ResultRow) => GROUPS.indexOf(r.group) * STATUSES.length + STATUSES.indexOf(r.status);
   rows.sort((a, b) => place(a) - place(b) || (a.result?.correct ?? 0) - (b.result?.correct ?? 0));
 
   const count = <K extends string>(keys: readonly K[], of: (r: ResultRow) => K | undefined) =>
@@ -110,7 +122,7 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
     questions: quiz.question_ids.length,
     counts: count(STATUSES, (r) => r.status),
     enough: enoughFinished(finished.length, students.length),
-    levels: count(LEVELS, (r) => r.result?.level),
+    groups: count(GROUPS, (r) => r.group),
     outcomes: count(OUTCOMES, (r) => r.step.outcome ?? undefined),
     topics, start, rows,
   };

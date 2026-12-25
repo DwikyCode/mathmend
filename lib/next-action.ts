@@ -1,9 +1,28 @@
-/** Satu tindakan berikutnya untuk sebuah kelas: tambah siswa, buat kuis, salin link kuis, atau lihat hasil. */
-export type NextAction = "students" | "quiz" | "copy" | "results";
+// Tiga langkah kelas: 1. Bagikan kuis, 2. Lihat hasil, 3. Bagikan latihan.
+import { enoughFinished } from "./support.ts";
 
-export function nextAction(students: number, quiz: { finished: number; isOpen: boolean } | null): NextAction {
+export type StepNo = 1 | 2 | 3;
+/** Kemajuan satu kuis. `shared`: latihannya sudah dibagikan. */
+export type Progress = { finished: number; isOpen: boolean; shared: boolean };
+
+/** Langkah 1 selesai setelah setengah kelas mengerjakan kuis, atau setelah guru menutup kuis yang sudah ada hasilnya. */
+const quizDone = (students: number, { finished, isOpen }: Progress) => enoughFinished(finished, students) || (finished > 0 && !isOpen);
+
+/** Yang perlu dikerjakan guru sekarang: tambah siswa, buat kuis, atau nomor langkahnya. Setelah latihan dibagikan, guru kembali melihat hasil. */
+export function nextAction(students: number, quiz: Progress | null): "students" | "quiz" | StepNo {
   if (students === 0) return "students";
   if (!quiz) return "quiz";
-  // Selama belum ada yang selesai, yang dibutuhkan kelas adalah link-nya. Kuis yang ditutup tidak perlu dibagikan.
-  return quiz.finished === 0 && quiz.isOpen ? "copy" : "results";
+  return quizDone(students, quiz) || (quiz.finished > 0 && quiz.shared) ? 2 : 1;
 }
+
+/** Langkah yang diberi centang. Melihat hasil dianggap selesai begitu guru berada di langkah 3. */
+export function stepsDone(students: number, quiz: Progress, at: StepNo | null): StepNo[] {
+  const done: StepNo[] = [];
+  if (quizDone(students, quiz)) done.push(1);
+  if (quiz.shared || (at === 3 && done.length > 0)) done.push(2);
+  if (quiz.shared) done.push(3);
+  return done;
+}
+
+/** Alamat setiap langkah di dalam satu kuis. */
+export const stepPath = (classId: string, quizId: string, step: StepNo) => `/classes/${classId}/quizzes/${quizId}${{ 1: "/share", 2: "", 3: "/bridges" }[step]}`;

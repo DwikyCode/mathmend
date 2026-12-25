@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classResult, readersOf } from "@/lib/results";
+import { classResult, groupOf, readersOf } from "@/lib/results";
 
 const quiz = { skill_ids: ["a", "b", "c"], question_ids: Array.from({ length: 9 }, (_, i) => `q${i}`), start_skill: null as string | null };
 const at = (minutes: number) => new Date(Date.UTC(2026, 0, 5, 1, minutes)).toISOString();
@@ -33,7 +33,7 @@ describe("hasil kelas", () => {
   it("menghitung status, tingkat bantuan, dan titik mulai", () => {
     const r = result([["Ayu", [3, 0, 1]], ["Bima", [3, 1, 3]], ["Citra", [3, 2, 3]], ["Dewi", [0, 0, 0], { open: true }], ["Eko"]]);
     expect(r.counts).toEqual({ finished: 3, working: 1, none: 1 });
-    expect(r.levels).toEqual({ help: 1, monitor: 1, ready: 1 });
+    expect(r.groups).toEqual({ help: 1, practice: 1, ready: 1, unfinished: 2 });
     expect(r.topics).toEqual([{ skill: "a", correct: 9, of: 9 }, { skill: "b", correct: 3, of: 9 }, { skill: "c", correct: 7, of: 9 }]);
     expect(r.start).toEqual({ skill: "b", near: [] });
     expect(row(r, "Ayu").result).toMatchObject({ level: "help", correct: 4, start: { skill: "b", correct: 0, of: 3 } });
@@ -102,6 +102,26 @@ describe("hasil kelas", () => {
     expect(r.outcomes).toEqual({ ready: 0, other: 1, teacher: 1 });
     // Tingkat bantuan dari kuis tidak berubah oleh hasil cek ulang.
     expect(row(r, "Fajar").result?.level).toBe("help");
+  });
+
+  it("setiap siswa hanya punya satu kelompok; hasil latihan terakhir menggantikan hasil kuis", () => {
+    expect([groupOf("help", null), groupOf("monitor", null), groupOf("ready", null), groupOf(null, null)]).toEqual(["help", "practice", "ready", "unfinished"]);
+    for (const level of ["help", "monitor", null] as const) {
+      expect([groupOf(level, "ready"), groupOf(level, "other"), groupOf(level, "teacher")]).toEqual(["ready", "practice", "help"]);
+    }
+  });
+
+  it("siswa pindah kelompok setelah latihan: 2 benar siap, 1 benar materi berikutnya, 0 benar perlu dibantu", () => {
+    const { students, attempts } = room([["Ayu", [2, 0, 1]], ["Bima", [2, 0, 1]], ["Citra", [3, 0, 3]], ["Dewi", [3, 0, 3]], ["Eko", [3, 3, 3]], ["Fajar"]]);
+    const check = (student_id: string, correct: number) => ({ student_id, skill_id: "b", correct, question_count: 2, submitted_at: at(20) });
+    const before = classResult(quiz, students, attempts);
+    expect(before.groups).toEqual({ help: 2, practice: 2, ready: 1, unfinished: 1 });
+    const after = classResult(quiz, students, attempts, [check("Ayu", 2), check("Bima", 1), check("Citra", 0)]);
+    expect(Object.fromEntries(after.rows.map((r) => [r.name, r.group]))).toEqual({ Ayu: "ready", Bima: "practice", Citra: "help", Dewi: "practice", Eko: "ready", Fajar: "unfinished" });
+    expect(row(after, "Bima").sheet).toBe("c");
+    expect(after.groups).toEqual({ help: 1, practice: 2, ready: 2, unfinished: 1 });
+    // Urutan di layar mengikuti kelompok yang baru.
+    expect(after.rows.map((r) => r.group)).toEqual(["help", "practice", "practice", "ready", "ready", "unfinished"]);
   });
 
   it("siswa yang belum selesai kuis belum terdaftar di lembar mana pun, kecuali kuisnya sudah ditutup", () => {

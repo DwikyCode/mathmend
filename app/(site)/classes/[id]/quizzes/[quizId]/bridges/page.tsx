@@ -1,11 +1,12 @@
 import { Bridges } from "@/components/Bridges";
+import { ClassHead } from "@/components/ClassHead";
 import { listAttempts, listBridgeAttempts, listStudents, requireClass, requireQuiz } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
 import { pageTitle } from "@/lib/lang";
 import { classResult } from "@/lib/results";
 import { quizSheets } from "@/lib/sheets";
 
-export const generateMetadata = pageTitle("tab.bridge");
+export const generateMetadata = pageTitle("home.step3");
 
 export default async function Page({ params }: { params: Promise<{ id: string; quizId: string }> }) {
   const { id, quizId } = await params;
@@ -14,9 +15,14 @@ export default async function Page({ params }: { params: Promise<{ id: string; q
     requireClass(id), listStudents(id), listAttempts(quiz.id), listBridgeAttempts(quiz.id), quizSheets(quiz),
   ]);
   return (
-    <Bridges
-      classId={room.id} className={room.name} quizId={quiz.id} code={quiz.code} isOpen={quiz.bridge_open} quizOpen={quiz.is_open}
-      labels={quizLabels(quiz)} result={classResult(quiz, students, attempts, opened)} sheets={sheets}
-    />
+    <>
+      <ClassHead classId={id} quizId={quiz.id} at={3} />
+      <main className="panel">
+        <Bridges
+          classId={id} quizId={quiz.id} code={quiz.code} isOpen={quiz.bridge_open} quizOpen={quiz.is_open} isSample={room.is_sample}
+          labels={quizLabels(quiz)} result={classResult(quiz, students, attempts, opened)} sheets={sheets}
+        />
+      </main>
+    </>
   );
 }

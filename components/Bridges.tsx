@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { saveSheet, setBridgeOpen } from "@/app/actions";
 import { pick, useLang } from "@/lib/i18n";
 import type { quizLabels } from "@/lib/labels";
+import { stepPath } from "@/lib/next-action";
 import { sheetScreens } from "@/lib/screens";
 import { readersOf, type ClassResult, type ResultRow } from "@/lib/results";
 import type { QuizSheet } from "@/lib/sheets";
@@ -15,10 +16,11 @@ import { CopyButton } from "./CopyButton";
 import { QuestionKey } from "./QuestionKey";
 import { SheetBody, useBlockTitle } from "./SheetBody";
 import { SheetEditor } from "./SheetEditor";
+import { useTopic } from "./Topic";
 
 type Ids = { classId: string; quizId: string };
 type Props = Ids & {
-  className: string; code: string; isOpen: boolean; quizOpen: boolean;
+  code: string; isOpen: boolean; quizOpen: boolean; isSample: boolean;
   labels: ReturnType<typeof quizLabels>; result: ClassResult; sheets: QuizSheet[];
 };
 
@@ -68,18 +70,14 @@ function Why({ reason }: { reason: Reason }) {
   );
 }
 
-/** Halaman lembar latihan: lembar yang dipakai kelas di atas dengan satu tombol, sisanya tertutup. */
-export function Bridges({ classId, className, quizId, code, isOpen, quizOpen, labels, result, sheets }: Props) {
+/** Langkah 3: latihan yang dipakai kelas di atas dengan satu tombol, sisanya tertutup. */
+export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, labels, result, sheets }: Props) {
   const t = useSite();
-  const { lang } = useLang();
+  const topic = useTopic(labels);
   const [busy, begin] = useTransition();
   const [failed, setFailed] = useState(false);
   const share = (open: boolean) => begin(async () => setFailed(Boolean((await setBridgeOpen(classId, quizId, open)).problem)));
   const { rows, start, counts, enough } = result;
-  const title = (id: string) => {
-    const skill = labels.skills.find((x) => x.id === id);
-    return skill ? pick(skill, "short", lang) : id;
-  };
   const main = enough ? sheets.find((s) => s.skill === start.skill) : undefined;
   const readers = (skill: string) => readersOf(rows, skill, quizOpen);
   // Lembar yang paling banyak dipakai di atas.
@@ -88,6 +86,8 @@ export function Bridges({ classId, className, quizId, code, isOpen, quizOpen, la
     const list = readers(skill);
     return list.length ? t("bridge.for", { n: list.length, names: names(list) }) : t("bridge.forNone");
   };
+  const waiting = rows.filter((r) => r.sheet && (r.status === "finished" || !quizOpen)).length;
+  const canShare = rows.some((r) => r.sheet);
   const ready = rows.filter((r) => !r.sheet && (r.step.outcome ?? r.result?.level) === "ready");
   const teacher = rows.filter((r) => !r.sheet && r.step.outcome === "teacher");
 
@@ -97,7 +97,7 @@ export function Bridges({ classId, className, quizId, code, isOpen, quizOpen, la
       <ul>
         {others.map((s) => (
           <li key={s.skill} className="sheet-card">
-            <h3>{title(s.skill)}</h3>
+            <h3>{topic(s.skill)}</h3>
             <p className="muted">{forWhom(s.skill)}</p>
             <SheetContent classId={classId} quizId={quizId} item={s} />
             {s.reason && <Why reason={s.reason} />}
@@ -111,23 +111,22 @@ export function Bridges({ classId, className, quizId, code, isOpen, quizOpen, la
 
   return (
     <div className="rise">
-      <Link href={`/classes/${classId}`} className="crumb">← {className}</Link>
-      <h1>{pick(labels, "title", lang)}</h1>
       <section className="verdict">
         <div className="verdict-text">
-          <p>{isOpen ? <span className="state finished">{t("bridge.shared")}</span> : <span className="muted">{t("bridge.main")}</span>}</p>
-          <h2>
-            {main ? <mark>{title(main.skill)}</mark>
-              : enough ? t("results.allCorrect")
-              : counts.finished ? t("results.few", { n: counts.finished, total: rows.length }) : t("classes.none")}
-          </h2>
-          <p>{t(isOpen ? "bridge.openText" : "bridge.sameLink")}</p>
+          <p>{isOpen ? <span className="state finished">{t("bridge.shared")}</span>
+            : waiting ? t(waiting === 1 ? "bridge.waitingOne" : "bridge.waiting", { n: waiting })
+            : t(counts.finished ? "bridge.nobody" : "classes.none")}</p>
+          <h1>{main ? <>{t("bridge.main")} <mark>{topic(main.skill, true)}</mark></> : t(enough ? "bridge.allReady" : "bridge.title")}</h1>
+          <p>{t(isOpen ? (isSample ? "demo.shared" : "bridge.openText") : "bridge.sameLink")}</p>
           {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
         </div>
-        {isOpen ? <CopyButton path={`/q/${code}`} label="quiz.copy" />
-          : rows.some((r) => r.sheet) && <button type="button" className="btn" disabled={busy} onClick={() => share(true)}>{t("bridge.open")}</button>}
+        <div className="verdict-act">
+          {isOpen || !canShare ? <Link href={stepPath(classId, quizId, 2)} className="btn">{t("next.back")}</Link>
+            : <button type="button" className="btn" disabled={busy} onClick={() => share(true)}>{t("bridge.open")}</button>}
+          {isOpen && <CopyButton path={`/q/${code}`} label="quiz.copy" className="btn light" />}
+        </div>
         {isOpen && (
-          <div className="row quiet">
+          <div className="row verdict-foot">
             <a className="link" href={`/q/${code}`} target="_blank" rel="noreferrer">{t("quiz.preview")}</a>
             <button type="button" className="link" disabled={busy} onClick={() => share(false)}>{t("bridge.close")}</button>
           </div>
