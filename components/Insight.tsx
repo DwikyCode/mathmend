@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { holdMath, pick, useLang } from "@/lib/i18n";
 import type { PatternView, WrongView } from "@/lib/insight";
 import { useSite } from "@/lib/site-text";
@@ -40,12 +41,13 @@ function Pattern({ p, practiced }: { p: PatternView; practiced: boolean }) {
 }
 
 /** Cara berpikir di balik jawaban salah untuk satu kelas, tepat di bawah "Ulangi dulu". Tidak tampil kalau tidak ada pola yang cukup kuat. */
-export function Insight({ patterns: [main, ...others], practiced }: { patterns: PatternView[]; /** Sudah ada siswa yang selesai latihan, jadi "di kuis" perlu disebut. */ practiced: boolean }) {
+export function Insight({ patterns: [main, ...others], practiced, hint }: { patterns: PatternView[]; /** Sudah ada siswa yang selesai latihan, jadi "di kuis" perlu disebut. */ practiced: boolean; /** Ajakan demo, tepat di bawah pola utama. */ hint?: ReactNode }) {
   const t = useSite();
   if (!main) return null;
   return (
     <div className="insight">
       <Pattern p={main} practiced={practiced} />
+      {hint}
       <div className="insight-foot">
         <HowToRead />
         {others.length > 0 && (

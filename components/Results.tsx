@@ -28,7 +28,7 @@ type Props = {
   mine: string[];
 };
 /** Panduan demo di kepala halaman; `point` berarti tombol utamanya yang harus ditekan. */
-type Shown = Props & { hint?: ReactNode; point?: boolean };
+type Shown = Props & { hint?: ReactNode; point?: boolean; /** Kalau ada pola kelas: ajakan di dalam kotak pola, dan di bawah tombol utama. */ look?: ReactNode; next?: ReactNode };
 
 const percent = ({ correct, of }: Tally) => (of ? Math.round((correct * 100) / of) : 0);
 
@@ -54,7 +54,7 @@ function Details({ labels, result: { topics, outcomes } }: Pick<Props, "labels" 
 }
 
 /** Kesimpulan kelas: apa yang sudah terjadi, apa artinya, dan satu tombol ke langkah berikutnya. */
-function Verdict({ classId, quizId, isSample, shared, labels, result, insight, hint, point }: Shown) {
+function Verdict({ classId, quizId, isSample, shared, labels, result, insight, hint, point, look, next }: Shown) {
   const t = useSite();
   const { lang } = useLang();
   const topic = useTopic(labels);
@@ -87,11 +87,12 @@ function Verdict({ classId, quizId, isSample, shared, labels, result, insight, h
           <p className="verdict-near">{t("results.near", { topics: near })} <button type="button" className="link" disabled={busy} onClick={change}>{t("results.change")}</button></p>
         )}
         {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
-        <Insight patterns={insight.patterns} practiced={practiced > 0} />
+        <Insight patterns={insight.patterns} practiced={practiced > 0} hint={look} />
       </div>
       <div className="verdict-act">
         <Link href={stepPath(classId, quizId, 3)} className={shared ? "btn light" : point ? "btn demo-target" : "btn"}>{t(shared ? "results.seePractice" : "next.practice")}</Link>
-        {point && <Hint point="up">{t("demo.press", { button: t("next.practice") })}</Hint>}
+        {next}
+        {point && <Hint point="up" only={insight.patterns.length ? "phone" : undefined}>{t("demo.press", { button: t("next.practice") })}</Hint>}
       </div>
       {hint}
       {/* Jumlah per kelompok, sekaligus jalan pintas ke kelompoknya. */}
@@ -134,14 +135,18 @@ export function Results(props: Props) {
   useEffect(() => {
     if (isSample && shared) keep({ seen: true });
   }, [isSample, shared, keep]);
-  const hint = (only: "wide" | "phone") => guide && <ResultsHint guide={guide} code={code} only={only} />;
+  // Kotak pola membuat daftar siswa turun, jadi ajakannya pindah ke dekat pola dan tombol utama yang langsung terlihat.
+  const pattern = props.insight.patterns.length > 0;
+  const hint = (only: "wide" | "phone") => guide && !pattern && <ResultsHint guide={guide} code={code} only={only} />;
+  const near = guide && pattern && <ResultsHint guide={guide} code={code} pattern />;
+  const above = (only: "wide" | "phone") => guide?.step === "share" && <Hint only={only} jump={{ to: "up", href: "#summary" }}>{t("demo.pressAbove", { button: t("next.practice") })}</Hint>;
   return (
     <div className="rise">
-      {result.enough ? <Verdict {...props} hint={hint("phone")} point={guide?.step === "share"} /> : <Waiting {...props} />}
+      {result.enough ? <Verdict {...props} hint={hint("phone")} point={guide?.step === "share"} look={guide?.step === "look" && near} next={guide?.step !== "look" && near} /> : <Waiting {...props} />}
       {result.rows.length > 0 && (
         <StudentList
           classId={classId} quizId={quizId} labels={labels} result={result} shared={shared} wrong={props.insight.wrong}
-          hint={hint("wide")} after={guide?.step === "share" && <Hint only="phone" jump={{ to: "up", href: "#summary" }}>{t("demo.pressAbove", { button: t("next.practice") })}</Hint>}
+          hint={pattern ? above("wide") : hint("wide")} after={above("phone")}
           look={guide?.step === "look" ? { id: guide.student.id, done: () => keep({ looked: true }) } : undefined}
         />
       )}

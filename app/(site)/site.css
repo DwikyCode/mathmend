@@ -255,6 +255,8 @@ a.link { display: inline-flex; align-items: center; }
 .demo-target { box-shadow: 0 0 0 3px var(--paper), 0 0 0 7px var(--marker); }
 .verdict:has(.verdict-act .demo-hint) { align-items: start; }
 .verdict-act .demo-hint { max-width: 270px; margin-top: 6px; }
+.verdict-act .demo-hint .btn { width: 100%; margin: 10px 0 0; }
+.insight .demo-hint { margin: 8px 0 2px; }
 .verdict > .demo-hint { grid-column: 1 / -1; }
 /* Di baris judul daftar siswa, panduannya mengisi ruang kosong sehingga daftarnya tidak bergeser. */
 .list-head .demo-hint { flex: 0 1 auto; margin-right: auto; padding: 6px 14px; }

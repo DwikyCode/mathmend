@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getChecks, getVersions } from "@/lib/content";
 import { buildDemo, demoPractice } from "@/lib/demo";
+import { classInsight } from "@/lib/insight";
 import { guideFor } from "@/lib/demo-guide";
 import { canOpenSheet, canTakeQuiz, classResult, demoTask, doneWith, readersOf } from "@/lib/results";
 import { scoreAnswers } from "@/lib/scoring";
@@ -67,6 +68,24 @@ describe("kelas contoh", () => {
       const again = build(code);
       const { rows: _, ...same } = classResult(again.quiz, again.students, again.attempts, again.bridges);
       expect(same).toEqual({ ...result, rows: undefined });
+    }
+  });
+
+  it("pola kelas langsung terlihat, dan setelah latihan sebagian jawaban masih cocok", () => {
+    for (const code of ["contoh01", "contoh02", "contoh03"]) {
+      const d = build(code);
+      const ids = d.students.map((s) => s.id);
+      const at = (bridges: typeof d.bridges) => {
+        const r = classResult(d.quiz, d.students, d.attempts, bridges);
+        return classInsight(d.quiz, ids, d.attempts, bridges, r.start.skill, r.enough);
+      };
+      const [before, after] = [at([]), at(d.bridges)];
+      expect(before.patterns.map((p) => [p.teacher_id, p.students, p.after])).toEqual([["hanya mengalikan bilangan pertama di dalam kurung", 9, null], ["menghitung dari kiri ke kanan", 6, null]]);
+      expect(after.patterns[0].after).toEqual({ done: 7, still: 2 });
+      // Siswa yang ditunjuk panduan termasuk pola itu, jadi jawabannya terlihat di rinciannya.
+      const guide = guideFor(classResult(d.quiz, d.students, d.attempts).rows, false, {}, []);
+      const student = guide?.step === "look" ? guide.student.id : "";
+      expect(before.wrong[student].some((w) => w.teacher_id === before.patterns[0].teacher_id)).toBe(true);
     }
   });
 

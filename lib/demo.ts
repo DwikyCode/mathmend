@@ -20,6 +20,8 @@ type Plan = {
   minutes?: number;
   /** Jumlah benar di soal cek untuk setiap lembar jembatan yang sudah dikirim. */
   checks?: number[];
+  /** Di latihan pertamanya, jawabannya masih cocok dengan pola kelas. */
+  still?: true;
   /** Sedang membaca lembar berikutnya. */
   reading?: true;
 };
@@ -32,7 +34,7 @@ const CLASS: Plan[] = [
   { name: "Eko", quiz: [3, 1, 0], checks: [2] },
   { name: "Fajar", quiz: [2, 0, 1], checks: [0] },
   { name: "Gita", quiz: [3, 1, 1], checks: [2] },
-  { name: "Hadi", quiz: [3, 2, 0], checks: [1] },
+  { name: "Hadi", quiz: [3, 2, 0], checks: [1], still: true },
   { name: "Indah", quiz: [2, 2, 1], blank: 1, checks: [2] },
   { name: "Joko", quiz: [1, 2, 2], checks: [2] },
   { name: "Kirana", quiz: [3, 2, 1], left: 2, checks: [2] },
@@ -51,13 +53,29 @@ const CLASS: Plan[] = [
   { name: "Zaki" },
 ];
 
-/** Jawaban karangan: `right` benar, lalu `blank` kosong, sisanya pilihan yang salah. */
-function answer(questions: Item[], right: number, blank: number, vary: number): Answers {
+/**
+ * Kesalahan yang dipilih beberapa siswa contoh di satu nomor, supaya pola kelasnya terlihat begitu demo dibuka.
+ * Siswa lain yang salah di nomor itu memilih kesalahan lain. Polanya tetap dihitung dengan aturan yang sama seperti kelas sungguhan.
+ */
+const SHARED: Record<string, { mistake: string; names: string[] }> = {
+  "g7-ch4-dis-q2": { mistake: "dis-first-only", names: ["Ayu", "Bima", "Citra", "Eko", "Fajar", "Gita", "Hadi", "Kirana", "Nanda"] },
+  "g7-ch4-ord-q2": { mistake: "ord-left-to-right", names: ["Ayu", "Bima", "Citra", "Eko", "Fajar", "Lukman"] },
+  // Terlalu sedikit untuk menjadi pola: menjaga jawaban lain di nomor ini tetap menyebar.
+  "g7-ch4-int-q3": { mistake: "int-ignores-minus", names: ["Ayu", "Citra", "Joko"] },
+};
+/** Kesalahan yang muncul lagi di soal terakhir latihan, untuk siswa yang jawabannya masih cocok dengan pola kelas. */
+const AGAIN = SHARED["g7-ch4-dis-q2"].mistake;
+
+/** Jawaban karangan: `right` benar, lalu `blank` kosong, sisanya pilihan yang salah. `aim` memilih kesalahan tertentu untuk sebuah soal. */
+function answer(questions: Item[], right: number, blank: number, vary: number, aim: (q: Item) => { only?: string; not?: string } = () => ({})): Answers {
   const answers: Answers = {};
   questions.forEach((q, n) => {
     if (n < right) answers[q.id] = q.answer!;
     else if (n >= right + blank) {
-      const wrong = q.options!.filter((o) => o.id !== q.answer);
+      const { only, not } = aim(q);
+      const all = q.options!.filter((o) => o.id !== q.answer);
+      const aimed = all.filter((o) => (only ? o.mistake === only : o.mistake !== not));
+      const wrong = aimed.length ? aimed : all;
       answers[q.id] = wrong[(vary + n) % wrong.length].id;
     }
   });
@@ -81,11 +99,15 @@ export function buildDemo(newId: () => string, now: Date, code: string) {
     if (!p.quiz) return [];
     const questions = versionsFor(code, students[i].id, numbers);
     let blank = p.blank ?? 0;
+    const aim = (q: Item) => {
+      const shared = SHARED[q.version ? q.id.slice(0, -1) : q.id];
+      return !shared ? {} : shared.names.includes(p.name) ? { only: shared.mistake } : { not: shared.mistake };
+    };
     const answers = skill_ids.reduce<Answers>((all, skill, s) => {
       const right = p.quiz![s];
       const empty = Math.min(blank, 3 - right);
       blank -= empty;
-      return { ...all, ...answer(questions.filter((q) => q.skill === skill), right, empty, i) };
+      return { ...all, ...answer(questions.filter((q) => q.skill === skill), right, empty, i, aim) };
     }, {});
     const score = scoreAnswers(questions, answers);
     const started = i * 0.1;
@@ -103,6 +125,8 @@ export function buildDemo(newId: () => string, now: Date, code: string) {
   });
   return { quiz, students, attempts };
 }
+
+const has = (q: Item, mistake: string) => q.options!.some((o) => o.mistake === mistake);
 
 type Bridge = { student_id: string; skill_id: string; answers: Answers; correct: number | null; question_count: number | null; started_at: string; submitted_at: string | null };
 type Quiz = Parameters<typeof classResult>[0] & { chapter_id: string | null };
@@ -126,11 +150,14 @@ export function demoPractice(quiz: Quiz, students: { id: string; name: string }[
       const skill = row?.step.sheet;
       if (!row || !skill || (right === undefined && !reading)) return;
       const checks = getChecks(skill, quiz.chapter_id);
+      const still = round === 0 && (p.still === true || right === 0);
+      // Yang masih cocok dengan pola kelas salah di soal yang memuat kesalahan itu.
+      const order = still ? [...checks].sort((a, b) => Number(has(a, AGAIN)) - Number(has(b, AGAIN))) : checks;
       const started = round * 15 + i * 0.1;
       bridges.push({
         student_id: row.id,
         skill_id: skill,
-        answers: reading ? {} : answer(checks, right!, 0, i),
+        answers: reading ? {} : answer(order, right!, 0, i, () => (still ? { only: AGAIN } : { not: AGAIN })),
         correct: reading ? null : right!,
         question_count: reading ? null : checks.length,
         started_at: at(started),

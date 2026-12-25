@@ -189,6 +189,7 @@
   "demo.lead": "Coba ini:",
   "demo.look": "tekan satu nama untuk melihat apa yang perlu dilakukan.",
   "demo.lookBelow": "tekan nama {name} di bawah.",
+  "demo.lookPattern": "tekan nama {name} di bawah untuk melihat jawabannya.",
   "demo.press": "tekan “{button}”.",
   "demo.pressAbove": "tekan “{button}” di atas.",
   "demo.pressShare": "tekan “{button}”. Siswa contoh langsung mengerjakannya.",

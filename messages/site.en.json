@@ -189,6 +189,7 @@
   "demo.lead": "Try this:",
   "demo.look": "press a name to see what to do for that student.",
   "demo.lookBelow": "press the name {name} below.",
+  "demo.lookPattern": "press the name {name} below to see the answers.",
   "demo.press": "press “{button}”.",
   "demo.pressAbove": "press “{button}” at the top.",
   "demo.pressShare": "press “{button}”. The sample students do it right away.",
