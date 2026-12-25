@@ -57,7 +57,7 @@ describe("kesalahan yang dituju setiap pilihan salah", () => {
 
 describe("daftar kesalahan dan kisi-kisi", () => {
   it("lengkap dalam dua bahasa, dengan sumber atau tulisan bahwa tidak ada dasarnya", () => {
-    expect(checkMistakes(mistakes, items, refs)).toEqual([]);
+    expect(checkMistakes(mistakes as Mistake[], items, refs)).toEqual([]);
     expect(checkBlueprint(numbers as Blueprint[], items, mistakes, refs)).toEqual([]);
     expect(mistakes.filter((m) => !m.references.length).every((m) => m.source_id === "Tidak ada dasar di sumber")).toBe(true);
   });
@@ -66,7 +66,55 @@ describe("daftar kesalahan dan kisi-kisi", () => {
   });
 });
 
+describe("teks cara berpikir untuk guru, kelas, dan siswa", () => {
+  const quizWrong = wrong.filter((o) => o.item.type === "quiz");
+  it("memuat pilihan siswa sendiri, di setiap pilihan salah dan kedua versi", () => {
+    for (const o of quizWrong) {
+      const m = mistakes.find((x) => x.id === o.mistake)!;
+      for (const lang of ["en", "id"] as const) expect(m[`student_${lang}`].replace("{answer}", o[`text_${lang}`]), o.item.id).toContain(o[`text_${lang}`]);
+    }
+  });
+  it("tidak menuduh siswa, dan tidak membocorkan jawaban benar", () => {
+    for (const m of mistakes) expect(`${m.student_id} ${m.student_en}`, m.id).not.toMatch(/kamu salah|kamu tidak|lemah|you are wrong|you did not|weak/i);
+    for (const o of quizWrong) {
+      const m = mistakes.find((x) => x.id === o.mistake)!;
+      const right = o.item.options!.find((x) => x.id === o.item.answer)!;
+      expect(m.student_id.split(/[^\d.−]+/), o.item.id).not.toContain(right.text_id);
+    }
+  });
+  it("menulis cara menghitungnya, bukan tebakan tentang pikiran siswa", () => {
+    const guess = /sepertinya|mungkin|mengira|menganggap|lupa|bingung|tidak paham|seem|maybe|might|think|forget|expect|confus/i;
+    for (const m of mistakes) {
+      expect(`${m.teacher_id} ${m.teacher_en}`, m.id).not.toMatch(guess);
+      expect(`${m.student_id} ${m.student_en}`, m.id).not.toMatch(/sepertinya|mungkin|seem|maybe|might/i);
+      for (const text of [m.teacher_id, m.teacher_en]) expect(text, m.id).toMatch(/^[a-z].*[^.?]$/);
+    }
+  });
+  it("penjelasan untuk soal lain cocok dengan operasinya", () => {
+    // Alasan tentang perkalian hanya boleh ada di soal yang punya perkalian, dan seterusnya.
+    const at = (m: Mistake, i: Item) => (m.student_at?.[i.id.replace(/b$/, "")] ?? m).student_id;
+    for (const o of wrong) {
+      const text = at(mistakes.find((x) => x.id === o.mistake) as Mistake, o.item);
+      for (const [word, sign] of [["tanda ×", "×"], ["tanda ÷", "÷"], ["dalam kurung", "("], ["bilangan negatif", "−"], ["berbeda tanda", "×"], ["buku", "buku"], ["pensil", "pensil"]])
+        if (text.includes(word)) expect(o.item.text_id, `${o.item.id} ${o.mistake}`).toContain(sign);
+    }
+  });
+  it("soal singkat memakai angka soal versi A", () => {
+    const change = numbers.map((n) => (n.id === "g7-ch4-ord-q1" ? { ...n, short_en: "4 + 3 × 6", short_id: "4 + 3 × 6" } : n));
+    expect(checkBlueprint(change as Blueprint[], items, mistakes, refs)).toEqual(["g7-ch4-ord-q1: the short question has a number that is not in the question"]);
+  });
+});
+
 describe("pemeriksa menangkap data kesalahan yang salah", () => {
+  it("teks yang tidak lengkap, dan nomor kuis tanpa pertanyaan sendiri", () => {
+    const change = (part: object) => checkMistakes(mistakes.map((m) => (m.id === "ord-left-to-right" ? { ...m, ...part } : m)) as Mistake[], items, refs).join();
+    expect(change({ teacher_id: "" })).toContain("teacher_id is missing");
+    expect(change({ student_id: "Dihitung dari kiri dulu." })).toContain("must show {answer} once");
+    const at = { student_en: "{answer}", student_id: "{answer}" };
+    expect(change({ student_at: { "g7-ch4-ord-q3": at } })).toContain("g7-ch4-ord-q3 does not use this mistake");
+    expect(change({ student_at: { "g7-ch4-ord-q2": { ...at, student_id: "" } } })).toContain("student_id is missing");
+    expect(change({ question_at: undefined })).toContain("needs its own class question for g7-ch4-ord-q2");
+  });
   const first = (id: string, change: Partial<Option>) => {
     const item = copy(id);
     Object.assign(item.options!.find((o) => o.id !== item.answer)!, change);
@@ -93,8 +141,8 @@ describe("pemeriksa menangkap data kesalahan yang salah", () => {
     expect(change({ references: [] })).toContain("a missing source must be written as");
   });
   it("satu kesalahan dengan dua nama, atau nama yang tidak dipakai", () => {
-    const extra = { ...mistakes[0], id: "cmp-copy" };
-    expect(checkMistakes([...mistakes, extra], items, refs)).toEqual(["cmp-copy: is not used by any option", `cmp-copy: has the same name as ${mistakes[0].id}`]);
+    const extra = { ...mistakes[1], id: "cmp-copy" };
+    expect(checkMistakes([...mistakes, extra], items, refs)).toEqual(["cmp-copy: is not used by any option", `cmp-copy: has the same name as ${mistakes[1].id}`]);
   });
 });
 

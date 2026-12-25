@@ -55,8 +55,12 @@ export function checkBlueprint(numbers: Blueprint[], items: Item[], mistakes: Mi
   const quiz = items.filter((i) => i.type === "quiz" && !i.version);
   if (sorted(numbers.map((n) => n.id)) !== sorted(quiz.map((i) => i.id))) problems.push("blueprint does not have exactly one entry for every quiz number");
   for (const n of numbers) {
-    for (const key of ["tests", "form", "same", "source"]) pair(n, key, problems, n.id);
+    for (const key of ["short", "tests", "form", "same", "source"]) pair(n, key, problems, n.id);
     checkSource(n, references, problems, n.id);
+    // Angka di soal singkat harus angka soal versi A.
+    const a = quiz.find((i) => i.id === n.id);
+    const shown = a && [...numbersIn(a.text_en, "en"), ...a.options!.flatMap((o) => o.value), ...given(a)];
+    if (shown && !numbersIn(n.short_en, "en").every((x) => shown.includes(x))) problems.push(`${n.id}: the short question has a number that is not in the question`);
     const research = n.references.some((code) => code !== "book");
     const basis = !n.references.length ? "none" : research ? "research" : "book";
     // Bentuk soal dari buku boleh punya kesalahan yang diambil dari penelitian.
@@ -86,6 +90,16 @@ export function checkMistakes(mistakes: Mistake[], items: Item[], references: Re
     pair(m, "name", problems, m.id);
     pair(m, "source", problems, m.id);
     checkSource(m, references, problems, m.id);
+    for (const key of ["teacher", "question", "student"]) pair(m, key, problems, m.id);
+    for (const [id, own] of Object.entries(m.student_at ?? {})) {
+      if (!own || !items.some((i) => i.id === id && !i.version && i.options?.some((o) => o.mistake === m.id))) problems.push(`${m.id}: ${id} does not use this mistake`);
+      else pair(own, "student", problems, `${m.id}, ${id}`);
+    }
+    for (const text of [m, ...Object.values(m.student_at ?? {})].flatMap((x) => (x ? [x.student_en, x.student_id] : []))) if (text?.split("{answer}").length !== 2) problems.push(`${m.id}: the student text must show {answer} once`);
+    // Nomor kuis pertama memakai pertanyaan utama; setiap nomor lain butuh pertanyaan dengan angkanya sendiri.
+    const others = items.filter((i) => i.type === "quiz" && !i.version && i.options?.some((o) => o.mistake === m.id)).slice(1).map((i) => i.id);
+    if (sorted(others) !== sorted(Object.keys(m.question_at ?? {}))) problems.push(`${m.id}: needs its own class question for ${others.join(", ") || "no other number"}`);
+    for (const [id, q] of Object.entries(m.question_at ?? {})) if (q) pair(q, "question", problems, `${m.id}, ${id}`);
     if (!items.some((i) => i.skill === m.skill)) problems.push(`${m.id}: unknown topic ${m.skill}`);
     if (!used.has(m.id)) problems.push(`${m.id}: is not used by any option`);
     for (const other of mistakes.slice(0, n)) {

@@ -74,6 +74,16 @@ export type Reference = { label_en: string; label_id: string; url: string; read:
 /** Satu kesalahan dan sumbernya. Namanya dipakai bersama oleh versi A, versi B, dan soal terakhir di materi yang sama. */
 export type Mistake = {
   id: string; skill: string; name_en: string; name_id: string;
+  /** Lanjutan kalimat "Jawaban 9 siswa cocok dengan cara ini: ...". Isinya cara menghitung, bukan tebakan tentang pikiran siswa. */
+  teacher_en: string; teacher_id: string;
+  /** Pertanyaan untuk kelas, dengan angka dari soal versi A yang pertama memuat kesalahan ini. */
+  question_en: string; question_id: string;
+  /** Pertanyaan untuk nomor kuis lain yang memuat kesalahan yang sama; kuncinya id versi A. */
+  question_at?: Record<string, { question_en: string; question_id: string } | undefined>;
+  /** Penjelasan untuk siswa. {answer} diganti dengan pilihan yang ia tekan di kuis. */
+  student_en: string; student_id: string;
+  /** Penjelasan untuk soal lain yang alasannya berbeda; kuncinya id versi A atau id soal terakhir latihan. */
+  student_at?: Record<string, { student_en: string; student_id: string } | undefined>;
   /** Kode di content/references.json; kosong berarti tidak ada dasar di sumber. */
   references: string[]; source_en: string; source_id: string;
 };
@@ -82,6 +92,8 @@ export type Mistake = {
 export type Blueprint = {
   /** Id soal versi A. */
   id: string;
+  /** Soal versi A yang dipersingkat, untuk contoh "4 + 3 × 5 dijawab 35." */
+  short_en: string; short_id: string;
   tests_en: string; tests_id: string; form_en: string; form_id: string; same_en: string; same_id: string;
   /** Asal jenis soalnya. */
   basis: "research" | "book" | "none"; references: string[]; source_en: string; source_id: string;

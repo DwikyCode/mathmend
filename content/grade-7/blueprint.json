@@ -3,6 +3,7 @@
   "numbers": [
     {
       "id": "g7-ch1-cmp-q1",
+      "short_en": "The largest of 4,780, 4,807, 4,087, and 4,708", "short_id": "Bilangan terbesar dari 4.780, 4.807, 4.087, dan 4.708",
       "tests_en": "Comparing four-digit numbers from the leftmost digit.", "tests_id": "Membandingkan bilangan ribuan mulai dari angka paling kiri.",
       "form_en": "The largest of four four-digit numbers. The digits of the answer are a, b, c, d.", "form_id": "Bilangan terbesar di antara empat bilangan ribuan. Angka penyusun jawabannya a, b, c, d.",
       "same_en": "Four four-digit numbers made of the same digits, with the same thousands digit and one 0.", "same_id": "Empat bilangan ribuan dari angka yang sama, ribuannya sama, dan ada satu angka 0.",
@@ -19,6 +20,7 @@
     },
     {
       "id": "g7-ch1-cmp-q2",
+      "short_en": "A line from 0 to 50 in 10 parts, with point P after 7 parts", "short_id": "Garis 0 sampai 50 dengan 10 bagian, titik P setelah 7 bagian",
       "tests_en": "Finding the value of one part, then reading the point.", "tests_id": "Mencari nilai satu bagian, lalu membaca titiknya.",
       "form_en": "A number line from 0 to a in b equal parts, with the point at part c", "form_id": "Garis bilangan dari 0 sampai a dengan b bagian yang sama, titiknya di bagian ke-c",
       "same_en": "The line starts at 0, has 10 parts, and each part is 5.", "same_id": "Garis mulai dari 0, ada 10 bagian, dan satu bagian bernilai 5.",
@@ -35,6 +37,7 @@
     },
     {
       "id": "g7-ch1-cmp-q3",
+      "short_en": "A number to the right of 295 and to the left of 308", "short_id": "Bilangan di kanan 295 dan di kiri 308",
       "tests_en": "On a number line, numbers further right are larger.", "tests_id": "Di garis bilangan, makin ke kanan makin besar.",
       "form_en": "A number to the right of a and to the left of b", "form_id": "Bilangan di sebelah kanan a dan di sebelah kiri b",
       "same_en": "Two three-digit limits that are 11 to 19 apart, with a whole hundred between them.", "same_id": "Dua batas ratusan yang jaraknya 11 sampai 19 dan melewati ratusan bulat.",
@@ -51,6 +54,7 @@
     },
     {
       "id": "g7-ch1-add-q1",
+      "short_en": "268 + 157", "short_id": "268 + 157",
       "tests_en": "Adding three-digit numbers with two carries.", "tests_id": "Menjumlahkan ratusan dengan menyimpan dua kali.",
       "form_en": "a + b", "form_id": "a + b",
       "same_en": "Two three-digit numbers with a carry in the ones and in the tens, and a three-digit result.", "same_id": "Dua bilangan ratusan, menyimpan di satuan dan puluhan, dan hasilnya masih ratusan.",
@@ -67,6 +71,7 @@
     },
     {
       "id": "g7-ch1-add-q2",
+      "short_en": "502 − 178", "short_id": "502 − 178",
       "tests_en": "Subtracting three-digit numbers by borrowing across a 0.", "tests_id": "Mengurangkan ratusan dengan meminjam melewati angka 0.",
       "form_en": "a − b", "form_id": "a − b",
       "same_en": "The tens digit is 0, borrowing is needed twice, and the result has three digits.", "same_id": "Angka puluhannya 0, perlu meminjam dua kali, dan hasilnya masih ratusan.",
@@ -83,6 +88,7 @@
     },
     {
       "id": "g7-ch1-add-q3",
+      "short_en": "245 books, 60 borrowed, then 35 returned", "short_id": "Ada 245 buku, 60 dipinjam, lalu 35 dikembalikan",
       "tests_en": "Understanding a story in which an amount goes down and then up.", "tests_id": "Memahami cerita yang jumlahnya berkurang lalu bertambah.",
       "form_en": "There are a things, then b leave and c come back", "form_id": "Ada a benda, lalu b keluar dan c kembali",
       "same_en": "A two-step story, first down and then up. It starts with a three-digit number and changes by two-digit numbers.", "same_id": "Cerita dua langkah, berkurang lalu bertambah. Awalnya ratusan, perubahannya puluhan.",
@@ -99,6 +105,7 @@
     },
     {
       "id": "g7-ch1-mul-q1",
+      "short_en": "7 × 8", "short_id": "7 × 8",
       "tests_en": "Knowing basic multiplication facts.", "tests_id": "Mengingat perkalian dasar.",
       "form_en": "a × b", "form_id": "a × b",
       "same_en": "Two different numbers from 6 to 9, with a product between 40 and 60.", "same_id": "Dua bilangan berbeda dari 6 sampai 9, hasilnya antara 40 dan 60.",
@@ -115,6 +122,7 @@
     },
     {
       "id": "g7-ch1-mul-q2",
+      "short_en": "96 ÷ 4", "short_id": "96 ÷ 4",
       "tests_en": "Dividing a two-digit number when the tens leave a remainder.", "tests_id": "Membagi bilangan puluhan yang angka puluhannya bersisa.",
       "form_en": "a ÷ b", "form_id": "a ÷ b",
       "same_en": "A two-digit number divided by a one-digit number, with 1 left over from the tens and a result from 20 to 29.", "same_id": "Bilangan puluhan dibagi satu angka, puluhannya bersisa 1, dan hasilnya 20 sampai 29.",
@@ -131,6 +139,7 @@
     },
     {
       "id": "g7-ch1-mul-q3",
+      "short_en": "12 pencils per box, 6 boxes, shared equally among 9 groups", "short_id": "12 pensil per kotak, ada 6 kotak, dibagi rata ke 9 kelompok",
       "tests_en": "Understanding a two-step story about equal groups.", "tests_id": "Memahami cerita kelompok yang sama besar dalam dua langkah.",
       "form_en": "b boxes with a things each are shared equally among c groups", "form_id": "b kotak berisi a benda dibagi rata kepada c kelompok",
       "same_en": "A two-step story, first multiply and then share equally. The final result has one digit.", "same_id": "Cerita dua langkah, kalikan dulu lalu bagi rata. Hasil akhirnya satu angka.",
@@ -147,6 +156,7 @@
     },
     {
       "id": "g7-ch4-int-q1",
+      "short_en": "−8 + 5", "short_id": "−8 + 5",
       "tests_en": "Adding a positive number to a negative number.", "tests_id": "Menambah bilangan positif ke bilangan negatif.",
       "form_en": "a + b, where a is negative", "form_id": "a + b, dengan a negatif",
       "same_en": "One-digit numbers, and the result stays negative.", "same_id": "Semua bilangan satu angka, dan hasilnya tetap negatif.",
@@ -163,6 +173,7 @@
     },
     {
       "id": "g7-ch4-int-q2",
+      "short_en": "4 − (−6)", "short_id": "4 − (−6)",
       "tests_en": "Subtracting a negative number.", "tests_id": "Mengurangi dengan bilangan negatif.",
       "form_en": "a − b, where b is negative", "form_id": "a − b, dengan b negatif",
       "same_en": "One-digit numbers, the second one is larger without its sign, and the result is positive.", "same_id": "Semua bilangan satu angka, bilangan kedua lebih besar kalau tandanya dilepas, dan hasilnya positif.",
@@ -179,6 +190,7 @@
     },
     {
       "id": "g7-ch4-int-q3",
+      "short_en": "−3 × 7", "short_id": "−3 × 7",
       "tests_en": "Finding the sign when two numbers with different signs are multiplied.", "tests_id": "Menentukan tanda hasil perkalian dua bilangan yang berbeda tanda.",
       "form_en": "a × b, where a is negative", "form_id": "a × b, dengan a negatif",
       "same_en": "One-digit numbers with the negative one first, and a two-digit result.", "same_id": "Semua bilangan satu angka, yang negatif di depan, dan hasilnya dua angka.",
@@ -195,6 +207,7 @@
     },
     {
       "id": "g7-ch4-ord-q1",
+      "short_en": "4 + 3 × 5", "short_id": "4 + 3 × 5",
       "tests_en": "Multiplying first even when the addition comes first.", "tests_id": "Mengalikan dulu walaupun penjumlahan ada di depan.",
       "form_en": "a + b × c", "form_id": "a + b × c",
       "same_en": "Addition first, then multiplication, with three different one-digit numbers.", "same_id": "Tambah di depan, kali di belakang, dan tiga bilangan satu angka yang berbeda.",
@@ -211,6 +224,7 @@
     },
     {
       "id": "g7-ch4-ord-q2",
+      "short_en": "20 − 12 ÷ 4", "short_id": "20 − 12 ÷ 4",
       "tests_en": "Dividing first even when the subtraction comes first.", "tests_id": "Membagi dulu walaupun pengurangan ada di depan.",
       "form_en": "a − b ÷ c", "form_id": "a − b ÷ c",
       "same_en": "Subtraction first, then division. Working from left to right also gives a whole number.", "same_id": "Kurang di depan, bagi di belakang. Cara dari kiri ke kanan juga menghasilkan bilangan bulat.",
@@ -227,6 +241,7 @@
     },
     {
       "id": "g7-ch4-ord-q3",
+      "short_en": "3 × (8 − 2) + 5", "short_id": "3 × (8 − 2) + 5",
       "tests_en": "Working out the brackets first, then multiplying, then adding.", "tests_id": "Menghitung isi kurung dulu, lalu kali, lalu tambah.",
       "form_en": "a × (b − c) + d", "form_id": "a × (b − c) + d",
       "same_en": "Brackets in the middle, three steps, and only one-digit numbers.", "same_id": "Kurung di tengah, tiga langkah, dan semua bilangan satu angka.",
@@ -243,6 +258,7 @@
     },
     {
       "id": "g7-ch4-dis-q1",
+      "short_en": "6 × (10 + 4) = 6 × 10 + 6 × □", "short_id": "6 × (10 + 4) = 6 × 10 + 6 × □",
       "tests_en": "The number in front multiplies both numbers in the brackets.", "tests_id": "Bilangan di depan kurung mengalikan kedua bilangan di dalam kurung.",
       "form_en": "a × (b + c) = a × b + a × □", "form_id": "a × (b + c) = a × b + a × □",
       "same_en": "10 plus a one-digit number, with the box in the second part.", "same_id": "10 ditambah bilangan satu angka, dan kotaknya di bagian kedua.",
@@ -259,6 +275,7 @@
     },
     {
       "id": "g7-ch4-dis-q2",
+      "short_en": "The one equal to 5 × (20 + 3)", "short_id": "Yang sama dengan 5 × (20 + 3)",
       "tests_en": "Recognizing another form with the same value.", "tests_id": "Mengenali bentuk lain yang nilainya sama.",
       "form_en": "The form with the same value as a × (b + c)", "form_id": "Bentuk yang nilainya sama dengan a × (b + c)",
       "same_en": "A multiple of 10 plus a one-digit number, with four calculations as choices.", "same_id": "Kelipatan 10 ditambah bilangan satu angka, dan empat pilihannya berupa hitungan.",
@@ -275,6 +292,7 @@
     },
     {
       "id": "g7-ch4-dis-q3",
+      "short_en": "8 × (50 − 2) = 8 × 50 − □", "short_id": "8 × (50 − 2) = 8 × 50 − □",
       "tests_en": "The distributive property with subtraction.", "tests_id": "Sifat distributif dengan pengurangan.",
       "form_en": "a × (b − c) = a × b − □", "form_id": "a × (b − c) = a × b − □",
       "same_en": "A multiple of 10 minus 2 or 3, and the box holds the product of the second part.", "same_id": "Kelipatan 10 dikurangi 2 atau 3, dan kotaknya berisi hasil kali bagian kedua.",
