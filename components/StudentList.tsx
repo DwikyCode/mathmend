@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { resetAttempt, resetSheet } from "@/app/actions";
 import type { quizLabels } from "@/lib/labels";
 import { GROUPS, type ClassResult, type Group, type ResultRow } from "@/lib/results";
@@ -12,7 +12,13 @@ import { Menu } from "./Menu";
 import { useTopic } from "./Topic";
 
 type Ids = { classId: string; quizId: string };
-type Props = Ids & { labels: ReturnType<typeof quizLabels>; result: ClassResult; shared: boolean };
+type Props = Ids & {
+  labels: ReturnType<typeof quizLabels>; result: ClassResult; shared: boolean;
+  /** Panduan demo, tepat di atas nama-namanya. */
+  guide?: ReactNode;
+  /** Dipanggil saat sebuah nama ditekan. */
+  onLook?: () => void;
+};
 
 /** Mulai lebar ini rincian siswa tampil di samping daftar, sama dengan batas di site.css. */
 const SIDE = "(min-width: 900px)";
@@ -49,7 +55,7 @@ function useAdvice({ labels }: Pick<Props, "labels">) {
 }
 
 /** Rincian satu siswa: tindakan guru dulu, lalu hasil setelah latihan, lalu nilai kuis per materi. */
-function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & Omit<Props, "shared">) {
+function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & Omit<Props, "shared" | "guide" | "onLook">) {
   const t = useSite();
   const topic = useTopic(labels);
   const advice = useAdvice({ labels });
@@ -93,7 +99,7 @@ function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & O
 type Filters = { group?: Group; start?: string; doubt?: "yes" };
 
 /** Daftar siswa menurut tindakan guru. Hanya satu siswa yang terbuka: di laptop di samping daftar, di HP di bawah namanya. */
-export function StudentList({ classId, quizId, labels, result, shared }: Props) {
+export function StudentList({ classId, quizId, labels, result, shared, guide, onLook }: Props) {
   const t = useSite();
   const topic = useTopic(labels);
   const line = useLine({ labels, result, shared });
@@ -118,13 +124,14 @@ export function StudentList({ classId, quizId, labels, result, shared }: Props) 
   const detail = { classId, quizId, labels, result };
 
   function press(id: string) {
+    onLook?.();
     // Di laptop rinciannya selalu ada, jadi menekan nama yang sama tidak menutup apa pun.
     setPicked(picked === id && !window.matchMedia(SIDE).matches ? null : id);
   }
 
   return (
-    <section className="students">
-      <div className="list-head">
+    <>
+      <div className="list-head students">
         <h2>{t("results.students")}</h2>
         <p className="muted small" aria-live="polite">{shown.length < rows.length ? t("filter.count", { n: shown.length, total: rows.length }) : ""}</p>
         <button type="button" className="chip add" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>{t("filter")}</button>
@@ -156,6 +163,7 @@ export function StudentList({ classId, quizId, labels, result, shared }: Props) 
           ))}
         </div>
       )}
+      {guide}
       {shown.length === 0 ? <p className="muted">{t(rows.length ? "filter.empty" : "students.empty")}</p> : (
         <div className="split">
           <div className="groups">
@@ -183,6 +191,6 @@ export function StudentList({ classId, quizId, labels, result, shared }: Props) 
           {side && <aside className="beside" aria-live="polite"><Detail key={side.id} row={side} {...detail} /></aside>}
         </div>
       )}
-    </section>
+    </>
   );
 }

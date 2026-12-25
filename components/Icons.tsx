@@ -7,6 +7,9 @@ export const Levels = () => <svg {...box}><path {...path} d="M5 20v-5M12 20V10M1
 /** Panah melingkar untuk "Refresh". */
 export const Again = () => <svg {...box}><path {...path} d="M19 12a7 7 0 1 1-2-5M17.5 3v4.2h-4.2" /></svg>;
 
+/** Tanda centang untuk langkah yang sudah selesai. */
+export const Done = () => <svg {...box}><path {...path} strokeWidth={3} d="M6 12.5l4 4 8-9" /></svg>;
+
 /** Logo: dua tepi disatukan tanda tambah. */
 export const Mark = () => (
   <svg viewBox="0 0 28 28" aria-hidden="true">

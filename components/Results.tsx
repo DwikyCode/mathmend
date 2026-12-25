@@ -10,6 +10,7 @@ import { GROUPS, OUTCOMES, type ClassResult } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import type { Tally } from "@/lib/support";
 import { CopyButton } from "./CopyButton";
+import { ListGuide, useDemoKept } from "./DemoGuide";
 import { StudentList } from "./StudentList";
 import { useTopic } from "./Topic";
 
@@ -20,8 +21,6 @@ type Props = {
   labels: ReturnType<typeof quizLabels>; result: ClassResult;
   /** Tempat untuk satu pola kesalahan dan satu pertanyaan kelas, tepat di bawah materi yang perlu diulang. */
   insight?: ReactNode;
-  /** Panduan kelas demo. */
-  guide?: ReactNode;
 };
 
 const percent = ({ correct, of }: Tally) => (of ? Math.round((correct * 100) / of) : 0);
@@ -119,12 +118,13 @@ function Waiting({ classId, quizId, code, isOpen, result: { counts, rows } }: Pr
 
 /** Langkah 2: satu kesimpulan, lalu siswa menurut apa yang perlu dilakukan guru. */
 export function Results(props: Props) {
-  const { classId, quizId, labels, result, shared, guide } = props;
+  const { classId, quizId, code, labels, result, shared, isSample } = props;
+  const [kept, keep] = useDemoKept(quizId);
+  const guide = isSample && result.enough && <ListGuide classId={classId} quizId={quizId} code={code} shared={shared} rows={result.rows} kept={kept} onKeep={keep} />;
   return (
     <div className="rise">
       {result.enough ? <Verdict {...props} /> : <Waiting {...props} />}
-      {result.rows.length > 0 && <StudentList classId={classId} quizId={quizId} labels={labels} result={result} shared={shared} />}
-      {guide}
+      {result.rows.length > 0 && <StudentList classId={classId} quizId={quizId} labels={labels} result={result} shared={shared} guide={guide} onLook={isSample && !kept.looked ? () => keep({ looked: true }) : undefined} />}
     </div>
   );
 }

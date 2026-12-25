@@ -13,6 +13,7 @@ import { useSite } from "@/lib/site-text";
 import type { Reason } from "@/lib/types";
 import { Ask } from "./Ask";
 import { CopyButton } from "./CopyButton";
+import { ShareGuide } from "./DemoGuide";
 import { QuestionKey } from "./QuestionKey";
 import { SheetBody, useBlockTitle } from "./SheetBody";
 import { SheetEditor } from "./SheetEditor";
@@ -129,6 +130,7 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, lab
         <div className="verdict-act">
           {isOpen || !canShare ? <Link href={stepPath(classId, quizId, 2)} className="btn">{t("next.back")}</Link>
             : <button type="button" className="btn" disabled={busy} onClick={() => share(true)}>{t("bridge.open")}</button>}
+          {isSample && canShare && !(isOpen && !rows.some((r) => r.sheets.length)) && <ShareGuide shared={isOpen} />}
           {isOpen && <CopyButton path={`/q/${code}`} label="quiz.copy" className="btn light" />}
         </div>
         {isOpen && (

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { stepPath, stepsDone, type Progress, type StepNo } from "@/lib/next-action";
 import { useSite } from "@/lib/site-text";
+import { Done } from "./Icons";
 import { STEPS, StepArt } from "./StepArt";
 
 type Props = { classId: string; total: number; quiz: (Progress & { id: string }) | null; /** Langkah yang sedang dibuka. */ at: StepNo | null };
@@ -21,7 +22,7 @@ export function Steps({ classId, total, quiz, at }: Props) {
           const inside = (
             <>
               <span className={isDone ? "step-no done" : "step-no"} aria-hidden="true">
-                {isDone ? <svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg> : n}
+                {isDone ? <Done /> : n}
               </span>
               <span className="step-name">
                 <b>{t(title)}</b>

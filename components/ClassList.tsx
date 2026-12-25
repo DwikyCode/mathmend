@@ -39,7 +39,7 @@ export function ClassList({ classes }: { classes: ClassCard[] }) {
                   : [stepPath(c.id, latest!.id, next), `home.step${next}`];
                 return (
                   <OpenRow key={c.id} name={c.name} href={href} label={t(label)}>
-                    <td><b>{c.name}</b>{c.is_sample && <span className="tag">{t("sample")}</span>}<span className="muted small">{t("students.count", { n: c.students })}</span></td>
+                    <td><b>{c.name}</b>{c.is_sample && <span className="tag">{t("demo.tag")}</span>}<span className="muted small">{t("students.count", { n: c.students })}</span></td>
                     <td>
                       {latest ? (
                         <>{pick(latest, "title", lang)}<span className="muted small">{latest.finished ? t("classes.done", { n: latest.finished, total: c.students }) : t("classes.none")}</span></>
