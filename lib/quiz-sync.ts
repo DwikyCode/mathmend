@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Answers, SaveReply, StudentSheet } from "@/lib/types";
+import type { Answers, SaveReply, StudentNote, StudentSheet } from "@/lib/types";
 
 export type Saved = {
   /** Kunci acak perangkat ini, supaya HP lain tidak bisa menimpa jawaban. */
@@ -9,6 +9,8 @@ export type Saved = {
   studentId: string | null;
   /** Dasar untuk lembar jembatan, ditentukan server. Tidak dipakai di kuis. */
   skill: string | null;
+  /** Penjelasan untuk siswa ini di latihannya, dari server saat latihannya dibuka. */
+  note: StudentNote | null;
   answers: Answers;
   index: number;
   left: number;
@@ -50,7 +52,7 @@ export function forget(code: string) {
 function fresh(): Saved {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   const key = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-  return { key, studentId: null, skill: null, answers: {}, index: 0, left: 0, finish: false, done: false, again: false };
+  return { key, studentId: null, skill: null, note: null, answers: {}, index: 0, left: 0, finish: false, done: false, again: false };
 }
 
 /** Menyimpan jawaban di HP lebih dulu, lalu mengirimnya ke server dan mencoba lagi jika koneksi putus. */
@@ -99,14 +101,14 @@ export function useSync(kind: Kind, code: string) {
           sent.current = v;
           setNet("saved");
           // Lembar baru dari server: mulai dari bagian pertama.
-          if (reply.skill && reply.skill !== now.current.skill) write({ ...now.current, skill: reply.skill, index: 0, answers: {}, finish: false });
+          if (reply.skill && reply.skill !== now.current.skill) write({ ...now.current, skill: reply.skill, note: reply.note ?? null, index: 0, answers: {}, finish: false });
           if (reply.finished) write({ ...now.current, done: true, again: !now.current.finish });
         } else if (reply.reason !== "invalid" && reply.reason !== "server") {
           // Nama harus dipilih ulang; jawaban di HP tidak dihapus.
           sent.current = version.current;
           setNet("saved");
           setRefused(reply.reason === "gone" ? "goneName" : reply.reason);
-          write({ ...now.current, studentId: null, skill: null, finish: false });
+          write({ ...now.current, studentId: null, skill: null, note: null, finish: false });
         } else throw new Error(reply.reason);
       }
     } catch {

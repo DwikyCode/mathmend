@@ -103,10 +103,10 @@ export async function requireQuiz(classId: string, quizId: string): Promise<Quiz
   return quiz ?? notFound();
 }
 
-export async function listAttempts(quizId: string): Promise<AttemptRow[]> {
-  return must(
-    await db().from("quiz_attempts").select(ATTEMPT).eq("quiz_id", quizId),
-  ) as AttemptRow[];
+/** Pengerjaan kuis; bisa dibatasi untuk satu siswa. */
+export async function listAttempts(quizId: string, studentId?: string): Promise<AttemptRow[]> {
+  const all = db().from("quiz_attempts").select(ATTEMPT).eq("quiz_id", quizId);
+  return must(await (studentId ? all.eq("student_id", studentId) : all)) as AttemptRow[];
 }
 
 /** Lembar jembatan yang sudah dibuka siswa; bisa dibatasi untuk satu siswa. */

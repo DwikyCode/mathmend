@@ -3,6 +3,7 @@
 import { getChecks } from "@/lib/content";
 import { listAttempts, listBridgeAttempts, listStudents, quizByCode } from "@/lib/data";
 import { hashKey } from "@/lib/device";
+import { studentNote } from "@/lib/note";
 import { classResult } from "@/lib/results";
 import { keepAnswers, scoreAnswers } from "@/lib/scoring";
 import { studentSheets } from "@/lib/sheets";
@@ -78,7 +79,11 @@ export async function POST(request: Request, { params }: Context) {
         .eq("id", row.id)
         .is("submitted_at", null),
     );
-    return reply({ ok: true, finished: finish, skill: row.skill_id }, 200);
+    // Lembarnya baru dibuka di HP ini: sertakan penjelasan dari jawaban siswa ini sendiri. HP menyimpannya, jadi cukup dikirim sekali.
+    const opening = body.skill !== row.skill_id;
+    const [paper] = opening ? await listAttempts(quiz.id, studentId) : [];
+    const note = paper?.submitted_at ? studentNote(quiz, paper.answers, row.skill_id) : null;
+    return reply({ ok: true, finished: finish, skill: row.skill_id, ...(opening && { note }) }, 200);
   } catch (e) {
     console.error(e);
     return reply({ ok: false, reason: "server" }, 500);

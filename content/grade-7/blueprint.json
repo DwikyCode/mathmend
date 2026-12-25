@@ -12,9 +12,9 @@
       "source_id": "Buku hlm. 10: membandingkan bilangan positif dianggap sudah dikuasai siswa.",
       "answer": "a * 1000 + b * 100 + d",
       "mistakes": [
-        { "mistake": "cmp-skips-zero", "how": "a * 1000 + d * 100 + b * 10" },
-        { "mistake": "cmp-last-two-digits", "how": "a * 1000 + b * 10 + d" },
-        { "mistake": "cmp-last-digit", "how": "a * 1000 + d * 100 + b" }
+        { "mistake": "cmp-skips-zero", "how": "a * 1000 + d * 100 + b * 10", "see": "Contoh: 3.452 dan 3.425" },
+        { "mistake": "cmp-last-two-digits", "how": "a * 1000 + b * 10 + d", "see": "Contoh: 3.452 dan 3.425" },
+        { "mistake": "cmp-last-digit", "how": "a * 1000 + d * 100 + b", "see": "Contoh: 3.452 dan 3.425" }
       ],
       "fits": ["c = 0", "b > d", "d > 0", "a != b", "a != d"]
     },
@@ -29,9 +29,9 @@
       "source_id": "Panduan IES hlm. 30-31 dan 36: yang penting jaraknya, bukan banyaknya garis kecil.",
       "answer": "c * a / b",
       "mistakes": [
-        { "mistake": "cmp-counts-marks", "how": "c" },
-        { "mistake": "cmp-one-part-less", "how": "(c - 1) * a / b" },
-        { "mistake": "cmp-one-part-more", "how": "(c + 1) * a / b" }
+        { "mistake": "cmp-counts-marks", "how": "c", "see": "Contoh: membaca titik A" },
+        { "mistake": "cmp-one-part-less", "how": "(c - 1) * a / b", "see": "Contoh: membaca titik A" },
+        { "mistake": "cmp-one-part-more", "how": "(c + 1) * a / b", "see": "Contoh: membaca titik A" }
       ],
       "fits": ["a / b = 5", "b = 10", "c >= 6", "c <= 8"]
     },
@@ -46,9 +46,9 @@
       "source_id": "Panduan IES hlm. 31 dan 34, dan buku hlm. 11-12: makin ke kanan makin besar.",
       "answer": "a + 6",
       "mistakes": [
-        { "mistake": "cmp-left-limit", "how": "a - 5" },
-        { "mistake": "cmp-includes-limit", "how": "a" },
-        { "mistake": "cmp-right-limit", "how": "b + 2" }
+        { "mistake": "cmp-left-limit", "how": "a - 5", "see": "Cari nilai satu bagian" },
+        { "mistake": "cmp-includes-limit", "how": "a", "see": "Cari nilai satu bagian" },
+        { "mistake": "cmp-right-limit", "how": "b + 2", "see": "Cari nilai satu bagian" }
       ],
       "fits": ["b - a >= 11", "b - a <= 19", "hundreds(a) < hundreds(b)"]
     },
@@ -63,9 +63,9 @@
       "source_id": "Panduan IES hlm. 24, dengan contoh 104 + 17.",
       "answer": "a + b",
       "mistakes": [
-        { "mistake": "add-no-carry", "how": "no_carry(a, b)" },
-        { "mistake": "add-forgets-carry", "how": "a + b - 10" },
-        { "mistake": "add-carries-twice", "how": "a + b + 10" }
+        { "mistake": "add-no-carry", "how": "no_carry(a, b)", "see": "Contoh: 376 + 158" },
+        { "mistake": "add-forgets-carry", "how": "a + b - 10", "see": "Contoh: 47 + 25" },
+        { "mistake": "add-carries-twice", "how": "a + b + 10", "see": "Contoh: 376 + 158" }
       ],
       "fits": ["ones(a) + ones(b) >= 10", "tens(a) + tens(b) >= 10", "a + b < 1000"]
     },
@@ -80,9 +80,9 @@
       "source_id": "Panduan IES hlm. 18, dengan contoh 327 − 148. Contoh itu tidak memakai angka 0.",
       "answer": "a - b",
       "mistakes": [
-        { "mistake": "sub-smaller-from-larger", "how": "smaller_from_larger(a, b)" },
-        { "mistake": "sub-tens-not-reduced", "how": "a - b + 10" },
-        { "mistake": "sub-hundreds-not-reduced", "how": "a - b + 100" }
+        { "mistake": "sub-smaller-from-larger", "how": "smaller_from_larger(a, b)", "see": "Contoh: 52 − 27" },
+        { "mistake": "sub-tens-not-reduced", "how": "a - b + 10", "see": "Contoh: 403 − 167" },
+        { "mistake": "sub-hundreds-not-reduced", "how": "a - b + 100", "see": "Contoh: 403 − 167" }
       ],
       "fits": ["tens(a) = 0", "ones(a) < ones(b)", "tens(b) > 0", "a - b >= 100"]
     },
@@ -114,9 +114,9 @@
       "source_id": "Panduan IES hlm. 51: mengingat perkalian dasar sulit bagi siswa yang kesulitan matematika.",
       "answer": "a * b",
       "mistakes": [
-        { "mistake": "mul-one-group-less", "how": "(a - 1) * b" },
-        { "mistake": "mul-one-group-more", "how": "a * (b + 1)" },
-        { "mistake": "mul-nearby-fact", "how": "(a - 1) * (b + 1)" }
+        { "mistake": "mul-one-group-less", "how": "(a - 1) * b", "see": "Perkalian berarti kelompok yang sama besar" },
+        { "mistake": "mul-one-group-more", "how": "a * (b + 1)", "see": "Perkalian berarti kelompok yang sama besar" },
+        { "mistake": "mul-nearby-fact", "how": "(a - 1) * (b + 1)", "see": "Contoh: 34 × 7" }
       ],
       "fits": ["a >= 6", "a <= 9", "b >= 6", "b <= 9", "a != b", "a * b >= 40", "a * b <= 60"]
     },
@@ -131,9 +131,9 @@
       "source_id": "Panduan IES hlm. 8-9: 324 ÷ 12 dihitung dengan memecahnya menjadi kelompok yang mudah. Puluhan yang bersisa tidak dibahas di sana.",
       "answer": "a / b",
       "mistakes": [
-        { "mistake": "div-drops-remainder", "how": "drop_remainder(a, b)" },
-        { "mistake": "div-copies-ones", "how": "copy_ones(a, b)" },
-        { "mistake": "div-subtracts", "how": "a - b" }
+        { "mistake": "div-drops-remainder", "how": "drop_remainder(a, b)", "see": "Contoh: 92 ÷ 4" },
+        { "mistake": "div-copies-ones", "how": "copy_ones(a, b)", "see": "Contoh: 92 ÷ 4" },
+        { "mistake": "div-subtracts", "how": "a - b", "see": "Pembagian membalik perkalian" }
       ],
       "fits": ["floor(a / b) = a / b", "tens(a) - floor(tens(a) / b) * b = 1", "a / b >= 20", "a / b <= 29"]
     },
@@ -149,7 +149,7 @@
       "answer": "a * b / c",
       "mistakes": [
         { "mistake": "mul-stops-early", "how": "a * b" },
-        { "mistake": "mul-adds-all", "how": "a + b + c" },
+        { "mistake": "mul-adds-all", "how": "a + b + c", "see": "Perkalian berarti kelompok yang sama besar" },
         { "mistake": "mul-copies-groups", "how": "c" }
       ],
       "fits": ["a >= 11", "a <= 19", "a * b < 100", "floor(a * b / c) = a * b / c", "floor(a / c) < a / c", "floor(b / c) < b / c", "a * b / c >= 4", "a * b / c <= 9"]
@@ -165,9 +165,9 @@
       "source_id": "Buku hlm. 14-15 dan 20. Nurnberger-Haag hanya membahas pengurangan.",
       "answer": "a + b",
       "mistakes": [
-        { "mistake": "int-difference-only", "how": "-(a + b)" },
-        { "mistake": "int-ignores-minus", "how": "b - a" },
-        { "mistake": "int-adds-keeps-minus", "how": "a - b" }
+        { "mistake": "int-difference-only", "how": "-(a + b)", "see": "Contoh: −7 + 4" },
+        { "mistake": "int-ignores-minus", "how": "b - a", "see": "Contoh: −7 + 4" },
+        { "mistake": "int-adds-keeps-minus", "how": "a - b", "see": "Contoh: −7 + 4" }
       ],
       "fits": ["a >= -9", "a < 0", "b > 0", "a + b < 0", "b - a >= 10"]
     },
@@ -182,9 +182,9 @@
       "source_id": "Nurnberger-Haag (abstrak): siswa segala usia sulit menerima bahwa hasilnya bisa positif. Bentuk yang sama ada di buku hlm. 15.",
       "answer": "a - b",
       "mistakes": [
-        { "mistake": "int-ignores-one-minus", "how": "a + b" },
-        { "mistake": "int-difference-only", "how": "-(a + b)" },
-        { "mistake": "int-expects-negative", "how": "b - a" }
+        { "mistake": "int-ignores-one-minus", "how": "a + b", "see": "Mengurangi dengan bilangan negatif" },
+        { "mistake": "int-difference-only", "how": "-(a + b)", "see": "Mengurangi dengan bilangan negatif" },
+        { "mistake": "int-expects-negative", "how": "b - a", "see": "Mengurangi dengan bilangan negatif" }
       ],
       "fits": ["b >= -9", "b < 0", "a > 0", "a + b < 0", "a - b >= 10"]
     },
@@ -199,9 +199,9 @@
       "source_id": "Buku hlm. 18, dengan contoh (−2) × 5.",
       "answer": "a * b",
       "mistakes": [
-        { "mistake": "int-ignores-minus", "how": "-a * b" },
-        { "mistake": "int-adds-instead", "how": "a + b" },
-        { "mistake": "int-adds-with-times-sign", "how": "a - b" }
+        { "mistake": "int-ignores-minus", "how": "-a * b", "see": "Contoh: mengalikan dan membagi" },
+        { "mistake": "int-adds-instead", "how": "a + b", "see": "Contoh: mengalikan dan membagi" },
+        { "mistake": "int-adds-with-times-sign", "how": "a - b", "see": "Contoh: mengalikan dan membagi" }
       ],
       "fits": ["a >= -9", "a <= -2", "b >= 2", "b <= 9", "a + b > 0", "a * b <= -10"]
     },
@@ -216,9 +216,9 @@
       "source_id": "Bye hlm. 8 dan 17: siswa lebih sering salah kalau operasi paling kiri bukan yang dihitung dulu.",
       "answer": "a + b * c",
       "mistakes": [
-        { "mistake": "ord-left-to-right", "how": "(a + b) * c" },
-        { "mistake": "ord-wrong-pair", "how": "a * c + b" },
-        { "mistake": "ord-times-as-plus", "how": "a + b + c" }
+        { "mistake": "ord-left-to-right", "how": "(a + b) * c", "see": "Contoh: 5 + 2 × 4" },
+        { "mistake": "ord-wrong-pair", "how": "a * c + b", "see": "Contoh: 5 + 2 × 4" },
+        { "mistake": "ord-times-as-plus", "how": "a + b + c", "see": "Contoh: 5 + 2 × 4" }
       ],
       "fits": ["a < 10", "b < 10", "c < 10", "a != b", "b != c", "a != c", "a + b * c >= 14", "a + b * c <= 30"]
     },
@@ -233,9 +233,9 @@
       "source_id": "Bye hlm. 17. Penelitian itu hanya menguji tambah dan kali, jadi yang dipakai prinsipnya.",
       "answer": "a - b / c",
       "mistakes": [
-        { "mistake": "ord-left-to-right", "how": "(a - b) / c" },
-        { "mistake": "ord-stops-early", "how": "b / c" },
-        { "mistake": "ord-divide-as-minus", "how": "a - b - c" }
+        { "mistake": "ord-left-to-right", "how": "(a - b) / c", "see": "Contoh: 5 + 2 × 4" },
+        { "mistake": "ord-stops-early", "how": "b / c", "see": "Contoh: 5 + 2 × 4" },
+        { "mistake": "ord-divide-as-minus", "how": "a - b - c", "see": "Contoh: 5 + 2 × 4" }
       ],
       "fits": ["a <= 40", "b >= 10", "b <= 20", "c < 10", "floor(b / c) = b / c", "floor((a - b) / c) = (a - b) / c"]
     },
@@ -250,9 +250,9 @@
       "source_id": "Buku hlm. 126: siswa diminta mengingat lagi urutan operasi dengan tanda kurung. Bye tidak menguji tanda kurung.",
       "answer": "a * (b - c) + d",
       "mistakes": [
-        { "mistake": "ord-ignores-brackets", "how": "a * b - c + d" },
-        { "mistake": "ord-adds-before-times", "how": "a * (b - c + d)" },
-        { "mistake": "ord-stops-early", "how": "a * (b - c)" }
+        { "mistake": "ord-ignores-brackets", "how": "a * b - c + d", "see": "Contoh: 2 × (9 − 4) + 6" },
+        { "mistake": "ord-adds-before-times", "how": "a * (b - c + d)", "see": "Contoh: 2 × (9 − 4) + 6" },
+        { "mistake": "ord-stops-early", "how": "a * (b - c)", "see": "Contoh: 2 × (9 − 4) + 6" }
       ],
       "fits": ["a < 10", "b < 10", "c < 10", "d < 10", "a != b", "a != c", "a != d", "b != d", "c != d", "b - c > 1", "a * (b - c) + d <= 40"]
     },
@@ -267,9 +267,9 @@
       "source_id": "Clerjuste hlm. 29-31, soal 6 × 24 = (6 × □) + (6 × 4). Siswa kelas 7: 43% benar, 20,5% memilih 6, 18% memilih 4, 14% memilih 144.",
       "answer": "c",
       "mistakes": [
-        { "mistake": "dis-copies-number", "how": "b" },
-        { "mistake": "dis-writes-product", "how": "a * c" },
-        { "mistake": "dis-writes-multiplier", "how": "a" }
+        { "mistake": "dis-copies-number", "how": "b", "see": "Contoh: 4 × (20 + 3)" },
+        { "mistake": "dis-writes-product", "how": "a * c", "see": "Contoh: 4 × (20 + 3)" },
+        { "mistake": "dis-writes-multiplier", "how": "a", "see": "Contoh: 4 × (20 + 3)" }
       ],
       "fits": ["b = 10", "c >= 2", "c <= 9", "a != c", "a * c >= 10"]
     },
@@ -284,9 +284,9 @@
       "source_id": "Clerjuste hlm. 16: contoh salah yang dibahas dengan siswa adalah 10 × (20 + 8) ditulis 10 × 20 + 8.",
       "answer": "a * b + a * c",
       "mistakes": [
-        { "mistake": "dis-first-only", "how": "a * b + c" },
-        { "mistake": "dis-multiplies-all", "how": "a * b * c" },
-        { "mistake": "dis-times-as-plus", "how": "a + b + a + c" }
+        { "mistake": "dis-first-only", "how": "a * b + c", "see": "Contoh: 4 × (20 + 3)" },
+        { "mistake": "dis-multiplies-all", "how": "a * b * c", "see": "Contoh: 4 × (20 + 3)" },
+        { "mistake": "dis-times-as-plus", "how": "a + b + a + c", "see": "Contoh: 4 × (20 + 3)" }
       ],
       "fits": ["ones(b) = 0", "b >= 20", "b <= 50", "c >= 2", "c <= 9", "a != c"]
     },
@@ -301,9 +301,9 @@
       "source_id": "Buku hlm. 139 untuk bentuknya. Kesalahannya diambil dari soal sejenis di Clerjuste, hlm. 16 dan 31.",
       "answer": "a * c",
       "mistakes": [
-        { "mistake": "dis-first-only", "how": "c" },
-        { "mistake": "dis-copies-number", "how": "b" },
-        { "mistake": "dis-writes-multiplier", "how": "a" }
+        { "mistake": "dis-first-only", "how": "c", "see": "Contoh dengan pengurangan: 6 × (50 − 1)" },
+        { "mistake": "dis-copies-number", "how": "b", "see": "Contoh dengan pengurangan: 6 × (50 − 1)" },
+        { "mistake": "dis-writes-multiplier", "how": "a", "see": "Contoh dengan pengurangan: 6 × (50 − 1)" }
       ],
       "fits": ["ones(b) = 0", "b >= 20", "b <= 60", "c >= 2", "c <= 3", "a != c", "a * c >= 10"]
     }

@@ -61,6 +61,10 @@
 .sq-body .sheet-answer { margin-top: 14px; }
 .sq-body h1:focus { outline: none; box-shadow: none; }
 .sq-goal { margin-bottom: 18px; }
+/* Penjelasan dari jawaban siswa di kuis, setelah contoh yang benar. */
+.sq-why { margin-top: 22px; padding: 14px 16px; border-left: 5px solid var(--marker); border-radius: 4px 12px 12px 4px; background: var(--wash); font-size: 18px; line-height: 1.55; }
+.sq-body .sq-why h2 { margin: 0 0 6px; }
+.sq-why p + p { margin-top: 8px; }
 .sq-show { width: 100%; min-height: 50px; margin-top: 14px; border-radius: 14px; }
 
 .sq-review { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }

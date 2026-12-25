@@ -2,9 +2,11 @@
 import map7 from "@/content/grade-7/map.json";
 import ch1 from "@/content/grade-7/ch1-integers.json";
 import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
+import { numbers } from "@/content/grade-7/blueprint.json";
+import { mistakes } from "@/content/grade-7/mistakes.json";
 import references from "@/content/references.json";
 import why from "@/content/why.json";
-import type { Chapter, ChapterFile, GradeMap, Item, Reason, Reference, Skill, StudentQuestion } from "@/lib/types";
+import type { Blueprint, Chapter, ChapterFile, GradeMap, Item, Mistake, Reason, Reference, Skill, StudentQuestion } from "@/lib/types";
 
 const maps = [map7] as unknown as GradeMap[];
 const files = [ch1, ch4] as unknown as ChapterFile[];
@@ -26,6 +28,10 @@ export function getChapter(id: string | null): Chapter | undefined {
 export function getSkill(id: string): Skill | undefined {
   return maps.flatMap((m) => m.skills).find((s) => s.id === id);
 }
+
+export const getMistake = (id: string) => (mistakes as Mistake[]).find((m) => m.id === id);
+/** Kisi-kisi satu nomor kuis, dari id soal versi A-nya. */
+export const getBlueprint = (id: string) => (numbers as Blueprint[]).find((n) => n.id === id);
 
 /** Nomor kuis satu dasar, dikenali dari soal versi A-nya. */
 function quizItems(skillId: string): Item[] {

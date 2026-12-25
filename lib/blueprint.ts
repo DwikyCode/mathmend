@@ -66,6 +66,8 @@ export function checkBlueprint(numbers: Blueprint[], items: Item[], mistakes: Mi
     // Bentuk soal dari buku boleh punya kesalahan yang diambil dari penelitian.
     if (n.basis !== basis && !(n.basis === "book" && n.references.includes("book"))) problems.push(`${n.id}: basis is "${n.basis}" but its references say "${basis}"`);
     if (n.mistakes.length !== 3) problems.push(`${n.id}: needs 3 intended mistakes`);
+    const bridge = items.find((i) => i.type === "bridge" && i.skill === a?.skill);
+    for (const m of n.mistakes) if (m.see && !bridge?.blocks?.some((b) => b.heading_id === m.see && b.kind !== "try" && b.kind !== "next")) problems.push(`${n.id}: the practice has no part called "${m.see}"`);
     for (const m of n.mistakes)
       if (mistakes.find((x) => x.id === m.mistake)?.skill !== quiz.find((i) => i.id === n.id)?.skill) problems.push(`${n.id}: unknown mistake "${m.mistake}" for this topic`);
   }

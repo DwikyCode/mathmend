@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { pick, useLang } from "@/lib/i18n";
+import { holdMath, pick, useLang } from "@/lib/i18n";
 import { nextStop } from "@/lib/quiz-steps";
 import { useSync } from "@/lib/quiz-sync";
-import { sheetScreens } from "@/lib/screens";
-import type { StudentSheet } from "@/lib/types";
-import { SheetBody, useBlockTitle, useStudent } from "./SheetBody";
+import { noteAfter, sheetScreens } from "@/lib/screens";
+import type { StudentNote, StudentSheet } from "@/lib/types";
+import { NumberLine } from "./NumberLine";
+import { Lines, SheetBody, useBlockTitle, useStudent } from "./SheetBody";
 import { Cheer, DemoNext, NetStatus, Question, Rest, Review, Sending, StudentTop, useScreen, type Demo } from "./StudentParts";
 
 type Props = {
@@ -20,6 +21,20 @@ type Props = {
   /** Latihannya baru saja terkirim. */
   onDone: () => void;
 };
+
+/** Penjelasan dari jawaban siswa ini di kuis. Selalu setelah contoh yang benar, dan tanpa nilai. */
+function Note({ note }: { note: StudentNote }) {
+  const t = useStudent();
+  const { lang } = useLang();
+  return (
+    <aside className="sq-why">
+      <h2>{t("noteTitle")}</h2>
+      {note.figure && <NumberLine figure={note.figure} label={t("figure", note.figure)} />}
+      <p><Lines text={pick(note, "text", lang)} /></p>
+      <p><b>{holdMath(pick(note, "why", lang))}</b></p>
+    </aside>
+  );
+}
 
 /** Latihan soal satu siswa, terbuka tanpa memilih nama lagi. */
 export function StudentBridge({ code, demo, studentId, name: student, sheets, topicOf, onClosed, onQuiz, onAgain, onDone }: Props) {
@@ -38,7 +53,7 @@ export function StudentBridge({ code, demo, studentId, name: student, sheets, to
     if (!state || asked.current) return;
     asked.current = true;
     // Siswa baru di HP ini, atau lembar terakhirnya sudah selesai: server menentukan lembar berikutnya.
-    if (state.studentId !== studentId || state.done) update({ studentId, skill: null, answers: {}, index: 0, finish: false, done: false }, 0);
+    if (state.studentId !== studentId || state.done) update({ studentId, skill: null, note: null, answers: {}, index: 0, finish: false, done: false }, 0);
   }, [state, studentId, update]);
   useEffect(() => {
     if (refused === "closed") onClosed();
@@ -150,6 +165,9 @@ export function StudentBridge({ code, demo, studentId, name: student, sheets, to
   }
 
   const [first, ...examples] = screens[index];
+  const note = state!.note;
+  const at = note ? noteAfter(screens, note) : null;
+  const noteHere = (n: number) => at?.screen === index && at.block === n && <Note note={note!} />;
   const hidden = first.kind === "try" && !shown.includes(index);
   return (
     <main className="sq">
@@ -164,7 +182,8 @@ export function StudentBridge({ code, demo, studentId, name: student, sheets, to
           {hidden && pick(first, "answer", lang) && (
             <button type="button" className="btn light sq-show" onClick={() => setShown([...shown, index])}>{t("showAnswer")}</button>
           )}
-          {examples.map((b, i) => <section key={i}><h2>{blockTitle(b)}</h2><SheetBody block={b} answer /></section>)}
+          {noteHere(0)}
+          {examples.map((b, i) => <section key={i}><h2>{blockTitle(b)}</h2><SheetBody block={b} answer />{noteHere(i + 1)}</section>)}
         </div>
       </div>
       <div className="sq-foot">

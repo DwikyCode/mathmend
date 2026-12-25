@@ -97,7 +97,11 @@ export type Blueprint = {
   tests_en: string; tests_id: string; form_en: string; form_id: string; same_en: string; same_id: string;
   /** Asal jenis soalnya. */
   basis: "research" | "book" | "none"; references: string[]; source_en: string; source_id: string;
-  answer: string; mistakes: { mistake: string; how: string }[];
+  answer: string; mistakes: {
+    mistake: string; how: string;
+    /** Judul bagian latihan yang membahas langkah ini dengan benar. Kosong kalau latihannya belum punya contoh seperti itu. */
+    see?: string;
+  }[];
   /** Syarat angka supaya kesulitannya sama. */
   fits: string[];
 };
@@ -113,6 +117,9 @@ export type StudentQuestion = {
   options: { id: string; text_en: string; text_id: string }[];
 };
 
+/** Penjelasan untuk satu siswa di latihannya, dari jawabannya di kuis. `see` adalah judul bagian yang tampil lebih dulu. */
+export type StudentNote = { text_en: string; text_id: string; figure?: Figure; why_en: string; why_id: string; see_en?: string; see_id?: string };
+
 export type Answers = Record<string, string>;
 
 /** Isi lembar jembatan yang ditampilkan: isi bawaan, atau versi yang sudah diubah guru. */
@@ -123,5 +130,5 @@ export type StudentSheet = { skill: string; sheet: Sheet; checks: StudentQuestio
 
 /** Balasan server ke halaman siswa (kuis dan jembatan). `quiz`: siswa perlu mengerjakan kuis dulu. */
 export type SaveReply =
-  | { ok: true; finished: boolean; skill?: string }
+  | { ok: true; finished: boolean; skill?: string; note?: StudentNote | null }
   | { ok: false; reason: "gone" | "closed" | "taken" | "none" | "quiz" | "invalid" | "server" };
