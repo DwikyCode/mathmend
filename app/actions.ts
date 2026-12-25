@@ -57,14 +57,15 @@ const SAMPLE_DAYS = 7;
 
 /**
  * Membuka kelas contoh. Setiap pengunjung mendapat salinannya sendiri, jadi perubahannya
- * tidak terlihat oleh pengunjung lain. `fresh` mengganti salinan lama dengan yang baru.
+ * tidak terlihat oleh pengunjung lain. Isian `fresh` mengganti salinan lama dengan yang baru.
  */
-export async function openDemo(fresh = false): Promise<Result> {
+export async function openDemo(_: Result, form: FormData): Promise<Result> {
+  const fresh = form.get("fresh") === "1";
   let path = "";
   const result = await attempt(async () => {
     const owner = await ensureTeacherHash();
     const classes = () => db().from("classes");
-    if (fresh !== true) {
+    if (!fresh) {
       const mine = must(
         await classes().select("id, quizzes(id, created_at)").eq("is_sample", true).eq("device_key_hash", owner).order("created_at", { ascending: false }).limit(1),
       ) as { id: string; quizzes: { id: string; created_at: string }[] }[];
