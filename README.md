@@ -18,7 +18,7 @@ MathMend is a website for junior high school math teachers in Indonesia who use 
 - **Two languages.** English by default, with a switch to Indonesian on every page.
 - **Deleting data.** A teacher can delete a class together with all of its students, quizzes, and answers.
 
-Questions and practice sheets are ready for Chapter 1 (Integers) and Chapter 4 (Algebraic Expressions). The other grade 7 chapters are listed as “coming later”.
+Questions and practice are ready for Chapter 1 (Integers) and Chapter 4 (Algebraic Expressions). The other grade 7 chapters are listed as “coming later”.
 
 ## Run it on your computer
 
@@ -39,13 +39,13 @@ Other commands:
 | `npm run check:content` | Recalculates every answer key, checks that every wrong choice follows from its intended mistake, compares versions A and B, and checks that both languages are complete |
 | `npm run build` | Builds the production version |
 
-While `npm run dev` is running, http://localhost:3000/review shows every question and practice sheet with its answer key and review status. A reviewer can mark an item as correct or write what needs fixing. The page does not exist in the production version.
+While `npm run dev` is running, http://localhost:3000/review shows every question and practice with its answer key and review status. A reviewer can mark an item as correct or write what needs fixing. The page does not exist in the production version.
 
 ## How it is organized
 
 - `app/` pages, server actions, and the endpoint that saves student answers
 - `components/` interface parts
-- `content/` chapters, earlier topics, quiz questions, practice sheets, the question blueprint, the intended mistake behind every wrong choice, and sources as JSON files
+- `content/` chapters, earlier topics, quiz questions, practice, the question blueprint, the intended mistake behind every wrong choice, and sources as JSON files
 - `lib/` scoring, content checks, and database access
 - `messages/` interface text in English and Indonesian
 - `supabase/migrations/` database tables and access rules
@@ -56,6 +56,6 @@ While `npm run dev` is running, http://localhost:3000/review shows every questio
 - The quiz is short. Its result is an estimate, and the teacher knows the students best. Results with two or more blank answers, a quiz page that was left, or a much longer time are marked “not certain yet”. The result after practice comes from only two questions, so it does not prove that a topic is mastered.
 - MathMend has not been tested in a classroom, so there is no evidence yet that it improves learning. Its teaching methods are supported by the research linked in the app, but the sheets themselves have not been studied.
 - Versions A and B of a question match in wording, steps, number size, and intended mistakes. They have not been tested with students, so one may still be slightly harder.
-- Every question passes an automatic check of its answer key. Questions and practice sheets that a person has not reviewed yet are marked that way for the teacher.
+- Every question passes an automatic check of its answer key. Questions and practice that a person has not reviewed yet are marked that way for the teacher.
 - There are no teacher accounts yet. A class opens only in the browser that created it.
 - Only grade 7 is covered, following *Matematika untuk SMP/MTs Kelas VII* (Kemendikbudristek, 2022).
