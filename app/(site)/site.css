@@ -366,6 +366,24 @@ a.link { display: inline-flex; align-items: center; }
 .menu.more .link { display: block; width: 100%; text-align: left; }
 .beside, .under { padding: 14px 18px 18px; border-radius: var(--radius); background: var(--wash); }
 .beside { position: sticky; top: 12px; }
+/* ---------- Daftar dan Masuk ---------- */
+.account { display: grid; gap: 16px; width: 100%; max-width: 420px; margin: 0 auto; }
+@media (min-width: 641px) and (min-height: 760px) { .account { margin-top: 32px; } }
+.account > * { min-width: 0; }
+.account h1 { margin-bottom: 6px; outline: none; }
+.account .btn { width: 100%; min-height: 50px; font-variant-numeric: tabular-nums; }
+.account input[aria-invalid="true"] { border-color: var(--danger); }
+.field-problem { color: var(--danger); font-size: 15px; font-weight: 500; }
+.secret { position: relative; }
+.secret input { padding-right: 130px; }
+/* Edge punya tombol lihat sendiri; cukup satu. */
+.secret input::-ms-reveal { display: none; }
+.secret .link { position: absolute; top: 3px; right: 4px; font-size: 15px; font-weight: 600; }
+.account-link { justify-self: center; padding: 6px 10px; }
+.account-other { padding-top: 10px; border-top: 1px solid var(--line); text-align: center; }
+.account-other a { display: inline-block; padding: 6px 4px; font-weight: 600; }
+.account-email { padding: 16px; border-radius: 12px; background: var(--marker-soft); font-size: 20px; font-weight: 600; text-align: center; overflow-wrap: anywhere; }
+
 @media (min-width: 900px) {
   .demo-hint.phone { display: none; }
   .list-head:has(.demo-hint) > p:empty { display: none; }
