@@ -213,7 +213,10 @@
       ],
       "answer": "c",
       "solution_steps": [
-        { "expr": "7 * 8", "value": 56, "text_en": "7 groups of 8 make 56.", "text_id": "7 kelompok berisi 8 menghasilkan 56." }
+        { "expr": "5 + 3", "value": 8, "text_en": "Split 8 into 5 and 3.", "text_id": "Pecah 8 menjadi 5 dan 3." },
+        { "expr": "7 * 5", "value": 35, "text_en": "Multiply the first part: 7 × 5 = 35.", "text_id": "Kalikan bagian pertama: 7 × 5 = 35." },
+        { "expr": "7 * 3", "value": 21, "text_en": "Multiply the second part: 7 × 3 = 21.", "text_id": "Kalikan bagian kedua: 7 × 3 = 21." },
+        { "expr": "35 + 21", "value": 56, "text_en": "Then add: 35 + 21 = 56.", "text_id": "Lalu jumlahkan: 35 + 21 = 56." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -228,7 +231,10 @@
       ],
       "answer": "b",
       "solution_steps": [
-        { "expr": "8 * 6", "value": 48, "text_en": "8 groups of 6 make 48.", "text_id": "8 kelompok berisi 6 menghasilkan 48." }
+        { "expr": "5 + 1", "value": 6, "text_en": "Split 6 into 5 and 1.", "text_id": "Pecah 6 menjadi 5 dan 1." },
+        { "expr": "8 * 5", "value": 40, "text_en": "Multiply the first part: 8 × 5 = 40.", "text_id": "Kalikan bagian pertama: 8 × 5 = 40." },
+        { "expr": "8 * 1", "value": 8, "text_en": "Multiply the second part: 8 × 1 = 8.", "text_id": "Kalikan bagian kedua: 8 × 1 = 8." },
+        { "expr": "40 + 8", "value": 48, "text_en": "Then add: 40 + 8 = 48.", "text_id": "Lalu jumlahkan: 40 + 8 = 48." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -243,7 +249,10 @@
       ],
       "answer": "d",
       "solution_steps": [
-        { "expr": "96 / 4", "value": 24, "text_en": "Find the number that makes 96 when multiplied by 4. The result is 24.", "text_id": "Cari bilangan yang jika dikali 4 menghasilkan 96. Hasilnya 24." }
+        { "expr": "80 + 16", "value": 96, "text_en": "Split 96 into 80 and 16, because both are easy to divide by 4.", "text_id": "Pecah 96 menjadi 80 dan 16, karena keduanya mudah dibagi 4." },
+        { "expr": "80 / 4", "value": 20, "text_en": "Divide the first part: 80 ÷ 4 = 20.", "text_id": "Bagi bagian pertama: 80 ÷ 4 = 20." },
+        { "expr": "16 / 4", "value": 4, "text_en": "Divide the second part: 16 ÷ 4 = 4.", "text_id": "Bagi bagian kedua: 16 ÷ 4 = 4." },
+        { "expr": "20 + 4", "value": 24, "text_en": "Then add: 20 + 4 = 24.", "text_id": "Lalu jumlahkan: 20 + 4 = 24." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -258,7 +267,10 @@
       ],
       "answer": "a",
       "solution_steps": [
-        { "expr": "78 / 3", "value": 26, "text_en": "Find the number that makes 78 when multiplied by 3. The result is 26.", "text_id": "Cari bilangan yang jika dikali 3 menghasilkan 78. Hasilnya 26." }
+        { "expr": "60 + 18", "value": 78, "text_en": "Split 78 into 60 and 18, because both are easy to divide by 3.", "text_id": "Pecah 78 menjadi 60 dan 18, karena keduanya mudah dibagi 3." },
+        { "expr": "60 / 3", "value": 20, "text_en": "Divide the first part: 60 ÷ 3 = 20.", "text_id": "Bagi bagian pertama: 60 ÷ 3 = 20." },
+        { "expr": "18 / 3", "value": 6, "text_en": "Divide the second part: 18 ÷ 3 = 6.", "text_id": "Bagi bagian kedua: 18 ÷ 3 = 6." },
+        { "expr": "20 + 6", "value": 26, "text_en": "Then add: 20 + 6 = 26.", "text_id": "Lalu jumlahkan: 20 + 6 = 26." }
       ],
       "status": "auto_passed", "source": "draft"
     },

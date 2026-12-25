@@ -89,6 +89,13 @@ describe("pemeriksa menangkap kesalahan", () => {
     item.solution_steps![0].value = 73;
     expect(checkItem(item, grade7).join()).toContain("12 * 6 is 72");
   });
+  it("memecah angka soal boleh, asal jumlahnya kembali ke angka itu", () => {
+    const item = copy("g7-ch1-mul-q2");
+    expect(item.solution_steps![0].expr).toBe("80 + 16");
+    expect(checkItem(item, grade7)).toEqual([]);
+    Object.assign(item.solution_steps![0], { expr: "70 + 16", value: 86, text_en: "Split it into 70 and 16: 86.", text_id: "Pecah menjadi 70 dan 16: 86." });
+    expect(checkItem(item, grade7).join()).toContain("step 1: 70 is not in the question");
+  });
   it("angka di soal berubah tetapi langkahnya tidak", () => {
     const item = copy("g7-ch1-add-q1");
     item.text_en = "What is 269 + 157?";

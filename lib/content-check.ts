@@ -1,5 +1,5 @@
 // Cek otomatis isi: kunci dihitung ulang, satu dasar per soal, dua bahasa lengkap.
-import type { Block, ChapterFile, Figure, GradeMap, Item, Value } from "./types.ts";
+import type { Block, ChapterFile, Figure, GradeMap, Item, Step, Value } from "./types.ts";
 
 type Lang = "en" | "id";
 const LANGS: Lang[] = ["en", "id"];
@@ -162,11 +162,15 @@ function checkQuestion(item: Item, problems: string[]) {
   // Langkah pertama harus memakai angka soal lengkap dengan tandanya; langkah berikutnya boleh memakai −6 sebagai 6.
   const given = new Set([...numbersIn(text.en, "en"), ...options.flatMap((o) => flat(o.value)), ...figureNumbers(item.figure)]);
   const known = new Set([...given].flatMap((n) => [n, Math.abs(n)]));
-  for (const x of signed(steps[0]?.expr ?? "")) if (!given.has(x)) problems.push(`step 1: ${x} is not in the question`);
+  // "80 + 16" yang hasilnya 96 memecah angka di soal, jadi kedua bagiannya boleh dipakai.
+  const asked = new Set(numbersIn(text.en, "en").map(Math.abs));
+  const splits = (s?: Step) => s !== undefined && /^\d+ \+ \d+$/.test(s.expr) && asked.has(s.value as number);
+  if (!splits(steps[0])) for (const x of signed(steps[0]?.expr ?? "")) if (!given.has(x)) problems.push(`step 1: ${x} is not in the question`);
   if (!steps.length) problems.push("solution_steps are missing");
   steps.forEach((s, n) => {
     const where = `step ${n + 1}`;
     checkCalc(s.expr, s.value, problems, where);
+    if (splits(s)) for (const x of literals(s.expr)) known.add(x);
     for (const x of literals(s.expr)) if (!known.has(x)) problems.push(`${where}: ${x} is not in the question`);
     const t = pair(s, "text", problems, where);
     for (const l of LANGS)

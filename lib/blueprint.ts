@@ -121,8 +121,9 @@ function given(q: Item): number[] {
   return inText.length ? inText : [...String(keyOf(q))].map(Number);
 }
 
-/** Kalimat dan langkah dengan setiap angka diganti 0: sama berarti bentuk, jumlah langkah, dan ukuran angkanya sama. */
-const form = (q: Item) => JSON.stringify([q.text_en, q.text_id, q.solution_steps!.map((s) => [s.expr, s.text_en, s.text_id])]).replace(/\d/g, "0");
+/** Soal dan kunci dengan setiap angka diganti 0, dan langkah dengan setiap bilangan diganti 0. Sama berarti bentuk, jumlah langkah, dan ukuran angkanya sama. */
+const form = (q: Item) =>
+  JSON.stringify([q.text_en, q.text_id, String(keyOf(q))]).replace(/\d/g, "0") + JSON.stringify(q.solution_steps!.map((s) => [s.expr, s.text_en, s.text_id])).replace(/\d[\d.,]*\d|\d/g, "0");
 const sorted = (n: unknown[]) => JSON.stringify([...n].sort());
 
 /** Yang membuat versi A dan B dari satu nomor tidak setara. */
