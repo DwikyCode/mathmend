@@ -7,6 +7,7 @@ import type { quizLabels } from "@/lib/labels";
 import { GROUPS, type ClassResult, type Group, type ResultRow } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import { Ask } from "./Ask";
+import { Again } from "./Icons";
 import { Menu } from "./Menu";
 import { useTopic } from "./Topic";
 
@@ -17,7 +18,7 @@ type Props = Ids & { labels: ReturnType<typeof quizLabels>; result: ClassResult;
 const SIDE = "(min-width: 900px)";
 
 /** Satu kalimat pendek di sebelah nama: keadaan siswa sekarang. */
-function useLine({ labels, shared }: Pick<Props, "labels" | "shared">) {
+function useLine({ labels, result: room, shared }: Pick<Props, "labels" | "result" | "shared">) {
   const t = useSite();
   const topic = useTopic(labels);
   return ({ status, group, step, sheets, sheet, result }: ResultRow) => {
@@ -26,8 +27,11 @@ function useLine({ labels, shared }: Pick<Props, "labels" | "shared">) {
     if (step.outcome === "ready") return t("line.improved");
     if (step.outcome === "other" && sheet) return t("line.next", { topic: topic(sheet, true) });
     if (group === "unfinished") return t(status === "working" ? "line.working" : "line.none");
-    if (group === "ready" || !result?.start) return t("line.ready");
-    return shared ? t("line.notYet") : t("line.review", { topic: topic(result.start.skill, true) });
+    if (shared && group !== "ready") return t("line.notYet");
+    const score = { n: result!.correct, total: room.questions };
+    // Materi yang sama dengan kesimpulan kelas tidak diulang di setiap baris.
+    const own = result!.start?.skill;
+    return own && !(room.enough && own === room.start.skill) ? t("line.scoreReview", { ...score, topic: topic(own, true) }) : t("line.score", score);
   };
 }
 
@@ -53,6 +57,7 @@ function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & O
   return (
     <div className="detail">
       <h3>{name}</h3>
+      {r && r.doubts.length > 0 && <p className="doubt-note"><b>{t("doubt")}:</b> {r.doubts.map((d) => t(`doubt.${d}`, { n: r.blank })).join(", ")}. {t("doubt.note")}</p>}
       <p className={`advice ${row.group}`}>{advice(row)}</p>
       {sheets.length > 0 && (
         <section>
@@ -71,14 +76,12 @@ function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & O
             {r.scores.map((s) => <div key={s.skill}><dt>{topic(s.skill)}</dt><dd>{t("quizzes.of", { n: s.correct, total: s.of })}</dd></div>)}
             <div className="sum"><dt>{t("detail.total")}</dt><dd>{t("quizzes.of", { n: r.correct, total: result.questions })}</dd></div>
           </dl>
-          {r.doubts.length > 0
-            ? <p className="doubt-note"><b>{t("doubt")}:</b> {r.doubts.map((d) => t(`doubt.${d}`, { n: r.blank })).join(", ")}. {t("doubt.note")}</p>
-            : r.blank > 0 && <p className="muted small">{t("detail.blank", { n: r.blank })}</p>}
+          {r.blank > 0 && !r.doubts.includes("blank") && <p className="muted small">{t("detail.blank", { n: r.blank })}</p>}
         </section>
       )}
       {/* Menghapus jawaban sengaja butuh satu tekanan lagi. */}
       {(status !== "none" || sheets.length > 0) && (
-        <Menu className="more" label={t("detail.more")}>
+        <Menu className="more" label={t("more")}>
           {status !== "none" && <Ask className="link" label="quiz.reset" ask="quiz.resetAsk" yes="quiz.resetYes" vars={{ name }} run={() => resetAttempt(classId, quizId, row.id)} />}
           {sheets.length > 0 && <Ask className="link" label="sheet.reset" ask="sheet.resetAsk" yes="sheet.resetYes" vars={{ name }} run={() => resetSheet(classId, quizId, row.id)} />}
         </Menu>
@@ -93,7 +96,7 @@ type Filters = { group?: Group; start?: string; doubt?: "yes" };
 export function StudentList({ classId, quizId, labels, result, shared }: Props) {
   const t = useSite();
   const topic = useTopic(labels);
-  const line = useLine({ labels, shared });
+  const line = useLine({ labels, result, shared });
   const router = useRouter();
   const [busy, begin] = useTransition();
   const [filters, setFilters] = useState<Filters>({});
@@ -125,7 +128,7 @@ export function StudentList({ classId, quizId, labels, result, shared }: Props) 
         <h2>{t("results.students")}</h2>
         <p className="muted small" aria-live="polite">{shown.length < rows.length ? t("filter.count", { n: shown.length, total: rows.length }) : ""}</p>
         <button type="button" className="chip add" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>{t("filter")}</button>
-        <button type="button" className="link" disabled={busy} onClick={() => begin(() => router.refresh())}>{t("quiz.refresh")}</button>
+        <button type="button" className="link refresh" disabled={busy} aria-busy={busy} onClick={() => begin(() => router.refresh())}><Again />{t("quiz.refresh")}</button>
       </div>
       {Object.values(filters).some(Boolean) && (
         <div className="chips">

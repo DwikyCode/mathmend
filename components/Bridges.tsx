@@ -87,6 +87,12 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, lab
     return list.length ? t("bridge.for", { n: list.length, names: names(list) }) : t("bridge.forNone");
   };
   const waiting = rows.filter((r) => r.sheet && (r.status === "finished" || !quizOpen)).length;
+  const students = (n: number) => t(n === 1 ? "students.one" : "students.count", { n });
+  // Berapa siswa yang mengulang materi kelas, dan berapa yang mengulang materi lain.
+  const same = main ? readers(main.skill).length : 0;
+  const split = main && same > 0
+    ? t(waiting > same ? "bridge.split" : "bridge.same", { a: students(same), topic: topic(main.skill, true), b: students(waiting - same) })
+    : t(waiting === 1 ? "bridge.waitingOne" : "bridge.waiting", { n: waiting });
   const canShare = rows.some((r) => r.sheet);
   const ready = rows.filter((r) => !r.sheet && (r.step.outcome ?? r.result?.level) === "ready");
   const teacher = rows.filter((r) => !r.sheet && r.step.outcome === "teacher");
@@ -114,7 +120,7 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, lab
       <section className="verdict">
         <div className="verdict-text">
           <p>{isOpen ? <span className="state finished">{t("bridge.shared")}</span>
-            : waiting ? t(waiting === 1 ? "bridge.waitingOne" : "bridge.waiting", { n: waiting })
+            : waiting ? split
             : t(counts.finished ? "bridge.nobody" : "classes.none")}</p>
           <h1>{main ? <>{t("bridge.main")} <mark>{topic(main.skill, true)}</mark></> : t(enough ? "bridge.allReady" : "bridge.title")}</h1>
           <p>{t(isOpen ? (isSample ? "demo.shared" : "bridge.openText") : "bridge.sameLink")}</p>

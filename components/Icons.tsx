@@ -4,6 +4,9 @@ const box = { viewBox: "0 0 24 24", "aria-hidden": true } as const;
 export const Sheet = () => <svg {...box}><path {...path} d="M6 3h9l4 4v14H6zM9 11h7M9 15h7" /></svg>;
 export const Levels = () => <svg {...box}><path {...path} d="M5 20v-5M12 20V10M19 20V4" /></svg>;
 
+/** Panah melingkar untuk "Refresh". */
+export const Again = () => <svg {...box}><path {...path} d="M19 12a7 7 0 1 1-2-5M17.5 3v4.2h-4.2" /></svg>;
+
 /** Logo: dua tepi disatukan tanda tambah. */
 export const Mark = () => (
   <svg viewBox="0 0 28 28" aria-hidden="true">

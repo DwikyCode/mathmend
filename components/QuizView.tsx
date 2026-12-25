@@ -10,6 +10,7 @@ import { useSite } from "@/lib/site-text";
 import type { Item } from "@/lib/types";
 import { Ask } from "./Ask";
 import { CopyButton } from "./CopyButton";
+import { Menu } from "./Menu";
 import { QuestionKey } from "./QuestionKey";
 import { ShareLink } from "./ShareLink";
 
@@ -72,7 +73,7 @@ export function QuizView({ classId, quizId, code, isOpen, finished, total, enoug
       </details>
       <div className="row quiet">
         {isOpen && <button type="button" className="link" disabled={busy} onClick={() => setOpen(false)}>{t("quiz.close")}</button>}
-        <Ask label="quiz.delete" ask="quiz.deleteAsk" yes="quiz.deleteYes" run={() => deleteQuiz(classId, quizId)} />
+        <Menu className="more" label={t("more")}><Ask label="quiz.delete" ask="quiz.deleteAsk" yes="quiz.deleteYes" run={() => deleteQuiz(classId, quizId)} /></Menu>
       </div>
     </div>
   );
