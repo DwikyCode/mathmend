@@ -321,8 +321,8 @@
           "answer_en": "−8 × 2 = −16.\n−8 × (−2) = 16.", "answer_id": "−8 × 2 = −16.\n−8 × (−2) = 16.",
           "calc": [{ "expr": "-8 * 2", "value": -16 }, { "expr": "-8 * (-2)", "value": 16 }] },
         { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
-          "text_en": "In Algebraic Expressions, a letter stands for a number. The same rules help you combine terms: 3x − 5x = −2x, because 3 − 5 = −2. If x = −4, then 2x means 2 × (−4) = −8.",
-          "text_id": "Di bab Bentuk Aljabar, huruf mewakili sebuah bilangan. Aturan yang sama membantumu menggabungkan suku: 3x − 5x = −2x, karena 3 − 5 = −2. Jika x = −4, maka 2x berarti 2 × (−4) = −8.",
+          "text_en": "In Algebraic Expressions, a letter stands for a number. The same rules help you combine terms.\n3 − 5 = −2.\nSo 3x − 5x = −2x.\nIf x is −4, then 2x means 2 × (−4).\nThe result is 2 × (−4) = −8.",
+          "text_id": "Di bab Bentuk Aljabar, huruf mewakili sebuah bilangan. Aturan yang sama membantumu menggabungkan suku.\n3 − 5 = −2.\nJadi 3x − 5x = −2x.\nJika x bernilai −4, maka 2x berarti 2 × (−4).\nHasilnya 2 × (−4) = −8.",
           "calc": [{ "expr": "3 - 5", "value": -2 }, { "expr": "2 * (-4)", "value": -8 }] }
       ],
       "status": "auto_passed", "source": "draft"
@@ -391,8 +391,8 @@
           "answer_en": "Brackets first: 2 + 4 = 6.\nThen multiply: 3 × 6 = 18.\nThen subtract: 25 − 18 = 7.", "answer_id": "Dalam kurung dulu: 2 + 4 = 6.\nLalu kalikan: 3 × 6 = 18.\nLalu kurangkan: 25 − 18 = 7.",
           "calc": [{ "expr": "2 + 4", "value": 6 }, { "expr": "3 * 6", "value": 18 }, { "expr": "25 - 3 * (2 + 4)", "value": 7 }] },
         { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
-          "text_en": "In Algebraic Expressions, a letter stands for a number, and 2x + 3 means 2 times x, plus 3.\nIf x = 5, multiply first: 2 × 5 = 10.\nThen add: 10 + 3 = 13.",
-          "text_id": "Di bab Bentuk Aljabar, huruf mewakili sebuah bilangan, dan 2x + 3 berarti 2 kali x, ditambah 3.\nJika x = 5, kalikan dulu: 2 × 5 = 10.\nLalu jumlahkan: 10 + 3 = 13.",
+          "text_en": "In Algebraic Expressions, a letter stands for a number.\n2x + 3 means 2 times x, plus 3.\nIf x is 5, multiply first: 2 × 5 = 10.\nThen add: 10 + 3 = 13.",
+          "text_id": "Di bab Bentuk Aljabar, huruf mewakili sebuah bilangan.\n2x + 3 berarti 2 kali x, ditambah 3.\nJika x bernilai 5, kalikan dulu: 2 × 5 = 10.\nLalu jumlahkan: 10 + 3 = 13.",
           "calc": [{ "expr": "2 * 5", "value": 10 }, { "expr": "2 * 5 + 3", "value": 13 }] }
       ],
       "status": "auto_passed", "source": "draft"
@@ -466,8 +466,8 @@
           "answer_en": "4, because 8 multiplies both 5 and 4.", "answer_id": "4, karena 8 mengalikan 5 dan juga 4.",
           "calc": [{ "expr": "(8 * 5 + 8 * 4) / 8 - 5", "value": 4 }] },
         { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
-          "text_en": "In Algebraic Expressions, one of the numbers can be replaced by a letter. 3(x + 2) means 3 × (x + 2), so it equals 3x + 6, because 3 × x is written 3x and 3 × 2 = 6. The same idea combines terms: 2x + 5x = (2 + 5)x = 7x.",
-          "text_id": "Di bab Bentuk Aljabar, salah satu bilangannya bisa diganti huruf. 3(x + 2) berarti 3 × (x + 2), jadi sama dengan 3x + 6, karena 3 × x ditulis 3x dan 3 × 2 = 6. Cara yang sama dipakai untuk menggabungkan suku: 2x + 5x = (2 + 5)x = 7x.",
+          "text_en": "In Algebraic Expressions, one of the numbers can be replaced by a letter.\n3(x + 2) means 3 × (x + 2).\n3 × x is written 3x.\n3 × 2 = 6.\nSo 3(x + 2) = 3x + 6.\nThe same idea combines terms:\n2x + 5x\n= (2 + 5)x\n= 7x.",
+          "text_id": "Di bab Bentuk Aljabar, salah satu bilangannya bisa diganti huruf.\n3(x + 2) berarti 3 × (x + 2).\n3 × x ditulis 3x.\n3 × 2 = 6.\nJadi 3(x + 2) = 3x + 6.\nCara yang sama dipakai untuk menggabungkan suku:\n2x + 5x\n= (2 + 5)x\n= 7x.",
           "calc": [{ "expr": "3 * 2", "value": 6 }, { "expr": "2 + 5", "value": 7 }] }
       ],
       "status": "auto_passed", "source": "draft"

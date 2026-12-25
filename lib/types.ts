@@ -3,6 +3,8 @@ export type Value = number | number[];
 
 /** `from` adalah garis kecil tempat gerakannya mulai. Kalau ada, gambarnya menampilkan panah dari sana ke `tick`. */
 export type Figure = { type: "number_line"; min: number; max: number; parts: number; label: string; tick: number; from?: number };
+/** Susunan ke bawah, misalnya 403 − 167. Simpanan dan pinjamannya dihitung dari kedua bilangan. */
+export type ColumnFigure = { type: "columns"; a: number; op: "+" | "-"; b: number };
 /**
  * `expr` hanya untuk pilihan berupa hitungan, misalnya 5 × 20 + 5 × 3.
  * `mistake` dan `how` hanya untuk pilihan salah: nama kesalahan yang dituju dan hitungan keliru yang menghasilkannya.
@@ -19,7 +21,7 @@ export type Block = {
   text_id: string;
   answer_en?: string;
   answer_id?: string;
-  figure?: Figure;
+  figure?: Figure | ColumnFigure;
   calc?: Calc[];
 };
 

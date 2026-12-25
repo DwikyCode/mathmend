@@ -48,11 +48,19 @@ a { color: var(--navy); }
 .nl-axis { stroke: var(--navy); stroke-width: 2; fill: none; stroke-linecap: round; }
 .nl-text { fill: var(--ink); font-size: 15px; font-weight: 600; text-anchor: middle; }
 .nl-point { fill: var(--marker); stroke: var(--navy); stroke-width: 2; }
+/* Susunan ke bawah */
+.colsum { display: grid; width: max-content; margin: 0 auto 14px; font-size: 28px; line-height: 1.25; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.colsum i { grid-column: 1 / -1; height: 2px; margin: 4px 0; background: var(--navy); }
+/* Coretan miring seperti di kertas; coretan mendatar menyatu dengan garis angka 4. */
+.colsum s { padding: 0 .12em; color: var(--muted); text-decoration: none; background: linear-gradient(to top right, transparent 47%, var(--navy) 47%, var(--navy) 53%, transparent 53%); }
+.colsum b { font-weight: 700; }
+.cs-small { align-self: end; color: var(--navy); font-size: 17px; }
+
 .nl-start { fill: var(--paper); stroke: var(--navy); stroke-width: 2; }
 .nl-move { stroke: var(--navy); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Satu bagian lembar jembatan, sama di halaman siswa dan guru */
-.step-line { display: block; }
+.step-line { display: block; overflow-wrap: anywhere; }
 .step-line + .step-line { margin-top: 6px; }
 .step-line:empty { height: 1em; }
 .sheet.example, .sheet.next { padding: 16px 18px; border-radius: 14px; background: var(--wash); }

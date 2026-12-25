@@ -37,5 +37,14 @@
   "sampleBack": "Go back to the teacher page and press “Get latest results”.",
   "sampleDone": "All sample students are finished. On the teacher page, press “Restart demo”.",
   "figure": "Number line from {min} to {max} with {parts} equal parts. Point {label} is {tick} parts from {min}.",
-  "figureMove": "An arrow goes from {start} to point {label}."
+  "figureMove": "An arrow goes from {start} to point {label}.",
+  "columns": "Written in columns: {a} {op} {b}.",
+  "columnsBorrow": "After borrowing, the top number is {digits}.",
+  "columnsStep": "{place}: {sum}.",
+  "columnsCarry": "Write {write}, carry {carry}.",
+  "columnsResult": "The result is {result}.",
+  "place0": "Ones",
+  "place1": "Tens",
+  "place2": "Hundreds",
+  "place3": "Thousands"
 }

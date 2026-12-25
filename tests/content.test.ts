@@ -63,9 +63,9 @@ describe("huruf aljabar di Bab 4", () => {
 describe("setiap langkah hitungan di baris sendiri", () => {
   /** Baris yang memuat dua hitungan, misalnya "Satuan: 8 + 7 = 15. Puluhan: 6 + 5 = 11." */
   const crowded = (text = "") => text.split("\n").filter((line) => line.split(/[.,;](?=\s|$)/).filter((part) => part.includes("=")).length > 1);
-  it("di contoh, jawaban latihan, dan cara mengerjakan, dua bahasa", () => {
+  it("di contoh, jawaban latihan, cara mengerjakan, dan bagian bab baru, dua bahasa", () => {
     for (const i of [ch1, ch4].flatMap((c) => (c as unknown as ChapterFile).items)) {
-      const texts = [...(i.solution_steps ?? []).flatMap((s) => [s.text_en, s.text_id]), ...(i.blocks ?? []).flatMap((b) => [...(b.kind === "example" ? [b.text_en, b.text_id] : []), b.answer_en, b.answer_id])];
+      const texts = [...(i.solution_steps ?? []).flatMap((s) => [s.text_en, s.text_id]), ...(i.blocks ?? []).flatMap((b) => [...(b.kind === "example" || b.kind === "next" ? [b.text_en, b.text_id] : []), b.answer_en, b.answer_id])];
       for (const text of texts) expect(crowded(text), i.id).toEqual([]);
     }
   });
@@ -137,8 +137,19 @@ describe("pemeriksa menangkap kesalahan", () => {
   it("panah di gambar tidak mulai dari bilangan di teksnya", () => {
     const item = copy("g7-ch4-int-b1");
     expect(checkItem(item, grade7)).toEqual([]);
-    item.blocks!.find((b) => b.figure)!.figure!.from = 8;
+    Object.assign(item.blocks!.find((b) => b.figure)!.figure!, { from: 8 });
     expect(checkItem(item, grade7).join()).toContain("arrow does not start at a number in the text");
+  });
+  it("susunan ke bawah tidak cocok dengan judulnya, atau bilangan kecilnya di atas", () => {
+    const change = (part: object) => {
+      const item = copy("g7-ch1-add-b1");
+      Object.assign(item.blocks!.find((b) => b.heading_en?.includes("403"))!.figure!, part);
+      return checkItem(item, grade7).join();
+    };
+    expect(change({})).toBe("");
+    expect(change({ b: 176 })).toContain("columns do not match heading_id");
+    expect(change({ op: "+" })).toContain("columns are not recalculated");
+    expect(change({ a: 167, b: 403 })).toContain("the larger one on top");
   });
 });
 

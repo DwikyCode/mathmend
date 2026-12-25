@@ -1,5 +1,6 @@
 // Cek otomatis isi: kunci dihitung ulang, satu dasar per soal, dua bahasa lengkap.
-import type { Block, ChapterFile, Figure, GradeMap, Item, Mistake, Step, Value } from "./types.ts";
+import { columnSum } from "./steps.ts";
+import type { Block, ChapterFile, ColumnFigure, Figure, GradeMap, Item, Mistake, Step, Value } from "./types.ts";
 
 type Lang = "en" | "id";
 const LANGS: Lang[] = ["en", "id"];
@@ -239,6 +240,11 @@ function checkQuestion(item: Item, mistakes: Mistake[], problems: string[]) {
   if (item.figure && key && figureValue(item.figure) !== key.value) problems.push("figure does not show the answer");
 }
 
+/** Semua angka yang terlihat di susunan ke bawah, termasuk hitungan setiap kolomnya. */
+function columnNumbers({ type, a, op, b }: ColumnFigure): number[] {
+  return [a, b, op === "+" ? a + b : a - b, ...columnSum({ type, a, op, b }).flatMap((c) => [c.small, c.value, c.result].filter((n) => n !== null))];
+}
+
 function checkBridge(item: Item, problems: string[]) {
   pair(item, "text", problems, "text");
   const blocks: Block[] = item.blocks ?? [];
@@ -247,6 +253,15 @@ function checkBridge(item: Item, problems: string[]) {
   blocks.forEach((b, n) => {
     const where = `block ${n + 1}`;
     const shown = { ...pair(b, "text", problems, where) };
+    const columns = b.figure?.type === "columns" ? b.figure : undefined;
+    const drawn = columns && columns.a >= columns.b ? columnNumbers(columns) : [];
+    if (columns) {
+      // Susunannya harus soal yang disebut di judulnya, dan hasilnya dihitung ulang di calc.
+      const { a, op, b: second } = columns;
+      for (const l of LANGS) if (!(b[`heading_${l}`] ?? "").includes(`${a} ${op.replace("-", "−")} ${second}`)) problems.push(`${where}: columns do not match heading_${l}`);
+      if (!Number.isInteger(a) || !Number.isInteger(second) || second < 1 || a < second) problems.push(`${where}: columns need whole numbers, the larger one on top`);
+      else if (!b.calc?.some((c) => c.expr.replace(/\s/g, "") === `${a}${op}${second}`)) problems.push(`${where}: columns are not recalculated`);
+    }
     if (b.kind === "try") {
       const a = pair(b, "answer", problems, where);
       for (const l of LANGS) shown[l] += ` ${a[l]}`;
@@ -255,12 +270,13 @@ function checkBridge(item: Item, problems: string[]) {
     for (const c of b.calc ?? []) {
       checkCalc(c.expr, c.value, problems, where);
       for (const l of LANGS)
-        if (!flat(c.value).every((v) => numbersIn(shown[l], l).includes(v)))
+        if (!flat(c.value).every((v) => drawn.includes(v) || numbersIn(shown[l], l).includes(v)))
           problems.push(`${where}: ${JSON.stringify(c.value)} is not shown in ${l}`);
     }
-    if (b.figure && !b.calc?.some((c) => c.value === figureValue(b.figure!))) problems.push(`${where}: figure does not match`);
+    const line = b.figure?.type === "number_line" ? b.figure : undefined;
+    if (line && !b.calc?.some((c) => c.value === figureValue(line))) problems.push(`${where}: figure does not match`);
     // Panah gerakan harus mulai dari bilangan yang disebut di teksnya, dan benar-benar bergerak.
-    if (b.figure?.from !== undefined && (b.figure.from === b.figure.tick || !numbersIn(b.text_en, "en").includes(figureValue({ ...b.figure, tick: b.figure.from })))) problems.push(`${where}: arrow does not start at a number in the text`);
+    if (line?.from !== undefined && (line.from === line.tick || !numbersIn(b.text_en, "en").includes(figureValue({ ...line, tick: line.from })))) problems.push(`${where}: arrow does not start at a number in the text`);
   });
 }
 

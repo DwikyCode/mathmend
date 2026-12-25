@@ -37,5 +37,14 @@
   "sampleBack": "Kembali ke halaman guru, lalu tekan “Muat hasil terbaru”.",
   "sampleDone": "Semua siswa contoh sudah selesai. Di halaman guru, tekan “Ulangi demo”.",
   "figure": "Garis bilangan dari {min} sampai {max} dengan {parts} bagian yang sama. Titik {label} berjarak {tick} bagian dari {min}.",
-  "figureMove": "Panah bergerak dari {start} ke titik {label}."
+  "figureMove": "Panah bergerak dari {start} ke titik {label}.",
+  "columns": "Susunan ke bawah: {a} {op} {b}.",
+  "columnsBorrow": "Setelah meminjam, bilangan atasnya menjadi {digits}.",
+  "columnsStep": "{place}: {sum}.",
+  "columnsCarry": "Tulis {write}, simpan {carry}.",
+  "columnsResult": "Hasilnya {result}.",
+  "place0": "Satuan",
+  "place1": "Puluhan",
+  "place2": "Ratusan",
+  "place3": "Ribuan"
 }
