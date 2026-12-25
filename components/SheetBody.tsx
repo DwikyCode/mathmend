@@ -54,7 +54,12 @@ export function SheetBody({ block, answer }: { block: Block; answer: boolean }) 
       {block.figure?.type === "number_line" && <NumberLine figure={block.figure} label={figureLabel(block.figure)} />}
       {block.figure?.type === "columns" && <ColumnSum figure={block.figure} label={columnLabel(block.figure)} />}
       <p><Lines text={pick(block, "text", lang)} /></p>
-      {answer && reply && <p className="sheet-answer"><b>{t("answer")}:</b> {reply.includes("\n") ? <Lines text={reply} /> : holdStep(reply)}</p>}
+      {answer && reply && (
+        <div className="sheet-answer">
+          <b>{t("answer")}:</b> {block.answer_figure && <ColumnSum figure={block.answer_figure} label={columnLabel(block.answer_figure)} />}
+          {reply.includes("\n") ? <Lines text={reply} /> : holdStep(reply)}
+        </div>
+      )}
     </div>
   );
 }

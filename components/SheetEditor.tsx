@@ -64,7 +64,7 @@ export function SheetEditor({ classId, quizId, skill, sheet, onClose }: Props) {
             {b.kind === "try" && (
               <label className="field"><span>{t("bridge.answer")}</span><textarea rows={rows(b[`answer_${lang}`])} maxLength={500} value={b[`answer_${lang}`] ?? ""} onChange={(e) => set(b.key, { [`answer_${lang}`]: e.target.value })} /></label>
             )}
-            {b.figure && <p className="muted small">{t("bridge.figure")}</p>}
+            {(b.figure || b.answer_figure) && <p className="muted small">{t("bridge.figure")}</p>}
             <button type="button" className="link red" onClick={() => setBlocks(blocks.filter((x) => x.key !== b.key))}>{t("bridge.remove")}</button>
           </fieldset>
           {blocks.length < MAX_BLOCKS && <button type="button" className="chip add" onClick={() => addAfter(i)}>+ {t("bridge.add")}</button>}

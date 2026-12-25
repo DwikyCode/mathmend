@@ -1,4 +1,5 @@
 // Isi lembar jembatan: versi bawaan dan versi yang diubah guru.
+import { columnText } from "./steps.ts";
 import type { Block, Item, Sheet } from "./types.ts";
 
 const MAX = { goal: 300, heading: 120, text: 1500, answer: 500 };
@@ -26,6 +27,8 @@ function pair(from: Fields, key: string, max: number): { en: string; id: string 
   return en || id ? { en: en || id, id: id || en } : null;
 }
 
+const shows = (text: { en: string; id: string } | null, sum: string) => Boolean(text?.en.includes(sum) && text.id.includes(sum));
+
 /**
  * Merapikan lembar yang dikirim guru. `from` menunjuk bagian di lembar yang sedang dipakai;
  * jenis dan gambarnya selalu diambil dari sana, jadi tidak bisa diganti dari browser.
@@ -48,7 +51,9 @@ export function cleanSheet(input: unknown, current: Sheet): Sheet | null {
       text_en: text.en,
       text_id: text.id,
       ...(answer && { answer_en: answer.en, answer_id: answer.id }),
-      ...(old?.figure && { figure: old.figure }),
+      // Susunan ke bawah ikut dibuang kalau guru mengganti soalnya, supaya tidak menampilkan hitungan soal lama.
+      ...(old?.figure && (old.figure.type !== "columns" || shows(heading, columnText(old.figure))) && { figure: old.figure }),
+      ...(old?.answer_figure && shows(text, columnText(old.answer_figure)) && { answer_figure: old.answer_figure }),
     }];
   });
   return goal && blocks.length ? { text_en: goal.en, text_id: goal.id, blocks } : null;

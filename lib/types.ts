@@ -22,6 +22,8 @@ export type Block = {
   answer_en?: string;
   answer_id?: string;
   figure?: Figure | ColumnFigure;
+  /** Susunan di jawaban latihan. Baru tampil bersama jawabannya. */
+  answer_figure?: ColumnFigure;
   calc?: Calc[];
 };
 

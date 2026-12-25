@@ -6,7 +6,7 @@ import { mistakes } from "@/content/grade-7/mistakes.json";
 import { checkChapter, checkItem as check, checkMap, evaluate, numbersIn, wrongEquations } from "@/lib/content-check";
 import { forStudent, getQuestions, getVersions, pickQuestionIds, readySkillIds } from "@/lib/content";
 import { stillReviewed } from "@/lib/review";
-import type { ChapterFile, GradeMap, Item } from "@/lib/types";
+import type { Block, ChapterFile, GradeMap, Item } from "@/lib/types";
 
 const file = ch1 as unknown as ChapterFile;
 const grade7 = map as unknown as GradeMap;
@@ -150,6 +150,16 @@ describe("pemeriksa menangkap kesalahan", () => {
     expect(change({ b: 176 })).toContain("columns do not match heading_id");
     expect(change({ op: "+" })).toContain("columns are not recalculated");
     expect(change({ a: 167, b: 403 })).toContain("the larger one on top");
+  });
+  it("susunan jawaban latihan tidak cocok dengan soalnya, atau tampil sebelum jawabannya dibuka", () => {
+    const change = (edit: (b: Block) => void) => {
+      const item = copy("g7-ch1-add-b1");
+      edit(item.blocks!.find((b) => b.text_en.includes("285 + 347"))!);
+      return checkItem(item, grade7).join();
+    };
+    expect(change(() => {})).toBe("");
+    expect(change((b) => (b.answer_figure!.b = 374))).toContain("columns do not match text_id");
+    expect(change((b) => Object.assign(b, { figure: b.answer_figure }))).toContain("must wait until the answer is shown");
   });
 });
 

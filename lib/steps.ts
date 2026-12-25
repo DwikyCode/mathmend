@@ -15,6 +15,9 @@ export const holdStep = (line: string) =>
     // Bilangan di akhir kalimat tidak sendirian di baris baru.
     .replace(/ (?=−?\d+\.?$)/, "\u00a0");
 
+/** Soal di susunan ke bawah seperti tertulis di teks, misalnya "403 − 167". */
+export const columnText = ({ a, op, b }: ColumnFigure) => `${a} ${op.replace("-", "−")} ${b}`;
+
 export type Column = {
   /** Angka soal di kolom ini. Kosong kalau bilangannya lebih pendek. */
   top: number | null;

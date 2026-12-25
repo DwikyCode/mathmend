@@ -1,5 +1,5 @@
 // Cek otomatis isi: kunci dihitung ulang, satu dasar per soal, dua bahasa lengkap.
-import { columnSum } from "./steps.ts";
+import { columnSum, columnText } from "./steps.ts";
 import type { Block, ChapterFile, ColumnFigure, Figure, GradeMap, Item, Mistake, Step, Value } from "./types.ts";
 
 type Lang = "en" | "id";
@@ -253,13 +253,16 @@ function checkBridge(item: Item, problems: string[]) {
   blocks.forEach((b, n) => {
     const where = `block ${n + 1}`;
     const shown = { ...pair(b, "text", problems, where) };
-    const columns = b.figure?.type === "columns" ? b.figure : undefined;
-    const drawn = columns && columns.a >= columns.b ? columnNumbers(columns) : [];
+    const columns = b.answer_figure ?? (b.figure?.type === "columns" ? b.figure : undefined);
+    if (b.kind === "try" ? b.figure?.type === "columns" : b.answer_figure) problems.push(`${where}: columns with the answer must wait until the answer is shown`);
+    const possible = columns && [columns.a, columns.b].every((n) => Number.isInteger(n) && n > 0) && (columns.op === "+" || columns.a >= columns.b);
+    const drawn = columns && possible ? columnNumbers(columns) : [];
     if (columns) {
-      // Susunannya harus soal yang disebut di judulnya, dan hasilnya dihitung ulang di calc.
+      // Susunannya harus soal yang disebut di judul contoh atau di soal latihannya, dan hasilnya dihitung ulang di calc.
       const { a, op, b: second } = columns;
-      for (const l of LANGS) if (!(b[`heading_${l}`] ?? "").includes(`${a} ${op.replace("-", "−")} ${second}`)) problems.push(`${where}: columns do not match heading_${l}`);
-      if (!Number.isInteger(a) || !Number.isInteger(second) || second < 1 || a < second) problems.push(`${where}: columns need whole numbers, the larger one on top`);
+      const place = b.answer_figure ? "text" : "heading";
+      for (const l of LANGS) if (!(b[`${place}_${l}`] ?? "").includes(columnText(columns))) problems.push(`${where}: columns do not match ${place}_${l}`);
+      if (!possible) problems.push(`${where}: columns need whole numbers, and subtraction needs the larger one on top`);
       else if (!b.calc?.some((c) => c.expr.replace(/\s/g, "") === `${a}${op}${second}`)) problems.push(`${where}: columns are not recalculated`);
     }
     if (b.kind === "try") {
