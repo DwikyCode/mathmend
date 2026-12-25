@@ -1,4 +1,5 @@
 // Membuka lembar jembatan untuk siswa dan menyimpan jawaban soal ceknya. Lembarnya ditentukan server dari hasil kuis.
+// Dengan `peek`, hanya memberi tahu apa yang menunggu siswa ini, tanpa membuka apa pun.
 import { getChecks } from "@/lib/content";
 import { listAttempts, listBridgeAttempts, listStudents, quizByCode } from "@/lib/data";
 import { hashKey } from "@/lib/device";
@@ -38,8 +39,10 @@ export async function POST(request: Request, { params }: Context) {
       return { mine, row: mine.find((a) => a.skill_id === body.skill) ?? mine.find((a) => !a.submitted_at) };
     };
     let { mine, row } = await find();
+    const peek = body.peek === true;
+    if (peek && row && !row.submitted_at) return reply({ ok: true, finished: false, skill: row.skill_id }, 200);
     if (!row) {
-      if (!quiz.bridge_open) return reply({ ok: false, reason: "closed" }, 403);
+      if (!quiz.bridge_open && !peek) return reply({ ok: false, reason: "closed" }, 403);
       const [students, attempts] = await Promise.all([listStudents(quiz.class_id), listAttempts(quiz.id)]);
       const me = classResult(quiz, students, attempts, mine).rows.find((r) => r.id === studentId);
       if (!me) return reply({ ok: false, reason: "gone" }, 404);
@@ -49,6 +52,8 @@ export async function POST(request: Request, { params }: Context) {
         if (next.stop === "finished") return reply({ ok: true, finished: true, skill: last!.skill_id }, 200);
         return reply({ ok: false, reason: next.stop }, next.stop === "none" ? 404 : 409);
       }
+      if (!quiz.bridge_open) return reply({ ok: false, reason: "closed" }, 403);
+      if (peek) return reply({ ok: true, finished: false, skill: next.open }, 200);
       const { error } = await db().from("bridge_attempts").insert({ quiz_id: quiz.id, student_id: studentId, skill_id: next.open, device_key_hash: owner });
       // 23505: perangkat lain memilih nama yang sama pada saat bersamaan.
       if (error && error.code !== "23505") throw new Error(error.message);

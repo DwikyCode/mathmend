@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getChecks, getVersions } from "@/lib/content";
 import { buildDemo, demoPractice } from "@/lib/demo";
-import { canOpenSheet, canTakeQuiz, classResult } from "@/lib/results";
+import { canOpenSheet, canTakeQuiz, classResult, demoTask } from "@/lib/results";
 import { scoreAnswers } from "@/lib/scoring";
 import { versionsFor } from "@/lib/versions";
 
@@ -71,6 +71,16 @@ describe("kelas contoh", () => {
     expect(made.length).toBeGreaterThan(0);
     for (const id of [ayu, bima, citra]) expect(made.some((b) => b.student_id === id)).toBe(false);
     for (const b of made.filter((x) => x.submitted_at)) expect(Date.parse(b.submitted_at!)).toBeLessThan(now.getTime());
+  });
+
+  it("setiap nama menunjukkan apa yang akan terbuka", () => {
+    const tasks = (rows: typeof result.rows, shared: boolean) => Object.fromEntries(rows.map((r) => [r.name, demoTask(r, shared).task]));
+    const before = tasks(start.rows, false);
+    expect([before.Yuni, before.Zaki, before.Wahyu, before.Nanda, before.Vina]).toEqual(["quiz", "quiz", "busy", "done", "done"]);
+    const after = tasks(result.rows, true);
+    expect([after.Yuni, after.Nanda, after.Hadi, after.Maya, after.Bima, after.Vina]).toEqual(["quiz", "practice", "practice", "busy", "done", "done"]);
+    // Materi yang disebut sama dengan yang ditentukan aturan.
+    for (const r of result.rows.filter((x) => demoTask(x, true).task === "practice")) expect(demoTask(r, true).skill).toBe(r.sheet);
   });
 
   it("masih ada siswa yang bisa dicoba untuk kuis dan jembatan", () => {

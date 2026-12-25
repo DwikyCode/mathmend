@@ -9,7 +9,6 @@
 .sq-body h2 { margin: 26px 0 12px; font-size: 19px; }
 .sq-body p + p { margin-top: 10px; }
 .sq-note { color: var(--muted); }
-.sq-sample { margin-right: 8px; padding: 1px 9px; border-radius: 999px; background: var(--marker); color: var(--navy-deep); font-size: 13px; }
 .sq-warn { margin: 14px 0; padding: 12px 14px; border-radius: 12px; background: var(--marker-soft); }
 .sq-foot { position: sticky; bottom: 0; padding: 10px 0 calc(16px + env(safe-area-inset-bottom)); background: var(--paper); }
 .sq-foot .btn { width: 100%; min-height: 54px; border-radius: 14px; font-size: 18px; }
@@ -19,14 +18,27 @@
 /* Tiga titik yang bergantian menyala: halamannya masih menunggu, bukan macet. */
 .sq-wait { display: flex; gap: 8px; padding: 18px 0 10px; }
 .sq-wait i { width: 11px; height: 11px; border-radius: 50%; background: var(--navy); opacity: .35; }
+/* Layar tanpa soal: pesan dan tombolnya di tengah. */
+.sq-center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 18px; }
+.sq-center h1 { font-size: 28px; }
+.sq-center p { max-width: 34ch; text-wrap: balance; }
+.sq-center .sq-net { text-align: center; }
+.sq-acts { display: grid; gap: 10px; width: 100%; max-width: 360px; margin-top: 26px; }
+.sq-acts .btn { min-height: 54px; border-radius: 14px; font-size: 18px; }
+.sq-cheer { width: 112px; height: 112px; margin-bottom: 14px; }
+.sq-cheer path { fill: none; stroke-width: 6; stroke-linecap: round; }
+.sq-cheer .tick { stroke: #fff; stroke-width: 7; stroke-linejoin: round; stroke-dasharray: 1; }
 .sq-again { width: 100%; min-height: 48px; border: 0; background: none; color: var(--muted); text-decoration: underline; }
 
 .sq-names { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .sq-names button { min-height: 50px; padding: 8px 12px; border: 1px solid transparent; border-radius: 12px; background: var(--wash); text-align: left; overflow-wrap: anywhere; }
+.sq-names small { display: block; color: var(--muted); font-size: 14px; font-weight: 400; }
+.sq-names button:has(small):disabled { border-color: var(--line); background: none; color: var(--muted); cursor: default; }
+/* Di demo, penjelasannya berganti menurut nama; ruangnya tetap supaya daftar nama tidak bergeser. */
+.sq-intro { min-height: 168px; }
 .sq-names button[aria-pressed="true"] { border-color: var(--navy); background: var(--tint); font-weight: 600; }
 
-.sq-count { font-size: 15px; }
-.sq-count strong { display: block; font-size: 26px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.sq-count strong { display: block; font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 /* Nomor soal di kuis, satu baris di HP dan laptop. */
 .sq-at strong { font-size: 18px; font-variant-numeric: tabular-nums; }
 .sq-nums { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 5px; margin: 8px 0 20px; }
@@ -69,6 +81,12 @@
   .sq-bar i { transition: transform 300ms ease-out; }
   .sq-opts button, .sq-names button { transition: background-color 150ms, border-color 150ms; }
   .sq-slide { animation: sq-next 180ms ease-out; }
+  .sq-cheer { animation: sq-pop 380ms cubic-bezier(.3, 1.5, .6, 1) backwards; }
+  .sq-cheer .tick { animation: sq-draw 380ms 220ms ease-out backwards; }
+  .sq-cheer .ray { animation: sq-ray 420ms 300ms ease-out backwards; transform-origin: 60px 64px; }
+  @keyframes sq-pop { from { opacity: 0; transform: scale(.6); } }
+  @keyframes sq-draw { from { stroke-dashoffset: 1; } }
+  @keyframes sq-ray { from { opacity: 0; transform: scale(.6); } }
   .sq-wait i { animation: sq-wait 1.5s ease-in-out infinite; }
   .sq-wait i:nth-child(2) { animation-delay: .2s; }
   .sq-wait i:nth-child(3) { animation-delay: .4s; }

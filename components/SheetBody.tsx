@@ -1,7 +1,8 @@
 "use client";
 
+import { Fragment } from "react";
 import { holdMath, pick, useDict, useLang } from "@/lib/i18n";
-import { columnSum, holdStep } from "@/lib/steps";
+import { boxAnswer, columnSum, holdStep } from "@/lib/steps";
 import type { Block, ColumnFigure, Figure } from "@/lib/types";
 import en from "@/messages/student.en.json";
 import id from "@/messages/student.id.json";
@@ -19,8 +20,15 @@ export function useBlockTitle() {
   return (b: Block) => (b.kind === "try" ? t("try") : holdMath(pick(b, "heading", lang)));
 }
 
+/** Teks dengan kotak □ yang jelas sebagai tempat mengisi. `fill` mengisi kotaknya dengan jawaban. */
+export function Boxed({ text, fill }: { text: string; fill?: string }) {
+  const t = useStudent();
+  const [first, ...rest] = text.split("□");
+  return <>{first}{rest.map((part, i) => <Fragment key={i}>{fill ? <b className="box full">{fill}</b> : <span className="box" role="img" aria-label={t("box")}>{"\u00a0\u00a0\u00a0"}</span>}{part}</Fragment>)}</>;
+}
+
 /** Setiap baris teks menjadi satu blok berjarak, supaya batas antarlangkah tetap terlihat saat barisnya terlipat di HP. */
-export const Lines = ({ text }: { text: string }) => text.split("\n").map((line, i) => <span key={i} className="step-line">{holdStep(line)}</span>);
+export const Lines = ({ text, fill }: { text: string; fill?: string }) => text.split("\n").map((line, i) => <span key={i} className="step-line"><Boxed text={holdStep(line)} fill={fill} /></span>);
 
 /** Isi susunan ke bawah sebagai kalimat, untuk pembaca layar. */
 function useColumnLabel() {
@@ -53,7 +61,7 @@ export function SheetBody({ block, answer }: { block: Block; answer: boolean }) 
     <div className={`sheet ${block.kind}`}>
       {block.figure?.type === "number_line" && <NumberLine figure={block.figure} label={figureLabel(block.figure)} />}
       {block.figure?.type === "columns" && <ColumnSum figure={block.figure} label={columnLabel(block.figure)} />}
-      <p><Lines text={pick(block, "text", lang)} /></p>
+      <p><Lines text={pick(block, "text", lang)} fill={answer ? boxAnswer(reply) : undefined} /></p>
       {answer && reply && (
         <div className="sheet-answer">
           <b>{t("answer")}:</b> {block.answer_figure && <ColumnSum figure={block.answer_figure} label={columnLabel(block.answer_figure)} />}

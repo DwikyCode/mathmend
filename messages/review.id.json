@@ -4,7 +4,7 @@
   "guide": "Cek jawaban, materi, dan bahasanya. Satu tanda berlaku untuk versi Indonesia dan Inggris.",
   "chapter": "Bab {n}: {title}", "chapterShort": "Bab {n}",
   "list": "Materi lama untuk bab ini", "listShort": "Materi", "approve": "Setujui daftar ini", "approved": "Disetujui", "noItems": "belum ada soal",
-  "quiz": "Soal kuis {n}", "bridge": "Lembar latihan", "check": "Soal terakhir {n}", "key": "Kunci",
+  "quiz": "Soal kuis {n}", "bridge": "Latihan soal", "check": "Soal terakhir {n}", "key": "Kunci",
   "okay": "Sudah benar", "fix": "Perlu diperbaiki", "undo": "Hapus tanda", "prev": "Sebelumnya", "next": "Berikutnya",
   "note": "Apa yang perlu diubah?", "save": "Simpan catatan", "cancel": "Batal", "saving": "Menyimpan…",
   "end": "Semua sudah ditandai", "endText": "{ok} sudah benar, {fix} perlu diperbaiki.",

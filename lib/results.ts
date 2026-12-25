@@ -132,6 +132,13 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
 export const readersOf = (rows: ResultRow[], skill: string, quizOpen: boolean) =>
   rows.filter((r) => r.sheet === skill && (r.status === "finished" || !quizOpen));
 
-/** Di kelas contoh, hanya siswa ini yang bisa dicoba pengunjung; nama lain sudah dipakai data karangan. */
+/** Di kelas demo, hanya siswa ini yang bisa dicoba pengunjung; nama lain sudah dipakai data karangan. */
 export const canTakeQuiz = (r: ResultRow) => r.status === "none";
 export const canOpenSheet = (r: ResultRow) => r.status === "finished" && r.sheet !== null && r.sheets.every((s) => s.check !== null);
+
+/** Di kelas demo: apa yang akan terbuka kalau nama ini dipilih, beserta materi latihannya. */
+export function demoTask(r: ResultRow, shared: boolean): { task: "quiz" | "practice" | "busy" | "done"; skill?: string | null } {
+  if (canTakeQuiz(r)) return { task: "quiz" };
+  if (shared && canOpenSheet(r)) return { task: "practice", skill: r.sheet };
+  return { task: r.status === "working" || r.sheets.some((s) => !s.check) ? "busy" : "done" };
+}

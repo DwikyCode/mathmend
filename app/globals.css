@@ -60,6 +60,9 @@ a { color: var(--navy); }
 .nl-move { stroke: var(--navy); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Satu bagian lembar jembatan, sama di halaman siswa dan guru */
+/* Kotak isian di soal, dan jawabannya setelah dibuka. Tetap sebaris supaya persamaannya tidak terpotong. */
+.box { margin: 0 .1em; padding: .16em .42em; border: 2px dashed var(--navy); border-radius: .3em; background: var(--paper); }
+.box.full { border: 2px solid var(--ok); background: var(--ok-soft); color: var(--ok); font-weight: 700; }
 .step-line { display: block; overflow-wrap: anywhere; }
 .step-line + .step-line { margin-top: 6px; }
 .step-line:empty { height: 1em; }

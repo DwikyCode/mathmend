@@ -1,57 +1,70 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { forget, readSaved, useSheetWait } from "@/lib/quiz-sync";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { pick, useLang } from "@/lib/i18n";
+import { forget, readSaved } from "@/lib/quiz-sync";
 import { readerOf } from "@/lib/stage";
 import type { StudentSheet } from "@/lib/types";
-import { useStudent } from "./SheetBody";
+import { AfterQuiz } from "./AfterQuiz";
 import { StudentBridge } from "./StudentBridge";
-import { Rest, useScreen } from "./StudentParts";
 import { StudentQuiz, type QuizProps } from "./StudentQuiz";
 
-/** Kuis sudah terkirim. Lembar latihan terbuka di sini begitu guru membagikannya. */
-function WaitForSheet({ code, onOpen, onAgain }: { code: string; onOpen: (sheets: StudentSheet[]) => void; onAgain: () => void }) {
-  const t = useStudent();
-  const net = useSheetWait(code, onOpen);
-  const heading = useScreen("wait", true);
-  return (
-    <Rest title={t("title")} head={t("done")} heading={heading} onAgain={onAgain}>
-      <p>{t("waitText")}</p>
-      <p className="sq-wait" aria-hidden="true"><i /><i /><i /></p>
-      <p className="sq-note">{t("waitReopen")}</p>
-      <p className="sq-net off" role="status">{net === "offline" && t("waitOffline")}</p>
-    </Rest>
-  );
-}
+type Props = Omit<QuizProps, "sheetOpen" | "suggested" | "onDone" | "onSheet" | "topicOf"> & {
+  /** null selama guru belum membagikan latihannya. */
+  sheets: StudentSheet[] | null;
+  topics: { id: string; short_en: string; short_id: string }[];
+};
 
-type Props = Omit<QuizProps, "sheetOpen" | "suggested" | "onDone"> & { /** null selama guru belum membagikannya. */ sheets: StudentSheet[] | null };
-
-/** Satu link untuk siswa. Tahapnya diingat di HP ini: kuis, menunggu, lalu lembar latihan. */
-export function StudentPage({ sheets: shared, ...quiz }: Props) {
-  const { code, isSample } = quiz;
+/** Satu link untuk siswa. Tahapnya diingat di HP ini: kuis, layar di antaranya, lalu latihan soal. */
+export function StudentPage({ sheets: shared, topics, ...quiz }: Props) {
+  const { code, demo, students, title } = quiz;
+  // Bukan objeknya: daftar nama yang dimuat ulang tidak boleh mengulang tahap siswa dari awal.
+  const isDemo = demo !== null;
+  const router = useRouter();
+  const { lang } = useLang();
   const [sheets, setSheets] = useState(shared);
   /** Siswa di HP ini yang kuisnya sudah selesai. */
   const [reader, setReader] = useState<string | null>(null);
+  /** Siswa itu sudah menekan "Mulai latihan". */
+  const [started, setStarted] = useState(false);
   const [suggested, setSuggested] = useState<string | null>(null);
 
+  useEffect(() => setSheets(shared), [shared]);
   useEffect(() => {
-    // Tautan di panduan kelas contoh menunjuk satu siswa, jadi lembar latihannya langsung terbuka.
-    const guided = isSample && window.location.hash.slice(1);
-    setReader(guided || readerOf(readSaved("quiz", code), readSaved("bridge", code)));
-  }, [code, isSample]);
+    // Tautan di panduan demo menunjuk satu siswa.
+    const guided = isDemo && window.location.hash.slice(1);
+    const kept = readSaved("bridge", code);
+    const who = guided || readerOf(readSaved("quiz", code), kept);
+    setReader(who);
+    // Latihan yang belum selesai langsung dilanjutkan.
+    setStarted(Boolean(who && kept?.studentId === who && kept.skill && !kept.done));
+  }, [code, isDemo]);
 
+  /** Daftar nama di demo menunjukkan siapa yang sudah selesai, jadi dimuat ulang setiap kali ada yang selesai. */
+  const refreshNames = useCallback(() => { if (isDemo) router.refresh(); }, [isDemo, router]);
+  const finishQuiz = useCallback((id: string) => {
+    setReader(id);
+    refreshNames();
+  }, [refreshNames]);
   const restart = (name: string | null) => {
     forget(code);
+    if (window.location.hash) window.history.replaceState(null, "", window.location.pathname);
     setSuggested(name);
     setReader(null);
+    setStarted(false);
+    refreshNames();
+  };
+  const topicOf = (id: string, inSentence = false) => {
+    const found = topics.find((x) => x.id === id);
+    const name = found ? pick(found, "short", lang) : "";
+    return inSentence ? name.charAt(0).toLowerCase() + name.slice(1) : name;
   };
 
-  if (!reader) return <StudentQuiz {...quiz} sheetOpen={sheets !== null} suggested={suggested} onDone={setReader} />;
-  if (!sheets) return <WaitForSheet code={code} onOpen={setSheets} onAgain={() => restart(null)} />;
-  return (
-    <StudentBridge
-      key={reader} code={code} isSample={isSample} studentId={reader} sheets={sheets}
-      onClosed={() => setSheets(null)} onQuiz={() => restart(reader)} onAgain={() => restart(null)}
-    />
-  );
+  if (!reader) return <StudentQuiz {...quiz} sheetOpen={sheets !== null} suggested={suggested} onDone={finishQuiz} onSheet={setReader} topicOf={topicOf} />;
+  const common = { code, demo, studentId: reader, name: students.find((s) => s.id === reader)?.name ?? "", topicOf, onQuiz: () => restart(reader), onAgain: () => restart(null) };
+  if (!started || !sheets) {
+    return <AfterQuiz key={reader} {...common} chapter={pick(title, "short", lang)} sheets={sheets} onSheets={setSheets} onStart={() => setStarted(true)} />;
+  }
+  return <StudentBridge key={reader} {...common} sheets={sheets} onClosed={() => { setStarted(false); setSheets(null); }} onDone={refreshNames} />;
 }

@@ -13,15 +13,15 @@
       "text_id": "Perkalian mulai dari kelompok yang sama besar, lalu dipecah menjadi bagian yang mudah. Angka yang mudah membuat siswa fokus pada caranya.",
       "references": ["E", "D"] },
     "integer-operations": {
-      "text_en": "Adding and subtracting are shown as moves on a number line. In one study on subtraction in grades 5 and 6, this seemed more effective as a first method than using chips. In that study students acted out the moves, while this sheet uses drawings.",
-      "text_id": "Menambah dan mengurangi ditunjukkan sebagai gerakan di garis bilangan. Dalam satu penelitian tentang pengurangan di kelas 5 dan 6, cara ini tampak lebih efektif sebagai cara pertama daripada memakai keping. Di penelitian itu siswa memperagakannya, sedangkan lembar ini memakai gambar.",
+      "text_en": "Adding and subtracting are shown as moves on a number line. In one study on subtraction in grades 5 and 6, this seemed more effective as a first method than using chips. In that study students acted out the moves, while this practice uses drawings.",
+      "text_id": "Menambah dan mengurangi ditunjukkan sebagai gerakan di garis bilangan. Dalam satu penelitian tentang pengurangan di kelas 5 dan 6, cara ini tampak lebih efektif sebagai cara pertama daripada memakai keping. Di penelitian itu siswa memperagakannya, sedangkan latihan ini memakai gambar.",
       "references": ["B", "E"] },
     "order-of-operations": {
-      "text_en": "Students make more mistakes when the leftmost operation does not come first, as in 5 + 2 × 4. So this sheet starts with that kind of example.",
-      "text_id": "Siswa lebih sering salah kalau operasi paling kiri bukan yang dihitung dulu, seperti 5 + 2 × 4. Karena itu lembar ini mulai dari contoh seperti itu.",
+      "text_en": "Students make more mistakes when the leftmost operation does not come first, as in 5 + 2 × 4. So this practice starts with that kind of example.",
+      "text_id": "Siswa lebih sering salah kalau operasi paling kiri bukan yang dihitung dulu, seperti 5 + 2 × 4. Karena itu latihan ini mulai dari contoh seperti itu.",
       "references": ["C"] },
     "distributive-property": {
-      "text_en": "This sheet starts with marbles in bags, then moves to numbers. Linking real objects to numbers is recommended for teaching the distributive property.",
+      "text_en": "This practice starts with marbles in bags, then moves to numbers. Linking real objects to numbers is recommended for teaching the distributive property.",
       "text_id": "Lembar ini mulai dari kelereng di dalam kantong, lalu angkanya. Menghubungkan benda nyata dengan angka disarankan untuk mengajarkan sifat distributif.",
       "references": ["D", "E"] }
   }

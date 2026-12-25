@@ -28,6 +28,15 @@ describe.each([["Bab 1", file], ["Bab 4", file4]] as const)("isi %s", (_, chapte
   });
 });
 
+it("bagian terakhir setiap latihan menyebut babnya", () => {
+  for (const [chapter, f] of [["g7-ch1", file], ["g7-ch4", file4]] as const) {
+    const c = grade7.chapters.find((x) => x.id === chapter)!;
+    for (const b of f.items.flatMap((i) => i.blocks ?? []).filter((x) => x.kind === "next")) {
+      expect([b.heading_en, b.heading_id]).toEqual([`You will use this in Chapter ${c.number}: ${c.title_en}`, `Nanti dipakai di Bab ${c.number}: ${c.title_id}`]);
+    }
+  }
+});
+
 describe("contoh angka setiap materi", () => {
   const squeeze = (s: string) => s.replace(/\s/g, "");
   const quizzed = [...file.items, ...file4.items].filter((i) => i.type !== "bridge").flatMap((i) => [i.text_id, ...i.options!.map((o) => o.text_id)]).map(squeeze);

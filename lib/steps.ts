@@ -15,6 +15,9 @@ export const holdStep = (line: string) =>
     // Bilangan di akhir kalimat tidak sendirian di baris baru.
     .replace(/ (?=−?\d+\.?$)/, "\u00a0");
 
+/** Isi kotak □ di soal latihan: bilangan di awal jawabannya, misalnya "6" dari "6, karena …". */
+export const boxAnswer = (answer: string) => answer.match(/^[−-]?\d+(?:[.,]\d+)?/)?.[0];
+
 /** Soal di susunan ke bawah seperti tertulis di teks, misalnya "403 − 167". */
 export const columnText = ({ a, op, b }: ColumnFigure) => `${a} ${op.replace("-", "−")} ${b}`;
 

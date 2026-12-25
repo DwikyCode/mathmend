@@ -6,7 +6,7 @@ import type { Net } from "@/lib/quiz-sync";
 import type { Answers, StudentQuestion } from "@/lib/types";
 import { LangToggle } from "./LangToggle";
 import { NumberLine } from "./NumberLine";
-import { useStudent } from "./SheetBody";
+import { Boxed, useStudent } from "./SheetBody";
 
 export function StudentTop({ title, onBack }: { title: string; onBack?: () => void }) {
   const t = useStudent();
@@ -36,27 +36,31 @@ export function useScreen(place: string, late = false): RefObject<HTMLHeadingEle
   return heading;
 }
 
+/** Kelas demo: alamat halaman gurunya, kalau kelas itu memang milik pengunjung ini. */
+export type Demo = { teacher?: string };
+/** Yang akan terbuka untuk satu nama. Hanya diisi di kelas demo; kelas sungguhan tidak menampilkan keadaan siswa lain. */
+export type Task = "quiz" | "practice" | "busy" | "done";
+export type StudentName = { id: string; name: string; task?: Task; /** Materi latihannya. */ skill?: string | null };
+
 type PickProps = {
-  title: string; before: string; warning?: string; ready: boolean;
-  students: { id: string; name: string }[]; picked: string | null; onPick: (id: string) => void; onStart: () => void;
+  title: string; head: string; before: string; start?: string; warning?: string; ready: boolean;
+  students: StudentName[]; picked: string | null; onPick: (id: string) => void; onStart: () => void;
   heading: RefObject<HTMLHeadingElement | null>;
   /** Diisi jika belum atau tidak lagi dibuka guru. */
   closed?: { title: string; text: string };
-  /** Kelas contoh: hanya siswa yang masih bisa dicoba yang ditampilkan. */
-  isSample?: boolean;
   children: ReactNode;
 };
 
 /** Layar pertama siswa: penjelasan singkat lalu memilih nama. */
-export function PickName({ title, before, warning, ready, students, picked, onPick, onStart, heading, closed, isSample = false, children }: PickProps) {
+export function PickName({ title, head, before, start, warning, ready, students, picked, onPick, onStart, heading, closed, children }: PickProps) {
   const t = useStudent();
   const chosen = students.find((s) => s.id === picked);
   return (
     <main className="sq">
       <StudentTop title={title} />
       <div className="sq-body">
-        {(isSample || closed) && <p className="sq-note">{isSample && <b className="sq-sample">{t("sample")}</b>}{closed && before}</p>}
-        <h1 ref={heading} tabIndex={-1}>{closed?.title ?? before}</h1>
+        {closed && <p className="sq-note">{before}</p>}
+        <h1 ref={heading} tabIndex={-1}>{closed?.title ?? head}</h1>
         {warning && <p className="sq-warn" role="alert">{warning}</p>}
         {closed ? (
           !warning && <p>{closed.text}</p>
@@ -64,10 +68,12 @@ export function PickName({ title, before, warning, ready, students, picked, onPi
           <>
             {children}
             <h2>{t("who")}</h2>
-            {isSample ? <p className="sq-note sq-goal">{t(students.length ? "sampleNames" : "sampleDone")}</p> : students.length === 0 && <p>{t("noStudents")}</p>}
+            {students.length === 0 && <p>{t("noStudents")}</p>}
             <div className="sq-names">
               {students.map((s) => (
-                <button key={s.id} type="button" disabled={!ready} aria-pressed={picked === s.id} onClick={() => onPick(s.id)}>{s.name}</button>
+                <button key={s.id} type="button" disabled={!ready || s.task === "busy" || s.task === "done"} aria-pressed={picked === s.id} onClick={() => onPick(s.id)}>
+                  {s.name}{s.task && <small>{t(`task.${s.task}`)}</small>}
+                </button>
               ))}
             </div>
           </>
@@ -75,7 +81,7 @@ export function PickName({ title, before, warning, ready, students, picked, onPi
       </div>
       {!closed && (
         <div className="sq-foot">
-          <button type="button" className="btn" disabled={!chosen} onClick={onStart}>{chosen ? t("startAs", { name: chosen.name }) : t("start")}</button>
+          <button type="button" className="btn" disabled={!chosen} onClick={onStart}>{chosen ? (start ?? t("startAs", { name: chosen.name })) : t("start")}</button>
         </div>
       )}
     </main>
@@ -99,7 +105,7 @@ export function Question({ q, answers, onChange, heading }: { q: StudentQuestion
   return (
     <>
       <div className="sq-card">
-        <h1 ref={heading} tabIndex={-1} style={{ margin: 0, font: "inherit", outline: "none", boxShadow: "none" }}>{holdMath(text)}</h1>
+        <h1 ref={heading} tabIndex={-1} style={{ margin: 0, font: "inherit", outline: "none", boxShadow: "none" }}><Boxed text={holdMath(text)} /></h1>
         {q.figure && <NumberLine figure={q.figure} label={t("figure", q.figure)} />}
       </div>
       <div className={tight ? "sq-opts tight" : "sq-opts"}>
@@ -182,17 +188,38 @@ export function Sending({ title, net, heading, onRetry }: { title: string; net: 
   );
 }
 
-/** Layar tanpa tugas: sudah terkirim, menunggu guru, atau tidak ada lembar. Tidak pernah menampilkan nilai. */
-export function Rest({ title, head, heading, onAgain, children }: { title: string; head: string; heading: Heading; onAgain: () => void; children: ReactNode }) {
+/** Ucapan setelah menyelesaikan sesuatu: centang yang digambar sebentar. Sama untuk semua siswa. */
+export const Cheer = () => (
+  <svg className="sq-cheer" viewBox="0 0 120 120" aria-hidden="true">
+    {["M60 4v12", "M104 26l-9 8", "M112 74l-12-3", "M16 26l9 8", "M8 74l12-3"].map((d, i) => <path key={d} className="ray" d={d} stroke={i % 2 ? "#3f9a75" : "#ffd34d"} />)}
+    <circle cx="60" cy="64" r="36" fill="#17694a" />
+    <path className="tick" d="M43 65l12 12 23-25" pathLength="1" />
+  </svg>
+);
+
+/** Tombol di kelas demo setelah satu siswa selesai. */
+export function DemoNext({ demo, onAgain }: { demo: Demo; onAgain: () => void }) {
+  const t = useStudent();
+  return (
+    <div className="sq-acts">
+      {demo.teacher && <a className="btn" href={demo.teacher}>{t("toTeacher")}</a>}
+      <button type="button" className={demo.teacher ? "btn light" : "btn"} onClick={onAgain}>{t("tryAnother")}</button>
+    </div>
+  );
+}
+
+/** Layar tanpa soal, dengan pesan dan tombolnya di tengah. Tidak pernah menampilkan nilai. */
+export function Rest({ title, head, heading, onAgain, cheer, children }: { title: string; head: string; heading: Heading; onAgain?: () => void; cheer?: ReactNode; children: ReactNode }) {
   const t = useStudent();
   return (
     <main className="sq">
       <StudentTop title={title} />
-      <div className="sq-body">
+      <div className="sq-body sq-center">
+        {cheer}
         <h1 ref={heading} tabIndex={-1}>{head}</h1>
         {children}
       </div>
-      <div className="sq-foot"><button type="button" className="sq-again" onClick={onAgain}>{t("again")}</button></div>
+      {onAgain && <div className="sq-foot"><button type="button" className="sq-again" onClick={onAgain}>{t("again")}</button></div>}
     </main>
   );
 }

@@ -1,28 +1,36 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pick, useLang } from "@/lib/i18n";
 import { nextStop } from "@/lib/quiz-steps";
 import { useSync } from "@/lib/quiz-sync";
 import type { StudentQuestion } from "@/lib/types";
 import { versionsFor } from "@/lib/versions";
 import { useStudent } from "./SheetBody";
-import { NetStatus, PickName, Question, QuestionNumbers, Review, Sending, StudentTop, useScreen } from "./StudentParts";
+import { NetStatus, PickName, Question, QuestionNumbers, Rest, Review, Sending, StudentTop, useScreen, type Demo, type StudentName } from "./StudentParts";
 
 export type QuizProps = {
-  code: string; isOpen: boolean; isSample: boolean; title: { title_en: string; title_id: string };
-  students: { id: string; name: string }[];
+  code: string; isOpen: boolean; title: { title_en: string; title_id: string; short_en: string; short_id: string };
+  /** Hanya untuk kelas demo. */
+  demo: Demo | null;
+  students: StudentName[];
   /** Semua versi soal untuk setiap nomor. */
   numbers: StudentQuestion[][];
   /** Lembar latihannya sudah dibagikan guru. */
   sheetOpen: boolean;
   /** Nama yang sudah terpilih sejak awal. */
   suggested: string | null;
-  /** Kuis siswa ini sudah selesai, jadi tahap berikutnya lembar latihan. */
+  /** Kuis siswa ini sudah selesai. */
   onDone: (studentId: string) => void;
+  /** Di demo: siswa ini langsung ke latihannya, tanpa kuis. */
+  onSheet: (studentId: string) => void;
+  topicOf: (id: string) => string;
 };
 
-export function StudentQuiz({ code, isOpen, isSample, title, students, numbers, sheetOpen, suggested, onDone }: QuizProps) {
+/** Paling lama menunggu jawaban server sebelum soal pertama tampil, supaya internet lambat tidak menahan siswa. */
+const PATIENCE = 2500;
+
+export function StudentQuiz({ code, isOpen, demo, title, students, numbers, sheetOpen, suggested, onDone, onSheet, topicOf }: QuizProps) {
   const t = useStudent();
   const { lang } = useLang();
   const { state, net, refused, setRefused, update, retry } = useSync("quiz", code);
@@ -31,6 +39,16 @@ export function StudentQuiz({ code, isOpen, isSample, title, students, numbers, 
   /** Benar setelah siswa memilih nomor dari layar periksa. */
   const [checking, setChecking] = useState(false);
   const picked = chosen ?? suggested;
+  /** Nama baru dipilih, dan server belum memberi tahu apakah kuisnya sudah pernah selesai. */
+  const [opening, setOpening] = useState(false);
+  const asking = useRef(false);
+  useEffect(() => {
+    if (!opening) return;
+    if (net === "saving") asking.current = true;
+    else if (asking.current) setOpening(false);
+    const timer = setTimeout(() => setOpening(false), PATIENCE);
+    return () => clearTimeout(timer);
+  }, [opening, net]);
 
   const finished = state?.done ? state.studentId : null;
   useEffect(() => {
@@ -45,7 +63,7 @@ export function StudentQuiz({ code, isOpen, isSample, title, students, numbers, 
   const full = total > 0 && answered.every(Boolean);
   const reviewing = (state?.index ?? 0) >= total && !full;
   const index = reviewing ? total : Math.min(state?.index ?? 0, total - 1);
-  const step = !state?.studentId ? "name" : state.done || state.finish ? "sending" : reviewing ? "review" : "question";
+  const step = !state?.studentId ? "name" : state.done || state.finish ? "sending" : opening ? "opening" : reviewing ? "review" : "question";
   const heading = useScreen(`${step}:${step === "question" ? index : ""}`);
 
   const go = (to: number) => {
@@ -54,20 +72,42 @@ export function StudentQuiz({ code, isOpen, isSample, title, students, numbers, 
   };
   const finish = () => update({ finish: true }, 0);
   if (step === "name") {
-    return (
-      <PickName
-        title={t(isOpen || !sheetOpen ? "title" : "sheetTitle")} before={t("before", { chapter: pick(title, "title", lang) })} heading={heading} ready={state !== null}
-        warning={refused === "taken" || refused === "closed" || refused === "goneName" ? t(refused) : undefined}
-        isSample={isSample} students={students} picked={picked} onPick={setChosen}
-        onStart={() => { setRefused(null); setChecking(false); update({ studentId: picked, index: 0 }, 0); }}
-        closed={!isOpen && !sheetOpen && !state?.finish ? { title: t("closedTitle"), text: t("closedAsk") } : undefined}
-      >
+    const before = t("before", { chapter: pick(title, "title", lang) });
+    const quizIntro = (
+      <>
         <p>{isOpen ? t(sheetOpen ? "introBoth" : "intro", { n: total, m: Math.max(1, Math.round((total * 5) / 9)) }) : t("sheetIntro")}</p>
         {isOpen && <p>{t("introStay")}</p>}
+      </>
+    );
+    // Di demo, judul dan penjelasannya mengikuti apa yang akan terbuka untuk nama yang dipilih.
+    const one = demo ? students.find((s) => s.id === picked) : undefined;
+    const practice = one?.task === "practice";
+    const free = students.some((s) => s.task === "quiz" || s.task === "practice");
+    return (
+      <PickName
+        title={t(practice || (!isOpen && sheetOpen) ? "sheetTitle" : "title")} before={before} heading={heading} ready={state !== null}
+        head={demo && !one ? t("demoPick") : practice ? t("sheetFor", { topic: topicOf(one!.skill ?? "") }) : before}
+        start={one && t(practice ? "startSheetAs" : "startQuizAs", { name: one.name })}
+        warning={refused === "taken" || refused === "closed" || refused === "goneName" ? t(refused) : undefined}
+        students={students} picked={picked} onPick={setChosen}
+        onStart={() => {
+          setRefused(null);
+          if (practice) return onSheet(one!.id);
+          setChecking(false);
+          asking.current = false;
+          setOpening(true);
+          update({ studentId: picked, index: 0 }, 0);
+        }}
+        closed={!isOpen && !sheetOpen && !state?.finish ? { title: t("closedTitle"), text: t("closedAsk") } : undefined}
+      >
+        {demo
+          ? <div className="sq-intro">{!one ? <p>{t(free ? "demoPickText" : "demoNone")}</p> : practice ? <p>{t("sheetIntro")}</p> : quizIntro}</div>
+          : quizIntro}
       </PickName>
     );
   }
 
+  if (step === "opening") return <Rest title={t("title")} head={t("moment")} heading={heading}><p className="sq-wait" aria-hidden="true"><i /><i /><i /></p></Rest>;
   if (step === "sending") return <Sending title={t("title")} net={net} heading={heading} onRetry={retry} />;
 
   const answers = state!.answers;

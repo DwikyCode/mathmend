@@ -66,8 +66,8 @@ describe("dua bahasa", () => {
   });
   it("istilah lama tidak muncul di layar", () => {
     const old = {
-      id: /\b(audit|butir|draf|dasar|jembatan|titik mulai|diagnosis|tingkat bantuan|mulai dari sini|bantu dulu|pantau|siap lanjut|cek ulang|perlu guru|izinkan|perbarui)\b/i,
-      en: /\b(audit|draft|bridge|diagnosis|support level|basic topic|start here|help first|monitor|re-?check)\b/i,
+      id: /\b(lembar|audit|butir|draf|dasar|jembatan|titik mulai|diagnosis|tingkat bantuan|mulai dari sini|bantu dulu|pantau|siap lanjut(?! ke bab baru)|cek ulang|perlu guru|izinkan|perbarui)\b/i,
+      en: /\b(practice sheets?|worksheet|audit|draft|bridge|diagnosis|support level|basic topic|start here|help first|monitor|re-?check)\b/i,
     };
     for (const texts of [siteId, studentId, reviewId]) for (const [key, text] of Object.entries(texts)) expect(text, key).not.toMatch(old.id);
     for (const texts of [siteEn, studentEn, reviewEn]) for (const [key, text] of Object.entries(texts)) expect(text, key).not.toMatch(old.en);

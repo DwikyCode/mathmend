@@ -1,31 +1,38 @@
 import { notFound } from "next/navigation";
 import { StudentPage } from "@/components/StudentPage";
 import { forStudent, getVersions } from "@/lib/content";
-import { listAttempts, listBridgeAttempts, listStudents, quizByCode } from "@/lib/data";
+import { findClass, listAttempts, listBridgeAttempts, listStudents, quizByCode } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
 import { pageTitle } from "@/lib/lang";
-import { canOpenSheet, canTakeQuiz, classResult } from "@/lib/results";
+import { stepPath } from "@/lib/next-action";
+import { demoTask, classResult } from "@/lib/results";
 import { studentSheets } from "@/lib/sheets";
+import type { StudentName } from "@/components/StudentParts";
 import "../../student.css";
 
 export const generateMetadata = pageTitle("tab.quiz", { robots: { index: false } });
 
-/** Satu link untuk siswa: kuis, lalu lembar latihan setelah guru membagikannya. */
+/** Satu link untuk siswa: kuis, lalu latihan soal setelah guru membagikannya. */
 export default async function Page({ params }: { params: Promise<{ code: string }> }) {
   const quiz = (await quizByCode((await params).code)) ?? notFound();
-  const { title_en, title_id } = quizLabels(quiz);
+  const { skills, ...title } = quizLabels(quiz);
   const isSample = quiz.classes.is_sample;
   const [everyone, sheets] = await Promise.all([listStudents(quiz.class_id), studentSheets(quiz)]);
-  let students = everyone;
+  let students: StudentName[] = everyone.map(({ id, name }) => ({ id, name }));
+  let demo = null;
   if (isSample) {
-    const [attempts, opened] = await Promise.all([listAttempts(quiz.id), listBridgeAttempts(quiz.id)]);
-    const free = classResult(quiz, everyone, attempts, opened).rows.filter((r) => canTakeQuiz(r) || (sheets && canOpenSheet(r))).map((r) => r.id);
-    students = everyone.filter((s) => free.includes(s.id));
+    // Di demo, setiap nama menunjukkan apa yang akan terbuka. Yang masih bisa dicoba ada di depan.
+    const [attempts, opened, mine] = await Promise.all([listAttempts(quiz.id), listBridgeAttempts(quiz.id), findClass(quiz.class_id)]);
+    const { rows } = classResult(quiz, everyone, attempts, opened);
+    const named = students.map((s) => ({ ...s, ...demoTask(rows.find((r) => r.id === s.id)!, sheets !== null) }));
+    const free = (s: StudentName) => s.task === "quiz" || s.task === "practice";
+    students = [...named.filter(free), ...named.filter((s) => !free(s))];
+    demo = { teacher: mine ? stepPath(quiz.class_id, quiz.id, 2) : undefined };
   }
   return (
     <StudentPage
-      code={quiz.code} isOpen={quiz.is_open} isSample={isSample} title={{ title_en, title_id }}
-      students={students.map(({ id, name }) => ({ id, name }))}
+      code={quiz.code} isOpen={quiz.is_open} demo={demo} title={title} students={students}
+      topics={skills.map(({ id, short_en, short_id }) => ({ id, short_en, short_id }))}
       numbers={getVersions(quiz.question_ids).map((versions) => versions.map(forStudent))} sheets={sheets}
     />
   );

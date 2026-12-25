@@ -7,19 +7,22 @@ import { useSync } from "@/lib/quiz-sync";
 import { sheetScreens } from "@/lib/screens";
 import type { StudentSheet } from "@/lib/types";
 import { SheetBody, useBlockTitle, useStudent } from "./SheetBody";
-import { NetStatus, Question, Rest, Review, Sending, StudentTop, useScreen } from "./StudentParts";
+import { Cheer, DemoNext, NetStatus, Question, Rest, Review, Sending, StudentTop, useScreen, type Demo } from "./StudentParts";
 
 type Props = {
-  code: string; isSample: boolean; studentId: string; sheets: StudentSheet[];
+  code: string; demo: Demo | null; studentId: string; name: string; sheets: StudentSheet[];
+  topicOf: (id: string) => string;
   /** Guru menutup lembar latihan sebelum siswa ini membukanya. */
   onClosed: () => void;
   /** Siswa ini perlu mengerjakan kuis dulu, misalnya karena guru meminta kuisnya diulang. */
   onQuiz: () => void;
   onAgain: () => void;
+  /** Latihannya baru saja terkirim. */
+  onDone: () => void;
 };
 
-/** Lembar latihan satu siswa, terbuka tanpa memilih nama lagi. */
-export function StudentBridge({ code, isSample, studentId, sheets, onClosed, onQuiz, onAgain }: Props) {
+/** Latihan soal satu siswa, terbuka tanpa memilih nama lagi. */
+export function StudentBridge({ code, demo, studentId, name: student, sheets, topicOf, onClosed, onQuiz, onAgain, onDone }: Props) {
   const t = useStudent();
   const { lang } = useLang();
   const blockTitle = useBlockTitle();
@@ -60,19 +63,23 @@ export function StudentBridge({ code, isSample, studentId, sheets, onClosed, onQ
     : index < total ? "check"
     : checks.length ? "review" : "end";
   const heading = useScreen(`${step}:${step === "part" || step === "check" ? index : ""}`, true);
-  const name = t("sheetTitle");
+  const name = mine ? t("sheetFor", { topic: topicOf(mine.skill) }) : t("sheetTitle");
+  useEffect(() => {
+    if (step === "done") onDone();
+  }, [step, onDone]);
 
   if (step === "stop") {
     return (
-      <Rest title={name} head={t(refused === "none" ? "done" : "sheetBlocked")} heading={heading} onAgain={onAgain}>
+      <Rest title={name} head={t("sheetBlocked")} heading={heading} onAgain={onAgain}>
         <p>{t(refused === "none" ? "sheetNone" : refused === "taken" ? "taken" : "goneName")}</p>
       </Rest>
     );
   }
   if (step === "done") {
     return (
-      <Rest title={name} head={t("done")} heading={heading} onAgain={onAgain}>
-        <p>{isSample ? <><b className="sq-sample">{t("sample")}</b>{t("sampleBack")}</> : t("sheetDoneText")}</p>
+      <Rest title={name} head={t("great", { name: student })} heading={heading} cheer={<Cheer />} onAgain={demo ? undefined : onAgain}>
+        <p>{t("sheetDone")}</p>
+        {demo ? <DemoNext demo={demo} onAgain={onAgain} /> : <p>{t("sheetDoneText")}</p>}
       </Rest>
     );
   }
@@ -112,7 +119,13 @@ export function StudentBridge({ code, isSample, studentId, sheets, onClosed, onQ
     return <Review title={name} questions={checks} answers={answers} net={net} heading={heading} onGo={(n) => { setChecking(true); go(parts + n); }} onFinish={finish} />;
   }
 
-  const bar = <div className="sq-bar" aria-hidden="true"><i style={{ transform: `scaleX(${(index + 1) / total})` }} /></div>;
+  // Semua layar dihitung dalam satu urutan, termasuk dua soal terakhir.
+  const progress = (
+    <>
+      <p className="sq-count"><strong>{t("progress", { n: index + 1, total })}</strong></p>
+      <div className="sq-bar" aria-hidden="true"><i style={{ transform: `scaleX(${(index + 1) / total})` }} /></div>
+    </>
+  );
   if (step === "check") {
     const at = index - parts;
     const next = nextStop(answered, at, checking);
@@ -120,10 +133,9 @@ export function StudentBridge({ code, isSample, studentId, sheets, onClosed, onQ
       <main className="sq">
         <StudentTop title={name} onBack={() => go(index - 1)} />
         <div className="sq-body">
-          <p className="sq-count">{t("checkQuestion")}<strong>{at + 1}/{checks.length}</strong></p>
-          {bar}
+          {progress}
           <div key={index} className={back ? "sq-slide prev" : "sq-slide"}>
-            {at === 0 && <p className="sq-note sq-goal">{t("checkIntro")}</p>}
+            {at === 0 && <p className="sq-note sq-goal"><b>{t("checkQuestion")}.</b> {t("checkIntro")}</p>}
             <Question q={checks[at]} answers={answers} onChange={(given) => update({ answers: given })} heading={heading} />
           </div>
         </div>
@@ -143,8 +155,7 @@ export function StudentBridge({ code, isSample, studentId, sheets, onClosed, onQ
     <main className="sq">
       <StudentTop title={name} onBack={index > 0 ? () => go(index - 1) : undefined} />
       <div className="sq-body">
-        <p className="sq-count">{t("part")}<strong>{index + 1}/{parts}</strong></p>
-        {bar}
+        {progress}
         <div key={index} className={back ? "sq-slide prev" : "sq-slide"}>
           {index === 0 && <p className="sq-note sq-goal">{pick(mine!.sheet, "text", lang)} {t("sheetStart")}</p>}
           <h1 ref={heading} tabIndex={-1}>{blockTitle(first)}</h1>

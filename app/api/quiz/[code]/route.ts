@@ -41,8 +41,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ cod
     }
     if (!row) return reply({ ok: false, reason: "gone" }, 404);
     if (row.device_key_hash !== owner) {
-      // Siswa yang pindah HP setelah kuisnya selesai melanjutkan ke lembar latihan.
-      return row.submitted_at && quiz.bridge_open ? reply({ ok: true, finished: true }, 200) : reply({ ok: false, reason: "taken" }, 409);
+      // Kuisnya sudah selesai di HP lain: tidak perlu mengulang, dan latihannya bisa dilanjutkan di sini.
+      return row.submitted_at ? reply({ ok: true, finished: true }, 200) : reply({ ok: false, reason: "taken" }, 409);
     }
     if (row.submitted_at) return reply({ ok: true, finished: true }, 200);
 

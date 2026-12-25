@@ -346,7 +346,7 @@
         { "kind": "try", "text_en": "Write 412, 214, and 421 in order from smallest to largest.", "text_id": "Urutkan 412, 214, dan 421 dari yang terkecil ke yang terbesar.",
           "answer_en": "214, 412, 421", "answer_id": "214, 412, 421",
           "calc": [{ "expr": "sort(412, 214, 421)", "value": [214, 412, 421] }] },
-        { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
+        { "kind": "next", "heading_en": "You will use this in Chapter 1: Integers", "heading_id": "Nanti dipakai di Bab 1: Bilangan Bulat",
           "text_en": "In Integers, the number line continues to the left of 0 with negative numbers: −1, −2, −3, and so on. The rule stays the same: the number further to the right is larger.\nSo −1 is larger than −3.",
           "text_id": "Di bab Bilangan Bulat, garis bilangan berlanjut ke kiri 0 dengan bilangan negatif: −1, −2, −3, dan seterusnya. Aturannya tetap sama: bilangan yang lebih ke kanan lebih besar.\nJadi −1 lebih besar dari −3.",
           "calc": [{ "expr": "max(-1, -3)", "value": -1 }] }
@@ -435,7 +435,7 @@
         { "kind": "try", "text_en": "A shop has 120 eggs. It sells 45 eggs, then receives 30 more. How many eggs are there now?", "text_id": "Sebuah toko punya 120 telur. Toko itu menjual 45 telur, lalu menerima 30 telur lagi. Berapa telur yang ada sekarang?",
           "answer_en": "120 − 45 + 30. Work from left to right.\n120 − 45 = 75.\n75 + 30 = 105.", "answer_id": "120 − 45 + 30. Kerjakan dari kiri ke kanan.\n120 − 45 = 75.\n75 + 30 = 105.",
           "calc": [{ "expr": "120 - 45", "value": 75 }, { "expr": "75 + 30", "value": 105 }] },
-        { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
+        { "kind": "next", "heading_en": "You will use this in Chapter 1: Integers", "heading_id": "Nanti dipakai di Bab 1: Bilangan Bulat",
           "text_en": "In Integers, a result can go below 0. Think of moving on a number line: subtracting 5 means moving 5 steps to the left.\nFor 3 − 5, start at 3 and move 5 steps to the left.\nYou pass 0 and stop at −2.\nSo 3 − 5 = −2.",
           "text_id": "Di bab Bilangan Bulat, hasil hitungan bisa kurang dari 0. Bayangkan bergerak pada garis bilangan: mengurangi 5 berarti bergerak 5 langkah ke kiri.\nUntuk 3 − 5, mulai dari 3 lalu bergerak 5 langkah ke kiri.\nKamu melewati 0 dan berhenti di −2.\nJadi 3 − 5 = −2.",
           "calc": [{ "expr": "3 - 5", "value": -2 }] }
@@ -501,7 +501,7 @@
           "calc": [{ "expr": "40 * 3", "value": 120 }, { "expr": "5 * 3", "value": 15 }, { "expr": "120 + 15", "value": 135 }, { "expr": "45 * 3", "value": 135 }] },
         { "kind": "try", "text_en": "What is 78 ÷ 6?", "text_id": "Berapa hasil 78 ÷ 6?", "answer_en": "60 ÷ 6 = 10.\n18 ÷ 6 = 3.\nThen add: 10 + 3 = 13.", "answer_id": "60 ÷ 6 = 10.\n18 ÷ 6 = 3.\nLalu jumlahkan: 10 + 3 = 13.",
           "calc": [{ "expr": "60 / 6", "value": 10 }, { "expr": "18 / 6", "value": 3 }, { "expr": "78 / 6", "value": 13 }] },
-        { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
+        { "kind": "next", "heading_en": "You will use this in Chapter 1: Integers", "heading_id": "Nanti dipakai di Bab 1: Bilangan Bulat",
           "text_en": "In Integers, you will multiply negative numbers too. Equal groups still work.\n4 × (−3) means 4 groups of −3.\nSo 4 × (−3) = −12.\nThe multiplication 4 × 3 = 12 is the same. Only the sign is new.",
           "text_id": "Di bab Bilangan Bulat, kamu juga akan mengalikan bilangan negatif. Cara kelompok tetap berlaku.\n4 × (−3) berarti 4 kelompok yang masing-masing berisi −3.\nJadi 4 × (−3) = −12.\nPerkalian 4 × 3 = 12 tetap sama. Yang baru hanya tandanya.",
           "calc": [{ "expr": "4 * -3", "value": -12 }, { "expr": "4 * 3", "value": 12 }] }

@@ -14,6 +14,8 @@ export type Saved = {
   left: number;
   finish: boolean;
   done: boolean;
+  /** Sudah selesai sebelum namanya dipilih di sini, jadi siswa tidak baru saja mengerjakannya. */
+  again: boolean;
 };
 export type Net = "saved" | "saving" | "offline";
 export type Refused = "taken" | "closed" | "none" | "quiz" | "goneName";
@@ -48,7 +50,7 @@ export function forget(code: string) {
 function fresh(): Saved {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   const key = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-  return { key, studentId: null, skill: null, answers: {}, index: 0, left: 0, finish: false, done: false };
+  return { key, studentId: null, skill: null, answers: {}, index: 0, left: 0, finish: false, done: false, again: false };
 }
 
 /** Menyimpan jawaban di HP lebih dulu, lalu mengirimnya ke server dan mencoba lagi jika koneksi putus. */
@@ -98,7 +100,7 @@ export function useSync(kind: Kind, code: string) {
           setNet("saved");
           // Lembar baru dari server: mulai dari bagian pertama.
           if (reply.skill && reply.skill !== now.current.skill) write({ ...now.current, skill: reply.skill, index: 0, answers: {}, finish: false });
-          if (reply.finished) write({ ...now.current, done: true });
+          if (reply.finished) write({ ...now.current, done: true, again: !now.current.finish });
         } else if (reply.reason !== "invalid" && reply.reason !== "server") {
           // Nama harus dipilih ulang; jawaban di HP tidak dihapus.
           sent.current = version.current;
@@ -165,6 +167,20 @@ export function useSync(kind: Kind, code: string) {
   }, [kind, code, send, retry, update, write]);
 
   return { state, net, refused, setRefused, update, retry };
+}
+
+/** Menanyakan apa yang menunggu siswa ini. Hasilnya null kalau internet putus. */
+export async function peekNext(code: string, studentId: string): Promise<SaveReply | null> {
+  const { key } = readSaved("bridge", code) ?? readSaved("quiz", code) ?? fresh();
+  try {
+    const res = await fetch(`/api/bridge/${code}`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ studentId, key, peek: true }), signal: AbortSignal.timeout(12_000),
+    });
+    const reply = (await res.json()) as SaveReply;
+    return reply.ok || reply.reason !== "server" ? reply : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Jeda antarpengecekan: 15 detik selama 10 menit pertama, lalu 1 menit supaya tetap ringan. */
