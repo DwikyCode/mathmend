@@ -3,17 +3,21 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type ReactNode } from "react";
 import { resetAttempt, resetSheet } from "@/app/actions";
+import type { Insight } from "@/lib/insight";
 import type { quizLabels } from "@/lib/labels";
 import { GROUPS, type ClassResult, type Group, type ResultRow } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import { Ask } from "./Ask";
 import { Again } from "./Icons";
+import { WrongAnswers } from "./Insight";
 import { Menu } from "./Menu";
 import { useTopic } from "./Topic";
 
 type Ids = { classId: string; quizId: string };
 type Props = Ids & {
   labels: ReturnType<typeof quizLabels>; result: ClassResult; shared: boolean;
+  /** Jawaban salah di kuis, per siswa. */
+  wrong: Insight["wrong"];
   /** Panduan demo: di baris judul daftar, dan di bawah rincian siswa yang terbuka di HP. */
   hint?: ReactNode;
   after?: ReactNode;
@@ -56,7 +60,7 @@ function useAdvice({ labels }: Pick<Props, "labels">) {
 }
 
 /** Rincian satu siswa: tindakan guru dulu, lalu hasil setelah latihan, lalu nilai kuis per materi. */
-function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & Omit<Props, "shared" | "hint" | "after" | "look">) {
+function Detail({ row, classId, quizId, labels, result, wrong }: { row: ResultRow } & Omit<Props, "shared" | "hint" | "after" | "look">) {
   const t = useSite();
   const topic = useTopic(labels);
   const advice = useAdvice({ labels });
@@ -86,6 +90,7 @@ function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & O
           {r.blank > 0 && !r.doubts.includes("blank") && <p className="muted small">{t("detail.blank", { n: r.blank })}</p>}
         </section>
       )}
+      {r && <WrongAnswers wrong={wrong[row.id] ?? []} first={r.start?.skill} />}
       {/* Menghapus jawaban sengaja butuh satu tekanan lagi. */}
       {(status !== "none" || sheets.length > 0) && (
         <Menu className="more" label={t("more")}>
@@ -100,7 +105,7 @@ function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & O
 type Filters = { group?: Group; start?: string; doubt?: "yes" };
 
 /** Daftar siswa menurut tindakan guru. Hanya satu siswa yang terbuka: di laptop di samping daftar, di HP di bawah namanya. */
-export function StudentList({ classId, quizId, labels, result, shared, hint, after, look }: Props) {
+export function StudentList({ classId, quizId, labels, result, shared, wrong, hint, after, look }: Props) {
   const t = useSite();
   const topic = useTopic(labels);
   const line = useLine({ labels, result, shared });
@@ -122,7 +127,7 @@ export function StudentList({ classId, quizId, labels, result, shared, hint, aft
     { key: "start", name: t("col.start"), options: labels.skills.map((s) => [s.id, topic(s.id)] as const) },
     { key: "doubt", name: t("filter.other"), options: [["yes", t("doubt")] as const] },
   ] as const;
-  const detail = { classId, quizId, labels, result };
+  const detail = { classId, quizId, labels, result, wrong };
 
   function press(id: string) {
     look?.done();

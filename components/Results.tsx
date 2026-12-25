@@ -5,6 +5,7 @@ import { useEffect, useState, useTransition, type ReactNode } from "react";
 import { setQuizOpen, setStartSkill } from "@/app/actions";
 import { guideFor } from "@/lib/demo-guide";
 import { pick, useLang } from "@/lib/i18n";
+import type { Insight as ClassInsight } from "@/lib/insight";
 import type { quizLabels } from "@/lib/labels";
 import { stepPath } from "@/lib/next-action";
 import { GROUPS, OUTCOMES, type ClassResult } from "@/lib/results";
@@ -12,6 +13,7 @@ import { useSite } from "@/lib/site-text";
 import type { Tally } from "@/lib/support";
 import { CopyButton } from "./CopyButton";
 import { Hint, ResultsHint, useDemoKept } from "./DemoGuide";
+import { Insight } from "./Insight";
 import { StudentList } from "./StudentList";
 import { useTopic } from "./Topic";
 
@@ -20,8 +22,8 @@ type Props = {
   /** Latihannya sudah dibagikan. */
   shared: boolean;
   labels: ReturnType<typeof quizLabels>; result: ClassResult;
-  /** Tempat untuk satu pola kesalahan dan satu pertanyaan kelas, tepat di bawah materi yang perlu diulang. */
-  insight?: ReactNode;
+  /** Pola kelas, dan jawaban salah setiap siswa. */
+  insight: ClassInsight;
   /** Di demo: siswa yang latihannya dibuka pengunjung ini. */
   mine: string[];
 };
@@ -85,7 +87,7 @@ function Verdict({ classId, quizId, isSample, shared, labels, result, insight, h
           <p className="verdict-near">{t("results.near", { topics: near })} <button type="button" className="link" disabled={busy} onClick={change}>{t("results.change")}</button></p>
         )}
         {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
-        {insight}
+        <Insight patterns={insight.patterns} />
       </div>
       <div className="verdict-act">
         <Link href={stepPath(classId, quizId, 3)} className={shared ? "btn light" : point ? "btn demo-target" : "btn"}>{t(shared ? "results.seePractice" : "next.practice")}</Link>
@@ -138,7 +140,7 @@ export function Results(props: Props) {
       {result.enough ? <Verdict {...props} hint={hint("phone")} point={guide?.step === "share"} /> : <Waiting {...props} />}
       {result.rows.length > 0 && (
         <StudentList
-          classId={classId} quizId={quizId} labels={labels} result={result} shared={shared}
+          classId={classId} quizId={quizId} labels={labels} result={result} shared={shared} wrong={props.insight.wrong}
           hint={hint("wide")} after={guide?.step === "share" && <Hint only="phone" jump={{ to: "up", href: "#summary" }}>{t("demo.pressAbove", { button: t("next.practice") })}</Hint>}
           look={guide?.step === "look" ? { id: guide.student.id, done: () => keep({ looked: true }) } : undefined}
         />
