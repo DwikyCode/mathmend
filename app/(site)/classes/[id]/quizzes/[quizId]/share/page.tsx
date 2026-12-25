@@ -1,5 +1,5 @@
 import { QuizView } from "@/components/QuizView";
-import { getQuestions } from "@/lib/content";
+import { getVersions } from "@/lib/content";
 import { requireClass, requireQuiz } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
 import { pageTitle } from "@/lib/lang";
@@ -12,7 +12,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; q
   return (
     <QuizView
       classId={room.id} className={room.name} quizId={quiz.id} code={quiz.code} isOpen={quiz.is_open}
-      labels={quizLabels(quiz)} questions={getQuestions(quiz.question_ids)}
+      labels={quizLabels(quiz)} numbers={getVersions(quiz.question_ids)}
     />
   );
 }

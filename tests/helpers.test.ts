@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseNames } from "@/lib/names";
-import { keepAnswers, scoreAnswers } from "@/lib/scoring";
+import { keepAnswers, recordAnswers, scoreAnswers } from "@/lib/scoring";
 import reviewEn from "@/messages/review.en.json";
 import reviewId from "@/messages/review.id.json";
 import siteEn from "@/messages/site.en.json";
@@ -44,6 +44,9 @@ describe("jawaban yang dikirim siswa", () => {
   it("hanya menyimpan pilihan yang ada di soal", () => {
     expect(keepAnswers(questions, { "1": "a", "2": "z", "3": "a" })).toEqual({ "1": "a" });
     for (const bad of [undefined, null, "a", 1, { "1": { id: "a" } }]) expect(keepAnswers(questions, bad)).toEqual({});
+  });
+  it("soal kosong ikut tercatat", () => {
+    expect(recordAnswers(questions, { "1": "a" })).toEqual({ "1": "a", "2": "" });
   });
 });
 

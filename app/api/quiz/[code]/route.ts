@@ -1,10 +1,11 @@
 // Menyimpan jawaban siswa. Permintaan yang sama boleh dikirim berulang (aman saat koneksi putus).
-import { getQuestions } from "@/lib/content";
+import { getVersions } from "@/lib/content";
 import { quizByCode } from "@/lib/data";
 import { hashKey } from "@/lib/device";
-import { keepAnswers, scoreAnswers } from "@/lib/scoring";
+import { keepAnswers, recordAnswers, scoreAnswers } from "@/lib/scoring";
 import { readStudent, reply } from "@/lib/student-request";
 import { db, must } from "@/lib/supabase";
+import { versionsFor } from "@/lib/versions";
 
 export async function POST(request: Request, { params }: { params: Promise<{ code: string }> }) {
   try {
@@ -16,7 +17,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cod
     const quiz = await quizByCode((await params).code);
     if (!quiz) return reply({ ok: false, reason: "gone" }, 404);
 
-    const questions = getQuestions(quiz.question_ids);
+    const questions = versionsFor(quiz.code, studentId, getVersions(quiz.question_ids));
     const answers = keepAnswers(questions, body.answers);
 
     const owner = hashKey(key);
@@ -49,7 +50,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cod
     must(
       await table()
         .update({
-          answers,
+          answers: recordAnswers(questions, answers),
           left_page_count: Number.isInteger(left) ? Math.min(Math.max(left as number, 0), 999) : 0,
           saved_at: now,
           ...(finish === true && {

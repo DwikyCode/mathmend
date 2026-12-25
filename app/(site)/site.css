@@ -175,6 +175,8 @@ a.link { display: inline-flex; align-items: center; }
 .key-fold { margin-top: 20px; border-block: 1px solid var(--line); }
 .key-fold > summary { min-height: 56px; }
 .key-fold > .qlist { margin-top: 12px; }
+.versions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-bottom: 10px; }
+.versions .lang button { padding-inline: 16px; }
 
 /* Halaman pengaudit isi (hanya di laptop): satu butir per layar, tombol selalu di bawah */
 .review { max-width: 760px; margin: 0 auto; }

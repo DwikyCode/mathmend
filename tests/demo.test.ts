@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { getChecks, getQuestions } from "@/lib/content";
+import { getChecks, getVersions } from "@/lib/content";
 import { buildDemo } from "@/lib/demo";
 import { canOpenSheet, canTakeQuiz, classResult } from "@/lib/results";
 import { scoreAnswers } from "@/lib/scoring";
+import { versionsFor } from "@/lib/versions";
 
 let n = 0;
-const demo = buildDemo(() => `id-${n++}`, new Date("2026-12-24T03:00:00Z"));
+const demo = buildDemo(() => `id-${n++}`, new Date("2026-12-24T03:00:00Z"), "contoh01");
 const result = classResult(demo.quiz, demo.students, demo.attempts, demo.bridges);
 
 describe("kelas contoh", () => {
@@ -27,8 +28,9 @@ describe("kelas contoh", () => {
   });
 
   it("nilai yang tersimpan cocok dengan jawabannya", () => {
-    const questions = getQuestions(demo.quiz.question_ids);
     for (const a of demo.attempts.filter((x) => x.submitted_at)) {
+      const questions = versionsFor(demo.quiz.code, a.student_id, getVersions(demo.quiz.question_ids));
+      expect(Object.keys(a.answers)).toEqual(expect.arrayContaining(questions.map((q) => q.id)));
       const score = scoreAnswers(questions, a.answers);
       expect([a.correct_by_skill, a.total_correct, a.blank_count]).toEqual([score.correctBySkill, score.total, score.blank]);
       expect(Date.parse(a.submitted_at!)).toBeGreaterThan(Date.parse(a.started_at));
@@ -36,6 +38,16 @@ describe("kelas contoh", () => {
     for (const b of demo.bridges.filter((x) => x.submitted_at)) {
       const checks = getChecks(b.skill_id, demo.quiz.chapter_id);
       expect([b.correct, b.question_count]).toEqual([scoreAnswers(checks, b.answers).total, 2]);
+    }
+  });
+
+  it("siswa contoh memakai kedua versi soal, dan hasil kelasnya tidak bergantung pada versinya", () => {
+    const used = demo.attempts.flatMap((a) => Object.keys(a.answers));
+    expect([used.some((id) => id.endsWith("b")), used.some((id) => !id.endsWith("b"))]).toEqual([true, true]);
+    for (const code of ["contoh02", "contoh03"]) {
+      const again = buildDemo(() => `id-${n++}`, new Date("2026-12-24T03:00:00Z"), code);
+      const { rows: _, ...same } = classResult(again.quiz, again.students, again.attempts, again.bridges);
+      expect(same).toEqual({ ...result, rows: undefined });
     }
   });
 

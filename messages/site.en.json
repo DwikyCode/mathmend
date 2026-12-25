@@ -38,6 +38,7 @@
   "quiz.refresh": "Get latest results", "status.finished": "Finished", "status.working": "In progress", "status.none": "Not opened",
   "filter": "Filter", "filter.clear": "Remove filter", "filter.empty": "No students match these filters",
   "quiz.reset": "Let this student retake", "quiz.resetAsk": "Delete {name}'s quiz and practice sheet answers so they can start again?", "quiz.resetYes": "Yes, delete answers",
+  "quiz.versions": "Each question has versions A and B. Each student gets one at random.", "quiz.version": "Version {v}",
   "quiz.questions": "See questions and answer key", "quiz.unreviewed": "Answer key checked by computer, not yet reviewed by a person", "quiz.answer": "Answer", "quiz.how": "How to solve it",
   "tab.results": "Results",
   "tab.quiz": "Quiz",

@@ -13,15 +13,18 @@ import { ShareLink } from "./ShareLink";
 
 type Props = {
   classId: string; className: string; quizId: string; code: string; isOpen: boolean;
-  labels: ReturnType<typeof quizLabels>; questions: Item[];
+  labels: ReturnType<typeof quizLabels>;
+  /** Semua versi soal untuk setiap nomor, versi A di depan. */
+  numbers: Item[][];
 };
 
 /** Halaman setelah kuis dibuat: satu tombol utama untuk menyalin link. Soal dan kuncinya tertutup. */
-export function QuizView({ classId, className, quizId, code, isOpen, labels, questions }: Props) {
+export function QuizView({ classId, className, quizId, code, isOpen, labels, numbers }: Props) {
   const t = useSite();
   const { lang } = useLang();
   const [busy, start] = useTransition();
   const [failed, setFailed] = useState(false);
+  const [version, setVersion] = useState(0);
   const setOpen = (open: boolean) => start(async () => setFailed(Boolean((await setQuizOpen(classId, quizId, open)).problem)));
 
   return (
@@ -50,9 +53,18 @@ export function QuizView({ classId, className, quizId, code, isOpen, labels, que
 
       <details className="fold key-fold">
         <summary>{t("quiz.questions")}</summary>
-        {questions.some((q) => q.status !== "human_reviewed") && <p className="muted small">{t("quiz.unreviewed")}</p>}
+        {numbers.some((versions) => versions.length > 1) && (
+          <div className="versions">
+            <p>{t("quiz.versions")}</p>
+            <div className="lang">
+              {["A", "B"].map((v, n) => <button key={v} type="button" aria-pressed={version === n} onClick={() => setVersion(n)}>{t("quiz.version", { v })}</button>)}
+            </div>
+          </div>
+        )}
+        {numbers.flat().some((q) => q.status !== "human_reviewed") && <p className="muted small">{t("quiz.unreviewed")}</p>}
         <ol className="qlist">
-          {questions.map((q, n) => {
+          {numbers.map((versions, n) => {
+            const q = versions[version] ?? versions[0];
             const skill = labels.skills.find((s) => s.id === q.skill);
             return <QuestionKey key={q.id} q={q} number={n + 1} topic={skill && pick(skill, "short", lang)} />;
           })}

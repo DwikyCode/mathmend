@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { StudentPage } from "@/components/StudentPage";
-import { forStudent, getQuestions } from "@/lib/content";
+import { forStudent, getVersions } from "@/lib/content";
 import { listAttempts, listBridgeAttempts, listStudents, quizByCode } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
 import { pageTitle } from "@/lib/lang";
@@ -26,7 +26,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
     <StudentPage
       code={quiz.code} isOpen={quiz.is_open} isSample={isSample} title={{ title_en, title_id }}
       students={students.map(({ id, name }) => ({ id, name }))}
-      questions={getQuestions(quiz.question_ids).map(forStudent)} sheets={sheets}
+      numbers={getVersions(quiz.question_ids).map((versions) => versions.map(forStudent))} sheets={sheets}
     />
   );
 }

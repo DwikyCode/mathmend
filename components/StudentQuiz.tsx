@@ -5,12 +5,15 @@ import { pick, useLang } from "@/lib/i18n";
 import { nextStop } from "@/lib/quiz-steps";
 import { useSync } from "@/lib/quiz-sync";
 import type { StudentQuestion } from "@/lib/types";
+import { versionsFor } from "@/lib/versions";
 import { useStudent } from "./SheetBody";
 import { NetStatus, PickName, Question, QuestionNumbers, Review, Sending, StudentTop, useScreen } from "./StudentParts";
 
 export type QuizProps = {
   code: string; isOpen: boolean; isSample: boolean; title: { title_en: string; title_id: string };
-  students: { id: string; name: string }[]; questions: StudentQuestion[];
+  students: { id: string; name: string }[];
+  /** Semua versi soal untuk setiap nomor. */
+  numbers: StudentQuestion[][];
   /** Lembar latihannya sudah dibagikan guru. */
   sheetOpen: boolean;
   /** Nama yang sudah terpilih sejak awal. */
@@ -19,7 +22,7 @@ export type QuizProps = {
   onDone: (studentId: string) => void;
 };
 
-export function StudentQuiz({ code, isOpen, isSample, title, students, questions, sheetOpen, suggested, onDone }: QuizProps) {
+export function StudentQuiz({ code, isOpen, isSample, title, students, numbers, sheetOpen, suggested, onDone }: QuizProps) {
   const t = useStudent();
   const { lang } = useLang();
   const { state, net, refused, setRefused, update, retry } = useSync("quiz", code);
@@ -34,6 +37,8 @@ export function StudentQuiz({ code, isOpen, isSample, title, students, questions
     if (finished) onDone(finished);
   }, [finished, onDone]);
 
+  // Sebelum siswa memilih namanya, yang dipakai hanya banyaknya soal.
+  const questions = versionsFor(code, state?.studentId ?? "", numbers);
   const answered = questions.map((q) => Boolean(state?.answers[q.id]));
   const total = questions.length;
   // Nomor setelah soal terakhir berarti layar periksa, yang hanya ada selama belum semua soal terisi.

@@ -76,13 +76,13 @@ export async function openDemo(fresh = false): Promise<Result> {
       }
     }
 
-    const demo = buildDemo(randomUUID, new Date());
+    const demo = buildDemo(randomUUID, new Date(), newQuizCode());
     const [classId, quizId] = [randomUUID(), randomUUID()];
     must(await classes().insert({ id: classId, name: "7A", grade: DEMO_GRADE, is_sample: true, device_key_hash: owner }));
     try {
       const saved = await Promise.all([
         db().from("students").insert(demo.students.map((s) => ({ ...s, class_id: classId }))),
-        db().from("quizzes").insert({ ...demo.quiz, id: quizId, class_id: classId, code: newQuizCode(), bridge_open: true }),
+        db().from("quizzes").insert({ ...demo.quiz, id: quizId, class_id: classId, bridge_open: true }),
       ]);
       saved.forEach(must);
       const filled = await Promise.all([

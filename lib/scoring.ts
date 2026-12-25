@@ -13,6 +13,9 @@ export function keepAnswers(questions: Pick<Item, "id" | "options">[], given: un
   return answers;
 }
 
+/** Yang disimpan: semua soal yang didapat siswa, supaya versi setiap nomornya tercatat. Soal kosong berisi "". */
+export const recordAnswers = (questions: Pick<Item, "id">[], answers: Answers): Answers => Object.fromEntries(questions.map((q) => [q.id, answers[q.id] ?? ""]));
+
 /** Menghitung jawaban benar per dasar. Soal kosong dihitung salah dan jumlahnya dicatat. */
 export function scoreAnswers(questions: Pick<Item, "id" | "skill" | "answer">[], answers: Answers): Score {
   const correctBySkill: Record<string, number> = {};

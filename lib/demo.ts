@@ -1,8 +1,9 @@
 // Kelas contoh untuk tombol "Try the demo". Semua nama siswa dan jawabannya karangan.
-import { getChecks, getMap, getQuestions, pickQuestionIds, readySkillIds } from "@/lib/content";
+import { getChecks, getMap, getVersions, pickQuestionIds, readySkillIds } from "@/lib/content";
 import { classResult } from "@/lib/results";
-import { scoreAnswers } from "@/lib/scoring";
+import { recordAnswers, scoreAnswers } from "@/lib/scoring";
 import type { Answers, Item } from "@/lib/types";
+import { versionsFor } from "@/lib/versions";
 
 export const DEMO_GRADE = 7;
 /** Bab kedua hanya dipakai jika soal bab pertama sedang diperbaiki. */
@@ -63,14 +64,14 @@ function answer(questions: Item[], right: number, blank: number, vary: number): 
   return answers;
 }
 
-/** Semua baris untuk satu salinan kelas contoh. Hasilnya dihitung dengan aturan yang sama seperti kelas sungguhan. */
-export function buildDemo(newId: () => string, now: Date) {
+/** Semua baris untuk satu salinan kelas contoh. Versi soal dan hasilnya dihitung dengan aturan yang sama seperti kelas sungguhan. */
+export function buildDemo(newId: () => string, now: Date, code: string) {
   const ready = readySkillIds(DEMO_GRADE);
   const chapters = CHAPTERS.map((id) => getMap(DEMO_GRADE)!.chapters.find((c) => c.id === id)!);
   const chapter = chapters.find((c) => c.skills.slice(0, 3).every((s) => ready.includes(s))) ?? chapters[0];
   const skill_ids = chapter.skills.slice(0, 3);
-  const quiz = { chapter_id: chapter.id, skill_ids, question_ids: pickQuestionIds(skill_ids), start_skill: null };
-  const questions = getQuestions(quiz.question_ids);
+  const quiz = { code, chapter_id: chapter.id, skill_ids, question_ids: pickQuestionIds(skill_ids), start_skill: null };
+  const numbers = getVersions(quiz.question_ids);
 
   const begin = now.getTime() - 2 * 60 * 60 * 1000;
   const at = (minutes: number) => new Date(begin + minutes * 60 * 1000).toISOString();
@@ -78,6 +79,7 @@ export function buildDemo(newId: () => string, now: Date) {
   const students = CLASS.map((p, position) => ({ id: newId(), name: p.name, position }));
   const attempts = CLASS.flatMap((p, i) => {
     if (!p.quiz) return [];
+    const questions = versionsFor(code, students[i].id, numbers);
     let blank = p.blank ?? 0;
     const answers = skill_ids.reduce<Answers>((all, skill, s) => {
       const right = p.quiz![s];
@@ -90,7 +92,7 @@ export function buildDemo(newId: () => string, now: Date) {
     const done = !p.working;
     return [{
       student_id: students[i].id,
-      answers,
+      answers: recordAnswers(questions, answers),
       correct_by_skill: done ? score.correctBySkill : null,
       total_correct: done ? score.total : null,
       blank_count: done ? score.blank : null,
