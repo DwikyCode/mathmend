@@ -43,7 +43,7 @@
       ],
       "answer": "d",
       "solution_steps": [
-        { "expr": "4 - (-6)", "value": 10, "text_en": "Subtracting a negative number is the same as adding the positive number: 4 − (−6) = 4 + 6. Start at 4 and move 6 steps to the right: the result is 10.", "text_id": "Mengurangi dengan bilangan negatif sama dengan menambah bilangan positifnya: 4 − (−6) = 4 + 6. Mulai dari 4, lalu bergerak 6 langkah ke kanan: hasilnya 10." }
+        { "expr": "4 - (-6)", "value": 10, "text_en": "Subtracting a negative number is the same as adding the positive number: 4 − (−6) = 4 + 6.\nStart at 4 and move 6 steps to the right: the result is 10.", "text_id": "Mengurangi dengan bilangan negatif sama dengan menambah bilangan positifnya: 4 − (−6) = 4 + 6.\nMulai dari 4, lalu bergerak 6 langkah ke kanan: hasilnya 10." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -58,7 +58,7 @@
       ],
       "answer": "a",
       "solution_steps": [
-        { "expr": "3 - (-8)", "value": 11, "text_en": "Subtracting a negative number is the same as adding the positive number: 3 − (−8) = 3 + 8. Start at 3 and move 8 steps to the right: the result is 11.", "text_id": "Mengurangi dengan bilangan negatif sama dengan menambah bilangan positifnya: 3 − (−8) = 3 + 8. Mulai dari 3, lalu bergerak 8 langkah ke kanan: hasilnya 11." }
+        { "expr": "3 - (-8)", "value": 11, "text_en": "Subtracting a negative number is the same as adding the positive number: 3 − (−8) = 3 + 8.\nStart at 3 and move 8 steps to the right: the result is 11.", "text_id": "Mengurangi dengan bilangan negatif sama dengan menambah bilangan positifnya: 3 − (−8) = 3 + 8.\nMulai dari 3, lalu bergerak 8 langkah ke kanan: hasilnya 11." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -233,7 +233,7 @@
       ],
       "answer": "c",
       "solution_steps": [
-        { "expr": "5 * (20 + 3)", "value": 115, "text_en": "5 multiplies both 20 and 3, so 5 × (20 + 3) = 5 × 20 + 5 × 3. Both sides have the value 115.", "text_id": "5 mengalikan 20 dan juga 3, jadi 5 × (20 + 3) = 5 × 20 + 5 × 3. Kedua sisi bernilai 115." }
+        { "expr": "5 * (20 + 3)", "value": 115, "text_en": "5 multiplies both 20 and 3, so 5 × (20 + 3) = 5 × 20 + 5 × 3.\nBoth sides have the value 115.", "text_id": "5 mengalikan 20 dan juga 3, jadi 5 × (20 + 3) = 5 × 20 + 5 × 3.\nKedua sisi bernilai 115." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -248,7 +248,7 @@
       ],
       "answer": "b",
       "solution_steps": [
-        { "expr": "4 * (30 + 7)", "value": 148, "text_en": "4 multiplies both 30 and 7, so 4 × (30 + 7) = 4 × 30 + 4 × 7. Both sides have the value 148.", "text_id": "4 mengalikan 30 dan juga 7, jadi 4 × (30 + 7) = 4 × 30 + 4 × 7. Kedua sisi bernilai 148." }
+        { "expr": "4 * (30 + 7)", "value": 148, "text_en": "4 multiplies both 30 and 7, so 4 × (30 + 7) = 4 × 30 + 4 × 7.\nBoth sides have the value 148.", "text_id": "4 mengalikan 30 dan juga 7, jadi 4 × (30 + 7) = 4 × 30 + 4 × 7.\nKedua sisi bernilai 148." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -263,7 +263,7 @@
       ],
       "answer": "b",
       "solution_steps": [
-        { "expr": "8 * 50 - 8 * (50 - 2)", "value": 16, "text_en": "8 also multiplies 2: 8 × (50 − 2) = 8 × 50 − 8 × 2. The box is 8 × 2 = 16.", "text_id": "8 juga mengalikan 2: 8 × (50 − 2) = 8 × 50 − 8 × 2. Isi kotaknya 8 × 2 = 16." }
+        { "expr": "8 * 50 - 8 * (50 - 2)", "value": 16, "text_en": "8 also multiplies 2: 8 × (50 − 2) = 8 × 50 − 8 × 2.\nThe box is 8 × 2 = 16.", "text_id": "8 juga mengalikan 2: 8 × (50 − 2) = 8 × 50 − 8 × 2.\nIsi kotaknya 8 × 2 = 16." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -278,7 +278,7 @@
       ],
       "answer": "d",
       "solution_steps": [
-        { "expr": "7 * 40 - 7 * (40 - 3)", "value": 21, "text_en": "7 also multiplies 3: 7 × (40 − 3) = 7 × 40 − 7 × 3. The box is 7 × 3 = 21.", "text_id": "7 juga mengalikan 3: 7 × (40 − 3) = 7 × 40 − 7 × 3. Isi kotaknya 7 × 3 = 21." }
+        { "expr": "7 * 40 - 7 * (40 - 3)", "value": 21, "text_en": "7 also multiplies 3: 7 × (40 − 3) = 7 × 40 − 7 × 3.\nThe box is 7 × 3 = 21.", "text_id": "7 juga mengalikan 3: 7 × (40 − 3) = 7 × 40 − 7 × 3.\nIsi kotaknya 7 × 3 = 21." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -293,16 +293,16 @@
           "text_id": "Bayangkan garis bilangan. Untuk menambah dengan bilangan positif, bergerak ke kanan. Untuk mengurangi dengan bilangan positif, bergerak ke kiri." },
         { "kind": "example", "heading_en": "Example: 2 − 6", "heading_id": "Contoh: 2 − 6",
           "figure": { "type": "number_line", "min": -5, "max": 5, "parts": 10, "label": "A", "tick": 1, "from": 7 },
-          "text_en": "Start at 2 and move 6 steps to the left. You pass 0 and stop at point A, which is −4. So 2 − 6 = −4.",
-          "text_id": "Mulai dari 2, lalu bergerak 6 langkah ke kiri. Kamu melewati 0 dan berhenti di titik A, yaitu −4. Jadi 2 − 6 = −4.",
+          "text_en": "Start at 2 and move 6 steps to the left.\nYou pass 0 and stop at point A, which is −4.\nSo 2 − 6 = −4.",
+          "text_id": "Mulai dari 2, lalu bergerak 6 langkah ke kiri.\nKamu melewati 0 dan berhenti di titik A, yaitu −4.\nJadi 2 − 6 = −4.",
           "calc": [{ "expr": "2 - 6", "value": -4 }] },
         { "kind": "example", "heading_en": "Example: −7 + 4", "heading_id": "Contoh: −7 + 4",
-          "text_en": "Start at −7 and move 4 steps to the right. You stop at −3. So −7 + 4 = −3.",
-          "text_id": "Mulai dari −7, lalu bergerak 4 langkah ke kanan. Kamu berhenti di −3. Jadi −7 + 4 = −3.",
+          "text_en": "Start at −7 and move 4 steps to the right.\nYou stop at −3.\nSo −7 + 4 = −3.",
+          "text_id": "Mulai dari −7, lalu bergerak 4 langkah ke kanan.\nKamu berhenti di −3.\nJadi −7 + 4 = −3.",
           "calc": [{ "expr": "-7 + 4", "value": -3 }] },
         { "kind": "explain", "heading_en": "Subtracting a negative number", "heading_id": "Mengurangi dengan bilangan negatif",
-          "text_en": "Subtracting 2 means moving 2 steps to the left. Subtracting −2 means moving the other way: 2 steps to the right.\nFor 5 − (−2), start at 5 and move 2 steps to the right. You stop at 7. So 5 − (−2) = 5 + 2 = 7.\nThink of a debt that is cancelled: you are better off than before.",
-          "text_id": "Mengurangi 2 berarti bergerak 2 langkah ke kiri. Mengurangi −2 berarti bergerak ke arah sebaliknya, yaitu 2 langkah ke kanan.\nUntuk 5 − (−2), mulai dari 5, lalu bergerak 2 langkah ke kanan. Kamu berhenti di 7. Jadi 5 − (−2) = 5 + 2 = 7.\nBayangkan utang yang dihapus: keadaanmu jadi lebih baik daripada sebelumnya.",
+          "text_en": "Subtracting 2 means moving 2 steps to the left. Subtracting −2 means moving the other way: 2 steps to the right.\nFor 5 − (−2), start at 5 and move 2 steps to the right. You stop at 7.\nSo 5 − (−2) = 5 + 2 = 7.\nThink of a debt that is cancelled: you are better off than before.",
+          "text_id": "Mengurangi 2 berarti bergerak 2 langkah ke kiri. Mengurangi −2 berarti bergerak ke arah sebaliknya, yaitu 2 langkah ke kanan.\nUntuk 5 − (−2), mulai dari 5, lalu bergerak 2 langkah ke kanan. Kamu berhenti di 7.\nJadi 5 − (−2) = 5 + 2 = 7.\nBayangkan utang yang dihapus: keadaanmu jadi lebih baik daripada sebelumnya.",
           "calc": [{ "expr": "5 - (-2)", "value": 7 }] },
         { "kind": "explain", "heading_en": "Signs when you multiply or divide", "heading_id": "Tanda saat mengalikan atau membagi",
           "text_en": "If the two numbers have the same sign, the result is positive. If their signs are different, the result is negative.",
@@ -312,13 +312,13 @@
           "text_id": "−4 × 6 = −24, karena tandanya berbeda.\n−5 × (−3) = 15, karena tandanya sama.\n−12 ÷ 4 = −3, karena tandanya berbeda.",
           "calc": [{ "expr": "-4 * 6", "value": -24 }, { "expr": "-5 * (-3)", "value": 15 }, { "expr": "-12 / 4", "value": -3 }] },
         { "kind": "try", "text_en": "What is 3 − 8?", "text_id": "Berapa hasil 3 − 8?",
-          "answer_en": "−5. Start at 3 and move 8 steps to the left.", "answer_id": "−5. Mulai dari 3, lalu bergerak 8 langkah ke kiri.",
+          "answer_en": "Start at 3 and move 8 steps to the left.\nSo 3 − 8 = −5.", "answer_id": "Mulai dari 3, lalu bergerak 8 langkah ke kiri.\nJadi 3 − 8 = −5.",
           "calc": [{ "expr": "3 - 8", "value": -5 }] },
         { "kind": "try", "text_en": "What is 6 − (−5)?", "text_id": "Berapa hasil 6 − (−5)?",
-          "answer_en": "6 + 5 = 11. Start at 6 and move 5 steps to the right.", "answer_id": "6 + 5 = 11. Mulai dari 6, lalu bergerak 5 langkah ke kanan.",
+          "answer_en": "Start at 6 and move 5 steps to the right.\nSo 6 − (−5) = 6 + 5 = 11.", "answer_id": "Mulai dari 6, lalu bergerak 5 langkah ke kanan.\nJadi 6 − (−5) = 6 + 5 = 11.",
           "calc": [{ "expr": "6 - (-5)", "value": 11 }] },
         { "kind": "try", "text_en": "What is −8 × 2? And what is −8 × (−2)?", "text_id": "Berapa hasil −8 × 2? Lalu berapa hasil −8 × (−2)?",
-          "answer_en": "−8 × 2 = −16, and −8 × (−2) = 16.", "answer_id": "−8 × 2 = −16, dan −8 × (−2) = 16.",
+          "answer_en": "−8 × 2 = −16.\n−8 × (−2) = 16.", "answer_id": "−8 × 2 = −16.\n−8 × (−2) = 16.",
           "calc": [{ "expr": "-8 * 2", "value": -16 }, { "expr": "-8 * (-2)", "value": 16 }] },
         { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
           "text_en": "In Algebraic Expressions, a letter stands for a number. The same rules help you combine terms: 3x − 5x = −2x, because 3 − 5 = −2. If x = −4, then 2x means 2 × (−4) = −8.",
@@ -367,32 +367,32 @@
           "text_en": "1. Do what is inside the brackets.\n2. Multiply and divide.\n3. Add and subtract.",
           "text_id": "1. Hitung yang ada di dalam kurung.\n2. Kerjakan perkalian dan pembagian.\n3. Kerjakan penjumlahan dan pengurangan." },
         { "kind": "example", "heading_en": "Example: 5 + 2 × 4", "heading_id": "Contoh: 5 + 2 × 4",
-          "text_en": "There are no brackets, so multiply first: 2 × 4 = 8. Then add: 5 + 8 = 13.",
-          "text_id": "Tidak ada kurung, jadi kalikan dulu: 2 × 4 = 8. Lalu jumlahkan: 5 + 8 = 13.",
+          "text_en": "There are no brackets, so multiply first: 2 × 4 = 8.\nThen add: 5 + 8 = 13.",
+          "text_id": "Tidak ada kurung, jadi kalikan dulu: 2 × 4 = 8.\nLalu jumlahkan: 5 + 8 = 13.",
           "calc": [{ "expr": "2 * 4", "value": 8 }, { "expr": "5 + 2 * 4", "value": 13 }] },
         { "kind": "example", "heading_en": "Example: 2 × (9 − 4) + 6", "heading_id": "Contoh: 2 × (9 − 4) + 6",
-          "text_en": "Brackets first: 9 − 4 = 5. Then multiply: 2 × 5 = 10. Then add: 10 + 6 = 16.",
-          "text_id": "Dalam kurung dulu: 9 − 4 = 5. Lalu kalikan: 2 × 5 = 10. Lalu jumlahkan: 10 + 6 = 16.",
+          "text_en": "Brackets first: 9 − 4 = 5.\nThen multiply: 2 × 5 = 10.\nThen add: 10 + 6 = 16.",
+          "text_id": "Dalam kurung dulu: 9 − 4 = 5.\nLalu kalikan: 2 × 5 = 10.\nLalu jumlahkan: 10 + 6 = 16.",
           "calc": [{ "expr": "9 - 4", "value": 5 }, { "expr": "2 * 5", "value": 10 }, { "expr": "2 * (9 - 4) + 6", "value": 16 }] },
         { "kind": "explain", "heading_en": "Same level: work from left to right", "heading_id": "Setingkat: kerjakan dari kiri ke kanan",
           "text_en": "Multiplying and dividing are on the same level. Adding and subtracting are also on the same level. Do operations on the same level from left to right.",
           "text_id": "Perkalian dan pembagian setingkat. Penjumlahan dan pengurangan juga setingkat. Kerjakan operasi yang setingkat dari kiri ke kanan." },
         { "kind": "example", "heading_en": "Example: 24 ÷ 4 × 3", "heading_id": "Contoh: 24 ÷ 4 × 3",
-          "text_en": "The division is on the left, so start there: 24 ÷ 4 = 6. Then multiply: 6 × 3 = 18.\nIn the same way, 20 − 8 + 5 = 12 + 5 = 17.",
-          "text_id": "Pembagian ada di sebelah kiri, jadi mulai dari sana: 24 ÷ 4 = 6. Lalu kalikan: 6 × 3 = 18.\nDengan cara yang sama, 20 − 8 + 5 = 12 + 5 = 17.",
+          "text_en": "The division is on the left, so start there: 24 ÷ 4 = 6.\nThen multiply: 6 × 3 = 18.\nThe same goes for 20 − 8 + 5:\n20 − 8 = 12.\nThen add: 12 + 5 = 17.",
+          "text_id": "Pembagian ada di sebelah kiri, jadi mulai dari sana: 24 ÷ 4 = 6.\nLalu kalikan: 6 × 3 = 18.\nCara yang sama dipakai untuk 20 − 8 + 5:\n20 − 8 = 12.\nLalu jumlahkan: 12 + 5 = 17.",
           "calc": [{ "expr": "24 / 4", "value": 6 }, { "expr": "24 / 4 * 3", "value": 18 }, { "expr": "20 - 8 + 5", "value": 17 }] },
         { "kind": "try", "text_en": "What is 6 + 4 × 2?", "text_id": "Berapa hasil 6 + 4 × 2?",
-          "answer_en": "4 × 2 = 8, then 6 + 8 = 14.", "answer_id": "4 × 2 = 8, lalu 6 + 8 = 14.",
+          "answer_en": "Multiply first: 4 × 2 = 8.\nThen add: 6 + 8 = 14.", "answer_id": "Kalikan dulu: 4 × 2 = 8.\nLalu jumlahkan: 6 + 8 = 14.",
           "calc": [{ "expr": "4 * 2", "value": 8 }, { "expr": "6 + 4 * 2", "value": 14 }] },
         { "kind": "try", "text_en": "What is 40 ÷ 5 × 2?", "text_id": "Berapa hasil 40 ÷ 5 × 2?",
-          "answer_en": "40 ÷ 5 = 8, then 8 × 2 = 16.", "answer_id": "40 ÷ 5 = 8, lalu 8 × 2 = 16.",
+          "answer_en": "Divide first: 40 ÷ 5 = 8.\nThen multiply: 8 × 2 = 16.", "answer_id": "Bagi dulu: 40 ÷ 5 = 8.\nLalu kalikan: 8 × 2 = 16.",
           "calc": [{ "expr": "40 / 5", "value": 8 }, { "expr": "40 / 5 * 2", "value": 16 }] },
         { "kind": "try", "text_en": "What is 25 − 3 × (2 + 4)?", "text_id": "Berapa hasil 25 − 3 × (2 + 4)?",
-          "answer_en": "2 + 4 = 6, then 3 × 6 = 18, then 25 − 18 = 7.", "answer_id": "2 + 4 = 6, lalu 3 × 6 = 18, lalu 25 − 18 = 7.",
+          "answer_en": "Brackets first: 2 + 4 = 6.\nThen multiply: 3 × 6 = 18.\nThen subtract: 25 − 18 = 7.", "answer_id": "Dalam kurung dulu: 2 + 4 = 6.\nLalu kalikan: 3 × 6 = 18.\nLalu kurangkan: 25 − 18 = 7.",
           "calc": [{ "expr": "2 + 4", "value": 6 }, { "expr": "3 * 6", "value": 18 }, { "expr": "25 - 3 * (2 + 4)", "value": 7 }] },
         { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
-          "text_en": "In Algebraic Expressions, a letter stands for a number, and 2x + 3 means 2 times x, plus 3. If x = 5, multiply first: 2 × 5 = 10. Then add: 10 + 3 = 13.",
-          "text_id": "Di bab Bentuk Aljabar, huruf mewakili sebuah bilangan, dan 2x + 3 berarti 2 kali x, ditambah 3. Jika x = 5, kalikan dulu: 2 × 5 = 10. Lalu jumlahkan: 10 + 3 = 13.",
+          "text_en": "In Algebraic Expressions, a letter stands for a number, and 2x + 3 means 2 times x, plus 3.\nIf x = 5, multiply first: 2 × 5 = 10.\nThen add: 10 + 3 = 13.",
+          "text_id": "Di bab Bentuk Aljabar, huruf mewakili sebuah bilangan, dan 2x + 3 berarti 2 kali x, ditambah 3.\nJika x = 5, kalikan dulu: 2 × 5 = 10.\nLalu jumlahkan: 10 + 3 = 13.",
           "calc": [{ "expr": "2 * 5", "value": 10 }, { "expr": "2 * 5 + 3", "value": 13 }] }
       ],
       "status": "auto_passed", "source": "draft"
@@ -441,26 +441,26 @@
           "text_id": "Bayangkan ada 3 kantong. Setiap kantong berisi 10 kelereng merah dan 2 kelereng biru. Jadi 3 kantong berisi 3 × (10 + 2) kelereng.\nKelereng merahnya 3 × 10 dan kelereng birunya 3 × 2.\nJadi 3 × (10 + 2) = 3 × 10 + 3 × 2. Kedua sisi bernilai 36.",
           "calc": [{ "expr": "3 * (10 + 2)", "value": 36 }, { "expr": "3 * 10 + 3 * 2", "value": 36 }] },
         { "kind": "example", "heading_en": "Example: 4 × (20 + 3)", "heading_id": "Contoh: 4 × (20 + 3)",
-          "text_en": "Multiply each number inside the brackets by 4: 4 × 20 + 4 × 3 = 80 + 12 = 92.\nCheck: 20 + 3 = 23, and 4 × 23 = 92.",
-          "text_id": "Kalikan setiap bilangan di dalam kurung dengan 4: 4 × 20 + 4 × 3 = 80 + 12 = 92.\nPeriksa: 20 + 3 = 23, dan 4 × 23 = 92.",
+          "text_en": "Multiply each number inside the brackets by 4:\n4 × 20 + 4 × 3\n= 80 + 12\n= 92.\nCheck: 20 + 3 = 23.\nThen 4 × 23 = 92.",
+          "text_id": "Kalikan setiap bilangan di dalam kurung dengan 4:\n4 × 20 + 4 × 3\n= 80 + 12\n= 92.\nPeriksa: 20 + 3 = 23.\nLalu 4 × 23 = 92.",
           "calc": [{ "expr": "4 * 20 + 4 * 3", "value": 92 }, { "expr": "4 * (20 + 3)", "value": 92 }] },
         { "kind": "explain", "heading_en": "Watch out", "heading_id": "Hati-hati",
           "text_en": "4 × 20 + 3 is not the same as 4 × (20 + 3). Without brackets, 4 does not multiply 3, so the value is 83, not 92.",
           "text_id": "4 × 20 + 3 tidak sama dengan 4 × (20 + 3). Tanpa kurung, 4 tidak mengalikan 3, jadi nilainya 83, bukan 92.",
           "calc": [{ "expr": "4 * 20 + 3", "value": 83 }, { "expr": "4 * (20 + 3)", "value": 92 }] },
         { "kind": "example", "heading_en": "Example with subtraction: 6 × (50 − 1)", "heading_id": "Contoh dengan pengurangan: 6 × (50 − 1)",
-          "text_en": "6 × 50 − 6 × 1 = 300 − 6 = 294. This is a quick way to find 6 × 49.",
-          "text_id": "6 × 50 − 6 × 1 = 300 − 6 = 294. Ini cara cepat untuk menghitung 6 × 49.",
+          "text_en": "6 × 50 − 6 × 1\n= 300 − 6\n= 294.\nThis is a quick way to find 6 × 49.",
+          "text_id": "6 × 50 − 6 × 1\n= 300 − 6\n= 294.\nIni cara cepat untuk menghitung 6 × 49.",
           "calc": [{ "expr": "6 * (50 - 1)", "value": 294 }, { "expr": "6 * 49", "value": 294 }] },
         { "kind": "explain", "heading_en": "It works in both directions", "heading_id": "Berlaku dua arah",
-          "text_en": "If both parts are multiplied by the same number, you can write that number once, in front of the brackets: 7 × 8 + 7 × 2 = 7 × (8 + 2) = 7 × 10 = 70.",
-          "text_id": "Jika kedua bagian dikalikan dengan bilangan yang sama, bilangan itu cukup ditulis sekali di depan kurung: 7 × 8 + 7 × 2 = 7 × (8 + 2) = 7 × 10 = 70.",
+          "text_en": "If both parts are multiplied by the same number, you can write that number once, in front of the brackets:\n7 × 8 + 7 × 2\n= 7 × (8 + 2)\n= 7 × 10\n= 70.",
+          "text_id": "Jika kedua bagian dikalikan dengan bilangan yang sama, bilangan itu cukup ditulis sekali di depan kurung:\n7 × 8 + 7 × 2\n= 7 × (8 + 2)\n= 7 × 10\n= 70.",
           "calc": [{ "expr": "7 * 8 + 7 * 2", "value": 70 }] },
         { "kind": "try", "text_en": "Which number goes in the box?\n5 × (30 + 6) = 5 × 30 + 5 × □", "text_id": "Bilangan berapa yang mengisi kotak?\n5 × (30 + 6) = 5 × 30 + 5 × □",
           "answer_en": "6, because 5 multiplies both 30 and 6.", "answer_id": "6, karena 5 mengalikan 30 dan juga 6.",
           "calc": [{ "expr": "(5 * (30 + 6) - 5 * 30) / 5", "value": 6 }] },
         { "kind": "try", "text_en": "Split it into two parts to find 3 × (40 − 2).", "text_id": "Pecah menjadi dua bagian untuk menghitung 3 × (40 − 2).",
-          "answer_en": "3 × 40 − 3 × 2 = 120 − 6 = 114", "answer_id": "3 × 40 − 3 × 2 = 120 − 6 = 114",
+          "answer_en": "3 × 40 − 3 × 2\n= 120 − 6\n= 114", "answer_id": "3 × 40 − 3 × 2\n= 120 − 6\n= 114",
           "calc": [{ "expr": "3 * (40 - 2)", "value": 114 }] },
         { "kind": "try", "text_en": "Which number goes in the box?\n8 × 5 + 8 × 4 = 8 × (5 + □)", "text_id": "Bilangan berapa yang mengisi kotak?\n8 × 5 + 8 × 4 = 8 × (5 + □)",
           "answer_en": "4, because 8 multiplies both 5 and 4.", "answer_id": "4, karena 8 mengalikan 5 dan juga 4.",

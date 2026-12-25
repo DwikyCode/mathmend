@@ -5,12 +5,14 @@ import { originalSheet } from "@/lib/bridge";
 import { getBridge, getReason, readySkillIds } from "@/lib/content";
 
 describe("alasan cara mengajar di setiap lembar", () => {
-  it.each(readySkillIds(7))("%s: 1-2 kalimat dalam dua bahasa, dengan sumbernya", (skill) => {
+  // Paling banyak 2 kalimat, kecuali yang teksnya ditentukan sendiri oleh pemilik proyek.
+  const longer: Record<string, number> = { "integer-operations": 3 };
+  it.each(readySkillIds(7))("%s: penjelasan singkat dalam dua bahasa, dengan sumbernya", (skill) => {
     const reason = getReason(skill)!;
     for (const text of [reason.text_en, reason.text_id]) {
       const sentences = text.split(/[.:](?=\s|$)/).filter((s) => s.trim());
       expect(sentences.length, text).toBeGreaterThanOrEqual(1);
-      expect(text.match(/\.(?=\s|$)/g)!.length, text).toBeLessThanOrEqual(2);
+      expect(text.match(/\.(?=\s|$)/g)!.length, text).toBeLessThanOrEqual(longer[skill] ?? 2);
     }
     expect(reason.references.length).toBeGreaterThan(0);
     for (const r of reason.references) expect(r.url).toMatch(/^https:\/\//);

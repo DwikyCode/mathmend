@@ -60,6 +60,18 @@ describe("huruf aljabar di Bab 4", () => {
   });
 });
 
+describe("setiap langkah hitungan di baris sendiri", () => {
+  /** Baris yang memuat dua hitungan, misalnya "Satuan: 8 + 7 = 15. Puluhan: 6 + 5 = 11." */
+  const crowded = (text = "") => text.split("\n").filter((line) => line.split(/[.,;](?=\s|$)/).filter((part) => part.includes("=")).length > 1);
+  it("di contoh, jawaban latihan, dan cara mengerjakan, dua bahasa", () => {
+    for (const i of [ch1, ch4].flatMap((c) => (c as unknown as ChapterFile).items)) {
+      const texts = [...(i.solution_steps ?? []).flatMap((s) => [s.text_en, s.text_id]), ...(i.blocks ?? []).flatMap((b) => [...(b.kind === "example" ? [b.text_en, b.text_id] : []), b.answer_en, b.answer_id])];
+      for (const text of texts) expect(crowded(text), i.id).toEqual([]);
+    }
+  });
+  it("menangkap dua hitungan dalam satu baris", () => expect(crowded("Satuan: 8 + 7 = 15. Tulis 5, simpan 1. Puluhan: 6 + 5 = 11.")).toHaveLength(1));
+});
+
 describe("pemeriksa menangkap kesalahan", () => {
   it("tanda minus hilang atau salah tempat", () => {
     const option = copy("g7-ch4-int-q1");
@@ -73,7 +85,7 @@ describe("pemeriksa menangkap kesalahan", () => {
   });
   it("persamaan salah di teks penjelasan", () => {
     const item = copy("g7-ch4-dis-b1");
-    item.blocks![1].text_id = item.blocks![1].text_id.replace("80 + 12 = 92", "80 + 13 = 92");
+    item.blocks![1].text_id = item.blocks![1].text_id.replace("= 80 + 12", "= 80 + 13");
     expect(checkItem(item, grade7).join()).toContain("is not true (id)");
   });
   it("pilihan berupa hitungan tidak cocok dengan nilainya", () => {

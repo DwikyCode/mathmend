@@ -4,7 +4,7 @@ import { fill, pick, useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site-text";
 import type { Item } from "@/lib/types";
 import { NumberLine } from "./NumberLine";
-import { studentDicts } from "./SheetBody";
+import { Lines, studentDicts } from "./SheetBody";
 
 /** Satu soal dengan jawabannya langsung terlihat, hanya untuk guru. Cara mengerjakannya dibuka kalau perlu. */
 export function QuestionKey({ q, number, topic }: { q: Item; number: number; topic?: string }) {
@@ -24,7 +24,7 @@ export function QuestionKey({ q, number, topic }: { q: Item; number: number; top
       </ul>
       <details className="fold">
         <summary>{t("quiz.how")}</summary>
-        {q.solution_steps?.map((s) => <p key={s.expr}>{pick(s, "text", lang)}</p>)}
+        {q.solution_steps?.map((s) => <p key={s.expr}><Lines text={pick(s, "text", lang)} /></p>)}
       </details>
     </li>
   );

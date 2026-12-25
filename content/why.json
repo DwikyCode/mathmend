@@ -13,8 +13,8 @@
       "text_id": "Perkalian mulai dari kelompok yang sama besar, lalu dipecah menjadi bagian yang mudah. Angka yang mudah membuat siswa fokus pada caranya.",
       "references": ["E", "D"] },
     "integer-operations": {
-      "text_en": "Adding and subtracting are shown as moves on a number line. In one study on subtraction in grades 5 and 6, acting out these moves seemed more effective as a first method than using chips, while this sheet uses drawings.",
-      "text_id": "Menambah dan mengurangi ditunjukkan sebagai gerakan di garis bilangan. Di satu penelitian tentang pengurangan di kelas 5 dan 6, memperagakan gerakan itu tampak lebih efektif sebagai cara pertama daripada memakai keping, sedangkan lembar ini memakai gambar.",
+      "text_en": "Adding and subtracting are shown as moves on a number line. In one study in grades 5 and 6, this seemed more effective as a first method than using chips. In that study students acted out the moves, while this sheet uses drawings.",
+      "text_id": "Menambah dan mengurangi ditunjukkan sebagai gerakan di garis bilangan. Dalam satu penelitian di kelas 5 dan 6, cara ini tampak lebih efektif sebagai cara pertama daripada memakai keping. Di penelitian itu siswa memperagakannya, sedangkan lembar ini memakai gambar.",
       "references": ["B", "E"] },
     "order-of-operations": {
       "text_en": "Students make more mistakes when the leftmost operation does not come first, as in 5 + 2 × 4. So this sheet starts with that kind of example.",

@@ -17,6 +17,12 @@ export function useBlockTitle() {
   return (b: Block) => (b.kind === "try" ? t("try") : holdMath(pick(b, "heading", lang)));
 }
 
+/** Satu langkah hitungan. "= 210", "20 − 8", dan "simpan 1" tidak terpotong di ujung baris. */
+const holdStep = (line: string) => holdMath(line).replace(/ = /g, " =\u00a0").replace(/ ([−+]) (?=[\d(])/g, "\u00a0$1\u00a0").replace(/(simpan|carry) (?=\d)/g, "$1\u00a0");
+
+/** Setiap baris teks menjadi satu blok berjarak, supaya batas antarlangkah tetap terlihat saat barisnya terlipat di HP. */
+export const Lines = ({ text }: { text: string }) => text.split("\n").map((line, i) => <span key={i} className="step-line">{holdStep(line)}</span>);
+
 /** Isi satu bagian. Dipakai di halaman siswa dan di halaman guru supaya tampilannya sama. */
 export function SheetBody({ block, answer }: { block: Block; answer: boolean }) {
   const t = useStudent();
@@ -27,8 +33,8 @@ export function SheetBody({ block, answer }: { block: Block; answer: boolean }) 
   return (
     <div className={`sheet ${block.kind}`}>
       {block.figure && <NumberLine figure={block.figure} label={figureLabel(block.figure)} />}
-      <p>{holdMath(pick(block, "text", lang))}</p>
-      {answer && reply && <p className="sheet-answer"><b>{t("answer")}:</b> {holdMath(reply)}</p>}
+      <p><Lines text={pick(block, "text", lang)} /></p>
+      {answer && reply && <p className="sheet-answer"><b>{t("answer")}:</b> {reply.includes("\n") ? <Lines text={reply} /> : holdMath(reply)}</p>}
     </div>
   );
 }

@@ -52,7 +52,9 @@ a { color: var(--navy); }
 .nl-move { stroke: var(--navy); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Satu bagian lembar jembatan, sama di halaman siswa dan guru */
-.sheet p { white-space: pre-line; }
+.step-line { display: block; }
+.step-line + .step-line { margin-top: 6px; }
+.step-line:empty { height: 1em; }
 .sheet.example, .sheet.next { padding: 16px 18px; border-radius: 14px; background: var(--wash); }
 .sheet.next { background: var(--tint); }
 .sheet.try { padding: 16px 18px; border: 1px solid #f3dc8d; border-radius: 14px; background: var(--marker-soft); }

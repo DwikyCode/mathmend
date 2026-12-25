@@ -8,7 +8,7 @@ import type { Chapter, Item, Skill } from "@/lib/types";
 import en from "@/messages/review.en.json";
 import id from "@/messages/review.id.json";
 import { NumberLine } from "./NumberLine";
-import { SheetBody, studentDicts, useBlockTitle } from "./SheetBody";
+import { Lines, SheetBody, studentDicts, useBlockTitle } from "./SheetBody";
 
 export type ReviewChapter = { chapter: Chapter; skills: { skill: Skill; items: Item[] }[] };
 type Key = keyof typeof en;
@@ -41,7 +41,7 @@ function Question({ item }: { item: Item }) {
           </li>
         ))}
       </ul>
-      <p className="muted">{item.solution_steps?.map((s) => pick(s, "text", lang)).join(" ")}</p>
+      <p className="muted"><Lines text={item.solution_steps?.map((s) => pick(s, "text", lang)).join("\n") ?? ""} /></p>
     </>
   );
 }
