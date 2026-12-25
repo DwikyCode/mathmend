@@ -3,6 +3,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { holdMath, pick, useLang } from "@/lib/i18n";
 import type { Net } from "@/lib/quiz-sync";
+import type { Task } from "@/lib/results";
 import type { Answers, StudentQuestion } from "@/lib/types";
 import { LangToggle } from "./LangToggle";
 import { NumberLine } from "./NumberLine";
@@ -38,8 +39,7 @@ export function useScreen(place: string, late = false): RefObject<HTMLHeadingEle
 
 /** Kelas demo: alamat halaman gurunya, kalau kelas itu memang milik pengunjung ini. */
 export type Demo = { teacher?: string };
-/** Yang akan terbuka untuk satu nama. Hanya diisi di kelas demo; kelas sungguhan tidak menampilkan keadaan siswa lain. */
-export type Task = "quiz" | "practice" | "busy" | "done";
+/** `task` hanya diisi di kelas demo, untuk nama yang tampil di layar pilih nama; kelas sungguhan tidak menampilkan keadaan siswa lain. */
 export type StudentName = { id: string; name: string; task?: Task; /** Materi latihannya. */ skill?: string | null };
 
 type PickProps = {
@@ -48,11 +48,13 @@ type PickProps = {
   heading: RefObject<HTMLHeadingElement | null>;
   /** Diisi jika belum atau tidak lagi dibuka guru. */
   closed?: { title: string; text: string };
+  /** Penjelasan untuk nama yang dipilih, di bawah daftarnya supaya daftarnya tidak bergeser. */
+  about?: ReactNode;
   children: ReactNode;
 };
 
 /** Layar pertama siswa: penjelasan singkat lalu memilih nama. */
-export function PickName({ title, head, before, start, warning, ready, students, picked, onPick, onStart, heading, closed, children }: PickProps) {
+export function PickName({ title, head, before, start, warning, ready, students, picked, onPick, onStart, heading, closed, about, children }: PickProps) {
   const t = useStudent();
   const chosen = students.find((s) => s.id === picked);
   return (
@@ -71,11 +73,12 @@ export function PickName({ title, head, before, start, warning, ready, students,
             {students.length === 0 && <p>{t("noStudents")}</p>}
             <div className="sq-names">
               {students.map((s) => (
-                <button key={s.id} type="button" disabled={!ready || s.task === "busy" || s.task === "done"} aria-pressed={picked === s.id} onClick={() => onPick(s.id)}>
+                <button key={s.id} type="button" disabled={!ready || s.task === "done"} aria-pressed={picked === s.id} onClick={() => onPick(s.id)}>
                   {s.name}{s.task && <small>{t(`task.${s.task}`)}</small>}
                 </button>
               ))}
             </div>
+            {about}
           </>
         )}
       </div>

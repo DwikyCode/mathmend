@@ -14,9 +14,10 @@ import { useTopic } from "./Topic";
 type Ids = { classId: string; quizId: string };
 type Props = Ids & {
   labels: ReturnType<typeof quizLabels>; result: ClassResult; shared: boolean;
-  /** Panduan demo, tepat di atas nama-namanya. */
-  guide?: ReactNode;
-  /** Dipanggil saat sebuah nama ditekan. */
+  /** Panduan demo: di baris judul daftar, dan di bawah rincian siswa yang terbuka di HP. */
+  hint?: ReactNode;
+  after?: ReactNode;
+  /** Hanya diisi selama panduan demo mengajak menekan sebuah nama. */
   onLook?: () => void;
 };
 
@@ -55,7 +56,7 @@ function useAdvice({ labels }: Pick<Props, "labels">) {
 }
 
 /** Rincian satu siswa: tindakan guru dulu, lalu hasil setelah latihan, lalu nilai kuis per materi. */
-function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & Omit<Props, "shared" | "guide" | "onLook">) {
+function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & Omit<Props, "shared" | "hint" | "after" | "onLook">) {
   const t = useSite();
   const topic = useTopic(labels);
   const advice = useAdvice({ labels });
@@ -99,7 +100,7 @@ function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & O
 type Filters = { group?: Group; start?: string; doubt?: "yes" };
 
 /** Daftar siswa menurut tindakan guru. Hanya satu siswa yang terbuka: di laptop di samping daftar, di HP di bawah namanya. */
-export function StudentList({ classId, quizId, labels, result, shared, guide, onLook }: Props) {
+export function StudentList({ classId, quizId, labels, result, shared, hint, after, onLook }: Props) {
   const t = useSite();
   const topic = useTopic(labels);
   const line = useLine({ labels, result, shared });
@@ -134,6 +135,7 @@ export function StudentList({ classId, quizId, labels, result, shared, guide, on
       <div className="list-head students">
         <h2>{t("results.students")}</h2>
         <p className="muted small" aria-live="polite">{shown.length < rows.length ? t("filter.count", { n: shown.length, total: rows.length }) : ""}</p>
+        {hint}
         <button type="button" className="chip add" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>{t("filter")}</button>
         <button type="button" className="link refresh" disabled={busy} aria-busy={busy} onClick={() => begin(() => router.refresh())}><Again />{t("quiz.refresh")}</button>
       </div>
@@ -163,7 +165,6 @@ export function StudentList({ classId, quizId, labels, result, shared, guide, on
           ))}
         </div>
       )}
-      {guide}
       {shown.length === 0 ? <p className="muted">{t(rows.length ? "filter.empty" : "students.empty")}</p> : (
         <div className="split">
           <div className="groups">
@@ -175,12 +176,12 @@ export function StudentList({ classId, quizId, labels, result, shared, guide, on
                   <ul>
                     {mine.map((r) => (
                       <li key={r.id}>
-                        <button type="button" className={r === side ? "s-row side" : "s-row"} aria-expanded={r.id === picked} onClick={() => press(r.id)}>
+                        <button type="button" className={["s-row", r === side && "side", onLook && r === shown[1] && "demo-target"].filter(Boolean).join(" ")} aria-expanded={r.id === picked} onClick={() => press(r.id)}>
                           <b>{r.name}</b>
                           <span className="s-line">{line(r)}{(r.result?.doubts.length ?? 0) > 0 && <span className="doubt">{t("doubt")}</span>}</span>
                           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                         </button>
-                        {r.id === picked && <div className="under"><Detail row={r} {...detail} /></div>}
+                        {r.id === picked && <div className="under"><Detail row={r} {...detail} />{after}</div>}
                       </li>
                     ))}
                   </ul>

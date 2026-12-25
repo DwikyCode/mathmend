@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getChecks, getVersions } from "@/lib/content";
 import { buildDemo, demoPractice } from "@/lib/demo";
+import { guideFor } from "@/lib/demo-guide";
 import { canOpenSheet, canTakeQuiz, classResult, demoTask } from "@/lib/results";
 import { scoreAnswers } from "@/lib/scoring";
 import { versionsFor } from "@/lib/versions";
@@ -73,14 +74,32 @@ describe("kelas contoh", () => {
     for (const b of made.filter((x) => x.submitted_at)) expect(Date.parse(b.submitted_at!)).toBeLessThan(now.getTime());
   });
 
-  it("setiap nama menunjukkan apa yang akan terbuka", () => {
-    const tasks = (rows: typeof result.rows, shared: boolean) => Object.fromEntries(rows.map((r) => [r.name, demoTask(r, shared).task]));
-    const before = tasks(start.rows, false);
-    expect([before.Yuni, before.Zaki, before.Wahyu, before.Nanda, before.Vina]).toEqual(["quiz", "quiz", "busy", "done", "done"]);
-    const after = tasks(result.rows, true);
-    expect([after.Yuni, after.Nanda, after.Hadi, after.Maya, after.Bima, after.Vina]).toEqual(["quiz", "practice", "practice", "busy", "done", "done"]);
+  it("layar pilih nama hanya berisi yang bisa dicoba, ditambah yang baru diselesaikan pengunjung", () => {
+    const tasks = (rows: typeof result.rows, shared: boolean, mine: string[] = []) =>
+      Object.fromEntries(rows.flatMap((r) => { const one = demoTask(r, shared, mine.includes(r.name)); return one ? [[r.name, one.task]] : []; }));
+    expect(tasks(start.rows, false)).toEqual({ Yuni: "quiz", Zaki: "quiz" });
+    expect(tasks(result.rows, true)).toEqual({ Yuni: "quiz", Zaki: "quiz", Nanda: "practice", Hadi: "next", Putri: "next" });
+    // Selesai oleh pengunjung: tampil redup. Yang masih di tengah latihan tidak tampil.
+    expect(tasks(result.rows, true, ["Bima", "Maya"])).toMatchObject({ Bima: "done" });
+    expect(tasks(result.rows, true, ["Bima", "Maya"])).not.toHaveProperty("Maya");
     // Materi yang disebut sama dengan yang ditentukan aturan.
-    for (const r of result.rows.filter((x) => demoTask(x, true).task === "practice")) expect(demoTask(r, true).skill).toBe(r.sheet);
+    for (const r of result.rows) { const one = demoTask(r, true, false); if (one?.skill !== undefined) expect(one.skill).toBe(r.sheet); }
+  });
+
+  it("panduan: satu ajakan dalam satu waktu, dan yang berikutnya muncul setelah yang ini selesai", () => {
+    expect(guideFor(start.rows, false, {}, [])).toEqual({ step: "look" });
+    expect(guideFor(start.rows, false, { looked: true }, [])).toEqual({ step: "share" });
+    const nanda = result.rows.find((r) => r.name === "Nanda")!;
+    expect(guideFor(result.rows, true, { looked: true }, [])).toEqual({ step: "try", student: nanda });
+    // Sudah dibuka tetapi belum selesai: ajakannya tetap siswa yang sama.
+    const opened = result.rows.map((r) => (r === nanda ? { ...r, sheets: [{ skill: "x", check: null }] } : r));
+    expect(guideFor(opened, true, {}, [nanda.id])).toMatchObject({ step: "try", student: { name: "Nanda" } });
+    const finished = result.rows.map((r) => (r === nanda ? { ...r, sheets: [{ skill: "x", check: { correct: 2, of: 2 } }] } : r));
+    expect(guideFor(finished, true, {}, [nanda.id])).toMatchObject({ step: "end", student: { name: "Nanda" } });
+    // Siswa yang dipilih sendiri dari daftar nama juga dihitung, walaupun sesudahnya ada siswa lain yang baru dibuka.
+    const zaki = result.rows.find((r) => r.name === "Zaki")!;
+    expect(guideFor(finished, true, {}, [nanda.id, zaki.id].reverse())).toMatchObject({ step: "end" });
+    expect(guideFor([], true, {}, [])).toBeNull();
   });
 
   it("masih ada siswa yang bisa dicoba untuk kuis dan jembatan", () => {

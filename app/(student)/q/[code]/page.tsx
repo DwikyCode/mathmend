@@ -21,12 +21,12 @@ export default async function Page({ params }: { params: Promise<{ code: string 
   let students: StudentName[] = everyone.map(({ id, name }) => ({ id, name }));
   let demo = null;
   if (isSample) {
-    // Di demo, setiap nama menunjukkan apa yang akan terbuka. Yang masih bisa dicoba ada di depan.
+    // Di demo, setiap nama menunjukkan apa yang akan terbuka. Data karangan tidak punya kunci HP, jadi yang punya adalah milik pengunjung.
     const [attempts, opened, mine] = await Promise.all([listAttempts(quiz.id), listBridgeAttempts(quiz.id), findClass(quiz.class_id)]);
     const { rows } = classResult(quiz, everyone, attempts, opened);
-    const named = students.map((s) => ({ ...s, ...demoTask(rows.find((r) => r.id === s.id)!, sheets !== null) }));
-    const free = (s: StudentName) => s.task === "quiz" || s.task === "practice";
-    students = [...named.filter(free), ...named.filter((s) => !free(s))];
+    const tried = new Set([...attempts, ...opened].filter((a) => a.device_key_hash).map((a) => a.student_id));
+    const named: StudentName[] = students.map((s) => ({ ...s, ...demoTask(rows.find((r) => r.id === s.id)!, sheets !== null, tried.has(s.id)) }));
+    students = [...named.filter((s) => s.task !== "done"), ...named.filter((s) => s.task === "done")];
     demo = { teacher: mine ? stepPath(quiz.class_id, quiz.id, 2) : undefined };
   }
   return (

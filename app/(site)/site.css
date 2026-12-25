@@ -240,24 +240,22 @@ a.link { display: inline-flex; align-items: center; }
 .review-bar form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .review-bar .field { grid-column: 1 / -1; }
 
-/* Panduan demo: satu langkah dalam satu waktu, di dekat bagian yang harus ditekan */
-.demo-hint { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 16px; border: 2px solid #e0b020; border-radius: var(--radius); background: var(--marker-soft); font-size: 16px; }
-.demo-hint p { flex: 1 1 200px; }
-.demo-hint .btn { min-height: 42px; padding: 8px 20px; }
-.demo-hint::after { position: absolute; width: 14px; height: 14px; border: solid #e0b020; background: inherit; }
-.demo-hint.down::after { content: ""; left: 40px; bottom: -9px; border-width: 0 2px 2px 0; rotate: 45deg; }
-.demo-hint.up::after { content: ""; left: calc(50% - 7px); top: -9px; border-width: 2px 0 0 2px; rotate: 45deg; }
-.dh-marks { display: flex; gap: 5px; }
-.dh-marks i { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid #c9a227; border-radius: 50%; color: #6b4e00; font-size: 13px; font-style: normal; font-weight: 600; }
-.dh-marks .now { border-color: var(--navy); background: var(--navy); color: #fff; }
-.dh-marks .done { border-color: var(--ok); background: var(--ok); color: #fff; }
-.dh-marks svg { width: 16px; height: 16px; }
-/* Di atas daftar siswa, panduannya selalu terlihat: di bawah layar sebelum daftarnya sampai, lalu di atas saat digulir. */
-.students ~ .demo-hint { position: sticky; z-index: 3; top: 8px; bottom: 8px; margin: 4px 0 14px; box-shadow: 0 6px 16px rgb(20 31 77 / .1); }
-.demo-hint ~ .split .beside { top: 84px; }
-.demo-hint ~ .split .group { scroll-margin-top: 84px; }
-.verdict:has(.demo-hint) { align-items: start; }
-.verdict-act .demo-hint { max-width: 280px; margin-top: 8px; }
+/* Formulirnya tidak mengubah susunan tombol di sekitarnya. */
+.demo-form { display: contents; }
+/* Panduan demo: satu ajakan di dekat bagian yang harus ditekan, dan bagian itu disorot. Tidak pernah menutupi isi. */
+.demo-hint { position: relative; padding: 9px 14px; border: 2px solid #e0b020; border-radius: 12px; background: var(--marker-soft); font-size: 15px; line-height: 1.45; }
+.demo-hint .btn { display: flex; width: fit-content; min-height: 40px; margin-top: 8px; padding: 6px 18px; font-size: 15px; }
+.demo-hint::after { position: absolute; width: 12px; height: 12px; border: solid #e0b020; background: inherit; }
+.demo-hint.up::after { content: ""; left: calc(50% - 6px); top: -8px; border-width: 2px 0 0 2px; rotate: 45deg; }
+.demo-hint.down::after { content: ""; left: 28px; bottom: -8px; border-width: 0 2px 2px 0; rotate: 45deg; }
+.demo-target { box-shadow: 0 0 0 3px var(--paper), 0 0 0 7px var(--marker); }
+.verdict:has(.verdict-act .demo-hint) { align-items: start; }
+.verdict-act .demo-hint { max-width: 270px; margin-top: 6px; }
+.verdict > .demo-hint { grid-column: 1 / -1; }
+/* Di baris judul daftar siswa, panduannya mengisi ruang kosong sehingga daftarnya tidak bergeser. */
+.list-head .demo-hint { flex: 0 1 auto; margin-right: auto; padding: 6px 14px; }
+.list-head .demo-hint .btn { display: inline-flex; margin: 0 -6px 0 10px; min-height: 34px; padding: 3px 14px; }
+.under .demo-hint { margin-top: 14px; }
 
 /* Kepala setiap langkah: apa yang sudah terjadi, apa artinya, lalu satu tombol di tempat yang sama */
 .verdict { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 32px; }
@@ -340,12 +338,17 @@ a.link { display: inline-flex; align-items: center; }
 .beside, .under { padding: 14px 18px 18px; border-radius: var(--radius); background: var(--wash); }
 .beside { position: sticky; top: 12px; }
 @media (min-width: 900px) {
+  .demo-hint.phone { display: none; }
+  .list-head:has(.demo-hint) > p:empty { display: none; }
   .under { display: none; }
   .s-row svg { rotate: -90deg; }
   .s-row.side { background: var(--wash); }
   .s-row.side svg { color: var(--navy); }
 }
 @media (max-width: 899px) {
+  .demo-hint.wide { display: none; }
+  /* Selama rincian siswa terbuka, panduannya ada di bawah rincian itu, jadi tidak tampil dua kali. */
+  .rise:has(.under .demo-hint) .verdict-act .demo-hint { display: none; }
   .split { grid-template-columns: minmax(0, 1fr); }
   .beside { display: none; }
   .s-row[aria-expanded="true"] svg { rotate: 180deg; }
@@ -404,6 +407,8 @@ a.link { display: inline-flex; align-items: center; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .rise { animation: rise 260ms ease-out backwards; }
+  .demo-target { animation: call 1.8s ease-in-out infinite; }
+  @keyframes call { 50% { box-shadow: 0 0 0 3px var(--paper), 0 0 0 10px rgb(255 211 77 / .55); } }
   .refresh[aria-busy="true"] svg { animation: turn 900ms linear infinite; }
   @keyframes turn { to { rotate: 1turn; } }
   .rise.d1 { animation-delay: 60ms; }
@@ -449,9 +454,6 @@ a.link { display: inline-flex; align-items: center; }
   .right .folder-pocket { border-radius: 84px 3px 8px 6px / 60px 3px 8px 6px; }
   .level { padding: 2px 8px; font-size: 12px; }
   .app { padding: 0 0 0; }
-  .demo-hint { padding: 10px 12px; }
-  .demo-hint .btn { flex: 1 1 100%; }
-  .demo-hint p { flex-basis: 180px; font-size: 15px; }
   .verdict-act .demo-hint { max-width: none; }
   /* HP: logo, Kelas saya, dan bahasa di satu baris; logo menjadi jalan ke beranda. */
   .app-top { grid-template-columns: auto 1fr auto; padding: 10px 14px; }

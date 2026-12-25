@@ -48,7 +48,7 @@
   "demoNone": "Semua siswa sudah selesai. Di halaman guru, tekan “Ulangi demo”.",
   "task.quiz": "Kerjakan kuis",
   "task.practice": "Kerjakan latihan soal",
-  "task.busy": "Sedang mengerjakan",
+  "task.next": "Latihan berikutnya",
   "task.done": "Sudah selesai",
   "startQuizAs": "Mulai kuis sebagai {name}",
   "startSheetAs": "Mulai latihan sebagai {name}",

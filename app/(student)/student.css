@@ -34,8 +34,9 @@
 .sq-names button { min-height: 50px; padding: 8px 12px; border: 1px solid transparent; border-radius: 12px; background: var(--wash); text-align: left; overflow-wrap: anywhere; }
 .sq-names small { display: block; color: var(--muted); font-size: 14px; font-weight: 400; }
 .sq-names button:has(small):disabled { border-color: var(--line); background: none; color: var(--muted); cursor: default; }
-/* Di demo, penjelasannya berganti menurut nama; ruangnya tetap supaya daftar nama tidak bergeser. */
-.sq-intro { min-height: 168px; }
+/* Di demo: apa yang akan terbuka untuk nama yang dipilih, tepat di bawah daftarnya. */
+.sq-about { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--marker-soft); }
+.sq-about h3 { margin-bottom: 4px; font-size: 18px; }
 .sq-names button[aria-pressed="true"] { border-color: var(--navy); background: var(--tint); font-weight: 600; }
 
 .sq-count strong { display: block; font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; }

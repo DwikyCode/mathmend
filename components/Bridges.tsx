@@ -13,7 +13,7 @@ import { useSite } from "@/lib/site-text";
 import type { Reason } from "@/lib/types";
 import { Ask } from "./Ask";
 import { CopyButton } from "./CopyButton";
-import { ShareGuide } from "./DemoGuide";
+import { Hint, useDemoKept } from "./DemoGuide";
 import { QuestionKey } from "./QuestionKey";
 import { SheetBody, useBlockTitle } from "./SheetBody";
 import { SheetEditor } from "./SheetEditor";
@@ -95,6 +95,10 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, lab
     ? t(waiting > same ? "bridge.split" : "bridge.same", { a: students(same), topic: topic(main.skill, true), b: students(waiting - same) })
     : t(waiting === 1 ? "bridge.waitingOne" : "bridge.waiting", { n: waiting });
   const canShare = rows.some((r) => r.sheet);
+  // Di demo, tombol utamanya disorot sampai latihannya dibagikan dan hasilnya dilihat lagi.
+  const [kept] = useDemoKept(quizId);
+  const guided = isSample && (isOpen ? !kept.seen && rows.some((r) => r.sheets.length > 0) : canShare);
+  const primary = guided ? "btn demo-target" : "btn";
   const ready = rows.filter((r) => !r.sheet && (r.step.outcome ?? r.result?.level) === "ready");
   const teacher = rows.filter((r) => !r.sheet && r.step.outcome === "teacher");
 
@@ -128,9 +132,9 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, lab
           {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
         </div>
         <div className="verdict-act">
-          {isOpen || !canShare ? <Link href={stepPath(classId, quizId, 2)} className="btn">{t("next.back")}</Link>
-            : <button type="button" className="btn" disabled={busy} onClick={() => share(true)}>{t("bridge.open")}</button>}
-          {isSample && canShare && !(isOpen && !rows.some((r) => r.sheets.length)) && <ShareGuide shared={isOpen} />}
+          {isOpen || !canShare ? <Link href={stepPath(classId, quizId, 2)} className={primary}>{t("next.back")}</Link>
+            : <button type="button" className={primary} disabled={busy} onClick={() => share(true)}>{t("bridge.open")}</button>}
+          {guided && <Hint point="up">{isOpen ? t("demo.back", { button: t("next.back") }) : t("demo.pressShare", { button: t("bridge.open") })}</Hint>}
           {isOpen && <CopyButton path={`/q/${code}`} label="quiz.copy" className="btn light" />}
         </div>
         {isOpen && (

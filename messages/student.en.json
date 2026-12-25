@@ -48,7 +48,7 @@
   "demoNone": "All students are finished. On the teacher page, press “Restart demo”.",
   "task.quiz": "Take the quiz",
   "task.practice": "Do the practice",
-  "task.busy": "In progress",
+  "task.next": "Next practice",
   "task.done": "Finished",
   "startQuizAs": "Start the quiz as {name}",
   "startSheetAs": "Start practice as {name}",

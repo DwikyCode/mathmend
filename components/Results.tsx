@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition, type ReactNode } from "react";
+import { useEffect, useState, useTransition, type ReactNode } from "react";
 import { setQuizOpen, setStartSkill } from "@/app/actions";
+import { guideFor } from "@/lib/demo-guide";
 import { pick, useLang } from "@/lib/i18n";
 import type { quizLabels } from "@/lib/labels";
 import { stepPath } from "@/lib/next-action";
@@ -10,7 +11,7 @@ import { GROUPS, OUTCOMES, type ClassResult } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import type { Tally } from "@/lib/support";
 import { CopyButton } from "./CopyButton";
-import { ListGuide, useDemoKept } from "./DemoGuide";
+import { Hint, ResultsHint, useDemoKept } from "./DemoGuide";
 import { StudentList } from "./StudentList";
 import { useTopic } from "./Topic";
 
@@ -21,7 +22,11 @@ type Props = {
   labels: ReturnType<typeof quizLabels>; result: ClassResult;
   /** Tempat untuk satu pola kesalahan dan satu pertanyaan kelas, tepat di bawah materi yang perlu diulang. */
   insight?: ReactNode;
+  /** Di demo: siswa yang latihannya dibuka pengunjung ini. */
+  mine: string[];
 };
+/** Panduan demo di kepala halaman; `point` berarti tombol utamanya yang harus ditekan. */
+type Shown = Props & { hint?: ReactNode; point?: boolean };
 
 const percent = ({ correct, of }: Tally) => (of ? Math.round((correct * 100) / of) : 0);
 
@@ -47,7 +52,7 @@ function Details({ labels, result: { topics, outcomes } }: Pick<Props, "labels" 
 }
 
 /** Kesimpulan kelas: apa yang sudah terjadi, apa artinya, dan satu tombol ke langkah berikutnya. */
-function Verdict({ classId, quizId, isSample, shared, labels, result, insight }: Props) {
+function Verdict({ classId, quizId, isSample, shared, labels, result, insight, hint, point }: Shown) {
   const t = useSite();
   const { lang } = useLang();
   const topic = useTopic(labels);
@@ -83,8 +88,10 @@ function Verdict({ classId, quizId, isSample, shared, labels, result, insight }:
         {insight}
       </div>
       <div className="verdict-act">
-        <Link href={stepPath(classId, quizId, 3)} className={shared ? "btn light" : "btn"}>{t(shared ? "results.seePractice" : "next.practice")}</Link>
+        <Link href={stepPath(classId, quizId, 3)} className={shared ? "btn light" : point ? "btn demo-target" : "btn"}>{t(shared ? "results.seePractice" : "next.practice")}</Link>
+        {point && <Hint point="up">{t("demo.press", { button: t("next.practice") })}</Hint>}
       </div>
+      {hint}
       {/* Jumlah per kelompok, sekaligus jalan pintas ke kelompoknya. */}
       <ul className="tallies">
         {GROUPS.filter((g) => groups[g] > 0).map((g) => <li key={g}><a href={`#${g}`}><strong className="num">{groups[g]}</strong><span className={`level ${g}`}>{t(`group.${g}`)}</span></a></li>)}
@@ -118,13 +125,24 @@ function Waiting({ classId, quizId, code, isOpen, result: { counts, rows } }: Pr
 
 /** Langkah 2: satu kesimpulan, lalu siswa menurut apa yang perlu dilakukan guru. */
 export function Results(props: Props) {
-  const { classId, quizId, code, labels, result, shared, isSample } = props;
+  const { classId, quizId, code, labels, result, shared, isSample, mine } = props;
+  const t = useSite();
   const [kept, keep] = useDemoKept(quizId);
-  const guide = isSample && result.enough && <ListGuide classId={classId} quizId={quizId} code={code} shared={shared} rows={result.rows} kept={kept} onKeep={keep} />;
+  const guide = isSample && result.enough ? guideFor(result.rows, shared, kept, mine) : null;
+  useEffect(() => {
+    if (isSample && shared) keep({ seen: true });
+  }, [isSample, shared, keep]);
+  const hint = (only: "wide" | "phone") => guide && <ResultsHint guide={guide} code={code} only={only} />;
   return (
     <div className="rise">
-      {result.enough ? <Verdict {...props} /> : <Waiting {...props} />}
-      {result.rows.length > 0 && <StudentList classId={classId} quizId={quizId} labels={labels} result={result} shared={shared} guide={guide} onLook={isSample && !kept.looked ? () => keep({ looked: true }) : undefined} />}
+      {result.enough ? <Verdict {...props} hint={hint("phone")} point={guide?.step === "share"} /> : <Waiting {...props} />}
+      {result.rows.length > 0 && (
+        <StudentList
+          classId={classId} quizId={quizId} labels={labels} result={result} shared={shared}
+          hint={hint("wide")} after={guide?.step === "share" && <Hint only="phone" point="up">{t("demo.pressAbove", { button: t("next.practice") })}</Hint>}
+          onLook={guide?.step === "look" ? () => keep({ looked: true }) : undefined}
+        />
+      )}
     </div>
   );
 }

@@ -136,9 +136,15 @@ export const readersOf = (rows: ResultRow[], skill: string, quizOpen: boolean) =
 export const canTakeQuiz = (r: ResultRow) => r.status === "none";
 export const canOpenSheet = (r: ResultRow) => r.status === "finished" && r.sheet !== null && r.sheets.every((s) => s.check !== null);
 
-/** Di kelas demo: apa yang akan terbuka kalau nama ini dipilih, beserta materi latihannya. */
-export function demoTask(r: ResultRow, shared: boolean): { task: "quiz" | "practice" | "busy" | "done"; skill?: string | null } {
+/** Yang akan terbuka untuk satu nama di kelas demo. `next`: latihan materi berikutnya, setelah satu latihan selesai. */
+export type Task = "quiz" | "practice" | "next" | "done";
+
+/**
+ * Isi layar pilih nama di kelas demo: apa yang akan terbuka untuk nama ini, beserta materi latihannya.
+ * Nama yang tidak bisa dicoba hanya tampil kalau pengunjung ini sendiri yang baru menyelesaikannya (`mine`).
+ */
+export function demoTask(r: ResultRow, shared: boolean, mine: boolean): { task: Task; skill?: string | null } | null {
   if (canTakeQuiz(r)) return { task: "quiz" };
-  if (shared && canOpenSheet(r)) return { task: "practice", skill: r.sheet };
-  return { task: r.status === "working" || r.sheets.some((s) => !s.check) ? "busy" : "done" };
+  if (shared && canOpenSheet(r)) return { task: r.sheets.length ? "next" : "practice", skill: r.sheet };
+  return mine && r.status === "finished" && r.sheets.every((s) => s.check) ? { task: "done" } : null;
 }

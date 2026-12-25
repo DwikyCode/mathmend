@@ -79,17 +79,24 @@ export function StudentQuiz({ code, isOpen, demo, title, students, numbers, shee
         {isOpen && <p>{t("introStay")}</p>}
       </>
     );
-    // Di demo, judul dan penjelasannya mengikuti apa yang akan terbuka untuk nama yang dipilih.
-    const one = demo ? students.find((s) => s.id === picked) : undefined;
-    const practice = one?.task === "practice";
-    const free = students.some((s) => s.task === "quiz" || s.task === "practice");
+    // Di demo, hanya nama yang bisa dicoba dan yang baru diselesaikan pengunjung yang tampil.
+    // Penjelasannya mengikuti apa yang akan terbuka untuk nama yang dipilih.
+    const listed = demo ? students.filter((s) => s.task) : students;
+    const one = demo ? listed.find((s) => s.id === picked) : undefined;
+    const practice = one?.task === "practice" || one?.task === "next";
+    const about = one && (
+      <section className="sq-about" aria-live="polite">
+        <h3>{practice ? t("sheetFor", { topic: topicOf(one.skill ?? "") }) : before}</h3>
+        {practice ? <p>{t("sheetIntro")}</p> : quizIntro}
+      </section>
+    );
     return (
       <PickName
         title={t(practice || (!isOpen && sheetOpen) ? "sheetTitle" : "title")} before={before} heading={heading} ready={state !== null}
-        head={demo && !one ? t("demoPick") : practice ? t("sheetFor", { topic: topicOf(one!.skill ?? "") }) : before}
+        head={demo ? t("demoPick") : before} about={about}
         start={one && t(practice ? "startSheetAs" : "startQuizAs", { name: one.name })}
         warning={refused === "taken" || refused === "closed" || refused === "goneName" ? t(refused) : undefined}
-        students={students} picked={picked} onPick={setChosen}
+        students={listed} picked={picked} onPick={setChosen}
         onStart={() => {
           setRefused(null);
           if (practice) return onSheet(one!.id);
@@ -100,9 +107,7 @@ export function StudentQuiz({ code, isOpen, demo, title, students, numbers, shee
         }}
         closed={!isOpen && !sheetOpen && !state?.finish ? { title: t("closedTitle"), text: t("closedAsk") } : undefined}
       >
-        {demo
-          ? <div className="sq-intro">{!one ? <p>{t(free ? "demoPickText" : "demoNone")}</p> : practice ? <p>{t("sheetIntro")}</p> : quizIntro}</div>
-          : quizIntro}
+        {demo ? <p>{t(listed.some((s) => s.task !== "done") ? "demoPickText" : "demoNone")}</p> : quizIntro}
       </PickName>
     );
   }
