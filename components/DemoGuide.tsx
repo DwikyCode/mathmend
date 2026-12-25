@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import type { Guide, Kept } from "@/lib/demo-guide";
 import { useSite } from "@/lib/site-text";
+import { Jump } from "./Icons";
 
 const place = (quizId: string) => `mm:demo:${quizId}`;
 
@@ -35,13 +36,20 @@ type HintProps = {
   point?: "up" | "down";
   /** `wide`: hanya di laptop, di baris judul daftar siswa. `phone`: hanya di HP dan tablet. */
   only?: "wide" | "phone";
+  /** Bagian yang harus ditekan belum terlihat di layar HP: kotak ajakannya sendiri membawa pengunjung ke sana. */
+  jump?: { to: "up" | "down"; href: `#${string}` };
   children: ReactNode;
 };
 
 /** Satu ajakan di kelas demo. Selalu menempati ruangnya sendiri, jadi tidak pernah menutupi isi halaman. */
-export function Hint({ lead, point, only, children }: HintProps) {
+export function Hint({ lead, point, only, jump, children }: HintProps) {
   const t = useSite();
-  return <aside className={["demo-hint", point, only].filter(Boolean).join(" ")} aria-live="polite"><p><b>{lead ?? t("demo.lead")}</b> {children}</p></aside>;
+  const text = <p><b>{lead ?? t("demo.lead")}</b> {children}</p>;
+  return (
+    <aside className={["demo-hint", point, only].filter(Boolean).join(" ")} aria-live="polite">
+      {jump ? <a className="demo-jump" href={jump.href}>{text}<Jump to={jump.to} /></a> : text}
+    </aside>
+  );
 }
 
 type Props = { guide: Guide; code: string; only: "wide" | "phone" };
@@ -50,7 +58,9 @@ type Props = { guide: Guide; code: string; only: "wide" | "phone" };
 export function ResultsHint({ guide, code, only }: Props) {
   const t = useSite();
   if (guide.step === "share") return null;
-  if (guide.step === "look") return <Hint only={only} point="down">{t("demo.look")}</Hint>;
+  if (guide.step === "look") return only === "wide"
+    ? <Hint only={only} point="down">{t("demo.look")}</Hint>
+    : <Hint only={only} jump={{ to: "down", href: "#students" }}>{t("demo.lookBelow", { name: guide.student.name })}</Hint>;
   const { id, name, group } = guide.student;
   return guide.step === "try" ? (
     <Hint only={only}>

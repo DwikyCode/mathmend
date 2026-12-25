@@ -9,11 +9,16 @@ export type Kept = {
   seen?: boolean;
 };
 
-export type Guide = { step: "look" } | { step: "share" } | { step: "try"; student: ResultRow } | { step: "end"; student: ResultRow };
+export type Guide = { step: "look"; student: ResultRow } | { step: "share" } | { step: "try"; student: ResultRow } | { step: "end"; student: ResultRow };
 
 /** `mine`: siswa yang latihannya dibuka pengunjung ini, dari yang paling awal. Siswa mana pun boleh, juga yang dipilih sendiri dari daftar nama. */
 export function guideFor(rows: ResultRow[], shared: boolean, kept: Kept, mine: string[]): Guide | null {
-  if (!shared) return { step: kept.looked ? "share" : "look" };
+  if (!shared && kept.looked) return { step: "share" };
+  if (!shared) {
+    // Siswa kedua, karena di laptop rincian siswa pertama sudah terbuka.
+    const student = rows[1] ?? rows[0];
+    return student ? { step: "look", student } : null;
+  }
   const tried = mine.map((id) => rows.find((r) => r.id === id)).filter((r) => r !== undefined);
   const finished = tried.findLast((r) => r.sheets.every((s) => s.check));
   if (finished) return { step: "end", student: finished };

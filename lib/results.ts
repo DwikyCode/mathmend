@@ -132,6 +132,9 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
 export const readersOf = (rows: ResultRow[], skill: string, quizOpen: boolean) =>
   rows.filter((r) => r.sheet === skill && (r.status === "finished" || !quizOpen));
 
+/** Siswa yang sudah menyelesaikan lembar satu dasar. Setelah selesai, ia tidak lagi termasuk `readersOf` dasar itu. */
+export const doneWith = (rows: ResultRow[], skill: string) => rows.filter((r) => r.sheets.some((s) => s.skill === skill && s.check));
+
 /** Di kelas demo, hanya siswa ini yang bisa dicoba pengunjung; nama lain sudah dipakai data karangan. */
 export const canTakeQuiz = (r: ResultRow) => r.status === "none";
 export const canOpenSheet = (r: ResultRow) => r.status === "finished" && r.sheet !== null && r.sheets.every((s) => s.check !== null);

@@ -77,7 +77,7 @@ function Verdict({ classId, quizId, isSample, shared, labels, result, insight, h
         start.skill ? topic(start.skill, true) : "",
       ];
   return (
-    <section className="verdict">
+    <section className="verdict" id="summary">
       <div className="verdict-text">
         <p>{happened}</p>
         <h1>{meaning} {mark && <mark>{mark}</mark>}</h1>
@@ -139,8 +139,8 @@ export function Results(props: Props) {
       {result.rows.length > 0 && (
         <StudentList
           classId={classId} quizId={quizId} labels={labels} result={result} shared={shared}
-          hint={hint("wide")} after={guide?.step === "share" && <Hint only="phone" point="up">{t("demo.pressAbove", { button: t("next.practice") })}</Hint>}
-          onLook={guide?.step === "look" ? () => keep({ looked: true }) : undefined}
+          hint={hint("wide")} after={guide?.step === "share" && <Hint only="phone" jump={{ to: "up", href: "#summary" }}>{t("demo.pressAbove", { button: t("next.practice") })}</Hint>}
+          look={guide?.step === "look" ? { id: guide.student.id, done: () => keep({ looked: true }) } : undefined}
         />
       )}
     </div>

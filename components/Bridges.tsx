@@ -7,7 +7,7 @@ import { pick, useLang } from "@/lib/i18n";
 import type { quizLabels } from "@/lib/labels";
 import { stepPath } from "@/lib/next-action";
 import { sheetScreens } from "@/lib/screens";
-import { readersOf, type ClassResult, type ResultRow } from "@/lib/results";
+import { doneWith, readersOf, type ClassResult, type ResultRow } from "@/lib/results";
 import type { QuizSheet } from "@/lib/sheets";
 import { useSite } from "@/lib/site-text";
 import type { Reason } from "@/lib/types";
@@ -83,12 +83,15 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, lab
   const readers = (skill: string) => readersOf(rows, skill, quizOpen);
   // Lembar yang paling banyak dipakai di atas.
   const others = sheets.filter((s) => s !== main).sort((a, b) => readers(b.skill).length - readers(a.skill).length);
-  const forWhom = (skill: string) => {
-    const list = readers(skill);
-    return list.length ? t("bridge.for", { n: list.length, names: names(list) }) : t("bridge.forNone");
-  };
   const waiting = rows.filter((r) => r.sheet && (r.status === "finished" || !quizOpen)).length;
   const students = (n: number) => t(n === 1 ? "students.one" : "students.count", { n });
+  // Setelah ada yang selesai, daftarnya tinggal berisi yang belum. Jumlah yang sudah selesai ikut disebut supaya tidak terlihat seperti siswanya hilang.
+  const forWhom = (skill: string) => {
+    const list = readers(skill);
+    const done = doneWith(rows, skill).length;
+    if (!done) return list.length ? t("bridge.for", { n: list.length, names: names(list) }) : t("bridge.forNone");
+    return [t("bridge.done", { a: students(done) }), ...(list.length ? [t("bridge.left", { names: names(list) })] : [])].join("\n");
+  };
   // Berapa siswa yang mengulang materi kelas, dan berapa yang mengulang materi lain.
   const same = main ? readers(main.skill).length : 0;
   const split = main && same > 0
@@ -109,7 +112,7 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, lab
         {others.map((s) => (
           <li key={s.skill} className="sheet-card">
             <h3>{topic(s.skill)}</h3>
-            <p className="muted">{forWhom(s.skill)}</p>
+            <p className="muted for-whom">{forWhom(s.skill)}</p>
             <SheetContent classId={classId} quizId={quizId} item={s} />
             {s.reason && <Why reason={s.reason} />}
           </li>
@@ -147,7 +150,7 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, lab
 
       {main ? (
         <div className="folds">
-          <p className="muted">{forWhom(main.skill)}</p>
+          <p className="muted for-whom">{forWhom(main.skill)}</p>
           <SheetContent key={main.skill} classId={classId} quizId={quizId} item={main} />
           {main.reason && <Why reason={main.reason} />}
           {others.length > 0 && <details className="fold line"><summary>{t("bridge.others")}</summary>{list}</details>}

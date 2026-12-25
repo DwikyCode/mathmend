@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getChecks, getVersions } from "@/lib/content";
 import { buildDemo, demoPractice } from "@/lib/demo";
 import { guideFor } from "@/lib/demo-guide";
-import { canOpenSheet, canTakeQuiz, classResult, demoTask } from "@/lib/results";
+import { canOpenSheet, canTakeQuiz, classResult, demoTask, doneWith, readersOf } from "@/lib/results";
 import { scoreAnswers } from "@/lib/scoring";
 import { versionsFor } from "@/lib/versions";
 
@@ -34,6 +34,16 @@ describe("kelas contoh", () => {
     expect(new Set(result.rows.flatMap((r) => r.result?.doubts ?? []))).toEqual(new Set(["blank", "left", "slow"]));
     expect(new Set(result.rows.flatMap((r) => r.result?.start?.skill ?? []))).toEqual(new Set(demo.quiz.skill_ids));
     expect(result.rows.some((r) => r.sheets.some((s) => s.check === null))).toBe(true);
+  });
+
+  it("setelah dibagikan, siswa satu latihan terbagi menjadi yang sudah dan yang belum selesai, tanpa ada yang hilang", () => {
+    const skill = "distributive-property";
+    const names = (rows: typeof result.rows) => rows.map((r) => r.name).sort();
+    const before = readersOf(start.rows, skill, true);
+    expect([before.length, doneWith(start.rows, skill).length]).toEqual([13, 0]);
+    const [done, left] = [doneWith(result.rows, skill), readersOf(result.rows, skill, true)];
+    expect([done.length, names(left)]).toEqual([11, ["Maya", "Nanda"]]);
+    expect(names([...done, ...left])).toEqual(names(before));
   });
 
   it("nilai yang tersimpan cocok dengan jawabannya", () => {
@@ -87,7 +97,8 @@ describe("kelas contoh", () => {
   });
 
   it("panduan: satu ajakan dalam satu waktu, dan yang berikutnya muncul setelah yang ini selesai", () => {
-    expect(guideFor(start.rows, false, {}, [])).toEqual({ step: "look" });
+    expect(guideFor(start.rows, false, {}, [])).toMatchObject({ step: "look", student: { name: "Bima" } });
+    expect(guideFor([], false, {}, [])).toBeNull();
     expect(guideFor(start.rows, false, { looked: true }, [])).toEqual({ step: "share" });
     const nanda = result.rows.find((r) => r.name === "Nanda")!;
     expect(guideFor(result.rows, true, { looked: true }, [])).toEqual({ step: "try", student: nanda });

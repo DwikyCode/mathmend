@@ -17,8 +17,8 @@ type Props = Ids & {
   /** Panduan demo: di baris judul daftar, dan di bawah rincian siswa yang terbuka di HP. */
   hint?: ReactNode;
   after?: ReactNode;
-  /** Hanya diisi selama panduan demo mengajak menekan sebuah nama. */
-  onLook?: () => void;
+  /** Hanya diisi selama panduan demo mengajak menekan sebuah nama: nama yang disorot. Nama mana pun boleh ditekan. */
+  look?: { id: string; done: () => void };
 };
 
 /** Mulai lebar ini rincian siswa tampil di samping daftar, sama dengan batas di site.css. */
@@ -56,7 +56,7 @@ function useAdvice({ labels }: Pick<Props, "labels">) {
 }
 
 /** Rincian satu siswa: tindakan guru dulu, lalu hasil setelah latihan, lalu nilai kuis per materi. */
-function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & Omit<Props, "shared" | "hint" | "after" | "onLook">) {
+function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & Omit<Props, "shared" | "hint" | "after" | "look">) {
   const t = useSite();
   const topic = useTopic(labels);
   const advice = useAdvice({ labels });
@@ -100,7 +100,7 @@ function Detail({ row, classId, quizId, labels, result }: { row: ResultRow } & O
 type Filters = { group?: Group; start?: string; doubt?: "yes" };
 
 /** Daftar siswa menurut tindakan guru. Hanya satu siswa yang terbuka: di laptop di samping daftar, di HP di bawah namanya. */
-export function StudentList({ classId, quizId, labels, result, shared, hint, after, onLook }: Props) {
+export function StudentList({ classId, quizId, labels, result, shared, hint, after, look }: Props) {
   const t = useSite();
   const topic = useTopic(labels);
   const line = useLine({ labels, result, shared });
@@ -125,14 +125,14 @@ export function StudentList({ classId, quizId, labels, result, shared, hint, aft
   const detail = { classId, quizId, labels, result };
 
   function press(id: string) {
-    onLook?.();
+    look?.done();
     // Di laptop rinciannya selalu ada, jadi menekan nama yang sama tidak menutup apa pun.
     setPicked(picked === id && !window.matchMedia(SIDE).matches ? null : id);
   }
 
   return (
     <>
-      <div className="list-head students">
+      <div className="list-head students" id="students">
         <h2>{t("results.students")}</h2>
         <p className="muted small" aria-live="polite">{shown.length < rows.length ? t("filter.count", { n: shown.length, total: rows.length }) : ""}</p>
         {hint}
@@ -176,7 +176,7 @@ export function StudentList({ classId, quizId, labels, result, shared, hint, aft
                   <ul>
                     {mine.map((r) => (
                       <li key={r.id}>
-                        <button type="button" className={["s-row", r === side && "side", onLook && r === shown[1] && "demo-target"].filter(Boolean).join(" ")} aria-expanded={r.id === picked} onClick={() => press(r.id)}>
+                        <button type="button" className={["s-row", r === side && "side", r.id === look?.id && "demo-target"].filter(Boolean).join(" ")} aria-expanded={r.id === picked} onClick={() => press(r.id)}>
                           <b>{r.name}</b>
                           <span className="s-line">{line(r)}{(r.result?.doubts.length ?? 0) > 0 && <span className="doubt">{t("doubt")}</span>}</span>
                           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
