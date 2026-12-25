@@ -8,6 +8,11 @@ export async function signUp({ email }: { email: string }): Promise<AccountResul
   return { problem: process.env.NODE_ENV === "development" && email === "sudah@contoh.test" ? "taken" : "offline" };
 }
 
+/** Pura-pura berhasil supaya semua layar bisa dilihat. Tidak menerima dan tidak mengubah apa pun. */
+export async function pretend(): Promise<AccountResult> {
+  return process.env.NODE_ENV === "development" ? {} : { problem: "offline" };
+}
+
 export async function signIn(): Promise<AccountResult> {
   return { problem: "offline" };
 }
