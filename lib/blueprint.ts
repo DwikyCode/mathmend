@@ -55,12 +55,13 @@ export function checkBlueprint(numbers: Blueprint[], items: Item[], mistakes: Mi
   const quiz = items.filter((i) => i.type === "quiz" && !i.version);
   if (sorted(numbers.map((n) => n.id)) !== sorted(quiz.map((i) => i.id))) problems.push("blueprint does not have exactly one entry for every quiz number");
   for (const n of numbers) {
-    for (const key of ["short", "tests", "form", "same", "source"]) pair(n, key, problems, n.id);
+    for (const key of ["example", "tests", "form", "same", "source"]) pair(n, key, problems, n.id);
     checkSource(n, references, problems, n.id);
-    // Angka di soal singkat harus angka soal versi A.
+    if (![n.example_en, n.example_id].every((x) => x?.split("{answer}").length === 2)) problems.push(`${n.id}: the example must show {answer} once`);
+    // Angka di contohnya harus angka soal versi A.
     const a = quiz.find((i) => i.id === n.id);
     const shown = a && [...numbersIn(a.text_en, "en"), ...a.options!.flatMap((o) => o.value), ...given(a)];
-    if (shown && !numbersIn(n.short_en, "en").every((x) => shown.includes(x))) problems.push(`${n.id}: the short question has a number that is not in the question`);
+    if (shown && !numbersIn(n.example_en, "en").every((x) => shown.includes(x))) problems.push(`${n.id}: the example has a number that is not in the question`);
     const research = n.references.some((code) => code !== "book");
     const basis = !n.references.length ? "none" : research ? "research" : "book";
     // Bentuk soal dari buku boleh punya kesalahan yang diambil dari penelitian.

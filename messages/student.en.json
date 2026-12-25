@@ -35,6 +35,7 @@
   "sheetOpeningText": "Waiting for the internet. Keep this page open.",
   "progress": "{n} of {total}",
   "try": "Try it yourself",
+  "yourAnswer": "Your answer: {answer}",
   "noteTitle": "From your quiz answers",
   "tryHint": "Work it out on paper first. Then check your answer.",
   "showAnswer": "Show the answer",

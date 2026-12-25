@@ -31,7 +31,8 @@ function Note({ note }: { note: StudentNote }) {
       <h2>{t("noteTitle")}</h2>
       {note.figure && <NumberLine figure={note.figure} label={t("figure", note.figure)} />}
       <p><Lines text={pick(note, "text", lang)} /></p>
-      <p><b>{holdMath(pick(note, "why", lang))}</b></p>
+      <p><b>{holdMath(t("yourAnswer", { answer: pick(note, "answer", lang) }))}</b></p>
+      <p>{holdMath(pick(note, "why", lang))}</p>
     </aside>
   );
 }

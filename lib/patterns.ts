@@ -56,9 +56,9 @@ export const canRecheck = (checks: Item[], mistake: string) => checks.some((q) =
 export const picksAgain = (checks: Item[], answers: Answers, mistake: string) =>
   checks.some((q) => q.options?.some((o) => o.mistake === mistake && o.id === answers[q.id]));
 
-/** Dari siswa di pola ini: berapa yang sudah selesai latihannya, dan berapa yang jawabannya masih cocok. null: tidak ada yang bisa dikatakan. */
+/** Dari siswa di pola ini: berapa yang sudah selesai latihannya, dan berapa yang jawabannya masih cocok. null: belum ada siswa yang latihan, atau kesalahannya tidak bisa dicek lagi. */
 export function afterPractice(pattern: Pattern, checks: Item[], practices: Practice[]): { done: number; still: number } | null {
   const done = practices.filter((p) => p.skill === pattern.skill && pattern.students.includes(p.student));
-  if (!done.length || !canRecheck(checks, pattern.mistake)) return null;
+  if (!practices.length || !canRecheck(checks, pattern.mistake)) return null;
   return { done: done.length, still: done.filter((p) => picksAgain(checks, p.answers, pattern.mistake)).length };
 }

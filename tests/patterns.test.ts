@@ -87,9 +87,10 @@ describe("setelah latihan", () => {
     expect(afterPractice(pattern, checks, [...sent(2, wrong), { student: "lain", skill: ORD, answers: wrong }])).toEqual({ done: 2, still: 2 });
     expect(afterPractice(pattern, checks, sent(4, Object.fromEntries(checks.map((q) => [q.id, q.answer!]))))).toEqual({ done: 4, still: 0 });
   });
-  it("tidak mengatakan apa pun kalau belum ada yang latihan, atau latihannya materi lain", () => {
+  it("tidak mengatakan apa pun kalau di kelas belum ada yang latihan", () => {
     expect(afterPractice(pattern, checks, [])).toBeNull();
-    expect(afterPractice(pattern, checks, sent(3, wrong, DIS))).toBeNull();
+    // Yang selesai baru materi lain: belum ada siswa di pola ini yang selesai.
+    expect(afterPractice(pattern, checks, sent(3, wrong, DIS))).toEqual({ done: 0, still: 0 });
   });
   it("tidak mengatakan apa pun kalau kesalahannya tidak ada di soal terakhir", () => {
     const other = papers(5, pick(Q, "ord-wrong-pair"));

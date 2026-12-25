@@ -19,19 +19,20 @@ export function HowToRead() {
 }
 
 /** Satu pola: berapa jawaban yang cocok, satu contoh, satu pertanyaan, lalu keadaannya setelah latihan. */
-function Pattern({ p }: { p: PatternView }) {
+function Pattern({ p, practiced }: { p: PatternView; practiced: boolean }) {
   const t = useSite();
   const { lang } = useLang();
-  const { after, example } = p;
+  const { after, example, students: total } = p;
+  const done = (n: number) => t(n === 0 ? "insight.doneNone" : n === total ? "insight.doneAll" : n === 1 ? "insight.doneOne" : "insight.done", { n, total });
+  const still = (n: number) => t(n === 0 ? "insight.afterNone" : n === 1 ? "insight.afterOne" : "insight.after", { n });
   return (
     <>
-      <p className="way">{t("insight.match", { n: p.students })} <b>{holdMath(pick(p, "teacher", lang))}.</b></p>
-      {example && <p className="muted">{holdMath(t("insight.example", { question: pick(example, "short", lang), answer: pick(example, "text", lang) }))}</p>}
+      <p className="way">{t(practiced ? "insight.matchQuiz" : "insight.match", { n: total })} <b>{holdMath(pick(p, "teacher", lang))}.</b></p>
+      {example && <p className="muted">{holdMath(pick(example, "text", lang))}</p>}
       <p className="ask-class"><span className="muted">{t("insight.ask")}</span> <q>{holdMath(pick(p, "question", lang))}</q></p>
       {after && (
         <p className="after-way">
-          <b>{after.still === 0 ? t("insight.afterNone") : t(after.still === 1 ? "insight.afterOne" : "insight.after", { n: after.still })}</b>{" "}
-          <span className="muted">{t("insight.afterOf", { n: after.done, total: p.students })}</span>
+          <span className="muted">{done(after.done)}</span> {after.done > 0 && <b>{still(after.still)}</b>}
         </p>
       )}
     </>
@@ -39,18 +40,18 @@ function Pattern({ p }: { p: PatternView }) {
 }
 
 /** Cara berpikir di balik jawaban salah untuk satu kelas, tepat di bawah "Ulangi dulu". Tidak tampil kalau tidak ada pola yang cukup kuat. */
-export function Insight({ patterns: [main, ...others] }: { patterns: PatternView[] }) {
+export function Insight({ patterns: [main, ...others], practiced }: { patterns: PatternView[]; /** Sudah ada siswa yang selesai latihan, jadi "di kuis" perlu disebut. */ practiced: boolean }) {
   const t = useSite();
   if (!main) return null;
   return (
     <div className="insight">
-      <Pattern p={main} />
+      <Pattern p={main} practiced={practiced} />
       <div className="insight-foot">
         <HowToRead />
         {others.length > 0 && (
           <details className="fold">
             <summary>{t("insight.more")} ({others.length})</summary>
-            <ul>{others.map((p) => <li key={p.id}><Pattern p={p} /></li>)}</ul>
+            <ul>{others.map((p) => <li key={p.id}><Pattern p={p} practiced={practiced} /></li>)}</ul>
           </details>
         )}
       </div>

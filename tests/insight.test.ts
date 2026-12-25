@@ -22,7 +22,7 @@ describe("pola di halaman hasil", () => {
 
   it("memuat kalimat, contoh, dan pertanyaan untuk nomor itu", () => {
     const [p] = classInsight(quiz, ids, five, [], ORD, true).patterns;
-    expect(p).toMatchObject({ students: 5, teacher_id: "menghitung dari kiri ke kanan", teacher_en: "work from left to right", example: { short_id: "20 − 12 ÷ 4", text_id: "2" }, after: null });
+    expect(p).toMatchObject({ students: 5, teacher_id: "menghitung dari kiri ke kanan", teacher_en: "work from left to right", example: { text_id: "20 − 12 ÷ 4 dijawab 2.", text_en: "20 − 12 ÷ 4 was answered 2." }, after: null });
     expect(p.question_id).toBe("Di 20 − 12 ÷ 4, kenapa 12 ÷ 4 dihitung lebih dulu?");
   });
   it("menunggu setengah kelas selesai, dan melewati siswa yang dihapus atau belum mengirim", () => {
@@ -58,7 +58,7 @@ describe("penjelasan di latihan siswa", () => {
   });
   it("tidak mengirim kunci atau nama kesalahan ke siswa", () => {
     const note = studentNote(quiz, wrongOf("g7-ch4-ord-q1", "ord-left-to-right"), ORD);
-    expect(Object.keys(note!).sort()).toEqual(["figure", "see_en", "see_id", "text_en", "text_id", "why_en", "why_id"]);
+    expect(Object.keys(note!).sort()).toEqual(["answer_en", "answer_id", "figure", "see_en", "see_id", "text_en", "text_id", "why_en", "why_id"]);
     expect(JSON.stringify(note)).not.toContain("ord-");
   });
 });

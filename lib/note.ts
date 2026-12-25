@@ -19,6 +19,7 @@ export function studentNote(quiz: { question_ids: string[]; chapter_id: string |
   const block = see ? getBridge(skill, quiz.chapter_id)?.blocks?.find((b) => b.heading_id === see) : undefined;
   return {
     text_en: question.text_en, text_id: question.text_id, figure: question.figure,
+    answer_en: option.text_en, answer_id: option.text_id,
     // Fungsi, supaya tanda $ di jawaban tidak dibaca sebagai perintah replace.
     why_en: why.student_en.replace("{answer}", () => option.text_en), why_id: why.student_id.replace("{answer}", () => option.text_id),
     see_en: block?.heading_en, see_id: block?.heading_id,

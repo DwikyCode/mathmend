@@ -4,8 +4,8 @@ import { afterPractice, canRecheck, classPatterns, picksAgain, wrongPicks, type 
 import type { Answers, Figure } from "@/lib/types";
 
 type Text<K extends string> = Record<`${K}_en` | `${K}_id`, string>;
-/** Satu pola kelas yang sudah boleh tampil. `short` dan `answer` kosong kalau tidak ada siswa yang mendapat soal contohnya. */
-export type PatternView = { id: string; students: number; example: (Text<"short"> & Text<"text">) | null; after: { done: number; still: number } | null } & Text<"teacher"> & Text<"question">;
+/** Satu pola kelas yang sudah boleh tampil. `example` kosong kalau tidak ada siswa yang mendapat soal contohnya. */
+export type PatternView = { id: string; students: number; example: Text<"text"> | null; after: { done: number; still: number } | null } & Text<"teacher"> & Text<"question">;
 /** Satu jawaban salah seorang siswa. `still`: jawabannya masih cocok setelah latihan; null kalau tidak bisa dicek. */
 export type WrongView = { id: string; skill: string; figure?: Figure; question: Text<"text">; answer: Text<"text">; still: boolean | null } & Text<"teacher">;
 export type Insight = { patterns: PatternView[]; wrong: Record<string, WrongView[]> };
@@ -13,6 +13,7 @@ export type Insight = { patterns: PatternView[]; wrong: Record<string, WrongView
 type Quiz = { question_ids: string[]; chapter_id: string | null };
 type Attempt = { student_id: string; answers: Answers; submitted_at: string | null };
 
+const fill = (text: string, { answer }: { answer: string }) => text.replace("{answer}", () => answer);
 const both = <K extends string>(from: Text<K>, key: K) => ({ [`${key}_en`]: from[`${key}_en`], [`${key}_id`]: from[`${key}_id`] }) as Text<K>;
 
 /** `here`: siswa yang masih ada di kelas. `start`: materi "Ulangi dulu". `enough`: kesimpulan kelas sudah boleh tampil. */
@@ -25,10 +26,11 @@ export function classInsight(quiz: Quiz, here: string[], attempts: Attempt[], op
   const patterns = (enough ? classPatterns(numbers, papers, start) : []).map((p): PatternView => {
     const m = getMistake(p.mistake)!;
     const a = numbers.find(([q]) => q.id === p.number)![0];
+    const number = getBlueprint(p.number)!;
     const option = a.options!.find((o) => o.mistake === p.mistake)!;
     return {
       id: `${p.number}:${p.mistake}`, students: p.students.length, ...both(m, "teacher"), ...both(m.question_at?.[p.number] ?? m, "question"),
-      example: p.seenA ? { ...both(getBlueprint(p.number)!, "short"), ...both(option, "text") } : null,
+      example: p.seenA ? { text_en: fill(number.example_en, { answer: option.text_en }), text_id: fill(number.example_id, { answer: option.text_id }) } : null,
       after: afterPractice(p, checks(p.skill), practices),
     };
   });

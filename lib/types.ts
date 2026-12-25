@@ -92,8 +92,8 @@ export type Mistake = {
 export type Blueprint = {
   /** Id soal versi A. */
   id: string;
-  /** Soal versi A yang dipersingkat, untuk contoh "4 + 3 × 5 dijawab 35." */
-  short_en: string; short_id: string;
+  /** Contoh jawaban untuk guru, dengan soal versi A yang dipersingkat: "4 + 3 × 5 dijawab {answer}." */
+  example_en: string; example_id: string;
   tests_en: string; tests_id: string; form_en: string; form_id: string; same_en: string; same_id: string;
   /** Asal jenis soalnya. */
   basis: "research" | "book" | "none"; references: string[]; source_en: string; source_id: string;
@@ -118,7 +118,7 @@ export type StudentQuestion = {
 };
 
 /** Penjelasan untuk satu siswa di latihannya, dari jawabannya di kuis. `see` adalah judul bagian yang tampil lebih dulu. */
-export type StudentNote = { text_en: string; text_id: string; figure?: Figure; why_en: string; why_id: string; see_en?: string; see_id?: string };
+export type StudentNote = { text_en: string; text_id: string; figure?: Figure; answer_en: string; answer_id: string; why_en: string; why_id: string; see_en?: string; see_id?: string };
 
 export type Answers = Record<string, string>;
 

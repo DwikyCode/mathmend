@@ -99,9 +99,9 @@ describe("teks cara berpikir untuk guru, kelas, dan siswa", () => {
         if (text.includes(word)) expect(o.item.text_id, `${o.item.id} ${o.mistake}`).toContain(sign);
     }
   });
-  it("soal singkat memakai angka soal versi A", () => {
-    const change = numbers.map((n) => (n.id === "g7-ch4-ord-q1" ? { ...n, short_en: "4 + 3 × 6", short_id: "4 + 3 × 6" } : n));
-    expect(checkBlueprint(change as Blueprint[], items, mistakes, refs)).toEqual(["g7-ch4-ord-q1: the short question has a number that is not in the question"]);
+  it("contoh pola memakai angka soal versi A", () => {
+    const change = numbers.map((n) => (n.id === "g7-ch4-ord-q1" ? { ...n, example_en: "4 + 3 × 6: {answer}", example_id: "4 + 3 × 6: {answer}" } : n));
+    expect(checkBlueprint(change as Blueprint[], items, mistakes, refs)).toEqual(["g7-ch4-ord-q1: the example has a number that is not in the question"]);
   });
 });
 

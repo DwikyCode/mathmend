@@ -87,7 +87,7 @@ function Verdict({ classId, quizId, isSample, shared, labels, result, insight, h
           <p className="verdict-near">{t("results.near", { topics: near })} <button type="button" className="link" disabled={busy} onClick={change}>{t("results.change")}</button></p>
         )}
         {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
-        <Insight patterns={insight.patterns} />
+        <Insight patterns={insight.patterns} practiced={practiced > 0} />
       </div>
       <div className="verdict-act">
         <Link href={stepPath(classId, quizId, 3)} className={shared ? "btn light" : point ? "btn demo-target" : "btn"}>{t(shared ? "results.seePractice" : "next.practice")}</Link>
