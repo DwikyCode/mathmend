@@ -36,7 +36,7 @@ Other commands:
 | --- | --- |
 | `npm test` | Runs the unit tests |
 | `npm run typecheck` | Checks the TypeScript types |
-| `npm run check:content` | Recalculates every answer key, compares versions A and B, and checks that both languages are complete |
+| `npm run check:content` | Recalculates every answer key, checks that every wrong choice follows from its intended mistake, compares versions A and B, and checks that both languages are complete |
 | `npm run build` | Builds the production version |
 
 While `npm run dev` is running, http://localhost:3000/review shows every question and practice sheet with its answer key and review status. A reviewer can mark an item as correct or write what needs fixing. The page does not exist in the production version.
@@ -45,7 +45,7 @@ While `npm run dev` is running, http://localhost:3000/review shows every questio
 
 - `app/` pages, server actions, and the endpoint that saves student answers
 - `components/` interface parts
-- `content/` chapters, earlier topics, quiz questions, practice sheets, and research sources as JSON files
+- `content/` chapters, earlier topics, quiz questions, practice sheets, the question blueprint, the intended mistake behind every wrong choice, and sources as JSON files
 - `lib/` scoring, content checks, and database access
 - `messages/` interface text in English and Indonesian
 - `supabase/migrations/` database tables and access rules

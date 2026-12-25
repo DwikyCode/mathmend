@@ -6,10 +6,10 @@
       "id": "g7-ch4-int-q1", "grade": 7, "chapter": "g7-ch4", "skill": "integer-operations", "type": "quiz", "order": 1,
       "text_en": "What is −8 + 5?", "text_id": "Berapa hasil −8 + 5?",
       "options": [
-        { "id": "a", "value": -13, "text_en": "−13", "text_id": "−13" },
+        { "id": "a", "value": -13, "text_en": "−13", "text_id": "−13", "mistake": "int-adds-keeps-minus", "how": "-(8 + 5)" },
         { "id": "b", "value": -3, "text_en": "−3", "text_id": "−3" },
-        { "id": "c", "value": 3, "text_en": "3", "text_id": "3" },
-        { "id": "d", "value": 13, "text_en": "13", "text_id": "13" }
+        { "id": "c", "value": 3, "text_en": "3", "text_id": "3", "mistake": "int-difference-only", "how": "8 - 5" },
+        { "id": "d", "value": 13, "text_en": "13", "text_id": "13", "mistake": "int-ignores-minus", "how": "8 + 5" }
       ],
       "answer": "b",
       "solution_steps": [
@@ -21,10 +21,10 @@
       "id": "g7-ch4-int-q1b", "grade": 7, "chapter": "g7-ch4", "skill": "integer-operations", "type": "quiz", "order": 1, "version": "B",
       "text_en": "What is −9 + 3?", "text_id": "Berapa hasil −9 + 3?",
       "options": [
-        { "id": "a", "value": 12, "text_en": "12", "text_id": "12" },
-        { "id": "b", "value": 6, "text_en": "6", "text_id": "6" },
+        { "id": "a", "value": 12, "text_en": "12", "text_id": "12", "mistake": "int-ignores-minus", "how": "9 + 3" },
+        { "id": "b", "value": 6, "text_en": "6", "text_id": "6", "mistake": "int-difference-only", "how": "9 - 3" },
         { "id": "c", "value": -6, "text_en": "−6", "text_id": "−6" },
-        { "id": "d", "value": -12, "text_en": "−12", "text_id": "−12" }
+        { "id": "d", "value": -12, "text_en": "−12", "text_id": "−12", "mistake": "int-adds-keeps-minus", "how": "-(9 + 3)" }
       ],
       "answer": "c",
       "solution_steps": [
@@ -36,9 +36,9 @@
       "id": "g7-ch4-int-q2", "grade": 7, "chapter": "g7-ch4", "skill": "integer-operations", "type": "quiz", "order": 2,
       "text_en": "What is 4 − (−6)?", "text_id": "Berapa hasil 4 − (−6)?",
       "options": [
-        { "id": "a", "value": -2, "text_en": "−2", "text_id": "−2" },
-        { "id": "b", "value": 2, "text_en": "2", "text_id": "2" },
-        { "id": "c", "value": -10, "text_en": "−10", "text_id": "−10" },
+        { "id": "a", "value": -2, "text_en": "−2", "text_id": "−2", "mistake": "int-ignores-one-minus", "how": "4 - 6" },
+        { "id": "b", "value": 2, "text_en": "2", "text_id": "2", "mistake": "int-difference-only", "how": "6 - 4" },
+        { "id": "c", "value": -10, "text_en": "−10", "text_id": "−10", "mistake": "int-expects-negative", "how": "-(4 + 6)" },
         { "id": "d", "value": 10, "text_en": "10", "text_id": "10" }
       ],
       "answer": "d",
@@ -52,9 +52,9 @@
       "text_en": "What is 3 − (−8)?", "text_id": "Berapa hasil 3 − (−8)?",
       "options": [
         { "id": "a", "value": 11, "text_en": "11", "text_id": "11" },
-        { "id": "b", "value": -11, "text_en": "−11", "text_id": "−11" },
-        { "id": "c", "value": 5, "text_en": "5", "text_id": "5" },
-        { "id": "d", "value": -5, "text_en": "−5", "text_id": "−5" }
+        { "id": "b", "value": -11, "text_en": "−11", "text_id": "−11", "mistake": "int-expects-negative", "how": "-(3 + 8)" },
+        { "id": "c", "value": 5, "text_en": "5", "text_id": "5", "mistake": "int-difference-only", "how": "8 - 3" },
+        { "id": "d", "value": -5, "text_en": "−5", "text_id": "−5", "mistake": "int-ignores-one-minus", "how": "3 - 8" }
       ],
       "answer": "a",
       "solution_steps": [
@@ -67,9 +67,9 @@
       "text_en": "What is −3 × 7?", "text_id": "Berapa hasil −3 × 7?",
       "options": [
         { "id": "a", "value": -21, "text_en": "−21", "text_id": "−21" },
-        { "id": "b", "value": 21, "text_en": "21", "text_id": "21" },
-        { "id": "c", "value": 4, "text_en": "4", "text_id": "4" },
-        { "id": "d", "value": -10, "text_en": "−10", "text_id": "−10" }
+        { "id": "b", "value": 21, "text_en": "21", "text_id": "21", "mistake": "int-ignores-minus", "how": "3 * 7" },
+        { "id": "c", "value": 4, "text_en": "4", "text_id": "4", "mistake": "int-adds-instead", "how": "-3 + 7" },
+        { "id": "d", "value": -10, "text_en": "−10", "text_id": "−10", "mistake": "int-adds-with-times-sign", "how": "-(3 + 7)" }
       ],
       "answer": "a",
       "solution_steps": [
@@ -81,9 +81,9 @@
       "id": "g7-ch4-int-q3b", "grade": 7, "chapter": "g7-ch4", "skill": "integer-operations", "type": "quiz", "order": 3, "version": "B",
       "text_en": "What is −4 × 9?", "text_id": "Berapa hasil −4 × 9?",
       "options": [
-        { "id": "a", "value": 36, "text_en": "36", "text_id": "36" },
-        { "id": "b", "value": -13, "text_en": "−13", "text_id": "−13" },
-        { "id": "c", "value": 5, "text_en": "5", "text_id": "5" },
+        { "id": "a", "value": 36, "text_en": "36", "text_id": "36", "mistake": "int-ignores-minus", "how": "4 * 9" },
+        { "id": "b", "value": -13, "text_en": "−13", "text_id": "−13", "mistake": "int-adds-with-times-sign", "how": "-(4 + 9)" },
+        { "id": "c", "value": 5, "text_en": "5", "text_id": "5", "mistake": "int-adds-instead", "how": "-4 + 9" },
         { "id": "d", "value": -36, "text_en": "−36", "text_id": "−36" }
       ],
       "answer": "d",
@@ -97,10 +97,10 @@
       "id": "g7-ch4-ord-q1", "grade": 7, "chapter": "g7-ch4", "skill": "order-of-operations", "type": "quiz", "order": 1,
       "text_en": "What is 4 + 3 × 5?", "text_id": "Berapa hasil 4 + 3 × 5?",
       "options": [
-        { "id": "a", "value": 35, "text_en": "35", "text_id": "35" },
-        { "id": "b", "value": 12, "text_en": "12", "text_id": "12" },
+        { "id": "a", "value": 35, "text_en": "35", "text_id": "35", "mistake": "ord-left-to-right", "how": "(4 + 3) * 5" },
+        { "id": "b", "value": 12, "text_en": "12", "text_id": "12", "mistake": "ord-times-as-plus", "how": "4 + 3 + 5" },
         { "id": "c", "value": 19, "text_en": "19", "text_id": "19" },
-        { "id": "d", "value": 23, "text_en": "23", "text_id": "23" }
+        { "id": "d", "value": 23, "text_en": "23", "text_id": "23", "mistake": "ord-wrong-pair", "how": "4 * 5 + 3" }
       ],
       "answer": "c",
       "solution_steps": [
@@ -113,10 +113,10 @@
       "id": "g7-ch4-ord-q1b", "grade": 7, "chapter": "g7-ch4", "skill": "order-of-operations", "type": "quiz", "order": 1, "version": "B",
       "text_en": "What is 3 + 4 × 6?", "text_id": "Berapa hasil 3 + 4 × 6?",
       "options": [
-        { "id": "a", "value": 22, "text_en": "22", "text_id": "22" },
+        { "id": "a", "value": 22, "text_en": "22", "text_id": "22", "mistake": "ord-wrong-pair", "how": "3 * 6 + 4" },
         { "id": "b", "value": 27, "text_en": "27", "text_id": "27" },
-        { "id": "c", "value": 42, "text_en": "42", "text_id": "42" },
-        { "id": "d", "value": 13, "text_en": "13", "text_id": "13" }
+        { "id": "c", "value": 42, "text_en": "42", "text_id": "42", "mistake": "ord-left-to-right", "how": "(3 + 4) * 6" },
+        { "id": "d", "value": 13, "text_en": "13", "text_id": "13", "mistake": "ord-times-as-plus", "how": "3 + 4 + 6" }
       ],
       "answer": "b",
       "solution_steps": [
@@ -129,10 +129,10 @@
       "id": "g7-ch4-ord-q2", "grade": 7, "chapter": "g7-ch4", "skill": "order-of-operations", "type": "quiz", "order": 2,
       "text_en": "What is 20 − 12 ÷ 4?", "text_id": "Berapa hasil 20 − 12 ÷ 4?",
       "options": [
-        { "id": "a", "value": 2, "text_en": "2", "text_id": "2" },
+        { "id": "a", "value": 2, "text_en": "2", "text_id": "2", "mistake": "ord-left-to-right", "how": "(20 - 12) / 4" },
         { "id": "b", "value": 17, "text_en": "17", "text_id": "17" },
-        { "id": "c", "value": 8, "text_en": "8", "text_id": "8" },
-        { "id": "d", "value": 4, "text_en": "4", "text_id": "4" }
+        { "id": "c", "value": 8, "text_en": "8", "text_id": "8", "mistake": "ord-stops-early", "how": "20 - 12" },
+        { "id": "d", "value": 4, "text_en": "4", "text_id": "4", "mistake": "ord-divide-as-minus", "how": "20 - 12 - 4" }
       ],
       "answer": "b",
       "solution_steps": [
@@ -145,9 +145,9 @@
       "id": "g7-ch4-ord-q2b", "grade": 7, "chapter": "g7-ch4", "skill": "order-of-operations", "type": "quiz", "order": 2, "version": "B",
       "text_en": "What is 30 − 18 ÷ 3?", "text_id": "Berapa hasil 30 − 18 ÷ 3?",
       "options": [
-        { "id": "a", "value": 12, "text_en": "12", "text_id": "12" },
-        { "id": "b", "value": 9, "text_en": "9", "text_id": "9" },
-        { "id": "c", "value": 4, "text_en": "4", "text_id": "4" },
+        { "id": "a", "value": 12, "text_en": "12", "text_id": "12", "mistake": "ord-stops-early", "how": "30 - 18" },
+        { "id": "b", "value": 9, "text_en": "9", "text_id": "9", "mistake": "ord-divide-as-minus", "how": "30 - 18 - 3" },
+        { "id": "c", "value": 4, "text_en": "4", "text_id": "4", "mistake": "ord-left-to-right", "how": "(30 - 18) / 3" },
         { "id": "d", "value": 24, "text_en": "24", "text_id": "24" }
       ],
       "answer": "d",
@@ -161,9 +161,9 @@
       "id": "g7-ch4-ord-q3", "grade": 7, "chapter": "g7-ch4", "skill": "order-of-operations", "type": "quiz", "order": 3,
       "text_en": "What is 3 × (8 − 2) + 5?", "text_id": "Berapa hasil 3 × (8 − 2) + 5?",
       "options": [
-        { "id": "a", "value": 27, "text_en": "27", "text_id": "27" },
-        { "id": "b", "value": 33, "text_en": "33", "text_id": "33" },
-        { "id": "c", "value": 18, "text_en": "18", "text_id": "18" },
+        { "id": "a", "value": 27, "text_en": "27", "text_id": "27", "mistake": "ord-ignores-brackets", "how": "3 * 8 - 2 + 5" },
+        { "id": "b", "value": 33, "text_en": "33", "text_id": "33", "mistake": "ord-adds-before-times", "how": "3 * (8 - 2 + 5)" },
+        { "id": "c", "value": 18, "text_en": "18", "text_id": "18", "mistake": "ord-stops-early", "how": "3 * (8 - 2)" },
         { "id": "d", "value": 23, "text_en": "23", "text_id": "23" }
       ],
       "answer": "d",
@@ -179,9 +179,9 @@
       "text_en": "What is 4 × (9 − 2) + 3?", "text_id": "Berapa hasil 4 × (9 − 2) + 3?",
       "options": [
         { "id": "a", "value": 31, "text_en": "31", "text_id": "31" },
-        { "id": "b", "value": 28, "text_en": "28", "text_id": "28" },
-        { "id": "c", "value": 40, "text_en": "40", "text_id": "40" },
-        { "id": "d", "value": 37, "text_en": "37", "text_id": "37" }
+        { "id": "b", "value": 28, "text_en": "28", "text_id": "28", "mistake": "ord-stops-early", "how": "4 * (9 - 2)" },
+        { "id": "c", "value": 40, "text_en": "40", "text_id": "40", "mistake": "ord-adds-before-times", "how": "4 * (9 - 2 + 3)" },
+        { "id": "d", "value": 37, "text_en": "37", "text_id": "37", "mistake": "ord-ignores-brackets", "how": "4 * 9 - 2 + 3" }
       ],
       "answer": "a",
       "solution_steps": [
@@ -197,9 +197,9 @@
       "text_en": "Which number goes in the box?\n6 × (10 + 4) = 6 × 10 + 6 × □", "text_id": "Bilangan berapa yang mengisi kotak?\n6 × (10 + 4) = 6 × 10 + 6 × □",
       "options": [
         { "id": "a", "value": 4, "text_en": "4", "text_id": "4" },
-        { "id": "b", "value": 10, "text_en": "10", "text_id": "10" },
-        { "id": "c", "value": 6, "text_en": "6", "text_id": "6" },
-        { "id": "d", "value": 24, "text_en": "24", "text_id": "24" }
+        { "id": "b", "value": 10, "text_en": "10", "text_id": "10", "mistake": "dis-copies-number", "how": "10" },
+        { "id": "c", "value": 6, "text_en": "6", "text_id": "6", "mistake": "dis-writes-multiplier", "how": "6" },
+        { "id": "d", "value": 24, "text_en": "24", "text_id": "24", "mistake": "dis-writes-product", "how": "6 * 4" }
       ],
       "answer": "a",
       "solution_steps": [
@@ -211,10 +211,10 @@
       "id": "g7-ch4-dis-q1b", "grade": 7, "chapter": "g7-ch4", "skill": "distributive-property", "type": "quiz", "order": 1, "version": "B",
       "text_en": "Which number goes in the box?\n8 × (10 + 3) = 8 × 10 + 8 × □", "text_id": "Bilangan berapa yang mengisi kotak?\n8 × (10 + 3) = 8 × 10 + 8 × □",
       "options": [
-        { "id": "a", "value": 8, "text_en": "8", "text_id": "8" },
-        { "id": "b", "value": 24, "text_en": "24", "text_id": "24" },
+        { "id": "a", "value": 8, "text_en": "8", "text_id": "8", "mistake": "dis-writes-multiplier", "how": "8" },
+        { "id": "b", "value": 24, "text_en": "24", "text_id": "24", "mistake": "dis-writes-product", "how": "8 * 3" },
         { "id": "c", "value": 3, "text_en": "3", "text_id": "3" },
-        { "id": "d", "value": 10, "text_en": "10", "text_id": "10" }
+        { "id": "d", "value": 10, "text_en": "10", "text_id": "10", "mistake": "dis-copies-number", "how": "10" }
       ],
       "answer": "c",
       "solution_steps": [
@@ -226,10 +226,10 @@
       "id": "g7-ch4-dis-q2", "grade": 7, "chapter": "g7-ch4", "skill": "distributive-property", "type": "quiz", "order": 2,
       "text_en": "Which one has the same value as 5 × (20 + 3)?", "text_id": "Manakah yang nilainya sama dengan 5 × (20 + 3)?",
       "options": [
-        { "id": "a", "value": 103, "expr": "5 * 20 + 3", "text_en": "5 × 20 + 3", "text_id": "5 × 20 + 3" },
-        { "id": "b", "value": 300, "expr": "5 * 20 * 3", "text_en": "5 × 20 × 3", "text_id": "5 × 20 × 3" },
+        { "id": "a", "value": 103, "expr": "5 * 20 + 3", "text_en": "5 × 20 + 3", "text_id": "5 × 20 + 3", "mistake": "dis-first-only", "how": "5 * 20 + 3" },
+        { "id": "b", "value": 300, "expr": "5 * 20 * 3", "text_en": "5 × 20 × 3", "text_id": "5 × 20 × 3", "mistake": "dis-multiplies-all", "how": "5 * 20 * 3" },
         { "id": "c", "value": 115, "expr": "5 * 20 + 5 * 3", "text_en": "5 × 20 + 5 × 3", "text_id": "5 × 20 + 5 × 3" },
-        { "id": "d", "value": 33, "expr": "5 + 20 + 5 + 3", "text_en": "5 + 20 + 5 + 3", "text_id": "5 + 20 + 5 + 3" }
+        { "id": "d", "value": 33, "expr": "5 + 20 + 5 + 3", "text_en": "5 + 20 + 5 + 3", "text_id": "5 + 20 + 5 + 3", "mistake": "dis-times-as-plus", "how": "5 + 20 + 5 + 3" }
       ],
       "answer": "c",
       "solution_steps": [
@@ -241,10 +241,10 @@
       "id": "g7-ch4-dis-q2b", "grade": 7, "chapter": "g7-ch4", "skill": "distributive-property", "type": "quiz", "order": 2, "version": "B",
       "text_en": "Which one has the same value as 4 × (30 + 7)?", "text_id": "Manakah yang nilainya sama dengan 4 × (30 + 7)?",
       "options": [
-        { "id": "a", "value": 127, "expr": "4 * 30 + 7", "text_en": "4 × 30 + 7", "text_id": "4 × 30 + 7" },
+        { "id": "a", "value": 127, "expr": "4 * 30 + 7", "text_en": "4 × 30 + 7", "text_id": "4 × 30 + 7", "mistake": "dis-first-only", "how": "4 * 30 + 7" },
         { "id": "b", "value": 148, "expr": "4 * 30 + 4 * 7", "text_en": "4 × 30 + 4 × 7", "text_id": "4 × 30 + 4 × 7" },
-        { "id": "c", "value": 45, "expr": "4 + 30 + 4 + 7", "text_en": "4 + 30 + 4 + 7", "text_id": "4 + 30 + 4 + 7" },
-        { "id": "d", "value": 840, "expr": "4 * 30 * 7", "text_en": "4 × 30 × 7", "text_id": "4 × 30 × 7" }
+        { "id": "c", "value": 45, "expr": "4 + 30 + 4 + 7", "text_en": "4 + 30 + 4 + 7", "text_id": "4 + 30 + 4 + 7", "mistake": "dis-times-as-plus", "how": "4 + 30 + 4 + 7" },
+        { "id": "d", "value": 840, "expr": "4 * 30 * 7", "text_en": "4 × 30 × 7", "text_id": "4 × 30 × 7", "mistake": "dis-multiplies-all", "how": "4 * 30 * 7" }
       ],
       "answer": "b",
       "solution_steps": [
@@ -256,10 +256,10 @@
       "id": "g7-ch4-dis-q3", "grade": 7, "chapter": "g7-ch4", "skill": "distributive-property", "type": "quiz", "order": 3,
       "text_en": "Which number goes in the box?\n8 × (50 − 2) = 8 × 50 − □", "text_id": "Bilangan berapa yang mengisi kotak?\n8 × (50 − 2) = 8 × 50 − □",
       "options": [
-        { "id": "a", "value": 2, "text_en": "2", "text_id": "2" },
+        { "id": "a", "value": 2, "text_en": "2", "text_id": "2", "mistake": "dis-first-only", "how": "2" },
         { "id": "b", "value": 16, "text_en": "16", "text_id": "16" },
-        { "id": "c", "value": 8, "text_en": "8", "text_id": "8" },
-        { "id": "d", "value": 50, "text_en": "50", "text_id": "50" }
+        { "id": "c", "value": 8, "text_en": "8", "text_id": "8", "mistake": "dis-writes-multiplier", "how": "8" },
+        { "id": "d", "value": 50, "text_en": "50", "text_id": "50", "mistake": "dis-copies-number", "how": "50" }
       ],
       "answer": "b",
       "solution_steps": [
@@ -271,9 +271,9 @@
       "id": "g7-ch4-dis-q3b", "grade": 7, "chapter": "g7-ch4", "skill": "distributive-property", "type": "quiz", "order": 3, "version": "B",
       "text_en": "Which number goes in the box?\n7 × (40 − 3) = 7 × 40 − □", "text_id": "Bilangan berapa yang mengisi kotak?\n7 × (40 − 3) = 7 × 40 − □",
       "options": [
-        { "id": "a", "value": 7, "text_en": "7", "text_id": "7" },
-        { "id": "b", "value": 40, "text_en": "40", "text_id": "40" },
-        { "id": "c", "value": 3, "text_en": "3", "text_id": "3" },
+        { "id": "a", "value": 7, "text_en": "7", "text_id": "7", "mistake": "dis-writes-multiplier", "how": "7" },
+        { "id": "b", "value": 40, "text_en": "40", "text_id": "40", "mistake": "dis-copies-number", "how": "40" },
+        { "id": "c", "value": 3, "text_en": "3", "text_id": "3", "mistake": "dis-first-only", "how": "3" },
         { "id": "d", "value": 21, "text_en": "21", "text_id": "21" }
       ],
       "answer": "d",
@@ -331,10 +331,10 @@
       "id": "g7-ch4-int-c1", "grade": 7, "chapter": "g7-ch4", "skill": "integer-operations", "type": "check", "order": 1,
       "text_en": "What is 4 − 11?", "text_id": "Berapa hasil 4 − 11?",
       "options": [
-        { "id": "a", "value": 7, "text_en": "7", "text_id": "7" },
-        { "id": "b", "value": -15, "text_en": "−15", "text_id": "−15" },
+        { "id": "a", "value": 7, "text_en": "7", "text_id": "7", "mistake": "int-difference-only", "how": "11 - 4" },
+        { "id": "b", "value": -15, "text_en": "−15", "text_id": "−15", "mistake": "int-adds-keeps-minus", "how": "-(4 + 11)" },
         { "id": "c", "value": -7, "text_en": "−7", "text_id": "−7" },
-        { "id": "d", "value": 15, "text_en": "15", "text_id": "15" }
+        { "id": "d", "value": 15, "text_en": "15", "text_id": "15", "mistake": "int-ignores-minus", "how": "4 + 11" }
       ],
       "answer": "c",
       "solution_steps": [
@@ -347,9 +347,9 @@
       "text_en": "What is −6 × (−4)?", "text_id": "Berapa hasil −6 × (−4)?",
       "options": [
         { "id": "a", "value": 24, "text_en": "24", "text_id": "24" },
-        { "id": "b", "value": -24, "text_en": "−24", "text_id": "−24" },
-        { "id": "c", "value": -10, "text_en": "−10", "text_id": "−10" },
-        { "id": "d", "value": 10, "text_en": "10", "text_id": "10" }
+        { "id": "b", "value": -24, "text_en": "−24", "text_id": "−24", "mistake": "int-expects-negative", "how": "-(6 * 4)" },
+        { "id": "c", "value": -10, "text_en": "−10", "text_id": "−10", "mistake": "int-adds-instead", "how": "-6 + (-4)" },
+        { "id": "d", "value": 10, "text_en": "10", "text_id": "10", "mistake": "int-adds-with-times-sign", "how": "6 + 4" }
       ],
       "answer": "a",
       "solution_steps": [
@@ -401,9 +401,9 @@
       "id": "g7-ch4-ord-c1", "grade": 7, "chapter": "g7-ch4", "skill": "order-of-operations", "type": "check", "order": 1,
       "text_en": "What is 18 ÷ 3 × 2?", "text_id": "Berapa hasil 18 ÷ 3 × 2?",
       "options": [
-        { "id": "a", "value": 3, "text_en": "3", "text_id": "3" },
-        { "id": "b", "value": 8, "text_en": "8", "text_id": "8" },
-        { "id": "c", "value": 6, "text_en": "6", "text_id": "6" },
+        { "id": "a", "value": 3, "text_en": "3", "text_id": "3", "mistake": "ord-times-before-divide", "how": "18 / (3 * 2)" },
+        { "id": "b", "value": 8, "text_en": "8", "text_id": "8", "mistake": "ord-times-as-plus", "how": "18 / 3 + 2" },
+        { "id": "c", "value": 6, "text_en": "6", "text_id": "6", "mistake": "ord-stops-early", "how": "18 / 3" },
         { "id": "d", "value": 12, "text_en": "12", "text_id": "12" }
       ],
       "answer": "d",
@@ -417,10 +417,10 @@
       "id": "g7-ch4-ord-c2", "grade": 7, "chapter": "g7-ch4", "skill": "order-of-operations", "type": "check", "order": 2,
       "text_en": "What is 30 − 2 × (4 + 5)?", "text_id": "Berapa hasil 30 − 2 × (4 + 5)?",
       "options": [
-        { "id": "a", "value": 252, "text_en": "252", "text_id": "252" },
+        { "id": "a", "value": 252, "text_en": "252", "text_id": "252", "mistake": "ord-left-to-right", "how": "(30 - 2) * (4 + 5)" },
         { "id": "b", "value": 12, "text_en": "12", "text_id": "12" },
-        { "id": "c", "value": 27, "text_en": "27", "text_id": "27" },
-        { "id": "d", "value": 17, "text_en": "17", "text_id": "17" }
+        { "id": "c", "value": 27, "text_en": "27", "text_id": "27", "mistake": "ord-ignores-brackets", "how": "30 - 2 * 4 + 5" },
+        { "id": "d", "value": 17, "text_en": "17", "text_id": "17", "mistake": "ord-first-only", "how": "30 - (2 * 4 + 5)" }
       ],
       "answer": "b",
       "solution_steps": [
@@ -476,10 +476,10 @@
       "id": "g7-ch4-dis-c1", "grade": 7, "chapter": "g7-ch4", "skill": "distributive-property", "type": "check", "order": 1,
       "text_en": "Which number goes in the box?\n9 × (30 + 2) = 9 × 30 + □", "text_id": "Bilangan berapa yang mengisi kotak?\n9 × (30 + 2) = 9 × 30 + □",
       "options": [
-        { "id": "a", "value": 2, "text_en": "2", "text_id": "2" },
-        { "id": "b", "value": 11, "text_en": "11", "text_id": "11" },
+        { "id": "a", "value": 2, "text_en": "2", "text_id": "2", "mistake": "dis-first-only", "how": "2" },
+        { "id": "b", "value": 11, "text_en": "11", "text_id": "11", "mistake": "dis-times-as-plus", "how": "9 + 2" },
         { "id": "c", "value": 18, "text_en": "18", "text_id": "18" },
-        { "id": "d", "value": 32, "text_en": "32", "text_id": "32" }
+        { "id": "d", "value": 32, "text_en": "32", "text_id": "32", "mistake": "dis-writes-bracket-sum", "how": "30 + 2" }
       ],
       "answer": "c",
       "solution_steps": [
@@ -491,10 +491,10 @@
       "id": "g7-ch4-dis-c2", "grade": 7, "chapter": "g7-ch4", "skill": "distributive-property", "type": "check", "order": 2,
       "text_en": "Which number goes in the box?\n4 × 9 + 4 × 6 = 4 × (9 + □)", "text_id": "Bilangan berapa yang mengisi kotak?\n4 × 9 + 4 × 6 = 4 × (9 + □)",
       "options": [
-        { "id": "a", "value": 24, "text_en": "24", "text_id": "24" },
+        { "id": "a", "value": 24, "text_en": "24", "text_id": "24", "mistake": "dis-writes-product", "how": "4 * 6" },
         { "id": "b", "value": 6, "text_en": "6", "text_id": "6" },
-        { "id": "c", "value": 10, "text_en": "10", "text_id": "10" },
-        { "id": "d", "value": 4, "text_en": "4", "text_id": "4" }
+        { "id": "c", "value": 10, "text_en": "10", "text_id": "10", "mistake": "dis-times-as-plus", "how": "4 + 6" },
+        { "id": "d", "value": 4, "text_en": "4", "text_id": "4", "mistake": "dis-writes-multiplier", "how": "4" }
       ],
       "answer": "b",
       "solution_steps": [

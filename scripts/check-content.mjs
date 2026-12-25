@@ -1,12 +1,13 @@
 // Cek otomatis semua isi. Pakai --write untuk menyimpan statusnya ke file isi.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { checkVersions } from "../lib/blueprint.ts";
-import { checkChapter, checkItem, checkMap } from "../lib/content-check.ts";
+import { checkBlueprint, checkMistakes, checkVersions } from "../lib/blueprint.ts";
+import { checkChapter, checkItem, checkMap, UNCLEAR } from "../lib/content-check.ts";
 import { flaggedByPerson, markItem, stillReviewed } from "../lib/review.ts";
 
 const root = new URL("../content/", import.meta.url);
 const write = process.argv.includes("--write");
 const read = (url) => JSON.parse(readFileSync(url, "utf8"));
+const references = read(new URL("references.json", root));
 let failed = 0;
 
 for (const dir of readdirSync(root).filter((d) => d.startsWith("grade-"))) {
@@ -16,7 +17,19 @@ for (const dir of readdirSync(root).filter((d) => d.startsWith("grade-"))) {
     failed++;
     console.log(`GAGAL ${dir}/map.json: ${p}`);
   }
-  for (const name of readdirSync(base).filter((f) => f.startsWith("ch") && f.endsWith(".json"))) {
+  const names = readdirSync(base).filter((f) => f.startsWith("ch") && f.endsWith(".json"));
+  const items = names.flatMap((name) => read(new URL(name, base)).items);
+  const { mistakes } = read(new URL("mistakes.json", base));
+  const { numbers } = read(new URL("blueprint.json", base));
+  for (const p of [...checkMistakes(mistakes, items, references), ...checkBlueprint(numbers, items, mistakes, references)]) {
+    failed++;
+    console.log(`GAGAL ${dir}: ${p}`);
+  }
+  const wrong = items.flatMap((i) => (i.options ?? []).filter((o) => o.id !== i.answer).map((o) => ({ ...o, item: i.id })));
+  const unclear = wrong.filter((o) => o.mistake === UNCLEAR);
+  console.log(`${dir}: ${mistakes.length} nama kesalahan, ${wrong.length - unclear.length} dari ${wrong.length} pilihan salah punya kesalahan yang dituju`);
+  for (const o of unclear) console.log(`  belum jelas: ${o.item} pilihan ${o.id} (${o.text_id})`);
+  for (const name of names) {
     const url = new URL(name, base);
     let text = readFileSync(url, "utf8");
     const file = JSON.parse(text);
@@ -27,7 +40,8 @@ for (const dir of readdirSync(root).filter((d) => d.startsWith("grade-"))) {
     let equal = 0;
     const second = file.items.filter((i) => i.version === "B");
     for (const b of second) {
-      const problems = checkVersions(file.items.find((a) => `${a.id}b` === b.id), b);
+      const a = file.items.find((i) => `${i.id}b` === b.id);
+      const problems = checkVersions(numbers.find((n) => n.id === a.id), a, b);
       if (!problems.length) equal++;
       for (const p of problems) {
         failed++;
@@ -36,7 +50,7 @@ for (const dir of readdirSync(root).filter((d) => d.startsWith("grade-"))) {
     }
     let passed = 0;
     for (const item of file.items) {
-      const problems = checkItem(item, map);
+      const problems = checkItem(item, map, mistakes);
       // Tanda manusia dipertahankan, kecuali isinya diubah setelah diperiksa.
       const status = problems.length || flaggedByPerson(item) ? "needs_fix" : stillReviewed(item) ? "human_reviewed" : "auto_passed";
       if (problems.length) {

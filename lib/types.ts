@@ -2,8 +2,11 @@ export type Lang = "en" | "id";
 export type Value = number | number[];
 
 export type Figure = { type: "number_line"; min: number; max: number; parts: number; label: string; tick: number };
-/** `expr` hanya untuk pilihan berupa hitungan, misalnya 5 × 20 + 5 × 3. */
-export type Option = { id: string; value: Value; expr?: string; text_en: string; text_id: string };
+/**
+ * `expr` hanya untuk pilihan berupa hitungan, misalnya 5 × 20 + 5 × 3.
+ * `mistake` dan `how` hanya untuk pilihan salah: nama kesalahan yang dituju dan hitungan keliru yang menghasilkannya.
+ */
+export type Option = { id: string; value: Value; expr?: string; text_en: string; text_id: string; mistake?: string; how?: string };
 export type Step = { expr: string; value: Value; text_en: string; text_id: string };
 export type Calc = { expr: string; value: Value };
 
@@ -60,8 +63,27 @@ export type Chapter = {
 };
 export type GradeMap = { grade: number; book: string; chapters: Chapter[]; skills: Skill[] };
 
-/** Sumber penelitian. `read` mencatat apakah yang terbaca seluruh isinya atau hanya abstraknya. */
-export type Reference = { label_en: string; label_id: string; url: string; read: "full" | "abstract" };
+/** Sumber penelitian dan buku. `read` mencatat yang terbaca: seluruh isinya, bagian yang dipakai saja, atau hanya abstraknya. */
+export type Reference = { label_en: string; label_id: string; url: string; read: "full" | "part" | "abstract" };
+
+/** Satu kesalahan dan sumbernya. Namanya dipakai bersama oleh versi A, versi B, dan soal terakhir di materi yang sama. */
+export type Mistake = {
+  id: string; skill: string; name_en: string; name_id: string;
+  /** Kode di content/references.json; kosong berarti tidak ada dasar di sumber. */
+  references: string[]; source_en: string; source_id: string;
+};
+
+/** Kisi-kisi satu nomor kuis. Huruf a, b, c, d mewakili angka di soal sesuai urutannya. */
+export type Blueprint = {
+  /** Id soal versi A. */
+  id: string;
+  tests_en: string; tests_id: string; form_en: string; form_id: string; same_en: string; same_id: string;
+  /** Asal jenis soalnya. */
+  basis: "research" | "book" | "none"; references: string[]; source_en: string; source_id: string;
+  answer: string; mistakes: { mistake: string; how: string }[];
+  /** Syarat angka supaya kesulitannya sama. */
+  fits: string[];
+};
 /** Alasan memakai cara mengajar di satu lembar. Hanya untuk guru. */
 export type Reason = { text_en: string; text_id: string; references: Reference[] };
 

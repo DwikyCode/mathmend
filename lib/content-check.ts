@@ -1,12 +1,54 @@
 // Cek otomatis isi: kunci dihitung ulang, satu dasar per soal, dua bahasa lengkap.
-import type { Block, ChapterFile, Figure, GradeMap, Item, Step, Value } from "./types.ts";
+import type { Block, ChapterFile, Figure, GradeMap, Item, Mistake, Step, Value } from "./types.ts";
 
 type Lang = "en" | "id";
 const LANGS: Lang[] = ["en", "id"];
 
-/** Menghitung ekspresi sederhana: + - * / ( ) serta max, min, sort, between. */
+const digits = (n: number, length = 1) => [...String(n).padStart(length, "0")].map(Number);
+const join = (list: number[]) => Number(list.join(""));
+const byColumn = (a: number, b: number, each: (x: number, y: number) => number) => {
+  const length = Math.max(digits(a).length, digits(b).length);
+  const second = digits(b, length);
+  return join(digits(a, length).map((x, i) => each(x, second[i])));
+};
+
+/** Seberapa besar sebuah bilangan terlihat menurut cara membandingkan yang keliru. */
+const SEEN: Record<string, (n: number) => number> = {
+  // Angka 0 di tengah diabaikan: 4807 terbaca 487.
+  skip_zero: (n) => Number(String(n).replace(/0(?=\d)/g, "")),
+  last_two: (n) => n % 100,
+  // Setelah angka pertama, langsung angka terakhir: 4708 terbaca 48.
+  last_digit: (n) => join([digits(n)[0], n % 10]),
+};
+
+const FUNCTIONS: Record<string, (...n: number[]) => Value> = {
+  max: Math.max, min: Math.min, floor: Math.floor,
+  ones: (n) => n % 10, tens: (n) => Math.floor(n / 10) % 10, hundreds: (n) => Math.floor(n / 100) % 10,
+  sort: (...n) => n.sort((a, b) => a - b),
+  reverse: (...n) => n.sort((a, b) => b - a),
+  between: (low, high, ...rest) => {
+    const hits = rest.filter((n) => n > low && n < high);
+    if (hits.length !== 1) throw new Error("between() needs exactly one match");
+    return hits[0];
+  },
+  // Cara keliru yang menghasilkan pilihan salah.
+  no_carry: (a, b) => byColumn(a, b, (x, y) => (x + y) % 10),
+  smaller_from_larger: (a, b) => byColumn(a, b, (x, y) => Math.abs(x - y)),
+  drop_remainder: (a, b) => join(digits(a).map((x) => Math.floor(x / b))),
+  copy_ones: (a, b) => join([Math.floor(a / 10 / b), a % 10]),
+  ...Object.fromEntries(Object.entries(SEEN).flatMap(([name, seen]) => [
+    [name, (...n: number[]) => {
+      const hits = n.filter((x) => seen(x) === Math.max(...n.map(seen)));
+      if (hits.length !== 1) throw new Error(`${name}() does not single out one number`);
+      return hits[0];
+    }],
+    [`sort_${name}`, (...n: number[]) => n.sort((a, b) => seen(a) - seen(b))],
+  ])),
+};
+
+/** Menghitung ekspresi sederhana: + - * / ( ) serta fungsi di FUNCTIONS. */
 export function evaluate(expr: string): Value {
-  const tokens = expr.match(/\d+(?:\.\d+)?|[a-z]+|[-+*/(),]|\S/g) ?? [];
+  const tokens = expr.match(/\d+(?:\.\d+)?|[a-z_]+|[-+*/(),]|\S/g) ?? [];
   let i = 0;
   const take = (t: string) => {
     if (tokens[i] !== t) throw new Error(`"${t}" expected in "${expr}"`);
@@ -26,7 +68,7 @@ export function evaluate(expr: string): Value {
       return v;
     }
     if (/^\d/.test(t)) return Number(t);
-    if (/^[a-z]+$/.test(t)) {
+    if (Object.hasOwn(FUNCTIONS, t)) {
       take("(");
       const args = [num(sum())];
       while (tokens[i] === ",") {
@@ -34,15 +76,7 @@ export function evaluate(expr: string): Value {
         args.push(num(sum()));
       }
       take(")");
-      if (t === "max") return Math.max(...args);
-      if (t === "min") return Math.min(...args);
-      if (t === "sort") return [...args].sort((a, b) => a - b);
-      if (t === "between") {
-        const [low, high, ...rest] = args;
-        const hits = rest.filter((n) => n > low && n < high);
-        if (hits.length !== 1) throw new Error(`between() needs exactly one match in "${expr}"`);
-        return hits[0];
-      }
+      return FUNCTIONS[t](...args);
     }
     throw new Error(`unknown "${t}" in "${expr}"`);
   }
@@ -117,7 +151,8 @@ const literals = (expr: string) => (expr.match(/\d+(?:\.\d+)?/g) ?? []).map(Numb
 const signed = (expr: string) => [...expr.matchAll(/(?<![\d)]\s*)-\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)/g)].map(([, minus, plain]) => (minus ? -Number(minus) : Number(plain)));
 const sorted = (n: number[]) => [...n].sort((a, b) => a - b);
 
-function pair(o: object, key: string, problems: string[], where: string): Record<Lang, string> {
+/** Membaca satu teks dalam dua bahasa: keduanya ada, angkanya sama, dan persamaannya benar. */
+export function pair(o: object, key: string, problems: string[], where: string): Record<Lang, string> {
   const rec = o as Record<string, unknown>;
   const out = { en: "", id: "" };
   for (const l of LANGS) {
@@ -143,7 +178,27 @@ function checkCalc(expr: string, value: Value, problems: string[], where: string
   }
 }
 
-function checkQuestion(item: Item, problems: string[]) {
+/** Pilihan salah yang kesalahannya belum jelas. Hanya sementara, sampai pilihannya diganti. */
+export const UNCLEAR = "unclear";
+
+/** Setiap pilihan salah punya kesalahan yang dituju, dan angkanya memang keluar dari cara keliru itu. */
+function checkIntent(item: Item, mistakes: Mistake[], problems: string[]) {
+  for (const o of item.options ?? []) {
+    const where = `option ${o.id}`;
+    if (o.id === item.answer) {
+      if (o.mistake || o.how) problems.push(`${where}: the right answer cannot have a mistake`);
+    } else if (o.mistake !== UNCLEAR) {
+      const found = mistakes.find((m) => m.id === o.mistake);
+      if (!found) problems.push(`${where}: has no known mistake`);
+      else if (found.skill !== item.skill) problems.push(`${where}: "${found.id}" belongs to another topic`);
+      if (o.how) checkCalc(o.how, o.value, problems, `${where}, wrong way`);
+      else problems.push(`${where}: does not show how the mistake gives its value`);
+    }
+  }
+}
+
+function checkQuestion(item: Item, mistakes: Mistake[], problems: string[]) {
+  checkIntent(item, mistakes, problems);
   const text = pair(item, "text", problems, "text");
   const options = item.options ?? [];
   const steps = item.solution_steps ?? [];
@@ -207,7 +262,7 @@ function checkBridge(item: Item, problems: string[]) {
   });
 }
 
-export function checkItem(item: Item, map: GradeMap): string[] {
+export function checkItem(item: Item, map: GradeMap, mistakes: Mistake[]): string[] {
   const problems: string[] = [];
   const chapter = map.chapters.find((c) => c.id === item.chapter);
   if (item.grade !== map.grade) problems.push("wrong grade");
@@ -215,7 +270,7 @@ export function checkItem(item: Item, map: GradeMap): string[] {
   if (typeof item.skill !== "string" || !map.skills.some((s) => s.id === item.skill)) problems.push("must have exactly one known skill");
   else if (chapter && !chapter.skills.includes(item.skill)) problems.push("skill is not in this chapter's map");
   if (!item.source) problems.push("source is missing");
-  if (item.type === "quiz" || item.type === "check") checkQuestion(item, problems);
+  if (item.type === "quiz" || item.type === "check") checkQuestion(item, mistakes, problems);
   else if (item.type === "bridge") checkBridge(item, problems);
   else problems.push("unknown type");
   return problems;

@@ -2,6 +2,7 @@
 import map7 from "@/content/grade-7/map.json";
 import ch1 from "@/content/grade-7/ch1-integers.json";
 import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
+import references from "@/content/references.json";
 import why from "@/content/why.json";
 import type { Chapter, ChapterFile, GradeMap, Item, Reason, Reference, Skill, StudentQuestion } from "@/lib/types";
 
@@ -51,7 +52,7 @@ export function getBridge(skillId: string, chapterId: string | null): Item | und
 /** Alasan cara mengajar di lembar satu dasar, beserta sumbernya. */
 export function getReason(skillId: string): Reason | undefined {
   const found = (why.reasons as Record<string, { text_en: string; text_id: string; references: string[] }>)[skillId];
-  const all = why.references as Record<string, Reference>;
+  const all = references as Record<string, Reference>;
   return found && { ...found, references: found.references.map((code) => all[code]) };
 }
 

@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import ch1 from "@/content/grade-7/ch1-integers.json";
 import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
 import map from "@/content/grade-7/map.json";
-import { checkChapter, checkItem, checkMap, evaluate, numbersIn, wrongEquations } from "@/lib/content-check";
+import { mistakes } from "@/content/grade-7/mistakes.json";
+import { checkChapter, checkItem as check, checkMap, evaluate, numbersIn, wrongEquations } from "@/lib/content-check";
 import { forStudent, getQuestions, getVersions, pickQuestionIds, readySkillIds } from "@/lib/content";
 import { stillReviewed } from "@/lib/review";
 import type { ChapterFile, GradeMap, Item } from "@/lib/types";
@@ -10,6 +11,7 @@ import type { ChapterFile, GradeMap, Item } from "@/lib/types";
 const file = ch1 as unknown as ChapterFile;
 const grade7 = map as unknown as GradeMap;
 const file4 = ch4 as unknown as ChapterFile;
+const checkItem = (item: Item, grade: GradeMap) => check(item, grade, mistakes);
 const copy = (id: string) => structuredClone([...file.items, ...file4.items].find((i) => i.id === id)) as Item;
 
 describe.each([["Bab 1", file], ["Bab 4", file4]] as const)("isi %s", (_, chapter) => {
@@ -130,6 +132,7 @@ describe("alat hitung", () => {
     expect(evaluate("sort(3, 1, 2)")).toEqual([1, 2, 3]);
     expect(() => evaluate("2 +")).toThrow();
     expect(() => evaluate("process(1)")).toThrow();
+    expect(() => evaluate("constructor(1)")).toThrow();
   });
   it("membaca angka gaya Inggris dan Indonesia", () => {
     expect(numbersIn("4,807 and 1.5", "en")).toEqual([4807, 1.5]);

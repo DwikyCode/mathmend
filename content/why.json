@@ -1,16 +1,4 @@
 {
-  "references": {
-    "A": { "label_en": "Barbieri et al. (2023), Educational Psychology Review", "label_id": "Barbieri dkk. (2023), Educational Psychology Review",
-      "url": "https://doi.org/10.1007/s10648-023-09745-1", "read": "abstract" },
-    "B": { "label_en": "Nurnberger-Haag (2018), Springer book chapter", "label_id": "Nurnberger-Haag (2018), bab buku Springer",
-      "url": "https://doi.org/10.1007/978-3-319-90692-8_5", "read": "abstract" },
-    "C": { "label_en": "Bye et al. (2024), Journal of Numerical Cognition", "label_id": "Bye dkk. (2024), Journal of Numerical Cognition",
-      "url": "https://doi.org/10.5964/jnc.14103", "read": "full" },
-    "D": { "label_en": "Clerjuste et al. (2024), Journal of Experimental Child Psychology", "label_id": "Clerjuste dkk. (2024), Journal of Experimental Child Psychology",
-      "url": "https://par.nsf.gov/servlets/purl/10520291", "read": "full" },
-    "E": { "label_en": "IES practice guide (2021), kindergarten to grade 6", "label_id": "Panduan IES (2021), TK sampai kelas 6",
-      "url": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/WWC2021006-Math-PG.pdf", "read": "full" }
-  },
   "reasons": {
     "whole-compare-line": {
       "text_en": "Students see numbers on a number line, where numbers further right are larger. Worked examples come before practice.",

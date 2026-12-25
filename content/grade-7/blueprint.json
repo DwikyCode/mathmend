@@ -1,0 +1,293 @@
+{
+  "grade": 7,
+  "numbers": [
+    {
+      "id": "g7-ch1-cmp-q1",
+      "tests_en": "Comparing four-digit numbers from the leftmost digit.", "tests_id": "Membandingkan bilangan ribuan mulai dari angka paling kiri.",
+      "form_en": "The largest of four four-digit numbers. The digits of the answer are a, b, c, d.", "form_id": "Bilangan terbesar di antara empat bilangan ribuan. Angka penyusun jawabannya a, b, c, d.",
+      "same_en": "Four four-digit numbers made of the same digits, with the same thousands digit and one 0.", "same_id": "Empat bilangan ribuan dari angka yang sama, ribuannya sama, dan ada satu angka 0.",
+      "basis": "book", "references": ["book"],
+      "source_en": "Book p. 10: students are expected to know how to compare positive numbers.",
+      "source_id": "Buku hlm. 10: membandingkan bilangan positif dianggap sudah dikuasai siswa.",
+      "answer": "a * 1000 + b * 100 + d",
+      "mistakes": [
+        { "mistake": "cmp-skips-zero", "how": "a * 1000 + d * 100 + b * 10" },
+        { "mistake": "cmp-last-two-digits", "how": "a * 1000 + b * 10 + d" },
+        { "mistake": "cmp-last-digit", "how": "a * 1000 + d * 100 + b" }
+      ],
+      "fits": ["c = 0", "b > d", "d > 0", "a != b", "a != d"]
+    },
+    {
+      "id": "g7-ch1-cmp-q2",
+      "tests_en": "Finding the value of one part, then reading the point.", "tests_id": "Mencari nilai satu bagian, lalu membaca titiknya.",
+      "form_en": "A number line from 0 to a in b equal parts, with the point at part c", "form_id": "Garis bilangan dari 0 sampai a dengan b bagian yang sama, titiknya di bagian ke-c",
+      "same_en": "The line starts at 0, has 10 parts, and each part is 5.", "same_id": "Garis mulai dari 0, ada 10 bagian, dan satu bagian bernilai 5.",
+      "basis": "research", "references": ["E"],
+      "source_en": "IES guide p. 30-31 and 36: distance matters, not the number of tick marks.",
+      "source_id": "Panduan IES hlm. 30-31 dan 36: yang penting jaraknya, bukan banyaknya garis kecil.",
+      "answer": "c * a / b",
+      "mistakes": [
+        { "mistake": "cmp-counts-marks", "how": "c" },
+        { "mistake": "cmp-one-part-less", "how": "(c - 1) * a / b" },
+        { "mistake": "cmp-one-part-more", "how": "(c + 1) * a / b" }
+      ],
+      "fits": ["a / b = 5", "b = 10", "c >= 6", "c <= 8"]
+    },
+    {
+      "id": "g7-ch1-cmp-q3",
+      "tests_en": "On a number line, numbers further right are larger.", "tests_id": "Di garis bilangan, makin ke kanan makin besar.",
+      "form_en": "A number to the right of a and to the left of b", "form_id": "Bilangan di sebelah kanan a dan di sebelah kiri b",
+      "same_en": "Two three-digit limits that are 11 to 19 apart, with a whole hundred between them.", "same_id": "Dua batas ratusan yang jaraknya 11 sampai 19 dan melewati ratusan bulat.",
+      "basis": "research", "references": ["E", "book"],
+      "source_en": "IES guide p. 31 and 34, and book p. 11-12: numbers further right are larger.",
+      "source_id": "Panduan IES hlm. 31 dan 34, dan buku hlm. 11-12: makin ke kanan makin besar.",
+      "answer": "a + 6",
+      "mistakes": [
+        { "mistake": "cmp-left-limit", "how": "a - 5" },
+        { "mistake": "cmp-left-limit", "how": "a - 10" },
+        { "mistake": "cmp-right-limit", "how": "b + 2" }
+      ],
+      "fits": ["b - a >= 11", "b - a <= 19", "hundreds(a) < hundreds(b)"]
+    },
+    {
+      "id": "g7-ch1-add-q1",
+      "tests_en": "Adding three-digit numbers with two carries.", "tests_id": "Menjumlahkan ratusan dengan menyimpan dua kali.",
+      "form_en": "a + b", "form_id": "a + b",
+      "same_en": "Two three-digit numbers with a carry in the ones and in the tens, and a three-digit result.", "same_id": "Dua bilangan ratusan, menyimpan di satuan dan puluhan, dan hasilnya masih ratusan.",
+      "basis": "research", "references": ["E"],
+      "source_en": "IES guide p. 24, with the example 104 + 17.",
+      "source_id": "Panduan IES hlm. 24, dengan contoh 104 + 17.",
+      "answer": "a + b",
+      "mistakes": [
+        { "mistake": "add-no-carry", "how": "no_carry(a, b)" },
+        { "mistake": "add-forgets-carry", "how": "a + b - 10" },
+        { "mistake": "add-carries-twice", "how": "a + b + 10" }
+      ],
+      "fits": ["ones(a) + ones(b) >= 10", "tens(a) + tens(b) >= 10", "a + b < 1000"]
+    },
+    {
+      "id": "g7-ch1-add-q2",
+      "tests_en": "Subtracting three-digit numbers by borrowing across a 0.", "tests_id": "Mengurangkan ratusan dengan meminjam melewati angka 0.",
+      "form_en": "a − b", "form_id": "a − b",
+      "same_en": "The tens digit is 0, borrowing is needed twice, and the result has three digits.", "same_id": "Angka puluhannya 0, perlu meminjam dua kali, dan hasilnya masih ratusan.",
+      "basis": "research", "references": ["E"],
+      "source_en": "IES guide p. 18, with the example 327 − 148. That example has no 0.",
+      "source_id": "Panduan IES hlm. 18, dengan contoh 327 − 148. Contoh itu tidak memakai angka 0.",
+      "answer": "a - b",
+      "mistakes": [
+        { "mistake": "sub-smaller-from-larger", "how": "smaller_from_larger(a, b)" },
+        { "mistake": "sub-tens-not-reduced", "how": "a - b + 10" },
+        { "mistake": "sub-hundreds-not-reduced", "how": "a - b + 100" }
+      ],
+      "fits": ["tens(a) = 0", "ones(a) < ones(b)", "tens(b) > 0", "a - b >= 100"]
+    },
+    {
+      "id": "g7-ch1-add-q3",
+      "tests_en": "Understanding a story in which an amount goes down and then up.", "tests_id": "Memahami cerita yang jumlahnya berkurang lalu bertambah.",
+      "form_en": "There are a things, then b leave and c come back", "form_id": "Ada a benda, lalu b keluar dan c kembali",
+      "same_en": "A two-step story, first down and then up. It starts with a three-digit number and changes by two-digit numbers.", "same_id": "Cerita dua langkah, berkurang lalu bertambah. Awalnya ratusan, perubahannya puluhan.",
+      "basis": "research", "references": ["E"],
+      "source_en": "IES guide p. 45 for this kind of story. P. 49-50: choosing the operation from one word is often wrong.",
+      "source_id": "Panduan IES hlm. 45 untuk bentuk ceritanya. Hlm. 49-50: memilih operasi dari satu kata sering salah.",
+      "answer": "a - b + c",
+      "mistakes": [
+        { "mistake": "add-adds-all", "how": "a + b + c" },
+        { "mistake": "add-subtracts-all", "how": "a - b - c" },
+        { "mistake": "add-stops-early", "how": "a - b" }
+      ],
+      "fits": ["a >= 200", "ones(b) = 0", "a - hundreds(a) * 100 < b", "c < b", "ones(a) + ones(c) = 10"]
+    },
+    {
+      "id": "g7-ch1-mul-q1",
+      "tests_en": "Knowing basic multiplication facts.", "tests_id": "Mengingat perkalian dasar.",
+      "form_en": "a × b", "form_id": "a × b",
+      "same_en": "Two different numbers from 6 to 9, with a product between 40 and 60.", "same_id": "Dua bilangan berbeda dari 6 sampai 9, hasilnya antara 40 dan 60.",
+      "basis": "research", "references": ["E"],
+      "source_en": "IES guide p. 51: recalling basic facts is hard for students who struggle with math.",
+      "source_id": "Panduan IES hlm. 51: mengingat perkalian dasar sulit bagi siswa yang kesulitan matematika.",
+      "answer": "a * b",
+      "mistakes": [
+        { "mistake": "mul-one-group-less", "how": "(a - 1) * b" },
+        { "mistake": "mul-one-group-more", "how": "a * (b + 1)" },
+        { "mistake": "mul-nearby-fact", "how": "(a - 1) * (b + 1)" }
+      ],
+      "fits": ["a >= 6", "a <= 9", "b >= 6", "b <= 9", "a != b", "a * b >= 40", "a * b <= 60"]
+    },
+    {
+      "id": "g7-ch1-mul-q2",
+      "tests_en": "Dividing a two-digit number when the tens leave a remainder.", "tests_id": "Membagi bilangan puluhan yang angka puluhannya bersisa.",
+      "form_en": "a ÷ b", "form_id": "a ÷ b",
+      "same_en": "A two-digit number divided by a one-digit number, with 1 left over from the tens and a result from 20 to 29.", "same_id": "Bilangan puluhan dibagi satu angka, puluhannya bersisa 1, dan hasilnya 20 sampai 29.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a / b",
+      "mistakes": [
+        { "mistake": "div-drops-remainder", "how": "drop_remainder(a, b)" },
+        { "mistake": "div-copies-ones", "how": "copy_ones(a, b)" },
+        { "mistake": "div-subtracts", "how": "a - b" }
+      ],
+      "fits": ["floor(a / b) = a / b", "tens(a) - floor(tens(a) / b) * b = 1", "a / b >= 20", "a / b <= 29"]
+    },
+    {
+      "id": "g7-ch1-mul-q3",
+      "tests_en": "Understanding a two-step story about equal groups.", "tests_id": "Memahami cerita kelompok yang sama besar dalam dua langkah.",
+      "form_en": "b boxes with a things each are shared equally among c groups", "form_id": "b kotak berisi a benda dibagi rata kepada c kelompok",
+      "same_en": "A two-step story, first multiply and then share equally. The final result has one digit.", "same_id": "Cerita dua langkah, kalikan dulu lalu bagi rata. Hasil akhirnya satu angka.",
+      "basis": "research", "references": ["E"],
+      "source_en": "IES guide p. 43 for this kind of story. P. 50 shows the mistake 4 + 12 for 4 cartons with 12 eggs each.",
+      "source_id": "Panduan IES hlm. 43 untuk bentuk ceritanya. Hlm. 50 memuat kesalahan 4 + 12 untuk 4 karton berisi 12 telur.",
+      "answer": "a * b / c",
+      "mistakes": [
+        { "mistake": "mul-stops-early", "how": "a * b" },
+        { "mistake": "mul-adds-all", "how": "a + b + c" },
+        { "mistake": "mul-copies-groups", "how": "c" }
+      ],
+      "fits": ["a >= 11", "a <= 19", "a * b < 100", "floor(a * b / c) = a * b / c", "floor(a / c) < a / c", "floor(b / c) < b / c", "a * b / c >= 4", "a * b / c <= 9"]
+    },
+    {
+      "id": "g7-ch4-int-q1",
+      "tests_en": "Adding a positive number to a negative number.", "tests_id": "Menambah bilangan positif ke bilangan negatif.",
+      "form_en": "a + b, where a is negative", "form_id": "a + b, dengan a negatif",
+      "same_en": "One-digit numbers, and the result stays negative.", "same_id": "Semua bilangan satu angka, dan hasilnya tetap negatif.",
+      "basis": "book", "references": ["book"],
+      "source_en": "Book p. 14-15 and 20. Nurnberger-Haag only covers subtraction.",
+      "source_id": "Buku hlm. 14-15 dan 20. Nurnberger-Haag hanya membahas pengurangan.",
+      "answer": "a + b",
+      "mistakes": [
+        { "mistake": "int-difference-only", "how": "-(a + b)" },
+        { "mistake": "int-ignores-minus", "how": "b - a" },
+        { "mistake": "int-adds-keeps-minus", "how": "a - b" }
+      ],
+      "fits": ["a >= -9", "a < 0", "b > 0", "a + b < 0", "b - a >= 10"]
+    },
+    {
+      "id": "g7-ch4-int-q2",
+      "tests_en": "Subtracting a negative number.", "tests_id": "Mengurangi dengan bilangan negatif.",
+      "form_en": "a − b, where b is negative", "form_id": "a − b, dengan b negatif",
+      "same_en": "One-digit numbers, the second one is larger without its sign, and the result is positive.", "same_id": "Semua bilangan satu angka, bilangan kedua lebih besar kalau tandanya dilepas, dan hasilnya positif.",
+      "basis": "research", "references": ["B", "book"],
+      "source_en": "Nurnberger-Haag (abstract): students of any age find it hard to accept that the result can be positive. The same form is in the book, p. 15.",
+      "source_id": "Nurnberger-Haag (abstrak): siswa segala usia sulit menerima bahwa hasilnya bisa positif. Bentuk yang sama ada di buku hlm. 15.",
+      "answer": "a - b",
+      "mistakes": [
+        { "mistake": "int-ignores-one-minus", "how": "a + b" },
+        { "mistake": "int-difference-only", "how": "-(a + b)" },
+        { "mistake": "int-expects-negative", "how": "b - a" }
+      ],
+      "fits": ["b >= -9", "b < 0", "a > 0", "a + b < 0", "a - b >= 10"]
+    },
+    {
+      "id": "g7-ch4-int-q3",
+      "tests_en": "Finding the sign when two numbers with different signs are multiplied.", "tests_id": "Menentukan tanda hasil perkalian dua bilangan yang berbeda tanda.",
+      "form_en": "a × b, where a is negative", "form_id": "a × b, dengan a negatif",
+      "same_en": "One-digit numbers with the negative one first, and a two-digit result.", "same_id": "Semua bilangan satu angka, yang negatif di depan, dan hasilnya dua angka.",
+      "basis": "book", "references": ["book"],
+      "source_en": "Book p. 18, with the example (−2) × 5.",
+      "source_id": "Buku hlm. 18, dengan contoh (−2) × 5.",
+      "answer": "a * b",
+      "mistakes": [
+        { "mistake": "int-ignores-minus", "how": "-a * b" },
+        { "mistake": "int-adds-instead", "how": "a + b" },
+        { "mistake": "int-adds-with-times-sign", "how": "a - b" }
+      ],
+      "fits": ["a >= -9", "a <= -2", "b >= 2", "b <= 9", "a + b > 0", "a * b <= -10"]
+    },
+    {
+      "id": "g7-ch4-ord-q1",
+      "tests_en": "Multiplying first even when the addition comes first.", "tests_id": "Mengalikan dulu walaupun penjumlahan ada di depan.",
+      "form_en": "a + b × c", "form_id": "a + b × c",
+      "same_en": "Addition first, then multiplication, with three different one-digit numbers.", "same_id": "Tambah di depan, kali di belakang, dan tiga bilangan satu angka yang berbeda.",
+      "basis": "research", "references": ["C"],
+      "source_en": "Bye p. 8 and 17: students make more mistakes when the leftmost operation does not come first.",
+      "source_id": "Bye hlm. 8 dan 17: siswa lebih sering salah kalau operasi paling kiri bukan yang dihitung dulu.",
+      "answer": "a + b * c",
+      "mistakes": [
+        { "mistake": "ord-left-to-right", "how": "(a + b) * c" },
+        { "mistake": "ord-wrong-pair", "how": "a * c + b" },
+        { "mistake": "ord-times-as-plus", "how": "a + b + c" }
+      ],
+      "fits": ["a < 10", "b < 10", "c < 10", "a != b", "b != c", "a != c", "a + b * c >= 14", "a + b * c <= 30"]
+    },
+    {
+      "id": "g7-ch4-ord-q2",
+      "tests_en": "Dividing first even when the subtraction comes first.", "tests_id": "Membagi dulu walaupun pengurangan ada di depan.",
+      "form_en": "a − b ÷ c", "form_id": "a − b ÷ c",
+      "same_en": "Subtraction first, then division. Working from left to right also gives a whole number.", "same_id": "Kurang di depan, bagi di belakang. Cara dari kiri ke kanan juga menghasilkan bilangan bulat.",
+      "basis": "research", "references": ["C"],
+      "source_en": "Bye p. 17. The study only tested addition and multiplication, so only its principle is used.",
+      "source_id": "Bye hlm. 17. Penelitian itu hanya menguji tambah dan kali, jadi yang dipakai prinsipnya.",
+      "answer": "a - b / c",
+      "mistakes": [
+        { "mistake": "ord-left-to-right", "how": "(a - b) / c" },
+        { "mistake": "ord-stops-early", "how": "a - b" },
+        { "mistake": "ord-divide-as-minus", "how": "a - b - c" }
+      ],
+      "fits": ["a <= 40", "b >= 10", "b <= 20", "c < 10", "floor(b / c) = b / c", "floor((a - b) / c) = (a - b) / c"]
+    },
+    {
+      "id": "g7-ch4-ord-q3",
+      "tests_en": "Working out the brackets first, then multiplying, then adding.", "tests_id": "Menghitung isi kurung dulu, lalu kali, lalu tambah.",
+      "form_en": "a × (b − c) + d", "form_id": "a × (b − c) + d",
+      "same_en": "Brackets in the middle, three steps, and only one-digit numbers.", "same_id": "Kurung di tengah, tiga langkah, dan semua bilangan satu angka.",
+      "basis": "book", "references": ["book"],
+      "source_en": "Book p. 126: students are asked to recall the order of operations with brackets. Bye did not test brackets.",
+      "source_id": "Buku hlm. 126: siswa diminta mengingat lagi urutan operasi dengan tanda kurung. Bye tidak menguji tanda kurung.",
+      "answer": "a * (b - c) + d",
+      "mistakes": [
+        { "mistake": "ord-ignores-brackets", "how": "a * b - c + d" },
+        { "mistake": "ord-adds-before-times", "how": "a * (b - c + d)" },
+        { "mistake": "ord-stops-early", "how": "a * (b - c)" }
+      ],
+      "fits": ["a < 10", "b < 10", "c < 10", "d < 10", "a != b", "a != c", "a != d", "b != d", "c != d", "b - c > 1", "a * (b - c) + d <= 40"]
+    },
+    {
+      "id": "g7-ch4-dis-q1",
+      "tests_en": "The number in front multiplies both numbers in the brackets.", "tests_id": "Bilangan di depan kurung mengalikan kedua bilangan di dalam kurung.",
+      "form_en": "a × (b + c) = a × b + a × □", "form_id": "a × (b + c) = a × b + a × □",
+      "same_en": "10 plus a one-digit number, with the box in the second part.", "same_id": "10 ditambah bilangan satu angka, dan kotaknya di bagian kedua.",
+      "basis": "research", "references": ["D"],
+      "source_en": "Clerjuste p. 29-31, the problem 6 × 24 = (6 × □) + (6 × 4). Grade 7 students: 43% correct, 20.5% wrote 6, 18% wrote 4, 14% wrote 144.",
+      "source_id": "Clerjuste hlm. 29-31, soal 6 × 24 = (6 × □) + (6 × 4). Siswa kelas 7: 43% benar, 20,5% menulis 6, 18% menulis 4, 14% menulis 144.",
+      "answer": "c",
+      "mistakes": [
+        { "mistake": "dis-copies-number", "how": "b" },
+        { "mistake": "dis-writes-product", "how": "a * c" },
+        { "mistake": "dis-writes-multiplier", "how": "a" }
+      ],
+      "fits": ["b = 10", "c >= 2", "c <= 9", "a != c", "a * c >= 10"]
+    },
+    {
+      "id": "g7-ch4-dis-q2",
+      "tests_en": "Recognizing another form with the same value.", "tests_id": "Mengenali bentuk lain yang nilainya sama.",
+      "form_en": "The form with the same value as a × (b + c)", "form_id": "Bentuk yang nilainya sama dengan a × (b + c)",
+      "same_en": "A multiple of 10 plus a one-digit number, with four calculations as choices.", "same_id": "Kelipatan 10 ditambah bilangan satu angka, dan empat pilihannya berupa hitungan.",
+      "basis": "research", "references": ["D"],
+      "source_en": "Clerjuste p. 16: the mistake discussed with students was 10 × (20 + 8) written as 10 × 20 + 8.",
+      "source_id": "Clerjuste hlm. 16: contoh salah yang dibahas dengan siswa adalah 10 × (20 + 8) ditulis 10 × 20 + 8.",
+      "answer": "a * b + a * c",
+      "mistakes": [
+        { "mistake": "dis-first-only", "how": "a * b + c" },
+        { "mistake": "dis-multiplies-all", "how": "a * b * c" },
+        { "mistake": "dis-times-as-plus", "how": "a + b + a + c" }
+      ],
+      "fits": ["ones(b) = 0", "b >= 20", "b <= 50", "c >= 2", "c <= 9", "a != c"]
+    },
+    {
+      "id": "g7-ch4-dis-q3",
+      "tests_en": "The distributive property with subtraction.", "tests_id": "Sifat distributif dengan pengurangan.",
+      "form_en": "a × (b − c) = a × b − □", "form_id": "a × (b − c) = a × b − □",
+      "same_en": "A multiple of 10 minus 2 or 3, and the box holds the product of the second part.", "same_id": "Kelipatan 10 dikurangi 2 atau 3, dan kotaknya berisi hasil kali bagian kedua.",
+      "basis": "book", "references": ["book", "D"],
+      "source_en": "Book p. 139 for the form. The mistakes come from similar problems in Clerjuste, p. 16 and 31.",
+      "source_id": "Buku hlm. 139 untuk bentuknya. Kesalahannya diambil dari soal sejenis di Clerjuste, hlm. 16 dan 31.",
+      "answer": "a * c",
+      "mistakes": [
+        { "mistake": "dis-first-only", "how": "c" },
+        { "mistake": "dis-copies-number", "how": "b" },
+        { "mistake": "dis-writes-multiplier", "how": "a" }
+      ],
+      "fits": ["ones(b) = 0", "b >= 20", "b <= 60", "c >= 2", "c <= 3", "a != c", "a * c >= 10"]
+    }
+  ]
+}

@@ -1,25 +1,27 @@
 import { describe, expect, it } from "vitest";
 import ch1 from "@/content/grade-7/ch1-integers.json";
 import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
-import { BLUEPRINT, checkVersions } from "@/lib/blueprint";
+import { numbers as blueprint } from "@/content/grade-7/blueprint.json";
+import { checkVersions } from "@/lib/blueprint";
 import { getMap, getVersions, pickQuestionIds } from "@/lib/content";
 import { classResult } from "@/lib/results";
 import { keepAnswers, recordAnswers, scoreAnswers } from "@/lib/scoring";
-import type { ChapterFile, Item } from "@/lib/types";
+import type { Blueprint, ChapterFile, Item } from "@/lib/types";
 import { versionsFor } from "@/lib/versions";
 
 const items = ([ch1, ch4] as unknown as ChapterFile[]).flatMap((f) => f.items);
 const quiz = items.filter((i) => i.type === "quiz");
 const pairs = quiz.filter((i) => i.version === "B").map((b) => [quiz.find((a) => `${a.id}b` === b.id)!, b] as const);
+const compare = (a: Item, b: Item) => checkVersions((blueprint as Blueprint[]).find((n) => n.id === a.id), a, b);
 const squeeze = (s: string) => s.replace(/\s/g, "");
 
 describe("versi A dan B", () => {
   it("18 nomor, semuanya punya kisi-kisi", () => {
-    expect(pairs.map(([a]) => a.id).sort()).toEqual(Object.keys(BLUEPRINT).sort());
+    expect(pairs.map(([a]) => a.id).sort()).toEqual(blueprint.map((n) => n.id).sort());
     expect(pairs).toHaveLength(18);
   });
 
-  it.each(pairs.map(([a, b]) => [a.id, a, b] as const))("%s setara", (_, a, b) => expect(checkVersions(a, b)).toEqual([]));
+  it.each(pairs.map(([a, b]) => [a.id, a, b] as const))("%s setara", (_, a, b) => expect(compare(a, b)).toEqual([]));
 
   it("hitungan di soal kuis tidak muncul di soal lain, lembar latihan, atau contoh materi", () => {
     const read = (i: Item) => [i, ...(i.blocks ?? [])].map((x) => `${x.text_id} ${"answer_id" in x ? x.answer_id : ""}`).join(" ");
@@ -39,21 +41,21 @@ describe("versi A dan B", () => {
     const pair = (id: string) => structuredClone(pairs.find(([a]) => a.id === id)!) as unknown as [Item, Item];
     it("pilihan salah yang tidak berasal dari kesalahan yang dituju", () => {
       const [a, b] = pair("g7-ch4-ord-q1");
-      b.options![2] = { id: "c", value: 43, text_en: "43", text_id: "43" };
-      expect(checkVersions(a, b)).toEqual(["g7-ch4-ord-q1b: options do not match the intended mistakes"]);
+      Object.assign(b.options![2], { value: 43, text_en: "43", text_id: "43" });
+      expect(compare(a, b)).toEqual(["g7-ch4-ord-q1b: options do not match the intended mistakes"]);
     });
     it("angka yang lebih besar atau kalimat yang berbeda", () => {
       const [a, b] = pair("g7-ch1-add-q1");
-      expect(checkVersions(a, { ...b, text_en: "What is 1284 + 167?" }).join()).toContain("number sizes differ");
-      expect(checkVersions(a, { ...b, text_id: "Hitunglah 284 + 167." }).join()).toContain("wording");
+      expect(compare(a, { ...b, text_en: "What is 1284 + 167?" }).join()).toContain("number sizes differ");
+      expect(compare(a, { ...b, text_id: "Hitunglah 284 + 167." }).join()).toContain("wording");
     });
     it("angka yang membuat soalnya lebih mudah", () => {
       const [a, b] = pair("g7-ch1-add-q2");
-      expect(checkVersions(a, { ...b, text_en: "What is 694 − 258?" }).join()).toContain("do not fit the blueprint");
+      expect(compare(a, { ...b, text_en: "What is 694 − 258?" }).join()).toContain("do not fit the blueprint");
     });
     it("huruf jawaban yang sama", () => {
       const [a, b] = pair("g7-ch1-mul-q1");
-      expect(checkVersions({ ...a, answer: b.answer }, b).join()).toContain("same answer letter");
+      expect(compare({ ...a, answer: b.answer }, b).join()).toContain("same answer letter");
     });
   });
 });

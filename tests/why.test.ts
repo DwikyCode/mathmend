@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import references from "@/content/references.json";
 import why from "@/content/why.json";
 import { originalSheet } from "@/lib/bridge";
 import { getBridge, getReason, readySkillIds } from "@/lib/content";
@@ -18,7 +19,7 @@ describe("alasan cara mengajar di setiap lembar", () => {
     expect(JSON.stringify(why.reasons)).not.toMatch(/terbukti|tervalidasi|proven|validated|menjamin|guarantee/i);
   });
   it("setiap sumber mencatat bagian mana yang terbaca", () => {
-    for (const r of Object.values(why.references)) expect(["full", "abstract"]).toContain(r.read);
+    for (const r of Object.values(references)) expect(["full", "part", "abstract"]).toContain(r.read);
   });
   it("tidak ikut dikirim ke siswa", () => {
     for (const skill of readySkillIds(7)) {
