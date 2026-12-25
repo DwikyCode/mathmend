@@ -250,7 +250,7 @@
     { "id": "mul-stops-early", "skill": "whole-multiply-divide",
       "name_en": "Stops after the first step", "name_id": "Berhenti di langkah pertama",
       "teacher_en": "stop after the first step", "teacher_id": "berhenti di langkah pertama",
-      "question_en": "12 × 6 = 72 is the total number of pencils. What does the question ask?", "question_id": "12 × 6 = 72 adalah jumlah semua pensil. Apa yang ditanyakan soalnya?",
+      "question_en": "6 × 12 = 72 is the total number of pencils. What does the question ask?", "question_id": "6 × 12 = 72 adalah jumlah semua pensil. Apa yang ditanyakan soalnya?",
       "student_en": "{answer} is only the total number of pencils. They still need to be shared among the groups.", "student_id": "{answer} baru jumlah semua pensil. Pensilnya masih harus dibagi ke setiap kelompok.",
       "references": [],
       "source_en": "No basis in the sources",

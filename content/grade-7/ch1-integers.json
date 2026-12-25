@@ -279,14 +279,14 @@
       "text_en": "One box holds 12 pencils. A teacher has 6 boxes and shares all the pencils equally among 9 groups. How many pencils does each group get?",
       "text_id": "Satu kotak berisi 12 pensil. Seorang guru punya 6 kotak dan membagikan semua pensil sama rata kepada 9 kelompok. Berapa pensil yang didapat setiap kelompok?",
       "options": [
-        { "id": "a", "value": 72, "text_en": "72", "text_id": "72", "mistake": "mul-stops-early", "how": "12 * 6" },
+        { "id": "a", "value": 72, "text_en": "72", "text_id": "72", "mistake": "mul-stops-early", "how": "6 * 12" },
         { "id": "b", "value": 8, "text_en": "8", "text_id": "8" },
         { "id": "c", "value": 9, "text_en": "9", "text_id": "9", "mistake": "mul-copies-groups", "how": "9" },
         { "id": "d", "value": 27, "text_en": "27", "text_id": "27", "mistake": "mul-adds-all", "how": "12 + 6 + 9" }
       ],
       "answer": "b",
       "solution_steps": [
-        { "expr": "12 * 6", "value": 72, "text_en": "Find the total number of pencils: 12 × 6 = 72.", "text_id": "Cari jumlah semua pensil: 12 × 6 = 72." },
+        { "expr": "6 * 12", "value": 72, "text_en": "Find the total number of pencils: 6 × 12 = 72.", "text_id": "Cari jumlah semua pensil: 6 × 12 = 72." },
         { "expr": "72 / 9", "value": 8, "text_en": "Share them equally: 72 ÷ 9 = 8.", "text_id": "Bagi sama rata: 72 ÷ 9 = 8." }
       ],
       "status": "auto_passed", "source": "draft"
@@ -296,14 +296,14 @@
       "text_en": "One box holds 14 pencils. A teacher has 4 boxes and shares all the pencils equally among 8 groups. How many pencils does each group get?",
       "text_id": "Satu kotak berisi 14 pensil. Seorang guru punya 4 kotak dan membagikan semua pensil sama rata kepada 8 kelompok. Berapa pensil yang didapat setiap kelompok?",
       "options": [
-        { "id": "a", "value": 56, "text_en": "56", "text_id": "56", "mistake": "mul-stops-early", "how": "14 * 4" },
+        { "id": "a", "value": 56, "text_en": "56", "text_id": "56", "mistake": "mul-stops-early", "how": "4 * 14" },
         { "id": "b", "value": 26, "text_en": "26", "text_id": "26", "mistake": "mul-adds-all", "how": "14 + 4 + 8" },
         { "id": "c", "value": 7, "text_en": "7", "text_id": "7" },
         { "id": "d", "value": 8, "text_en": "8", "text_id": "8", "mistake": "mul-copies-groups", "how": "8" }
       ],
       "answer": "c",
       "solution_steps": [
-        { "expr": "14 * 4", "value": 56, "text_en": "Find the total number of pencils: 14 × 4 = 56.", "text_id": "Cari jumlah semua pensil: 14 × 4 = 56." },
+        { "expr": "4 * 14", "value": 56, "text_en": "Find the total number of pencils: 4 × 14 = 56.", "text_id": "Cari jumlah semua pensil: 4 × 14 = 56." },
         { "expr": "56 / 8", "value": 7, "text_en": "Share them equally: 56 ÷ 8 = 7.", "text_id": "Bagi sama rata: 56 ÷ 8 = 7." }
       ],
       "status": "auto_passed", "source": "draft"
@@ -500,9 +500,9 @@
           "text_id": "Pecah 92 menjadi 80 dan 12, karena keduanya mudah dibagi 4. Jangan memakai 90, karena 90 tidak habis dibagi 4.\nBagi bagian pertama: 80 ÷ 4 = 20.\nBagi bagian kedua: 12 ÷ 4 = 3.\nLalu jumlahkan: 20 + 3 = 23.",
           "calc": [{ "expr": "80 + 12", "value": 92 }, { "expr": "80 / 4", "value": 20 }, { "expr": "12 / 4", "value": 3 }, { "expr": "20 + 3", "value": 23 }, { "expr": "92 / 4", "value": 23 }] },
         { "kind": "example", "heading_en": "Example: a story about candies", "heading_id": "Contoh: soal cerita permen",
-          "text_en": "One bag holds 15 candies. There are 4 bags, and all the candies are shared equally among 10 children. How many candies does each child get?\nFind the total number of candies: 15 × 4 = 60.\nShare them among 10 children: 60 ÷ 10 = 6.",
-          "text_id": "Satu kantong berisi 15 permen. Ada 4 kantong, dan semua permen dibagi rata kepada 10 anak. Berapa permen yang didapat setiap anak?\nCari jumlah semua permen: 15 × 4 = 60.\nBagikan kepada 10 anak: 60 ÷ 10 = 6.",
-          "calc": [{ "expr": "15 * 4", "value": 60 }, { "expr": "60 / 10", "value": 6 }, { "expr": "15 * 4 / 10", "value": 6 }] },
+          "text_en": "One bag holds 15 candies. There are 4 bags, and all the candies are shared equally among 10 children. How many candies does each child get?\nFind the total number of candies: 4 × 15 = 60.\nShare them among 10 children: 60 ÷ 10 = 6.",
+          "text_id": "Satu kantong berisi 15 permen. Ada 4 kantong, dan semua permen dibagi rata kepada 10 anak. Berapa permen yang didapat setiap anak?\nCari jumlah semua permen: 4 × 15 = 60.\nBagikan kepada 10 anak: 60 ÷ 10 = 6.",
+          "calc": [{ "expr": "4 * 15", "value": 60 }, { "expr": "60 / 10", "value": 6 }, { "expr": "4 * 15 / 10", "value": 6 }] },
         { "kind": "try", "text_en": "What is 9 × 6?", "text_id": "Berapa hasil 9 × 6?", "answer_en": "9 × 5 = 45.\n9 × 1 = 9.\nThen add: 45 + 9 = 54.", "answer_id": "9 × 5 = 45.\n9 × 1 = 9.\nLalu jumlahkan: 45 + 9 = 54.",
           "calc": [{ "expr": "9 * 6", "value": 54 }] },
         { "kind": "try", "text_en": "What is 45 × 3?", "text_id": "Berapa hasil 45 × 3?", "answer_en": "40 × 3 = 120.\n5 × 3 = 15.\nThen add: 120 + 15 = 135.", "answer_id": "40 × 3 = 120.\n5 × 3 = 15.\nLalu jumlahkan: 120 + 15 = 135.",

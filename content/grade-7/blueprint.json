@@ -146,13 +146,13 @@
       "basis": "research", "references": ["E"],
       "source_en": "IES guide p. 43 for equal groups and p. 14 for sharing equally. P. 50 shows the mistake 4 + 12 for 4 cartons with 12 eggs each.",
       "source_id": "Panduan IES hlm. 43 untuk kelompok yang sama besar dan hlm. 14 untuk bagi rata. Hlm. 50 memuat kesalahan 4 + 12 untuk 4 karton berisi 12 telur.",
-      "answer": "a * b / c",
+      "answer": "b * a / c",
       "mistakes": [
-        { "mistake": "mul-stops-early", "how": "a * b", "see": "Contoh: soal cerita permen" },
+        { "mistake": "mul-stops-early", "how": "b * a", "see": "Contoh: soal cerita permen" },
         { "mistake": "mul-adds-all", "how": "a + b + c", "see": "Contoh: soal cerita permen" },
         { "mistake": "mul-copies-groups", "how": "c", "see": "Contoh: soal cerita permen" }
       ],
-      "fits": ["a >= 11", "a <= 19", "a * b < 100", "floor(a * b / c) = a * b / c", "floor(a / c) < a / c", "floor(b / c) < b / c", "a * b / c >= 4", "a * b / c <= 9"]
+      "fits": ["a >= 11", "a <= 19", "b * a < 100", "floor(b * a / c) = b * a / c", "floor(a / c) < a / c", "floor(b / c) < b / c", "b * a / c >= 4", "b * a / c <= 9"]
     },
     {
       "id": "g7-ch4-int-q1",

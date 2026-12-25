@@ -63,6 +63,7 @@ const SHARED: Record<string, { mistake: string; names: string[] }> = {
   // Terlalu sedikit untuk menjadi pola: menjaga jawaban lain di nomor ini tetap menyebar.
   "g7-ch4-int-q3": { mistake: "int-ignores-minus", names: ["Ayu", "Citra", "Joko"] },
 };
+const GUIDED = { name: "Bima", question: "g7-ch4-dis-q2" };
 /** Kesalahan yang muncul lagi di soal terakhir latihan, untuk siswa yang jawabannya masih cocok dengan pola kelas. */
 const AGAIN = SHARED["g7-ch4-dis-q2"].mistake;
 
@@ -94,7 +95,12 @@ export function buildDemo(newId: () => string, now: Date, code: string) {
   const begin = now.getTime() - 2 * 60 * 60 * 1000;
   const at = (minutes: number) => new Date(begin + minutes * 60 * 1000).toISOString();
 
-  const students = CLASS.map((p, position) => ({ id: newId(), name: p.name, position }));
+  const students = CLASS.map((p, position) => {
+    let id = newId();
+    // Siswa yang ditunjuk panduan mendapat soal yang sama dengan contoh di pola kelas, supaya hubungannya langsung terlihat.
+    if (p.name === GUIDED.name && numbers.flat().some((q) => q.id === GUIDED.question)) while (!versionsFor(code, id, numbers).some((q) => q.id === GUIDED.question)) id = newId();
+    return { id, name: p.name, position };
+  });
   const attempts = CLASS.flatMap((p, i) => {
     if (!p.quiz) return [];
     const questions = versionsFor(code, students[i].id, numbers);

@@ -42,6 +42,9 @@
 .sheet-row.top { border-top: 0; color: var(--muted); }
 .sheet-row.question { justify-content: flex-start; font-size: 19px; font-weight: 600; }
 .sheet-row.question mark { padding: 1px 6px; margin-left: -6px; background: var(--marker); color: inherit; }
+/* Setinggi dua baris, supaya kedua map tetap sama besar walaupun teksnya terlipat. */
+.sheet-row.pattern { height: calc(var(--row) * 2); justify-content: flex-start; font-weight: 600; }
+.sheet-row.pattern mark { max-width: 17ch; text-wrap: balance; padding: 1px 6px; margin-left: -6px; background: var(--marker); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .sheet-row.option { justify-content: flex-start; gap: 14px; }
 .sheet-row.option svg { position: absolute; left: -14px; top: 0; width: 82px; height: 37px; fill: none; stroke: #2f49c8; stroke-width: 2.2; stroke-linecap: round; }
 .folder-front { pointer-events: none; }
@@ -462,7 +465,7 @@ a.link { display: inline-flex; align-items: center; }
   .class-detail { justify-self: start; }
 }
 @media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr 1fr; gap: 24px 16px; padding-top: 40px; padding-bottom: 40px; }
+  .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; padding-top: 40px; padding-bottom: 40px; }
   .hero-mid { grid-column: 1 / -1; order: 1; padding: 0 0 8px; }
   .folder { order: 2; }
   .cards { grid-template-columns: 1fr; }
@@ -473,16 +476,19 @@ a.link { display: inline-flex; align-items: center; }
   .home-nav nav a:not(.btn) { display: none; }
   .home-nav .btn { padding: 8px 14px; font-size: 15px; }
   .home-nav .brand span { display: none; }
-  .folder { --row: 38px; --pocket: 80px; --edge: 12px; font-size: 14px; }
+  .folder { --row: 38px; --pocket: 80px; --edge: 8px; font-size: 14px; }
   .folder.left { --tilt: -2deg; }
   .folder.right { --tilt: 2deg; }
-  .folder .folder-sheet { padding-left: 10px; padding-right: 10px; margin-inline: 0; }
+  .folder .folder-sheet { padding-left: 8px; padding-right: 8px; margin-inline: 0; }
   .sheet-row.question { font-size: 17px; }
   .sheet-row.option svg { left: -12px; }
   .folder-pocket { padding: 0 14px; font-size: 16px; }
   .left .folder-pocket { border-radius: 3px 84px 6px 8px / 3px 60px 6px 8px; }
   .right .folder-pocket { border-radius: 84px 3px 8px 6px / 60px 3px 8px 6px; }
   .level { padding: 2px 8px; font-size: 12px; }
+  .folder .sheet-row { gap: 4px; }
+  .folder .sheet-row .level { padding: 2px 6px; font-size: 11px; white-space: nowrap; }
+  .folder .sheet-row.option { gap: 14px; }
   .app { padding: 0 0 0; }
   .verdict-act .demo-hint { max-width: none; }
   /* HP: logo, Kelas saya, dan bahasa di satu baris; logo menjadi jalan ke beranda. */

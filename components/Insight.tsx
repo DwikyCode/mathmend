@@ -75,12 +75,12 @@ function Wrong({ w }: { w: WrongView }) {
   );
 }
 
-/** Jawaban salah satu siswa: materi yang perlu ia ulang dulu tampil langsung, sisanya tertutup. */
+/** Jawaban salah satu siswa: yang cocok dengan pola utama kelas paling atas, lalu materi yang perlu ia ulang dulu. Sisanya tertutup. */
 export function WrongAnswers({ wrong, first }: { wrong: WrongView[]; first?: string }) {
   const t = useSite();
   if (!wrong.length) return null;
-  const own = wrong.filter((w) => w.skill === first);
-  const [shown, rest] = own.length ? [own, wrong.filter((w) => w.skill !== first)] : [wrong, []];
+  const own = [...wrong.filter((w) => w.main), ...wrong.filter((w) => !w.main && w.skill === first)];
+  const [shown, rest] = own.length ? [own, wrong.filter((w) => !own.includes(w))] : [wrong, []];
   return (
     <section className="wrong">
       <h4>{t("detail.wrong")}</h4>

@@ -110,7 +110,7 @@ describe("pemeriksa menangkap kesalahan", () => {
   it("langkah salah hitung", () => {
     const item = copy("g7-ch1-mul-q3");
     item.solution_steps![0].value = 73;
-    expect(checkItem(item, grade7).join()).toContain("12 * 6 is 72");
+    expect(checkItem(item, grade7).join()).toContain("6 * 12 is 72");
   });
   it("memecah angka soal boleh, asal jumlahnya kembali ke angka itu", () => {
     const item = copy("g7-ch1-mul-q2");

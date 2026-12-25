@@ -85,7 +85,7 @@ describe("kelas contoh", () => {
       // Siswa yang ditunjuk panduan termasuk pola itu, jadi jawabannya terlihat di rinciannya.
       const guide = guideFor(classResult(d.quiz, d.students, d.attempts).rows, false, {}, []);
       const student = guide?.step === "look" ? guide.student.id : "";
-      expect(before.wrong[student].some((w) => w.teacher_id === before.patterns[0].teacher_id)).toBe(true);
+      expect(before.wrong[student].filter((w) => w.main).map((w) => w.answer.text_id)).toEqual(["5 × 20 + 3"]);
     }
   });
 

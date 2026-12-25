@@ -59,7 +59,7 @@ function useAdvice({ labels }: Pick<Props, "labels">) {
   };
 }
 
-/** Rincian satu siswa: tindakan guru dulu, lalu hasil setelah latihan, lalu nilai kuis per materi. */
+/** Rincian satu siswa: tindakan guru dulu, lalu hasil setelah latihan, jawaban yang belum tepat, dan nilai kuis per materi. */
 function Detail({ row, classId, quizId, labels, result, wrong }: { row: ResultRow } & Omit<Props, "shared" | "hint" | "after" | "look">) {
   const t = useSite();
   const topic = useTopic(labels);
@@ -80,6 +80,7 @@ function Detail({ row, classId, quizId, labels, result, wrong }: { row: ResultRo
           </dl>
         </section>
       )}
+      {r && <WrongAnswers wrong={wrong[row.id] ?? []} first={r.start?.skill} />}
       {r && (
         <section>
           <h4>{t("detail.quiz")}</h4>
@@ -90,7 +91,6 @@ function Detail({ row, classId, quizId, labels, result, wrong }: { row: ResultRo
           {r.blank > 0 && !r.doubts.includes("blank") && <p className="muted small">{t("detail.blank", { n: r.blank })}</p>}
         </section>
       )}
-      {r && <WrongAnswers wrong={wrong[row.id] ?? []} first={r.start?.skill} />}
       {/* Menghapus jawaban sengaja butuh satu tekanan lagi. */}
       {(status !== "none" || sheets.length > 0) && (
         <Menu className="more" label={t("more")}>
