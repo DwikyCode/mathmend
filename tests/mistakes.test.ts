@@ -18,9 +18,9 @@ const copy = (id: string) => structuredClone(items.find((i) => i.id === id)) as 
 const problems = (item: Item) => checkItem(item, map as unknown as GradeMap, mistakes).join();
 
 describe("kesalahan yang dituju setiap pilihan salah", () => {
-  it("setiap pilihan salah di 48 soal punya nama kesalahan, kecuali yang menunggu diganti", () => {
+  it("setiap pilihan salah di 48 soal punya nama kesalahan, tanpa kecuali", () => {
     expect([asked.length, wrong.length]).toEqual([48, 144]);
-    expect(wrong.filter((o) => o.mistake === UNCLEAR).map((o) => `${o.item.id} ${o.id}`)).toEqual(["g7-ch1-add-c2 c"]);
+    expect(wrong.filter((o) => o.mistake === UNCLEAR).map((o) => `${o.item.id} ${o.id}`)).toEqual([]);
     for (const o of wrong.filter((x) => x.mistake !== UNCLEAR)) expect(mistakes.some((m) => m.id === o.mistake), `${o.item.id} ${o.id}`).toBe(true);
   });
 
@@ -37,6 +37,14 @@ describe("kesalahan yang dituju setiap pilihan salah", () => {
     for (const c of asked.filter((i) => i.type === "check")) {
       const quiz = new Set(asked.filter((i) => i.type === "quiz" && i.skill === c.skill).flatMap((i) => i.options!.map((o) => o.mistake)));
       expect(c.options!.some((o) => o.mistake && quiz.has(o.mistake)), c.id).toBe(true);
+    }
+  });
+
+  it("satu soal tidak punya dua pilihan dengan kesalahan yang sama", () => {
+    // Dua pilihan bernama sama membuat pola kelas muncul walaupun siswa hanya menebak.
+    for (const i of asked) {
+      const names = i.options!.flatMap((o) => o.mistake ?? []);
+      expect(new Set(names).size, i.id).toBe(names.length);
     }
   });
 

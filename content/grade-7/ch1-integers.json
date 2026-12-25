@@ -78,11 +78,11 @@
         { "id": "a", "value": 301, "text_en": "301", "text_id": "301" },
         { "id": "b", "value": 290, "text_en": "290", "text_id": "290", "mistake": "cmp-left-limit", "how": "295 - 5" },
         { "id": "c", "value": 310, "text_en": "310", "text_id": "310", "mistake": "cmp-right-limit", "how": "308 + 2" },
-        { "id": "d", "value": 285, "text_en": "285", "text_id": "285", "mistake": "cmp-left-limit", "how": "295 - 10" }
+        { "id": "d", "value": 295, "text_en": "295", "text_id": "295", "mistake": "cmp-includes-limit", "how": "295" }
       ],
       "answer": "a",
       "solution_steps": [
-        { "expr": "between(295, 308, 301, 290, 310, 285)", "value": 301,
+        { "expr": "between(295, 308, 301, 290, 310, 295)", "value": 301,
           "text_en": "Numbers to the right are larger. The number must be larger than 295 and smaller than 308. Only 301 fits.",
           "text_id": "Bilangan di sebelah kanan lebih besar. Bilangan itu harus lebih besar dari 295 dan lebih kecil dari 308. Hanya 301 yang cocok." }
       ],
@@ -96,11 +96,11 @@
         { "id": "a", "value": 690, "text_en": "690", "text_id": "690", "mistake": "cmp-left-limit", "how": "695 - 5" },
         { "id": "b", "value": 710, "text_en": "710", "text_id": "710", "mistake": "cmp-right-limit", "how": "708 + 2" },
         { "id": "c", "value": 701, "text_en": "701", "text_id": "701" },
-        { "id": "d", "value": 685, "text_en": "685", "text_id": "685", "mistake": "cmp-left-limit", "how": "695 - 10" }
+        { "id": "d", "value": 695, "text_en": "695", "text_id": "695", "mistake": "cmp-includes-limit", "how": "695" }
       ],
       "answer": "c",
       "solution_steps": [
-        { "expr": "between(695, 708, 690, 710, 701, 685)", "value": 701, "text_en": "Numbers to the right are larger. The number must be larger than 695 and smaller than 708. Only 701 fits.", "text_id": "Bilangan di sebelah kanan lebih besar. Bilangan itu harus lebih besar dari 695 dan lebih kecil dari 708. Hanya 701 yang cocok." }
+        { "expr": "between(695, 708, 690, 710, 701, 695)", "value": 701, "text_en": "Numbers to the right are larger. The number must be larger than 695 and smaller than 708. Only 701 fits.", "text_id": "Bilangan di sebelah kanan lebih besar. Bilangan itu harus lebih besar dari 695 dan lebih kecil dari 708. Hanya 701 yang cocok." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -116,8 +116,8 @@
       "answer": "d",
       "solution_steps": [
         { "expr": "268 + 157", "value": 425,
-          "text_en": "Add the ones, the tens, then the hundreds, and carry when a column reaches 10 or more. The result is 425.",
-          "text_id": "Jumlahkan satuan, puluhan, lalu ratusan, dan simpan jika hasil satu kolom 10 atau lebih. Hasilnya 425." }
+          "text_en": "Ones: 8 + 7 = 15. Write 5 and carry 1. Tens: 6 + 5 + 1 = 12. Write 2 and carry 1. Hundreds: 2 + 1 + 1 = 4. The result is 425.",
+          "text_id": "Satuan: 8 + 7 = 15. Tulis 5, simpan 1. Puluhan: 6 + 5 + 1 = 12. Tulis 2, simpan 1. Ratusan: 2 + 1 + 1 = 4. Hasilnya 425." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -132,7 +132,7 @@
       ],
       "answer": "a",
       "solution_steps": [
-        { "expr": "284 + 167", "value": 451, "text_en": "Add the ones, the tens, then the hundreds, and carry when a column reaches 10 or more. The result is 451.", "text_id": "Jumlahkan satuan, puluhan, lalu ratusan, dan simpan jika hasil satu kolom 10 atau lebih. Hasilnya 451." }
+        { "expr": "284 + 167", "value": 451, "text_en": "Ones: 4 + 7 = 11. Write 1 and carry 1. Tens: 8 + 6 + 1 = 15. Write 5 and carry 1. Hundreds: 2 + 1 + 1 = 4. The result is 451.", "text_id": "Satuan: 4 + 7 = 11. Tulis 1, simpan 1. Puluhan: 8 + 6 + 1 = 15. Tulis 5, simpan 1. Ratusan: 2 + 1 + 1 = 4. Hasilnya 451." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -148,8 +148,8 @@
       "answer": "a",
       "solution_steps": [
         { "expr": "502 - 178", "value": 324,
-          "text_en": "Borrow from the hundreds because the tens digit is 0. The result is 324.",
-          "text_id": "Pinjam dari ratusan karena angka puluhannya 0. Hasilnya 324." }
+          "text_en": "The tens digit is 0, so borrow from the hundreds first. Now 502 is 4 hundreds, 9 tens, and 12 ones. Ones: 12 − 8 = 4. Tens: 9 − 7 = 2. Hundreds: 4 − 1 = 3. The result is 324.",
+          "text_id": "Angka puluhannya 0, jadi pinjam dari ratusan dulu. Sekarang 502 menjadi 4 ratusan, 9 puluhan, dan 12 satuan. Satuan: 12 − 8 = 4. Puluhan: 9 − 7 = 2. Ratusan: 4 − 1 = 3. Hasilnya 324." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -164,14 +164,14 @@
       ],
       "answer": "c",
       "solution_steps": [
-        { "expr": "604 - 258", "value": 346, "text_en": "Borrow from the hundreds because the tens digit is 0. The result is 346.", "text_id": "Pinjam dari ratusan karena angka puluhannya 0. Hasilnya 346." }
+        { "expr": "604 - 258", "value": 346, "text_en": "The tens digit is 0, so borrow from the hundreds first. Now 604 is 5 hundreds, 9 tens, and 14 ones. Ones: 14 − 8 = 6. Tens: 9 − 5 = 4. Hundreds: 5 − 2 = 3. The result is 346.", "text_id": "Angka puluhannya 0, jadi pinjam dari ratusan dulu. Sekarang 604 menjadi 5 ratusan, 9 puluhan, dan 14 satuan. Satuan: 14 − 8 = 6. Puluhan: 9 − 5 = 4. Ratusan: 5 − 2 = 3. Hasilnya 346." }
       ],
       "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch1-add-q3", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "quiz", "order": 3,
-      "text_en": "A library has 245 books. Then 60 books are borrowed and 35 books are returned. How many books are in the library now?",
-      "text_id": "Sebuah perpustakaan punya 245 buku. Lalu 60 buku dipinjam dan 35 buku dikembalikan. Berapa buku yang ada di perpustakaan sekarang?",
+      "text_en": "There are 245 books in a library. Then 60 books are borrowed and 35 books are returned. How many books are in the library now?",
+      "text_id": "Di sebuah perpustakaan ada 245 buku. Lalu 60 buku dipinjam dan 35 buku dikembalikan. Berapa buku yang ada di perpustakaan sekarang?",
       "options": [
         { "id": "a", "value": 150, "text_en": "150", "text_id": "150", "mistake": "add-subtracts-all", "how": "245 - 60 - 35" },
         { "id": "b", "value": 220, "text_en": "220", "text_id": "220" },
@@ -187,8 +187,8 @@
     },
     {
       "id": "g7-ch1-add-q3b", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "quiz", "order": 3, "version": "B",
-      "text_en": "A library has 235 books. Then 70 books are borrowed and 45 books are returned. How many books are in the library now?",
-      "text_id": "Sebuah perpustakaan punya 235 buku. Lalu 70 buku dipinjam dan 45 buku dikembalikan. Berapa buku yang ada di perpustakaan sekarang?",
+      "text_en": "There are 235 books in a library. Then 70 books are borrowed and 45 books are returned. How many books are in the library now?",
+      "text_id": "Di sebuah perpustakaan ada 235 buku. Lalu 70 buku dipinjam dan 45 buku dikembalikan. Berapa buku yang ada di perpustakaan sekarang?",
       "options": [
         { "id": "a", "value": 165, "text_en": "165", "text_id": "165", "mistake": "add-stops-early", "how": "235 - 70" },
         { "id": "b", "value": 350, "text_en": "350", "text_id": "350", "mistake": "add-adds-all", "how": "235 + 70 + 45" },
@@ -322,8 +322,8 @@
           "text_id": "Angka ribuannya sama. Angka ratusannya sama. Angka puluhannya berbeda: 5 dan 2. Karena 5 lebih besar dari 2, bilangan yang lebih besar adalah 3.452.",
           "calc": [{ "expr": "max(3452, 3425)", "value": 3452 }] },
         { "kind": "explain", "heading_en": "Find the value of one part", "heading_id": "Cari nilai satu bagian",
-          "text_en": "Numbers on a number line get larger as you move to the right. To read a point, first find the value of one part. Subtract the two end numbers, then divide by the number of equal parts.",
-          "text_id": "Bilangan pada garis bilangan makin ke kanan makin besar. Untuk membaca sebuah titik, cari dulu nilai satu bagian. Kurangkan kedua bilangan di ujung, lalu bagi dengan banyaknya bagian yang sama." },
+          "text_en": "Numbers on a number line get larger as you move to the right. To read a point, first find the value of one part. Subtract the left end number from the right end number, then divide by the number of equal parts.",
+          "text_id": "Bilangan pada garis bilangan makin ke kanan makin besar. Untuk membaca sebuah titik, cari dulu nilai satu bagian. Kurangi bilangan di ujung kanan dengan bilangan di ujung kiri, lalu bagi dengan banyaknya bagian yang sama." },
         { "kind": "example", "heading_en": "Example: read point A", "heading_id": "Contoh: membaca titik A",
           "figure": { "type": "number_line", "min": 0, "max": 80, "parts": 8, "label": "A", "tick": 5 },
           "text_en": "The line goes from 0 to 80 and has 8 equal parts. One part is 80 ÷ 8 = 10. Point A is 5 parts from 0, so A is 5 × 10 = 50.",
@@ -340,6 +340,9 @@
         { "kind": "try", "text_en": "A number line from 0 to 60 has 6 equal parts. Which number is 4 parts from 0?", "text_id": "Garis bilangan dari 0 sampai 60 punya 6 bagian yang sama. Bilangan berapa yang berjarak 4 bagian dari 0?",
           "answer_en": "One part is 10, so the number is 40.", "answer_id": "Satu bagian bernilai 10, jadi bilangannya 40.",
           "calc": [{ "expr": "60 / 6", "value": 10 }, { "expr": "4 * 10", "value": 40 }] },
+        { "kind": "try", "text_en": "On a number line, which number is to the right of 398 and to the left of 405: 396, 402, or 407?", "text_id": "Pada garis bilangan, bilangan mana yang ada di sebelah kanan 398 dan di sebelah kiri 405: 396, 402, atau 407?",
+          "answer_en": "402, because it is larger than 398 and smaller than 405.", "answer_id": "402, karena lebih besar dari 398 dan lebih kecil dari 405.",
+          "calc": [{ "expr": "between(398, 405, 396, 402, 407)", "value": 402 }] },
         { "kind": "try", "text_en": "Write 412, 214, and 421 in order from smallest to largest.", "text_id": "Urutkan 412, 214, dan 421 dari yang terkecil ke yang terbesar.",
           "answer_en": "214, 412, 421", "answer_id": "214, 412, 421",
           "calc": [{ "expr": "sort(412, 214, 421)", "value": [214, 412, 421] }] },
@@ -362,8 +365,8 @@
       "answer": "d",
       "solution_steps": [
         { "expr": "sort(560, 506, 605)", "value": [506, 560, 605],
-          "text_en": "Compare the hundreds first, then the tens. The order is 506, 560, 605.",
-          "text_id": "Bandingkan ratusan dulu, lalu puluhan. Urutannya 506, 560, 605." }
+          "text_en": "605 is the largest because it has 6 hundreds. 506 and 560 both have 5 hundreds, so compare the tens: 0 is less than 6. The order is 506, 560, 605.",
+          "text_id": "605 paling besar karena ratusannya 6. Ratusan 506 dan 560 sama-sama 5, jadi bandingkan puluhannya: 0 lebih kecil dari 6. Urutannya 506, 560, 605." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -380,7 +383,7 @@
       ],
       "answer": "b",
       "solution_steps": [
-        { "expr": "(200 - 100) / 5", "value": 20, "text_en": "The line covers 200 − 100, and it has 5 parts, so one part is 20.", "text_id": "Panjang garis itu 200 − 100, dan ada 5 bagian, jadi satu bagian bernilai 20." },
+        { "expr": "(200 - 100) / 5", "value": 20, "text_en": "The line covers 200 − 100 = 100, and it has 5 parts, so one part is 100 ÷ 5 = 20.", "text_id": "Selisih kedua ujungnya 200 − 100 = 100, dan ada 5 bagian, jadi satu bagian bernilai 100 ÷ 5 = 20." },
         { "expr": "100 + 3 * 20", "value": 160, "text_en": "Point Q is 3 parts from 100, so Q is 100 + 3 × 20 = 160.", "text_id": "Titik Q berjarak 3 bagian dari 100, jadi Q adalah 100 + 3 × 20 = 160." }
       ],
       "status": "auto_passed", "source": "draft"
@@ -394,24 +397,35 @@
         { "kind": "explain", "heading_en": "Line up the digits", "heading_id": "Luruskan angkanya",
           "text_en": "Write ones under ones, tens under tens, and hundreds under hundreds. Start from the ones. When a column adds up to 10 or more, carry 1 to the next column on the left.",
           "text_id": "Tulis satuan di bawah satuan, puluhan di bawah puluhan, dan ratusan di bawah ratusan. Mulai dari satuan. Jika hasil satu kolom 10 atau lebih, simpan 1 ke kolom sebelah kirinya." },
+        { "kind": "example", "heading_en": "Example: 47 + 25", "heading_id": "Contoh: 47 + 25",
+          "text_en": "Ones: 7 + 5 = 12. Write 2 and carry 1. Tens: 4 + 2 + 1 = 7. The result is 72.",
+          "text_id": "Satuan: 7 + 5 = 12. Tulis 2, simpan 1. Puluhan: 4 + 2 + 1 = 7. Hasilnya 72.",
+          "calc": [{ "expr": "7 + 5", "value": 12 }, { "expr": "4 + 2 + 1", "value": 7 }, { "expr": "47 + 25", "value": 72 }] },
         { "kind": "example", "heading_en": "Example: 376 + 158", "heading_id": "Contoh: 376 + 158",
           "text_en": "Ones: 6 + 8 = 14. Write 4 and carry 1. Tens: 7 + 5 + 1 = 13. Write 3 and carry 1. Hundreds: 3 + 1 + 1 = 5. The result is 534.",
           "text_id": "Satuan: 6 + 8 = 14. Tulis 4, simpan 1. Puluhan: 7 + 5 + 1 = 13. Tulis 3, simpan 1. Ratusan: 3 + 1 + 1 = 5. Hasilnya 534.",
           "calc": [{ "expr": "6 + 8", "value": 14 }, { "expr": "7 + 5 + 1", "value": 13 }, { "expr": "3 + 1 + 1", "value": 5 }, { "expr": "376 + 158", "value": 534 }] },
+        { "kind": "explain", "heading_en": "When you need to borrow", "heading_id": "Kalau perlu meminjam",
+          "text_en": "If the top digit is less than the bottom digit, borrow from the next column on the left. 1 ten is the same as 10 ones, and 1 hundred is the same as 10 tens.",
+          "text_id": "Jika angka atas lebih kecil dari angka bawah, pinjam dari kolom sebelah kirinya. 1 puluhan sama dengan 10 satuan, dan 1 ratusan sama dengan 10 puluhan." },
+        { "kind": "example", "heading_en": "Example: 52 − 27", "heading_id": "Contoh: 52 − 27",
+          "text_en": "In the ones, 2 is less than 7, so borrow 1 ten. Now 52 is 4 tens and 12 ones. Ones: 12 − 7 = 5. Tens: 4 − 2 = 2. The result is 25.",
+          "text_id": "Pada satuan, 2 lebih kecil dari 7, jadi pinjam 1 puluhan. Sekarang 52 menjadi 4 puluhan dan 12 satuan. Satuan: 12 − 7 = 5. Puluhan: 4 − 2 = 2. Hasilnya 25.",
+          "calc": [{ "expr": "4 * 10 + 12", "value": 52 }, { "expr": "12 - 7", "value": 5 }, { "expr": "4 - 2", "value": 2 }, { "expr": "52 - 27", "value": 25 }] },
         { "kind": "example", "heading_en": "Example: 403 − 167", "heading_id": "Contoh: 403 − 167",
-          "text_en": "In the ones, 3 is less than 7, so you need to borrow. The tens digit is 0, so borrow from the hundreds first. Now 403 is 3 hundreds, 9 tens, and 13 ones. Ones: 13 − 7 = 6. Tens: 9 − 6 = 3. Hundreds: 3 − 1 = 2. The result is 236.",
-          "text_id": "Pada satuan, 3 lebih kecil dari 7, jadi perlu meminjam. Angka puluhannya 0, jadi pinjam dari ratusan dulu. Sekarang 403 menjadi 3 ratusan, 9 puluhan, dan 13 satuan. Satuan: 13 − 7 = 6. Puluhan: 9 − 6 = 3. Ratusan: 3 − 1 = 2. Hasilnya 236.",
+          "text_en": "In the ones, 3 is less than 7, so you need to borrow. The tens digit is 0, so borrow from the hundreds first: 4 hundreds become 3 hundreds and 10 tens. Then 1 ten becomes 10 ones. Now 403 is 3 hundreds, 9 tens, and 13 ones. Ones: 13 − 7 = 6. Tens: 9 − 6 = 3. Hundreds: 3 − 1 = 2. The result is 236.",
+          "text_id": "Pada satuan, 3 lebih kecil dari 7, jadi perlu meminjam. Angka puluhannya 0, jadi pinjam dari ratusan dulu: 4 ratusan menjadi 3 ratusan dan 10 puluhan. Lalu 1 puluhan menjadi 10 satuan. Sekarang 403 menjadi 3 ratusan, 9 puluhan, dan 13 satuan. Satuan: 13 − 7 = 6. Puluhan: 9 − 6 = 3. Ratusan: 3 − 1 = 2. Hasilnya 236.",
           "calc": [{ "expr": "3 * 100 + 9 * 10 + 13", "value": 403 }, { "expr": "13 - 7", "value": 6 }, { "expr": "9 - 6", "value": 3 }, { "expr": "3 - 1", "value": 2 }, { "expr": "403 - 167", "value": 236 }] },
         { "kind": "explain", "heading_en": "Check your answer", "heading_id": "Periksa jawabanmu",
           "text_en": "Adding and subtracting undo each other. To check 403 − 167 = 236, add back: 236 + 167 = 403.",
           "text_id": "Penjumlahan dan pengurangan saling membalik. Untuk memeriksa 403 − 167 = 236, jumlahkan kembali: 236 + 167 = 403.",
           "calc": [{ "expr": "236 + 167", "value": 403 }] },
-        { "kind": "try", "text_en": "What is 285 + 347?", "text_id": "Berapa hasil 285 + 347?", "answer_en": "632", "answer_id": "632",
+        { "kind": "try", "text_en": "What is 285 + 347?", "text_id": "Berapa hasil 285 + 347?", "answer_en": "Ones: 5 + 7 = 12. Tens: 8 + 4 + 1 = 13. Hundreds: 2 + 3 + 1 = 6. The result is 632.", "answer_id": "Satuan: 5 + 7 = 12. Puluhan: 8 + 4 + 1 = 13. Ratusan: 2 + 3 + 1 = 6. Hasilnya 632.",
           "calc": [{ "expr": "285 + 347", "value": 632 }] },
-        { "kind": "try", "text_en": "What is 700 − 256?", "text_id": "Berapa hasil 700 − 256?", "answer_en": "444", "answer_id": "444",
+        { "kind": "try", "text_en": "What is 700 − 256?", "text_id": "Berapa hasil 700 − 256?", "answer_en": "700 is 6 hundreds, 9 tens, and 10 ones. Ones: 10 − 6 = 4. Tens: 9 − 5 = 4. Hundreds: 6 − 2 = 4. The result is 444.", "answer_id": "700 menjadi 6 ratusan, 9 puluhan, dan 10 satuan. Satuan: 10 − 6 = 4. Puluhan: 9 − 5 = 4. Ratusan: 6 − 2 = 4. Hasilnya 444.",
           "calc": [{ "expr": "700 - 256", "value": 444 }] },
         { "kind": "try", "text_en": "A shop has 120 eggs. It sells 45 eggs, then receives 30 more. How many eggs are there now?", "text_id": "Sebuah toko punya 120 telur. Toko itu menjual 45 telur, lalu menerima 30 telur lagi. Berapa telur yang ada sekarang?",
-          "answer_en": "120 − 45 = 75, then 75 + 30 = 105.", "answer_id": "120 − 45 = 75, lalu 75 + 30 = 105.",
+          "answer_en": "120 − 45 + 30. Work from left to right: 120 − 45 = 75, then 75 + 30 = 105.", "answer_id": "120 − 45 + 30. Kerjakan dari kiri ke kanan: 120 − 45 = 75, lalu 75 + 30 = 105.",
           "calc": [{ "expr": "120 - 45", "value": 75 }, { "expr": "75 + 30", "value": 105 }] },
         { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
           "text_en": "In Integers, a result can go below 0. Think of moving on a number line: subtracting 5 means moving 5 steps to the left. For 3 − 5, start at 3 and move 5 steps to the left. You pass 0 and stop at −2.",
@@ -424,7 +438,7 @@
       "id": "g7-ch1-add-c1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "check", "order": 1,
       "text_en": "What is 600 − 245 + 38?", "text_id": "Berapa hasil 600 − 245 + 38?",
       "options": [
-        { "id": "a", "value": 317, "text_en": "317", "text_id": "317", "mistake": "add-subtracts-all", "how": "600 - 245 - 38" },
+        { "id": "a", "value": 317, "text_en": "317", "text_id": "317", "mistake": "add-adds-before-subtracts", "how": "600 - (245 + 38)" },
         { "id": "b", "value": 355, "text_en": "355", "text_id": "355", "mistake": "add-stops-early", "how": "600 - 245" },
         { "id": "c", "value": 393, "text_en": "393", "text_id": "393" },
         { "id": "d", "value": 403, "text_en": "403", "text_id": "403", "mistake": "sub-tens-not-reduced", "how": "600 - 245 + 10 + 38" }
@@ -442,7 +456,7 @@
       "options": [
         { "id": "a", "value": 73, "text_en": "73", "text_id": "73" },
         { "id": "b", "value": 83, "text_en": "83", "text_id": "83", "mistake": "sub-tens-not-reduced", "how": "120 - 47 + 10" },
-        { "id": "c", "value": 77, "text_en": "77", "text_id": "77", "mistake": "unclear" },
+        { "id": "c", "value": 127, "text_en": "127", "text_id": "127", "mistake": "sub-smaller-from-larger", "how": "smaller_from_larger(120, 47)" },
         { "id": "d", "value": 167, "text_en": "167", "text_id": "167", "mistake": "add-adds-all", "how": "120 + 47" }
       ],
       "answer": "a",
@@ -470,10 +484,10 @@
           "text_id": "42 ÷ 6 menanyakan: bilangan berapa yang dikali 6 hasilnya 42? Karena 7 × 6 = 42, jawabannya 7.",
           "calc": [{ "expr": "7 * 6", "value": 42 }, { "expr": "42 / 6", "value": 7 }] },
         { "kind": "example", "heading_en": "Example: 92 ÷ 4", "heading_id": "Contoh: 92 ÷ 4",
-          "text_en": "Split 92 into 80 and 12, because both are easy to divide by 4. Then 80 ÷ 4 = 20 and 12 ÷ 4 = 3. The result is 20 + 3 = 23.",
-          "text_id": "Pecah 92 menjadi 80 dan 12, karena keduanya mudah dibagi 4. Lalu 80 ÷ 4 = 20 dan 12 ÷ 4 = 3. Hasilnya 20 + 3 = 23.",
+          "text_en": "Split 92 into 80 and 12, because both are easy to divide by 4. Do not use 90, because 90 cannot be divided evenly by 4. Then 80 ÷ 4 = 20 and 12 ÷ 4 = 3. The result is 20 + 3 = 23.",
+          "text_id": "Pecah 92 menjadi 80 dan 12, karena keduanya mudah dibagi 4. Jangan memakai 90, karena 90 tidak habis dibagi 4. Lalu 80 ÷ 4 = 20 dan 12 ÷ 4 = 3. Hasilnya 20 + 3 = 23.",
           "calc": [{ "expr": "80 + 12", "value": 92 }, { "expr": "80 / 4", "value": 20 }, { "expr": "12 / 4", "value": 3 }, { "expr": "20 + 3", "value": 23 }, { "expr": "92 / 4", "value": 23 }] },
-        { "kind": "try", "text_en": "What is 9 × 6?", "text_id": "Berapa hasil 9 × 6?", "answer_en": "54", "answer_id": "54",
+        { "kind": "try", "text_en": "What is 9 × 6?", "text_id": "Berapa hasil 9 × 6?", "answer_en": "9 × 5 = 45 and 9 × 1 = 9, so the result is 54.", "answer_id": "9 × 5 = 45 dan 9 × 1 = 9, jadi hasilnya 54.",
           "calc": [{ "expr": "9 * 6", "value": 54 }] },
         { "kind": "try", "text_en": "What is 45 × 3?", "text_id": "Berapa hasil 45 × 3?", "answer_en": "40 × 3 = 120 and 5 × 3 = 15, so the result is 135.", "answer_id": "40 × 3 = 120 dan 5 × 3 = 15, jadi hasilnya 135.",
           "calc": [{ "expr": "40 * 3", "value": 120 }, { "expr": "5 * 3", "value": 15 }, { "expr": "120 + 15", "value": 135 }, { "expr": "45 * 3", "value": 135 }] },
@@ -481,7 +495,7 @@
           "calc": [{ "expr": "60 / 6", "value": 10 }, { "expr": "18 / 6", "value": 3 }, { "expr": "78 / 6", "value": 13 }] },
         { "kind": "next", "heading_en": "In the new chapter", "heading_id": "Di bab baru",
           "text_en": "In Integers, you will multiply negative numbers too. Equal groups still work: 4 × (−3) means 4 groups of −3, so the result is −12. The multiplication 4 × 3 = 12 is the same. Only the sign is new.",
-          "text_id": "Di bab Bilangan Bulat, kamu juga akan mengalikan bilangan negatif. Cara kelompok tetap berlaku: 4 × (−3) berarti 4 kelompok berisi −3, jadi hasilnya −12. Perkalian 4 × 3 = 12 tetap sama. Yang baru hanya tandanya.",
+          "text_id": "Di bab Bilangan Bulat, kamu juga akan mengalikan bilangan negatif. Cara kelompok tetap berlaku: 4 × (−3) berarti 4 kelompok yang masing-masing berisi −3, jadi hasilnya −12. Perkalian 4 × 3 = 12 tetap sama. Yang baru hanya tandanya.",
           "calc": [{ "expr": "4 * -3", "value": -12 }, { "expr": "4 * 3", "value": 12 }] }
       ],
       "status": "auto_passed", "source": "draft"
@@ -490,14 +504,17 @@
       "id": "g7-ch1-mul-c1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "check", "order": 1,
       "text_en": "What is 23 × 6?", "text_id": "Berapa hasil 23 × 6?",
       "options": [
-        { "id": "a", "value": 128, "text_en": "128", "text_id": "128", "mistake": "mul-forgets-carry", "how": "23 * 6 - 10" },
+        { "id": "a", "value": 128, "text_en": "128", "text_id": "128", "mistake": "mul-forgets-carry", "how": "20 * 6 + 8" },
         { "id": "b", "value": 138, "text_en": "138", "text_id": "138" },
         { "id": "c", "value": 29, "text_en": "29", "text_id": "29", "mistake": "mul-adds-all", "how": "23 + 6" },
-        { "id": "d", "value": 148, "text_en": "148", "text_id": "148", "mistake": "mul-carries-twice", "how": "23 * 6 + 10" }
+        { "id": "d", "value": 148, "text_en": "148", "text_id": "148", "mistake": "mul-carries-twice", "how": "20 * 6 + 10 + 18" }
       ],
       "answer": "b",
       "solution_steps": [
-        { "expr": "23 * 6", "value": 138, "text_en": "Split 23 into tens and ones, multiply each part by 6, then add. The result is 138.", "text_id": "Pecah 23 menjadi puluhan dan satuan, kalikan setiap bagian dengan 6, lalu jumlahkan. Hasilnya 138." }
+        { "expr": "20 + 3", "value": 23, "text_en": "Split 23 into 20 and 3.", "text_id": "Pecah 23 menjadi 20 dan 3." },
+        { "expr": "20 * 6", "value": 120, "text_en": "Multiply the first part: 20 × 6 = 120.", "text_id": "Kalikan bagian pertama: 20 × 6 = 120." },
+        { "expr": "3 * 6", "value": 18, "text_en": "Multiply the second part: 3 × 6 = 18.", "text_id": "Kalikan bagian kedua: 3 × 6 = 18." },
+        { "expr": "120 + 18", "value": 138, "text_en": "Then add: 120 + 18 = 138.", "text_id": "Lalu jumlahkan: 120 + 18 = 138." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -512,7 +529,10 @@
       ],
       "answer": "d",
       "solution_steps": [
-        { "expr": "84 / 7", "value": 12, "text_en": "Undo the multiplication by dividing: 84 ÷ 7 = 12.", "text_id": "Balik perkalian dengan pembagian: 84 ÷ 7 = 12." }
+        { "expr": "70 + 14", "value": 84, "text_en": "Undo the multiplication by dividing: 84 ÷ 7. Split 84 into 70 and 14, because both are easy to divide by 7.", "text_id": "Balik perkalian dengan pembagian: 84 ÷ 7. Pecah 84 menjadi 70 dan 14, karena keduanya mudah dibagi 7." },
+        { "expr": "70 / 7", "value": 10, "text_en": "Divide the first part: 70 ÷ 7 = 10.", "text_id": "Bagi bagian pertama: 70 ÷ 7 = 10." },
+        { "expr": "14 / 7", "value": 2, "text_en": "Divide the second part: 14 ÷ 7 = 2.", "text_id": "Bagi bagian kedua: 14 ÷ 7 = 2." },
+        { "expr": "10 + 2", "value": 12, "text_en": "Then add: 10 + 2 = 12.", "text_id": "Lalu jumlahkan: 10 + 2 = 12." }
       ],
       "status": "auto_passed", "source": "draft"
     }
