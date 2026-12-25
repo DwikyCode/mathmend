@@ -36,5 +36,6 @@
   "sampleNames": "This is a sample class. Pick a name to try it.",
   "sampleBack": "Go back to the teacher page and press “Get latest results”.",
   "sampleDone": "All sample students are finished. On the teacher page, press “Restart demo”.",
-  "figure": "Number line from {min} to {max} with {parts} equal parts. Point {label} is {tick} parts from {min}."
+  "figure": "Number line from {min} to {max} with {parts} equal parts. Point {label} is {tick} parts from {min}.",
+  "figureMove": "An arrow goes from {start} to point {label}."
 }

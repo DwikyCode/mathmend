@@ -292,7 +292,7 @@
           "text_en": "Picture a number line. To add a positive number, move to the right. To subtract a positive number, move to the left.",
           "text_id": "Bayangkan garis bilangan. Untuk menambah dengan bilangan positif, bergerak ke kanan. Untuk mengurangi dengan bilangan positif, bergerak ke kiri." },
         { "kind": "example", "heading_en": "Example: 2 − 6", "heading_id": "Contoh: 2 − 6",
-          "figure": { "type": "number_line", "min": -5, "max": 5, "parts": 10, "label": "A", "tick": 1 },
+          "figure": { "type": "number_line", "min": -5, "max": 5, "parts": 10, "label": "A", "tick": 1, "from": 7 },
           "text_en": "Start at 2 and move 6 steps to the left. You pass 0 and stop at point A, which is −4. So 2 − 6 = −4.",
           "text_id": "Mulai dari 2, lalu bergerak 6 langkah ke kiri. Kamu melewati 0 dan berhenti di titik A, yaitu −4. Jadi 2 − 6 = −4.",
           "calc": [{ "expr": "2 - 6", "value": -4 }] },

@@ -48,6 +48,8 @@ a { color: var(--navy); }
 .nl-axis { stroke: var(--navy); stroke-width: 2; fill: none; stroke-linecap: round; }
 .nl-text { fill: var(--ink); font-size: 15px; font-weight: 600; text-anchor: middle; }
 .nl-point { fill: var(--marker); stroke: var(--navy); stroke-width: 2; }
+.nl-start { fill: var(--paper); stroke: var(--navy); stroke-width: 2; }
+.nl-move { stroke: var(--navy); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Satu bagian lembar jembatan, sama di halaman siswa dan guru */
 .sheet p { white-space: pre-line; }

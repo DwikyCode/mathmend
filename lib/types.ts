@@ -1,7 +1,8 @@
 export type Lang = "en" | "id";
 export type Value = number | number[];
 
-export type Figure = { type: "number_line"; min: number; max: number; parts: number; label: string; tick: number };
+/** `from` adalah garis kecil tempat gerakannya mulai. Kalau ada, gambarnya menampilkan panah dari sana ke `tick`. */
+export type Figure = { type: "number_line"; min: number; max: number; parts: number; label: string; tick: number; from?: number };
 /**
  * `expr` hanya untuk pilihan berupa hitungan, misalnya 5 × 20 + 5 × 3.
  * `mistake` dan `how` hanya untuk pilihan salah: nama kesalahan yang dituju dan hitungan keliru yang menghasilkannya.

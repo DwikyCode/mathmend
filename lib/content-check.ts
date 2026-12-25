@@ -259,6 +259,8 @@ function checkBridge(item: Item, problems: string[]) {
           problems.push(`${where}: ${JSON.stringify(c.value)} is not shown in ${l}`);
     }
     if (b.figure && !b.calc?.some((c) => c.value === figureValue(b.figure!))) problems.push(`${where}: figure does not match`);
+    // Panah gerakan harus mulai dari bilangan yang disebut di teksnya, dan benar-benar bergerak.
+    if (b.figure?.from !== undefined && (b.figure.from === b.figure.tick || !numbersIn(b.text_en, "en").includes(figureValue({ ...b.figure, tick: b.figure.from })))) problems.push(`${where}: arrow does not start at a number in the text`);
   });
 }
 

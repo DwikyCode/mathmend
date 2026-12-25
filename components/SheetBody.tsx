@@ -1,7 +1,7 @@
 "use client";
 
 import { holdMath, pick, useDict, useLang } from "@/lib/i18n";
-import type { Block } from "@/lib/types";
+import type { Block, Figure } from "@/lib/types";
 import en from "@/messages/student.en.json";
 import id from "@/messages/student.id.json";
 import { NumberLine } from "./NumberLine";
@@ -22,9 +22,11 @@ export function SheetBody({ block, answer }: { block: Block; answer: boolean }) 
   const t = useStudent();
   const { lang } = useLang();
   const reply = pick(block, "answer", lang);
+  const figureLabel = (f: Figure) =>
+    t("figure", f) + (f.from === undefined ? "" : ` ${t("figureMove", { start: f.min + ((f.max - f.min) / f.parts) * f.from, label: f.label })}`);
   return (
     <div className={`sheet ${block.kind}`}>
-      {block.figure && <NumberLine figure={block.figure} label={t("figure", block.figure)} />}
+      {block.figure && <NumberLine figure={block.figure} label={figureLabel(block.figure)} />}
       <p>{holdMath(pick(block, "text", lang))}</p>
       {answer && reply && <p className="sheet-answer"><b>{t("answer")}:</b> {holdMath(reply)}</p>}
     </div>

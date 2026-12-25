@@ -122,6 +122,12 @@ describe("pemeriksa menangkap kesalahan", () => {
     item.figure!.tick = 6;
     expect(checkItem(item, grade7).join()).toContain("figure does not show");
   });
+  it("panah di gambar tidak mulai dari bilangan di teksnya", () => {
+    const item = copy("g7-ch4-int-b1");
+    expect(checkItem(item, grade7)).toEqual([]);
+    item.blocks!.find((b) => b.figure)!.figure!.from = 8;
+    expect(checkItem(item, grade7).join()).toContain("arrow does not start at a number in the text");
+  });
 });
 
 describe("alat hitung", () => {
