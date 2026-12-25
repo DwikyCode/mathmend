@@ -1,5 +1,6 @@
 // Cek otomatis semua isi. Pakai --write untuk menyimpan statusnya ke file isi.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { checkVersions } from "../lib/blueprint.ts";
 import { checkChapter, checkItem, checkMap } from "../lib/content-check.ts";
 import { flaggedByPerson, markItem, stillReviewed } from "../lib/review.ts";
 
@@ -23,6 +24,16 @@ for (const dir of readdirSync(root).filter((d) => d.startsWith("grade-"))) {
       failed++;
       console.log(`GAGAL ${dir}/${name}: ${p}`);
     }
+    let equal = 0;
+    const second = file.items.filter((i) => i.version === "B");
+    for (const b of second) {
+      const problems = checkVersions(file.items.find((a) => `${a.id}b` === b.id), b);
+      if (!problems.length) equal++;
+      for (const p of problems) {
+        failed++;
+        console.log(`GAGAL ${p}`);
+      }
+    }
     let passed = 0;
     for (const item of file.items) {
       const problems = checkItem(item, map);
@@ -44,7 +55,7 @@ for (const dir of readdirSync(root).filter((d) => d.startsWith("grade-"))) {
       }
     }
     if (write) writeFileSync(url, text);
-    console.log(`${dir}/${name}: ${passed} dari ${file.items.length} butir lolos`);
+    console.log(`${dir}/${name}: ${passed} dari ${file.items.length} butir lolos, versi A dan B setara di ${equal} dari ${second.length} nomor`);
   }
 }
 console.log(failed ? `${failed} masalah` : "Semua isi lolos cek otomatis");

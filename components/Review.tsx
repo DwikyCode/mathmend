@@ -15,6 +15,9 @@ type Key = keyof typeof en;
 const dicts = { en, id };
 const useReview = () => useDict<Key>(dicts);
 
+/** Nomor butir seperti yang tertulis di layar, misalnya 2 atau 2B untuk versi B. */
+const numberOf = (item: Item) => `${item.order ?? 1}${item.version ?? ""}`;
+
 /** Satu layar: daftar materi dasar sebuah bab, atau satu butir isi. */
 type Step = { id: string; chapter: Chapter; skills: Skill[]; /** Materi yang belum punya soal. */ empty?: string[]; item?: Item; done: boolean };
 
@@ -86,7 +89,7 @@ function Card({ step, prev, next, heading, onGo, onMarked }: CardProps) {
         <div>
           <p className="muted small">{item ? pick(step.skills[0], "name", lang) : t("chapter", { n: chapter.number, title: pick(chapter, "title", lang) })}</p>
           <div className="row">
-            <h2 ref={heading} tabIndex={-1}>{item ? t(item.type, { n: item.order ?? 1 }) : t("list")}</h2>
+            <h2 ref={heading} tabIndex={-1}>{item ? t(item.type, { n: numberOf(item) }) : t("list")}</h2>
             {step.done && <span className={`level ${item?.status === "needs_fix" ? "help" : "ready"}`}>{t(item?.status === "needs_fix" ? "fix" : item ? "okay" : "approved")}</span>}
             {step.done && <button type="button" className="link" disabled={busy} onClick={() => (item ? mark("auto_passed") : save(() => saveMapStatus(chapter.id, false), true))}>{t("undo")}</button>}
           </div>
@@ -157,7 +160,7 @@ export function Review({ chapters }: { chapters: ReviewChapter[] }) {
       <p className="muted small">{t("guide")}</p>
       <ol className="review-steps">
         {here.steps.map((s, n) => {
-          const name = s.item ? `${n}. ${pick(s.skills[0], "name", lang)}, ${t(s.item.type, { n: s.item.order ?? 1 })}` : t("list");
+          const name = s.item ? `${n}. ${pick(s.skills[0], "name", lang)}, ${t(s.item.type, { n: numberOf(s.item) })}` : t("list");
           const state = !s.done ? "" : s.item?.status === "needs_fix" ? "fix" : "okay";
           return (
             <li key={s.id}>

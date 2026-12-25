@@ -26,8 +26,9 @@ export function getSkill(id: string): Skill | undefined {
   return maps.flatMap((m) => m.skills).find((s) => s.id === id);
 }
 
+/** Nomor kuis satu dasar, dikenali dari soal versi A-nya. */
 function quizItems(skillId: string): Item[] {
-  return items.filter((i) => i.type === "quiz" && i.skill === skillId).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  return items.filter((i) => i.type === "quiz" && i.skill === skillId && !i.version).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 }
 
 /** Dasar yang soalnya sudah lengkap, jadi bisa dipilih untuk kuis. */
@@ -63,6 +64,11 @@ export function getChecks(skillId: string, chapterId: string | null): Item[] {
 
 export function getQuestions(ids: string[]): Item[] {
   return ids.map((id) => items.find((i) => i.id === id)).filter((i) => i !== undefined);
+}
+
+/** Semua versi yang siap dipakai untuk setiap nomor kuis, versi A di depan. Versi untuk satu siswa dipilih oleh versionsFor(). */
+export function getVersions(questionIds: string[]): Item[][] {
+  return questionIds.map((id) => getQuestions([id, `${id}b`])).filter((versions) => versions.length > 0);
 }
 
 export function forStudent(q: Item): StudentQuestion {

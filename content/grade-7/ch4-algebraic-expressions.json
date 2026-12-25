@@ -18,6 +18,21 @@
       "status": "auto_passed", "source": "draft"
     },
     {
+      "id": "g7-ch4-int-q1b", "grade": 7, "chapter": "g7-ch4", "skill": "integer-operations", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "What is −9 + 3?", "text_id": "Berapa hasil −9 + 3?",
+      "options": [
+        { "id": "a", "value": 12, "text_en": "12", "text_id": "12" },
+        { "id": "b", "value": 6, "text_en": "6", "text_id": "6" },
+        { "id": "c", "value": -6, "text_en": "−6", "text_id": "−6" },
+        { "id": "d", "value": -12, "text_en": "−12", "text_id": "−12" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "-9 + 3", "value": -6, "text_en": "Start at −9 and move 3 steps to the right: −9 + 3 = −6.", "text_id": "Mulai dari −9, lalu bergerak 3 langkah ke kanan: −9 + 3 = −6." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
       "id": "g7-ch4-int-q2", "grade": 7, "chapter": "g7-ch4", "skill": "integer-operations", "type": "quiz", "order": 2,
       "text_en": "What is 4 − (−6)?", "text_id": "Berapa hasil 4 − (−6)?",
       "options": [
@@ -33,6 +48,21 @@
       "status": "auto_passed", "source": "draft"
     },
     {
+      "id": "g7-ch4-int-q2b", "grade": 7, "chapter": "g7-ch4", "skill": "integer-operations", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "What is 3 − (−8)?", "text_id": "Berapa hasil 3 − (−8)?",
+      "options": [
+        { "id": "a", "value": 11, "text_en": "11", "text_id": "11" },
+        { "id": "b", "value": -11, "text_en": "−11", "text_id": "−11" },
+        { "id": "c", "value": 5, "text_en": "5", "text_id": "5" },
+        { "id": "d", "value": -5, "text_en": "−5", "text_id": "−5" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "3 - (-8)", "value": 11, "text_en": "Subtracting a negative number is the same as adding: 3 − (−8) = 3 + 8 = 11.", "text_id": "Mengurangi dengan bilangan negatif sama dengan menambah: 3 − (−8) = 3 + 8 = 11." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
       "id": "g7-ch4-int-q3", "grade": 7, "chapter": "g7-ch4", "skill": "integer-operations", "type": "quiz", "order": 3,
       "text_en": "What is −3 × 7?", "text_id": "Berapa hasil −3 × 7?",
       "options": [
@@ -44,6 +74,21 @@
       "answer": "a",
       "solution_steps": [
         { "expr": "-3 * 7", "value": -21, "text_en": "The signs are different, so the result is negative: −3 × 7 = −21.", "text_id": "Tandanya berbeda, jadi hasilnya negatif: −3 × 7 = −21." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch4-int-q3b", "grade": 7, "chapter": "g7-ch4", "skill": "integer-operations", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "What is −4 × 9?", "text_id": "Berapa hasil −4 × 9?",
+      "options": [
+        { "id": "a", "value": 36, "text_en": "36", "text_id": "36" },
+        { "id": "b", "value": -13, "text_en": "−13", "text_id": "−13" },
+        { "id": "c", "value": 5, "text_en": "5", "text_id": "5" },
+        { "id": "d", "value": -36, "text_en": "−36", "text_id": "−36" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "-4 * 9", "value": -36, "text_en": "The signs are different, so the result is negative: −4 × 9 = −36.", "text_id": "Tandanya berbeda, jadi hasilnya negatif: −4 × 9 = −36." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -65,6 +110,22 @@
       "status": "auto_passed", "source": "draft"
     },
     {
+      "id": "g7-ch4-ord-q1b", "grade": 7, "chapter": "g7-ch4", "skill": "order-of-operations", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "What is 3 + 4 × 6?", "text_id": "Berapa hasil 3 + 4 × 6?",
+      "options": [
+        { "id": "a", "value": 22, "text_en": "22", "text_id": "22" },
+        { "id": "b", "value": 27, "text_en": "27", "text_id": "27" },
+        { "id": "c", "value": 42, "text_en": "42", "text_id": "42" },
+        { "id": "d", "value": 13, "text_en": "13", "text_id": "13" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "4 * 6", "value": 24, "text_en": "Multiply first: 4 × 6 = 24.", "text_id": "Kalikan dulu: 4 × 6 = 24." },
+        { "expr": "3 + 24", "value": 27, "text_en": "Then add: 3 + 24 = 27.", "text_id": "Lalu jumlahkan: 3 + 24 = 27." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
       "id": "g7-ch4-ord-q2", "grade": 7, "chapter": "g7-ch4", "skill": "order-of-operations", "type": "quiz", "order": 2,
       "text_en": "What is 20 − 12 ÷ 4?", "text_id": "Berapa hasil 20 − 12 ÷ 4?",
       "options": [
@@ -77,6 +138,22 @@
       "solution_steps": [
         { "expr": "12 / 4", "value": 3, "text_en": "Divide first: 12 ÷ 4 = 3.", "text_id": "Bagi dulu: 12 ÷ 4 = 3." },
         { "expr": "20 - 3", "value": 17, "text_en": "Then subtract: 20 − 3 = 17.", "text_id": "Lalu kurangkan: 20 − 3 = 17." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch4-ord-q2b", "grade": 7, "chapter": "g7-ch4", "skill": "order-of-operations", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "What is 30 − 18 ÷ 3?", "text_id": "Berapa hasil 30 − 18 ÷ 3?",
+      "options": [
+        { "id": "a", "value": 12, "text_en": "12", "text_id": "12" },
+        { "id": "b", "value": 9, "text_en": "9", "text_id": "9" },
+        { "id": "c", "value": 4, "text_en": "4", "text_id": "4" },
+        { "id": "d", "value": 24, "text_en": "24", "text_id": "24" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "18 / 3", "value": 6, "text_en": "Divide first: 18 ÷ 3 = 6.", "text_id": "Bagi dulu: 18 ÷ 3 = 6." },
+        { "expr": "30 - 6", "value": 24, "text_en": "Then subtract: 30 − 6 = 24.", "text_id": "Lalu kurangkan: 30 − 6 = 24." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -97,6 +174,23 @@
       ],
       "status": "auto_passed", "source": "draft"
     },
+    {
+      "id": "g7-ch4-ord-q3b", "grade": 7, "chapter": "g7-ch4", "skill": "order-of-operations", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "What is 4 × (9 − 2) + 3?", "text_id": "Berapa hasil 4 × (9 − 2) + 3?",
+      "options": [
+        { "id": "a", "value": 31, "text_en": "31", "text_id": "31" },
+        { "id": "b", "value": 28, "text_en": "28", "text_id": "28" },
+        { "id": "c", "value": 40, "text_en": "40", "text_id": "40" },
+        { "id": "d", "value": 37, "text_en": "37", "text_id": "37" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "9 - 2", "value": 7, "text_en": "Start with the brackets: 9 − 2 = 7.", "text_id": "Mulai dari dalam kurung: 9 − 2 = 7." },
+        { "expr": "4 * 7", "value": 28, "text_en": "Then multiply: 4 × 7 = 28.", "text_id": "Lalu kalikan: 4 × 7 = 28." },
+        { "expr": "28 + 3", "value": 31, "text_en": "Then add: 28 + 3 = 31.", "text_id": "Lalu jumlahkan: 28 + 3 = 31." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
 
     {
       "id": "g7-ch4-dis-q1", "grade": 7, "chapter": "g7-ch4", "skill": "distributive-property", "type": "quiz", "order": 1,
@@ -110,6 +204,21 @@
       "answer": "a",
       "solution_steps": [
         { "expr": "(6 * (10 + 4) - 6 * 10) / 6", "value": 4, "text_en": "6 multiplies both numbers inside the brackets, 10 and 4. The box is 4.", "text_id": "6 mengalikan kedua bilangan di dalam kurung, yaitu 10 dan 4. Isi kotaknya 4." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch4-dis-q1b", "grade": 7, "chapter": "g7-ch4", "skill": "distributive-property", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "Which number goes in the box?\n8 × (10 + 3) = 8 × 10 + 8 × □", "text_id": "Bilangan berapa yang mengisi kotak?\n8 × (10 + 3) = 8 × 10 + 8 × □",
+      "options": [
+        { "id": "a", "value": 8, "text_en": "8", "text_id": "8" },
+        { "id": "b", "value": 24, "text_en": "24", "text_id": "24" },
+        { "id": "c", "value": 3, "text_en": "3", "text_id": "3" },
+        { "id": "d", "value": 10, "text_en": "10", "text_id": "10" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "(8 * (10 + 3) - 8 * 10) / 8", "value": 3, "text_en": "8 multiplies both numbers inside the brackets, 10 and 3. The box is 3.", "text_id": "8 mengalikan kedua bilangan di dalam kurung, yaitu 10 dan 3. Isi kotaknya 3." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -129,6 +238,21 @@
       "status": "auto_passed", "source": "draft"
     },
     {
+      "id": "g7-ch4-dis-q2b", "grade": 7, "chapter": "g7-ch4", "skill": "distributive-property", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "Which one has the same value as 4 × (30 + 7)?", "text_id": "Manakah yang nilainya sama dengan 4 × (30 + 7)?",
+      "options": [
+        { "id": "a", "value": 127, "expr": "4 * 30 + 7", "text_en": "4 × 30 + 7", "text_id": "4 × 30 + 7" },
+        { "id": "b", "value": 148, "expr": "4 * 30 + 4 * 7", "text_en": "4 × 30 + 4 × 7", "text_id": "4 × 30 + 4 × 7" },
+        { "id": "c", "value": 45, "expr": "4 + 30 + 4 + 7", "text_en": "4 + 30 + 4 + 7", "text_id": "4 + 30 + 4 + 7" },
+        { "id": "d", "value": 840, "expr": "4 * 30 * 7", "text_en": "4 × 30 × 7", "text_id": "4 × 30 × 7" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "4 * (30 + 7)", "value": 148, "text_en": "4 multiplies both 30 and 7, so 4 × (30 + 7) = 4 × 30 + 4 × 7. Both sides have the value 148.", "text_id": "4 mengalikan 30 dan juga 7, jadi 4 × (30 + 7) = 4 × 30 + 4 × 7. Kedua sisi bernilai 148." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
       "id": "g7-ch4-dis-q3", "grade": 7, "chapter": "g7-ch4", "skill": "distributive-property", "type": "quiz", "order": 3,
       "text_en": "Which number goes in the box?\n8 × (50 − 2) = 8 × 50 − □", "text_id": "Bilangan berapa yang mengisi kotak?\n8 × (50 − 2) = 8 × 50 − □",
       "options": [
@@ -140,6 +264,21 @@
       "answer": "b",
       "solution_steps": [
         { "expr": "8 * 50 - 8 * (50 - 2)", "value": 16, "text_en": "8 also multiplies 2: 8 × (50 − 2) = 8 × 50 − 8 × 2. The box is 8 × 2 = 16.", "text_id": "8 juga mengalikan 2: 8 × (50 − 2) = 8 × 50 − 8 × 2. Isi kotaknya 8 × 2 = 16." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch4-dis-q3b", "grade": 7, "chapter": "g7-ch4", "skill": "distributive-property", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "Which number goes in the box?\n7 × (40 − 3) = 7 × 40 − □", "text_id": "Bilangan berapa yang mengisi kotak?\n7 × (40 − 3) = 7 × 40 − □",
+      "options": [
+        { "id": "a", "value": 7, "text_en": "7", "text_id": "7" },
+        { "id": "b", "value": 40, "text_en": "40", "text_id": "40" },
+        { "id": "c", "value": 3, "text_en": "3", "text_id": "3" },
+        { "id": "d", "value": 21, "text_en": "21", "text_id": "21" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "7 * 40 - 7 * (40 - 3)", "value": 21, "text_en": "7 also multiplies 3: 7 × (40 − 3) = 7 × 40 − 7 × 3. The box is 7 × 3 = 21.", "text_id": "7 juga mengalikan 3: 7 × (40 − 3) = 7 × 40 − 7 × 3. Isi kotaknya 7 × 3 = 21." }
       ],
       "status": "auto_passed", "source": "draft"
     },

@@ -20,6 +20,21 @@
       "status": "auto_passed", "source": "draft"
     },
     {
+      "id": "g7-ch1-cmp-q1b", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "Which number is the largest?", "text_id": "Bilangan mana yang paling besar?",
+      "options": [
+        { "id": "a", "value": 5076, "text_en": "5,076", "text_id": "5.076" },
+        { "id": "b", "value": 5670, "text_en": "5,670", "text_id": "5.670" },
+        { "id": "c", "value": 5607, "text_en": "5,607", "text_id": "5.607" },
+        { "id": "d", "value": 5706, "text_en": "5,706", "text_id": "5.706" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "max(5076, 5670, 5607, 5706)", "value": 5706, "text_en": "The thousands digits are the same, so compare the hundreds digits. The largest hundreds digit is 7, so the largest number is 5,706.", "text_id": "Angka ribuannya sama, jadi bandingkan angka ratusannya. Angka ratusan terbesar adalah 7, jadi bilangan terbesar adalah 5.706." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
       "id": "g7-ch1-cmp-q2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "quiz", "order": 2,
       "text_en": "The number line from 0 to 50 is divided into 10 equal parts. Which number is at point P?",
       "text_id": "Garis bilangan dari 0 sampai 50 dibagi menjadi 10 bagian yang sama. Bilangan berapa yang ada di titik P?",
@@ -34,6 +49,24 @@
       "solution_steps": [
         { "expr": "50 / 10", "value": 5, "text_en": "One part is 50 ÷ 10 = 5.", "text_id": "Satu bagian bernilai 50 ÷ 10 = 5." },
         { "expr": "7 * 5", "value": 35, "text_en": "Point P is 7 parts from 0, so P is 7 × 5 = 35.", "text_id": "Titik P berjarak 7 bagian dari 0, jadi P adalah 7 × 5 = 35." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch1-cmp-q2b", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "The number line from 0 to 50 is divided into 10 equal parts. Which number is at point P?",
+      "text_id": "Garis bilangan dari 0 sampai 50 dibagi menjadi 10 bagian yang sama. Bilangan berapa yang ada di titik P?",
+      "figure": { "type": "number_line", "min": 0, "max": 50, "parts": 10, "label": "P", "tick": 8 },
+      "options": [
+        { "id": "a", "value": 45, "text_en": "45", "text_id": "45" },
+        { "id": "b", "value": 40, "text_en": "40", "text_id": "40" },
+        { "id": "c", "value": 35, "text_en": "35", "text_id": "35" },
+        { "id": "d", "value": 8, "text_en": "8", "text_id": "8" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "50 / 10", "value": 5, "text_en": "One part is 50 ÷ 10 = 5.", "text_id": "Satu bagian bernilai 50 ÷ 10 = 5." },
+        { "expr": "8 * 5", "value": 40, "text_en": "Point P is 8 parts from 0, so P is 8 × 5 = 40.", "text_id": "Titik P berjarak 8 bagian dari 0, jadi P adalah 8 × 5 = 40." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -56,6 +89,22 @@
       "status": "auto_passed", "source": "draft"
     },
     {
+      "id": "g7-ch1-cmp-q3b", "grade": 7, "chapter": "g7-ch1", "skill": "whole-compare-line", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "On a number line, which number is to the right of 695 and to the left of 708?",
+      "text_id": "Pada garis bilangan, bilangan mana yang ada di sebelah kanan 695 dan di sebelah kiri 708?",
+      "options": [
+        { "id": "a", "value": 690, "text_en": "690", "text_id": "690" },
+        { "id": "b", "value": 710, "text_en": "710", "text_id": "710" },
+        { "id": "c", "value": 701, "text_en": "701", "text_id": "701" },
+        { "id": "d", "value": 685, "text_en": "685", "text_id": "685" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "between(695, 708, 690, 710, 701, 685)", "value": 701, "text_en": "Numbers to the right are larger. The number must be larger than 695 and smaller than 708. Only 701 fits.", "text_id": "Bilangan di sebelah kanan lebih besar. Bilangan itu harus lebih besar dari 695 dan lebih kecil dari 708. Hanya 701 yang cocok." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
       "id": "g7-ch1-add-q1", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "quiz", "order": 1,
       "text_en": "What is 268 + 157?", "text_id": "Berapa hasil 268 + 157?",
       "options": [
@@ -69,6 +118,21 @@
         { "expr": "268 + 157", "value": 425,
           "text_en": "Add the ones, the tens, then the hundreds, and carry when a column reaches 10 or more. The result is 425.",
           "text_id": "Jumlahkan satuan, puluhan, lalu ratusan, dan simpan jika hasil satu kolom 10 atau lebih. Hasilnya 425." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch1-add-q1b", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "What is 284 + 167?", "text_id": "Berapa hasil 284 + 167?",
+      "options": [
+        { "id": "a", "value": 451, "text_en": "451", "text_id": "451" },
+        { "id": "b", "value": 341, "text_en": "341", "text_id": "341" },
+        { "id": "c", "value": 461, "text_en": "461", "text_id": "461" },
+        { "id": "d", "value": 441, "text_en": "441", "text_id": "441" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "284 + 167", "value": 451, "text_en": "Add the ones, the tens, then the hundreds, and carry when a column reaches 10 or more. The result is 451.", "text_id": "Jumlahkan satuan, puluhan, lalu ratusan, dan simpan jika hasil satu kolom 10 atau lebih. Hasilnya 451." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -90,6 +154,21 @@
       "status": "auto_passed", "source": "draft"
     },
     {
+      "id": "g7-ch1-add-q2b", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "What is 604 − 258?", "text_id": "Berapa hasil 604 − 258?",
+      "options": [
+        { "id": "a", "value": 446, "text_en": "446", "text_id": "446" },
+        { "id": "b", "value": 454, "text_en": "454", "text_id": "454" },
+        { "id": "c", "value": 346, "text_en": "346", "text_id": "346" },
+        { "id": "d", "value": 356, "text_en": "356", "text_id": "356" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "604 - 258", "value": 346, "text_en": "Borrow from the hundreds because the tens digit is 0. The result is 346.", "text_id": "Pinjam dari ratusan karena angka puluhannya 0. Hasilnya 346." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
       "id": "g7-ch1-add-q3", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "quiz", "order": 3,
       "text_en": "A library has 245 books. Then 60 books are borrowed and 35 books are returned. How many books are in the library now?",
       "text_id": "Sebuah perpustakaan punya 245 buku. Lalu 60 buku dipinjam dan 35 buku dikembalikan. Berapa buku yang ada di perpustakaan sekarang?",
@@ -103,6 +182,23 @@
       "solution_steps": [
         { "expr": "245 - 60", "value": 185, "text_en": "Borrowed books leave the library: 245 − 60 = 185.", "text_id": "Buku yang dipinjam keluar dari perpustakaan: 245 − 60 = 185." },
         { "expr": "185 + 35", "value": 220, "text_en": "Returned books come back: 185 + 35 = 220.", "text_id": "Buku yang dikembalikan masuk lagi: 185 + 35 = 220." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch1-add-q3b", "grade": 7, "chapter": "g7-ch1", "skill": "whole-add-subtract", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "A library has 235 books. Then 70 books are borrowed and 45 books are returned. How many books are in the library now?",
+      "text_id": "Sebuah perpustakaan punya 235 buku. Lalu 70 buku dipinjam dan 45 buku dikembalikan. Berapa buku yang ada di perpustakaan sekarang?",
+      "options": [
+        { "id": "a", "value": 165, "text_en": "165", "text_id": "165" },
+        { "id": "b", "value": 350, "text_en": "350", "text_id": "350" },
+        { "id": "c", "value": 120, "text_en": "120", "text_id": "120" },
+        { "id": "d", "value": 210, "text_en": "210", "text_id": "210" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "235 - 70", "value": 165, "text_en": "Borrowed books leave the library: 235 − 70 = 165.", "text_id": "Buku yang dipinjam keluar dari perpustakaan: 235 − 70 = 165." },
+        { "expr": "165 + 45", "value": 210, "text_en": "Returned books come back: 165 + 45 = 210.", "text_id": "Buku yang dikembalikan masuk lagi: 165 + 45 = 210." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -122,6 +218,21 @@
       "status": "auto_passed", "source": "draft"
     },
     {
+      "id": "g7-ch1-mul-q1b", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "What is 8 × 6?", "text_id": "Berapa hasil 8 × 6?",
+      "options": [
+        { "id": "a", "value": 42, "text_en": "42", "text_id": "42" },
+        { "id": "b", "value": 48, "text_en": "48", "text_id": "48" },
+        { "id": "c", "value": 56, "text_en": "56", "text_id": "56" },
+        { "id": "d", "value": 49, "text_en": "49", "text_id": "49" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "8 * 6", "value": 48, "text_en": "8 groups of 6 make 48.", "text_id": "8 kelompok berisi 6 menghasilkan 48." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
       "id": "g7-ch1-mul-q2", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "quiz", "order": 2,
       "text_en": "What is 96 ÷ 4?", "text_id": "Berapa hasil 96 ÷ 4?",
       "options": [
@@ -133,6 +244,21 @@
       "answer": "d",
       "solution_steps": [
         { "expr": "96 / 4", "value": 24, "text_en": "Find the number that makes 96 when multiplied by 4. The result is 24.", "text_id": "Cari bilangan yang jika dikali 4 menghasilkan 96. Hasilnya 24." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch1-mul-q2b", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "What is 78 ÷ 3?", "text_id": "Berapa hasil 78 ÷ 3?",
+      "options": [
+        { "id": "a", "value": 26, "text_en": "26", "text_id": "26" },
+        { "id": "b", "value": 22, "text_en": "22", "text_id": "22" },
+        { "id": "c", "value": 28, "text_en": "28", "text_id": "28" },
+        { "id": "d", "value": 75, "text_en": "75", "text_id": "75" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "78 / 3", "value": 26, "text_en": "Find the number that makes 78 when multiplied by 3. The result is 26.", "text_id": "Cari bilangan yang jika dikali 3 menghasilkan 78. Hasilnya 26." }
       ],
       "status": "auto_passed", "source": "draft"
     },
@@ -150,6 +276,23 @@
       "solution_steps": [
         { "expr": "12 * 6", "value": 72, "text_en": "Find the total number of pencils: 12 × 6 = 72.", "text_id": "Cari jumlah semua pensil: 12 × 6 = 72." },
         { "expr": "72 / 9", "value": 8, "text_en": "Share them equally: 72 ÷ 9 = 8.", "text_id": "Bagi sama rata: 72 ÷ 9 = 8." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch1-mul-q3b", "grade": 7, "chapter": "g7-ch1", "skill": "whole-multiply-divide", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "One box holds 14 pencils. A teacher has 4 boxes and shares all the pencils equally among 8 groups. How many pencils does each group get?",
+      "text_id": "Satu kotak berisi 14 pensil. Seorang guru punya 4 kotak dan membagikan semua pensil sama rata kepada 8 kelompok. Berapa pensil yang didapat setiap kelompok?",
+      "options": [
+        { "id": "a", "value": 56, "text_en": "56", "text_id": "56" },
+        { "id": "b", "value": 26, "text_en": "26", "text_id": "26" },
+        { "id": "c", "value": 7, "text_en": "7", "text_id": "7" },
+        { "id": "d", "value": 8, "text_en": "8", "text_id": "8" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "14 * 4", "value": 56, "text_en": "Find the total number of pencils: 14 × 4 = 56.", "text_id": "Cari jumlah semua pensil: 14 × 4 = 56." },
+        { "expr": "56 / 8", "value": 7, "text_en": "Share them equally: 56 ÷ 8 = 7.", "text_id": "Bagi sama rata: 56 ÷ 8 = 7." }
       ],
       "status": "auto_passed", "source": "draft"
     },

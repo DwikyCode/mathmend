@@ -28,6 +28,8 @@ export type Item = {
   skill: string;
   type: "quiz" | "bridge" | "check";
   order?: number;
+  /** Hanya untuk soal kuis. Kosong berarti versi A; versi B memakai id versi A ditambah huruf b. */
+  version?: "B";
   text_en: string;
   text_id: string;
   figure?: Figure;

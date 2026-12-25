@@ -223,13 +223,18 @@ export function checkChapter(file: ChapterFile, map: GradeMap): string[] {
   const ids = file.items.map((i) => i.id);
   if (new Set(ids).size !== ids.length) problems.push("item ids repeat");
   for (const skill of new Set(file.items.map((i) => i.skill))) {
-    const count = (type: string) => file.items.filter((i) => i.skill === skill && i.type === type).length;
-    if (count("quiz") !== 3 || count("bridge") !== 1 || count("check") !== 2)
-      problems.push(`${skill}: needs 3 quiz, 1 bridge, and 2 check items`);
+    const own = file.items.filter((i) => i.skill === skill);
+    const count = (type: string, version?: Item["version"]) => own.filter((i) => i.type === type && i.version === version).length;
+    if (count("quiz") !== 3 || count("quiz", "B") !== 3 || count("bridge") !== 1 || count("check") !== 2)
+      problems.push(`${skill}: needs 3 quiz items in versions A and B, 1 bridge, and 2 check items`);
+    for (const b of own.filter((i) => i.version))
+      if (!own.some((a) => a.type === "quiz" && b.type === "quiz" && b.id === `${a.id}b` && b.order === a.order)) problems.push(`${b.id}: has no version A`);
   }
-  const keys = file.items.filter((i) => i.type === "quiz").map((i) => i.answer);
-  for (const k of new Set(keys))
-    if (keys.filter((x) => x === k).length > Math.ceil(keys.length / 2)) problems.push(`answer "${k}" is used too often`);
+  for (const version of [undefined, "B"]) {
+    const keys = file.items.filter((i) => i.type === "quiz" && i.version === version).map((i) => i.answer);
+    for (const k of new Set(keys))
+      if (keys.filter((x) => x === k).length > Math.ceil(keys.length / 2)) problems.push(`answer "${k}" is used too often`);
+  }
   return problems;
 }
 

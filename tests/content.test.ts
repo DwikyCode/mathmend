@@ -3,7 +3,7 @@ import ch1 from "@/content/grade-7/ch1-integers.json";
 import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
 import map from "@/content/grade-7/map.json";
 import { checkChapter, checkItem, checkMap, evaluate, numbersIn, wrongEquations } from "@/lib/content-check";
-import { forStudent, getQuestions, pickQuestionIds, readySkillIds } from "@/lib/content";
+import { forStudent, getQuestions, getVersions, pickQuestionIds, readySkillIds } from "@/lib/content";
 import { stillReviewed } from "@/lib/review";
 import type { ChapterFile, GradeMap, Item } from "@/lib/types";
 
@@ -16,7 +16,8 @@ describe.each([["Bab 1", file], ["Bab 4", file4]] as const)("isi %s", (_, chapte
   it("peta dasar dan susunan bab lengkap", () => {
     expect(checkMap(grade7)).toEqual([]);
     expect(checkChapter(chapter, grade7)).toEqual([]);
-    expect(chapter.items).toHaveLength(18);
+    // Per materi: 3 nomor kuis dalam 2 versi, 1 lembar, dan 2 soal terakhir.
+    expect(chapter.items).toHaveLength(27);
   });
   it.each(chapter.items.map((i) => [i.id, i] as const))("%s lolos cek", (_, item) => {
     expect(checkItem(item, grade7)).toEqual([]);
@@ -102,6 +103,11 @@ describe("pemeriksa menangkap kesalahan", () => {
     const item = { ...copy("g7-ch1-mul-q1"), skill: ["a", "b"] as unknown as string };
     expect(checkItem(item, grade7).join()).toContain("exactly one");
   });
+  it("soal versi B hilang, atau tidak punya versi A", () => {
+    const without = (id: string) => checkChapter({ ...file, items: file.items.filter((i) => i.id !== id) }, grade7).join();
+    expect(without("g7-ch1-cmp-q2b")).toContain("needs 3 quiz items in versions A and B");
+    expect(without("g7-ch1-cmp-q2")).toContain("g7-ch1-cmp-q2b: has no version A");
+  });
   it("gambar tidak cocok dengan jawaban", () => {
     const item = copy("g7-ch1-cmp-q2");
     item.figure!.tick = 6;
@@ -145,7 +151,7 @@ describe.each(["g7-ch1", "g7-ch4"])("kuis %s", (id) => {
     for (const s of picked) expect(skills.filter((x) => x === s)).toHaveLength(3);
   });
   it("tidak mengirim kunci, langkah, atau nama dasar ke siswa", () => {
-    const sent = JSON.stringify(getQuestions(ids).map(forStudent));
-    for (const secret of ["answer", "solution_steps", "skill", "value", "expr", "status"]) expect(sent).not.toContain(`"${secret}"`);
+    const sent = JSON.stringify(getVersions(ids).map((versions) => versions.map(forStudent)));
+    for (const secret of ["answer", "solution_steps", "skill", "value", "expr", "status", "version"]) expect(sent).not.toContain(`"${secret}"`);
   });
 });
