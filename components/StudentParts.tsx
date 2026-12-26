@@ -95,7 +95,7 @@ type Heading = RefObject<HTMLHeadingElement | null>;
 
 export function NetStatus({ net }: { net: Net }) {
   const t = useStudent();
-  return <p className={net === "offline" ? "sq-net off" : "sq-net"} role="status">{t(net)}</p>;
+  return <p className={net === "offline" || net === "paused" ? "sq-net off" : "sq-net"} role="status">{t(net)}</p>;
 }
 
 /** Satu soal dengan pilihan A-D. Ketuk pilihan yang sama lagi untuk mengosongkannya. */
@@ -184,9 +184,9 @@ export function Sending({ title, net, heading, onRetry }: { title: string; net: 
       <StudentTop title={title} />
       <div className="sq-body">
         <h1 ref={heading} tabIndex={-1}>{t("sending")}</h1>
-        <p role="status">{t(net === "offline" ? "sendingText" : "saving")}</p>
+        <p role="status">{t(net === "offline" ? "sendingText" : net === "paused" ? "paused" : "saving")}</p>
       </div>
-      <div className="sq-foot">{net === "offline" && <button type="button" className="btn" onClick={onRetry}>{t("retry")}</button>}</div>
+      <div className="sq-foot">{(net === "offline" || net === "paused") && <button type="button" className="btn" onClick={onRetry}>{t("retry")}</button>}</div>
     </main>
   );
 }

@@ -62,7 +62,7 @@
   "bye.doneText": "Semua kelas dan datanya ikut terhapus.",
   "bye.home": "Ke halaman depan",
   "move.title": "Pindahkan kelas ke akun Anda",
-  "move.lead": "Kelas ini dibuat di browser ini tanpa akun. Hilangkan centang kalau bukan kelas Anda.",
+  "move.lead": "Kelas ini dibuat di browser ini tanpa akun. Centang kelas yang milik Anda.",
   "move.made": "dibuat {date}",
   "move.after": "Setelah dipindahkan, kelas hanya bisa dibuka lewat akun Anda. Link siswa tetap sama.",
   "move.button": "Pindahkan {n} kelas",
@@ -97,6 +97,13 @@
   "adminBye.links": "Link siswa tidak bisa dibuka lagi",
   "adminBye.unsure": "Kalau belum yakin, nonaktifkan saja. Datanya tidak hilang.",
   "adminBye.done": "Akun {name} sudah dihapus",
+  "account.same": "Pakai kata sandi yang berbeda dari sekarang.",
+  "account.expired": "Link ini sudah tidak berlaku. Minta link baru.",
+  "account.mine": "Kata sandi Anda sebagai admin",
+  "move.notice": "{n} kelas di browser ini belum ada di akun Anda.",
+  "move.noticeOne": "{n} kelas di browser ini belum ada di akun Anda.",
+  "move.open": "Pindahkan kelas",
+  "errors.signin": "Anda sudah keluar. Masuk lagi di tab baru, lalu tekan tombol ini sekali lagi.",
   "signIn.title": "Masuk",
   "signIn.lead": "Buka kelas Anda dari perangkat mana pun.",
   "signIn.button": "Masuk",
@@ -138,7 +145,6 @@
   "home.note": "Hasilnya perkiraan dari kuis pendek. Anda yang paling mengenal siswa.",
   "sample": "Contoh", "level.help": "Perlu dibantu", "level.monitor": "Latihan sendiri", "level.ready": "Siap",
   "classes.title": "Kelas saya", "classes.new": "Buat kelas", "classes.empty": "Belum ada kelas", "classes.emptyText": "Buat kelas dan tempel daftar nama siswa. Kurang dari 2 menit.",
-  "classes.device": "Untuk sementara, kelas Anda hanya bisa dibuka di browser ini. Kalau data browser dihapus, kelas tidak bisa dibuka lagi.",
   "table.class": "Kelas",
   "students.count": "{n} siswa",
   "students.one": "{n} siswa", "cancel": "Batal",
@@ -322,5 +328,5 @@
   "classes.latest": "Kuis terbaru", "classes.done": "{n} dari {total} siswa selesai", "classes.none": "Belum ada siswa yang selesai",
   "errors.name": "Tulis namanya dulu.", "errors.grade": "Saat ini baru tersedia untuk kelas 7.", "errors.students": "Tambahkan minimal satu nama siswa baru.", "errors.tooMany": "Satu kelas maksimal 60 siswa.",
   "errors.duplicate": "Nama itu sudah dipakai siswa lain.", "errors.chapter": "Pilih bab, atau ketik nama babnya.", "errors.skills": "Centang 1 sampai 4 materi yang soalnya sudah siap.",
-  "errors.gone": "Kelas atau kuis ini tidak tersedia lagi di browser ini.", "errors.server": "Belum bisa menyimpan. Periksa koneksi internet, lalu coba lagi."
+  "errors.gone": "Kelas atau kuis ini tidak tersedia lagi. Muat ulang halaman ini.", "errors.server": "Belum bisa menyimpan. Periksa koneksi internet, lalu coba lagi."
 }

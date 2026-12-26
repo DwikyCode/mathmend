@@ -1,12 +1,13 @@
-import { pretend } from "@/app/(site)/account-actions";
-import { AppShell } from "@/components/AppShell";
-import { exampleLoss, exampleMe, exampleOnly } from "@/lib/account-example";
+import { deleteMyAccount } from "@/app/(site)/account-actions";
 import { DeleteAccount } from "@/components/MyAccount";
+import { Shell } from "@/components/Shell";
+import { requireTeacher } from "@/lib/auth";
+import { countLoss } from "@/lib/data";
 import { pageTitle } from "@/lib/lang";
 
 export const generateMetadata = pageTitle("me.delete");
 
 export default async function Page() {
-  exampleOnly();
-  return <AppShell who="teacher"><main className="panel"><DeleteAccount me={exampleMe} loss={exampleLoss} send={pretend} /></main></AppShell>;
+  const { me, via } = await requireTeacher("/account/delete");
+  return <Shell><main className="panel"><DeleteAccount me={{ name: me.name, email: me.email }} loss={await countLoss(via)} send={deleteMyAccount} /></main></Shell>;
 }

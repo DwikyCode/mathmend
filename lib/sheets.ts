@@ -1,4 +1,5 @@
 import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { originalSheet } from "@/lib/bridge";
 import { forStudent, getBridge, getChecks, getReason } from "@/lib/content";
 import { listBridgeEdits, type QuizRow } from "@/lib/data";
@@ -7,8 +8,8 @@ import type { Item, Reason, Sheet, StudentSheet } from "@/lib/types";
 export type QuizSheet = { skill: string; sheet: Sheet; edited: boolean; reviewed: boolean; checks: Item[]; reason?: Reason };
 
 /** Semua lembar jembatan untuk satu kuis, dengan perubahan guru jika ada. Berisi kunci soal cek dan alasan untuk guru: untuk siswa pakai studentSheets. */
-export async function quizSheets(quiz: QuizRow): Promise<QuizSheet[]> {
-  const edits = await listBridgeEdits(quiz.id);
+export async function quizSheets(quiz: QuizRow, via?: SupabaseClient): Promise<QuizSheet[]> {
+  const edits = await listBridgeEdits(quiz.id, via);
   return quiz.skill_ids.flatMap((skill) => {
     const item = getBridge(skill, quiz.chapter_id);
     if (!item) return [];

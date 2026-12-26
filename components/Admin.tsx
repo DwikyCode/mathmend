@@ -1,16 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { day, type AccountResult } from "@/lib/account";
 import { useLang } from "@/lib/i18n";
+import type { TeacherRow } from "@/lib/data";
 import { useSite } from "@/lib/site-text";
-import { Finished, Problem, SendButton, useSend } from "./AccountParts";
+import { Finished, PasswordField, Problem, SendButton, useSend } from "./AccountParts";
 import { many } from "./MyAccount";
 import { OpenRow } from "./OpenRow";
 
 /** Hanya jumlah kelas. Nama kelas, nama siswa, dan nilai tidak pernah dikirim ke halaman ini. */
-export type Teacher = { id: string; name: string; email: string; active: boolean; created_at: string; classes: number };
+type Teacher = TeacherRow;
 
 export function AdminTeachers({ teachers }: { teachers: Teacher[] }) {
   const t = useSite();
@@ -69,13 +70,21 @@ export function AdminTeacher({ teacher, setActive }: { teacher: Teacher; setActi
   );
 }
 
-export function AdminDelete({ teacher, send }: { teacher: Teacher; send: (id: string) => Promise<AccountResult> }) {
+export function AdminDelete({ teacher, send }: { teacher: Teacher; send: (id: string, password: string) => Promise<AccountResult> }) {
   const t = useSite();
-  const { problem, busy, done, run } = useSend();
+  const [password, setPassword] = useState("");
+  const { problem, setProblem, left, busy, done, run } = useSend();
   const { name, email, classes } = teacher;
   if (done) return <Finished title={t("adminBye.done", { name })} href="/admin" label={t("admin.back")} />;
+  const own = problem === "password" || problem === "wrongNow" ? problem : undefined;
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    if (!password) return setProblem("password");
+    run(() => send(teacher.id, password));
+  }
   return (
-    <form className="account rise" onSubmit={(e) => { e.preventDefault(); run(() => send(teacher.id)); }}>
+    <form className="account rise" method="post" noValidate onSubmit={submit}>
       <h1>{t("adminBye.title", { name })}</h1>
       <div className="loss">
         <p>{t("bye.lead")}</p>
@@ -86,8 +95,9 @@ export function AdminDelete({ teacher, send }: { teacher: Teacher; send: (id: st
         </ul>
       </div>
       {teacher.active && <p className="muted">{t("adminBye.unsure")}</p>}
-      <Problem problem={problem} />
-      <SendButton busy={busy} label={t("bye.button")} busyLabel={t("bye.busy")} danger />
+      <PasswordField label={t("account.mine")} value={password} onChange={(v) => { setPassword(v); if (own) setProblem(undefined); }} problem={own} />
+      <Problem problem={own ? undefined : problem} />
+      <SendButton busy={busy} left={left} label={t("bye.button")} busyLabel={t("bye.busy")} danger />
       <Link href={`/admin/${teacher.id}`} className="btn light">{t("cancel")}</Link>
     </form>
   );

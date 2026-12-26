@@ -1,13 +1,12 @@
-import { pretend } from "@/app/(site)/account-actions";
-import { AppShell } from "@/components/AppShell";
-import { exampleAdmin, exampleMe, exampleOnly } from "@/lib/account-example";
+import { signOut } from "@/app/(site)/account-actions";
 import { MyAccount } from "@/components/MyAccount";
+import { Shell } from "@/components/Shell";
+import { requireAccount } from "@/lib/auth";
 import { pageTitle } from "@/lib/lang";
 
 export const generateMetadata = pageTitle("me.title");
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ example?: string }> }) {
-  exampleOnly();
-  const admin = (await searchParams).example === "admin";
-  return <AppShell who={admin ? "admin" : "teacher"}><main className="panel"><MyAccount me={admin ? exampleAdmin : exampleMe} admin={admin} signOut={pretend} /></main></AppShell>;
+export default async function Page() {
+  const { name, email, role } = await requireAccount("/account");
+  return <Shell><main className="panel"><MyAccount me={{ name, email }} admin={role === "admin"} signOut={signOut} /></main></Shell>;
 }

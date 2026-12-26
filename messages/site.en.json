@@ -62,7 +62,7 @@
   "bye.doneText": "All its classes and data are deleted too.",
   "bye.home": "Go to the home page",
   "move.title": "Move classes to your account",
-  "move.lead": "These classes were made in this browser without an account. Untick any that are not yours.",
+  "move.lead": "These classes were made in this browser without an account. Tick the classes that are yours.",
   "move.made": "created {date}",
   "move.after": "After moving, the classes open only with your account. Student links stay the same.",
   "move.button": "Move {n} classes",
@@ -97,6 +97,13 @@
   "adminBye.links": "The student links stop working",
   "adminBye.unsure": "Not sure? Turn the account off instead. No data is lost.",
   "adminBye.done": "{name}'s account is deleted",
+  "account.same": "Use a different password from the current one.",
+  "account.expired": "This link no longer works. Ask for a new one.",
+  "account.mine": "Your admin password",
+  "move.notice": "{n} classes in this browser are not in your account yet.",
+  "move.noticeOne": "{n} class in this browser is not in your account yet.",
+  "move.open": "Move classes",
+  "errors.signin": "You are signed out. Sign in again in a new tab, then press this button again.",
   "signIn.title": "Sign in",
   "signIn.lead": "Open your classes from any device.",
   "signIn.button": "Sign in",
@@ -138,7 +145,6 @@
   "home.note": "Results are an estimate from a short quiz. You know your students best.",
   "sample": "Sample", "level.help": "Needs help", "level.monitor": "Practice alone", "level.ready": "Ready",
   "classes.title": "My classes", "classes.new": "Create class", "classes.empty": "No classes yet", "classes.emptyText": "Create a class and paste your student names. It takes less than 2 minutes.",
-  "classes.device": "For now, your classes open only in this browser. If you clear its data, you cannot open them again.",
   "table.class": "Class",
   "students.count": "{n} students",
   "students.one": "{n} student", "cancel": "Cancel",
@@ -322,5 +328,5 @@
   "classes.latest": "Latest quiz", "classes.done": "{n} of {total} students finished", "classes.none": "No one has finished yet",
   "errors.name": "Write a name first.", "errors.grade": "Only grade 7 is available for now.", "errors.students": "Add at least one new student name.", "errors.tooMany": "A class can have up to 60 students.",
   "errors.duplicate": "Another student already uses that name.", "errors.chapter": "Pick a chapter, or type the chapter name.", "errors.skills": "Tick 1 to 4 topics that have questions.",
-  "errors.gone": "This class or quiz is no longer available in this browser.", "errors.server": "Could not save. Check your internet connection and try again."
+  "errors.gone": "This class or quiz is no longer available. Reload this page.", "errors.server": "Could not save. Check your internet connection and try again."
 }

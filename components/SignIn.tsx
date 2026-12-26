@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useState, useTransition, type FormEvent } from "react";
 import { clock, looksLikeEmail, type AccountResult } from "@/lib/account";
 import { useSite } from "@/lib/site-text";
-import { EmailField, PasswordField, Problem, useWait } from "./AccountParts";
+import { EmailField, PasswordField, Problem, safely, useWait } from "./AccountParts";
 
-type Props = { send: (input: { email: string; password: string }) => Promise<AccountResult>; first?: AccountResult };
+type Props = { send: (input: { email: string; password: string; next?: string }) => Promise<AccountResult>; first?: AccountResult; /** Tujuan setelah masuk. */ next?: string };
 
-export function SignIn({ send, first }: Props) {
+export function SignIn({ send, first, next }: Props) {
   const t = useSite();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -26,7 +26,7 @@ export function SignIn({ send, first }: Props) {
     if (!password) return setProblem("password");
     setProblem(undefined);
     start(async () => {
-      const r = await send({ email: email.trim(), password });
+      const r = await safely(() => send({ email: email.trim(), password, next }));
       setProblem(r.problem);
       setContact(r.contact);
       if (r.wait) setLeft(r.wait);
@@ -46,7 +46,7 @@ export function SignIn({ send, first }: Props) {
       <Problem problem={general} contact={contact} />
       <button className="btn" disabled={busy || waiting}>{waiting ? t("account.waiting", { time: clock(left) }) : busy ? t("signIn.busy") : t("signIn.button")}</button>
       <Link href="/forgot-password" className="account-link">{t("signIn.forgot")}</Link>
-      <p className="account-other">{t("signIn.new")} <Link href="/sign-up">{t("signIn.toSignUp")}</Link></p>
+      <p className="account-other">{t("signIn.new")} <Link href={next ? `/sign-up?next=${encodeURIComponent(next)}` : "/sign-up"}>{t("signIn.toSignUp")}</Link></p>
     </form>
   );
 }

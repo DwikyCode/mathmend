@@ -1,4 +1,7 @@
 {
+  "paused": "Kuis ini sedang tidak tersedia. Jawabanmu aman di HP ini. Tanyakan ke gurumu.",
+  "pausedTitle": "Kuis ini sedang tidak tersedia",
+  "pausedText": "Tanyakan ke gurumu. Kalau kamu sudah mulai, jawabanmu tetap aman di HP ini.",
   "lang.label": "Bahasa", "title": "Kuis pemanasan",
   "hello": "Halo, {name}!",
   "great": "Kerja bagus, {name}!",

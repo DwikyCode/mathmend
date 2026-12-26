@@ -23,7 +23,7 @@ function Waiting({ code, onOpen, quiet }: { code: string; onOpen: (sheets: Stude
   return (
     <>
       {!quiet && <p className="sq-wait" aria-hidden="true"><i /><i /><i /></p>}
-      <p className="sq-net off" role="status">{net === "offline" && t("waitOffline")}</p>
+      <p className="sq-net off" role="status">{net === "offline" ? t("waitOffline") : net === "paused" && t("paused")}</p>
     </>
   );
 }
@@ -32,7 +32,7 @@ function Waiting({ code, onOpen, quiet }: { code: string; onOpen: (sheets: Stude
 export function AfterQuiz({ code, demo, studentId, name, chapter, topicOf, sheets, onSheets, onStart, onQuiz, onAgain }: Props) {
   const t = useStudent();
   const [next, setNext] = useState<Next | null>(null);
-  const [offline, setOffline] = useState(false);
+  const [trouble, setTrouble] = useState<"waitOffline" | "paused" | null>(null);
   const [later, setLater] = useState(false);
   /** Kuisnya dikerjakan di HP ini dan belum dilanjutkan latihan, jadi bukan nama yang dipilih lagi. */
   const [fresh] = useState(() => {
@@ -46,8 +46,9 @@ export function AfterQuiz({ code, demo, studentId, name, chapter, topicOf, sheet
     async function ask() {
       const reply = await peekNext(code, studentId);
       if (left) return;
-      setOffline(!reply);
-      if (!reply) timer = setTimeout(ask, 5_000);
+      const paused = reply && !reply.ok && reply.reason === "paused";
+      setTrouble(!reply ? "waitOffline" : paused ? "paused" : null);
+      if (!reply || paused) timer = setTimeout(ask, paused ? 20_000 : 5_000);
       else if (reply.ok) setNext(reply.skill && !reply.finished ? { skill: reply.skill } : "finished");
       else if (reply.reason === "quiz") onQuiz();
       else if (reply.reason === "gone") onAgain();
@@ -78,7 +79,7 @@ export function AfterQuiz({ code, demo, studentId, name, chapter, topicOf, sheet
       {fresh && next === "ready" && <p><b>{t("readyText")}</b></p>}
       {fresh && waiting && <p>{t("waitText")}</p>}
       {waiting && <Waiting code={code} onOpen={onSheets} quiet={!fresh} />}
-      {offline && <p className="sq-net off" role="status">{t("waitOffline")}</p>}
+      {trouble && <p className="sq-net off" role="status">{t(trouble)}</p>}
       {skill && !later && (
         <div className="sq-acts">
           <button type="button" className="btn" onClick={onStart}>{t("startSheet")}</button>

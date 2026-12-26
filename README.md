@@ -17,7 +17,9 @@ MathMend is a website for junior high school math teachers in Indonesia who use 
 - **After practice.** Two questions at the end of each practice are scored automatically, and the student moves to the group that matches the result: ready, practice alone with the next topic, or needs help.
 - **Try the demo.** The button on the home page opens a sample class with 24 made-up students and their quiz results. When the visitor shares the practice, the made-up students complete it right away, so the change is visible. A guide shows one step at a time, next to the part to press. No sign-up. Every visitor gets a separate copy, and copies older than 7 days are deleted.
 - **Two languages.** English by default, with a switch to Indonesian on every page.
-- **Deleting data.** A teacher can delete a class together with all of its students, quizzes, and answers.
+- **Teacher accounts.** Teachers sign up with a name, email, and password, and can start right away. Each teacher sees only their own classes; the server and the database both check this. Classes made in a browser before accounts existed can be moved into an account.
+- **One admin account.** The admin sees the list of teachers and how many classes each one has, and can turn an account off, turn it on again, or delete it. The admin cannot see class names, student names, or results. While an account is off, its student links are closed and answers stay on the students' phones.
+- **Deleting data.** A teacher can delete a class together with all of its students, quizzes, and answers, or delete their account with all of its classes.
 
 Questions and practice are ready for Chapter 1 (Integers) and Chapter 4 (Algebraic Expressions). The other grade 7 chapters are listed as “coming later”.
 
@@ -28,8 +30,10 @@ You need Node.js 22.18 or newer and a Supabase project.
 1. Install the packages: `npm install`
 2. Copy `.env.example` to `.env.local` and fill in the three Supabase values. Never commit `.env.local`.
 3. In the Supabase SQL Editor, run the files in `supabase/migrations/` in order.
-4. Check the connection: `npm run check:supabase`
-5. Start the website: `npm run dev`, then open http://localhost:3000
+4. In the Supabase dashboard, turn off “Allow new users to sign up” (the website creates the accounts), turn on “Enable IP address forwarding” under Authentication > Rate Limits, and set the minimum password length to 8.
+5. Check the connection: `npm run check:supabase`
+6. Create the admin account: `npm run create:admin`. Run it again to change the admin email or password.
+7. Start the website: `npm run dev`, then open http://localhost:3000
 
 Other commands:
 
@@ -38,6 +42,7 @@ Other commands:
 | `npm test` | Runs the unit tests |
 | `npm run typecheck` | Checks the TypeScript types |
 | `npm run check:content` | Recalculates every answer key, checks that every wrong choice follows from its intended mistake, compares versions A and B, and checks that both languages are complete |
+| `npm run create:admin` | Creates the one admin account, or changes its email or password. It asks for them in the terminal and never shows the password |
 | `npm run build` | Builds the production version |
 
 While `npm run dev` is running, http://localhost:3000/review shows every question and practice with its answer key and review status. A reviewer can mark an item as correct or write what needs fixing. The page does not exist in the production version.
@@ -58,5 +63,5 @@ While `npm run dev` is running, http://localhost:3000/review shows every questio
 - MathMend has not been tested in a classroom, so there is no evidence yet that it improves learning. Its teaching methods are supported by the research linked in the app, but the sheets themselves have not been studied.
 - Versions A and B of a question match in wording, steps, number size, and intended mistakes. They have not been tested with students, so one may still be slightly harder.
 - Every question passes an automatic check of its answer key. Questions and practice that a person has not reviewed yet are marked that way for the teacher.
-- There are no teacher accounts yet. A class opens only in the browser that created it.
+- Sign-up does not send a confirmation email, so an email address is not proven to belong to the teacher. “Forgot password” stays closed until an email service is set up (`PASSWORD_RESET_EMAIL=on`).
 - Only grade 7 is covered, following *Matematika untuk SMP/MTs Kelas VII* (Kemendikbudristek, 2022).

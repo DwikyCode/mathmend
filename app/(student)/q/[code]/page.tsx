@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { StudentPaused } from "@/components/StudentPaused";
 import { StudentPage } from "@/components/StudentPage";
 import { forStudent, getVersions } from "@/lib/content";
 import { findClass, listAttempts, listBridgeAttempts, listStudents, quizByCode } from "@/lib/data";
@@ -15,6 +16,7 @@ export const generateMetadata = pageTitle("tab.quiz", { robots: { index: false }
 /** Satu link untuk siswa: kuis, lalu latihan soal setelah guru membagikannya. */
 export default async function Page({ params }: { params: Promise<{ code: string }> }) {
   const quiz = (await quizByCode((await params).code)) ?? notFound();
+  if (quiz.paused) return <StudentPaused />;
   const { skills, ...title } = quizLabels(quiz);
   const isSample = quiz.classes.is_sample;
   const [everyone, sheets] = await Promise.all([listStudents(quiz.class_id), studentSheets(quiz)]);

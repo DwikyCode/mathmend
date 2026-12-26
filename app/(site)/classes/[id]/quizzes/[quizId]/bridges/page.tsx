@@ -1,6 +1,6 @@
 import { Bridges } from "@/components/Bridges";
 import { ClassHead } from "@/components/ClassHead";
-import { listAttempts, listBridgeAttempts, listStudents, requireClass, requireQuiz } from "@/lib/data";
+import { classDb, listAttempts, listBridgeAttempts, listStudents, requireClass, requireQuiz } from "@/lib/data";
 import { quizLabels } from "@/lib/labels";
 import { pageTitle } from "@/lib/lang";
 import { classResult } from "@/lib/results";
@@ -11,8 +11,9 @@ export const generateMetadata = pageTitle("home.step3");
 export default async function Page({ params }: { params: Promise<{ id: string; quizId: string }> }) {
   const { id, quizId } = await params;
   const quiz = await requireQuiz(id, quizId);
+  const via = await classDb(id);
   const [room, students, attempts, opened, sheets] = await Promise.all([
-    requireClass(id), listStudents(id), listAttempts(quiz.id), listBridgeAttempts(quiz.id), quizSheets(quiz),
+    requireClass(id), listStudents(id, via), listAttempts(quiz.id, undefined, via), listBridgeAttempts(quiz.id, undefined, via), quizSheets(quiz, via),
   ]);
   return (
     <>

@@ -14,9 +14,9 @@ export type OldClass = { id: string; name: string; students: number; created_at:
 export function MoveClasses({ classes, send }: { classes: OldClass[]; send: (ids: string[]) => Promise<AccountResult> }) {
   const t = useSite();
   const { lang } = useLang();
-  const [off, setOff] = useState<string[]>([]);
+  // Tidak ada yang dicentang lebih dulu: laptopnya bisa saja dipakai bersama guru lain.
+  const [chosen, setChosen] = useState<string[]>([]);
   const { problem, setProblem, busy, done, run } = useSend();
-  const chosen = classes.filter((c) => !off.includes(c.id)).map((c) => c.id);
   const n = chosen.length;
   if (done) return <Finished title={t(many("move.done", n), { n })} text={t("move.doneText")} href="/classes" label={t("reset.open")} />;
 
@@ -35,7 +35,7 @@ export function MoveClasses({ classes, send }: { classes: OldClass[]; send: (ids
         {classes.map((c) => (
           <li key={c.id}>
             <label>
-              <input type="checkbox" checked={!off.includes(c.id)} onChange={() => { setProblem(undefined); setOff(off.includes(c.id) ? off.filter((id) => id !== c.id) : [...off, c.id]); }} />
+              <input type="checkbox" checked={chosen.includes(c.id)} onChange={() => { setProblem(undefined); setChosen(chosen.includes(c.id) ? chosen.filter((id) => id !== c.id) : [...chosen, c.id]); }} />
               <span><b>{c.name}</b><span className="muted small">{t(c.students === 1 ? "students.one" : "students.count", { n: c.students })}, {t("move.made", { date: day(c.created_at, lang) })}</span></span>
             </label>
           </li>
@@ -43,7 +43,7 @@ export function MoveClasses({ classes, send }: { classes: OldClass[]; send: (ids
       </ul>
       <p className="muted small">{t("move.after")}</p>
       <Problem problem={problem} />
-      <SendButton busy={busy} label={n ? t(many("move.button", n), { n }) : t("move.title")} busyLabel={t("move.busy")} />
+      <SendButton busy={busy} label={n ? t(many("move.button", n), { n }) : t("move.open")} busyLabel={t("move.busy")} />
       <Link href="/classes" className="btn light">{t("move.later")}</Link>
     </form>
   );

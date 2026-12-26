@@ -16,6 +16,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ cod
 
     const quiz = await quizByCode((await params).code);
     if (!quiz) return reply({ ok: false, reason: "gone" }, 404);
+    // Akun gurunya nonaktif: tidak ada yang disimpan atau diubah. HP siswa menyimpan jawabannya dan mencoba lagi.
+    if (quiz.paused) return reply({ ok: false, reason: "paused" }, 403);
 
     const questions = versionsFor(quiz.code, studentId, getVersions(quiz.question_ids));
     const answers = keepAnswers(questions, body.answers);

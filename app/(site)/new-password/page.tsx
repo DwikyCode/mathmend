@@ -1,13 +1,10 @@
-import { pretend } from "@/app/(site)/account-actions";
-import { AppShell } from "@/components/AppShell";
-import { exampleMe, exampleOnly } from "@/lib/account-example";
+import { newPassword } from "@/app/(site)/account-actions";
 import { NewPassword } from "@/components/Passwords";
+import { Shell } from "@/components/Shell";
 import { pageTitle } from "@/lib/lang";
 
-export const generateMetadata = pageTitle("reset.title");
+export const generateMetadata = pageTitle("reset.title", { robots: { index: false }, referrer: "no-referrer" });
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ example?: string }> }) {
-  exampleOnly();
-  const expired = (await searchParams).example === "expired";
-  return <AppShell><main className="panel"><NewPassword send={pretend} email={expired ? undefined : exampleMe.email} /></main></AppShell>;
+export default async function Page() {
+  return <Shell><main className="panel"><NewPassword send={newPassword} /></main></Shell>;
 }

@@ -1,12 +1,11 @@
-import { pretend } from "@/app/(site)/account-actions";
-import { AppShell } from "@/components/AppShell";
-import { exampleOnly, exampleTeacher } from "@/lib/account-example";
+import { setTeacherActive } from "@/app/(site)/account-actions";
 import { AdminTeacher } from "@/components/Admin";
+import { Shell } from "@/components/Shell";
+import { requireTeacherRow } from "@/lib/data";
 import { pageTitle } from "@/lib/lang";
 
 export const generateMetadata = pageTitle("nav.teachers");
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  exampleOnly();
-  return <AppShell who="admin"><main className="panel"><AdminTeacher teacher={exampleTeacher((await params).id)} setActive={pretend} /></main></AppShell>;
+  return <Shell><main className="panel"><AdminTeacher teacher={await requireTeacherRow((await params).id)} setActive={setTeacherActive} /></main></Shell>;
 }

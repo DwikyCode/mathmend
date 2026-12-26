@@ -1,16 +1,15 @@
 import { signUp } from "@/app/(site)/account-actions";
-import { AppShell } from "@/components/AppShell";
+import { Shell } from "@/components/Shell";
 import { SignUp } from "@/components/SignUp";
-import type { AccountProblem } from "@/lib/account";
+import { readAccount, safeNext } from "@/lib/auth";
 import { pageTitle } from "@/lib/lang";
+import { redirect } from "next/navigation";
 
 export const generateMetadata = pageTitle("signUp.title");
 
-type Props = { searchParams: Promise<{ example?: string }> };
-
-export default async function Page({ searchParams }: Props) {
-  // SEMENTARA: ?example=wrong menampilkan contoh pesan saat npm run dev. Dihapus setelah tersambung.
-  const { example } = await searchParams;
-  const first = process.env.NODE_ENV === "development" && example ? { problem: example as AccountProblem, wait: example === "wait" ? 60 : 0 } : undefined;
-  return <AppShell><main className="panel"><SignUp send={signUp} first={first} /></main></AppShell>;
+export default async function Page({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+  const next = safeNext((await searchParams).next) ?? undefined;
+  const me = await readAccount();
+  if (me?.active) redirect(me.role === "admin" ? "/admin" : (next ?? "/classes"));
+  return <Shell><main className="panel"><SignUp send={signUp} next={next} /></main></Shell>;
 }

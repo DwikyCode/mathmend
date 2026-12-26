@@ -19,7 +19,9 @@ export type Saved = {
   /** Sudah selesai sebelum namanya dipilih di sini, jadi siswa tidak baru saja mengerjakannya. */
   again: boolean;
 };
-export type Net = "saved" | "saving" | "offline";
+/** `paused`: link ditutup sementara. Jawabannya tetap di HP dan dikirim lagi setelah link dibuka. */
+export type Net = "saved" | "saving" | "offline" | "paused";
+class Paused extends Error {}
 export type Refused = "taken" | "closed" | "none" | "quiz" | "goneName";
 export type Kind = "quiz" | "bridge";
 
@@ -86,7 +88,7 @@ export function useSync(kind: Kind, code: string) {
     const stop = new AbortController();
     const limit = setTimeout(() => stop.abort(), 12_000);
     let wait = 0;
-    setNet((n) => (n === "offline" ? n : "saving"));
+    setNet((n) => (n === "offline" || n === "paused" ? n : "saving"));
     try {
       const res = await fetch(`/api/${kind}/${code}`, {
         method: "POST",
@@ -103,6 +105,8 @@ export function useSync(kind: Kind, code: string) {
           // Lembar baru dari server: mulai dari bagian pertama.
           if (reply.skill && reply.skill !== now.current.skill) write({ ...now.current, skill: reply.skill, note: reply.note ?? null, index: 0, answers: {}, finish: false });
           if (reply.finished) write({ ...now.current, done: true, again: !now.current.finish });
+        } else if (reply.reason === "paused") {
+          throw new Paused();
         } else if (reply.reason !== "invalid" && reply.reason !== "server") {
           // Nama harus dipilih ulang; jawaban di HP tidak dihapus.
           sent.current = version.current;
@@ -111,8 +115,8 @@ export function useSync(kind: Kind, code: string) {
           write({ ...now.current, studentId: null, skill: null, note: null, finish: false });
         } else throw new Error(reply.reason);
       }
-    } catch {
-      setNet("offline");
+    } catch (e) {
+      setNet(e instanceof Paused ? "paused" : "offline");
       wait = Math.min(20_000, 2_000 * 2 ** tries.current++);
     } finally {
       clearTimeout(limit);
@@ -204,8 +208,8 @@ export function useSheetWait(code: string, onOpen: (sheets: StudentSheet[]) => v
       const limit = setTimeout(() => stop.abort(), 12_000);
       try {
         const res = await fetch(`/api/bridge/${code}`, { signal: stop.signal });
-        const { sheets } = (await res.json()) as { sheets: StudentSheet[] | null };
-        if (!left) setNet("saved");
+        const { sheets, paused } = (await res.json()) as { sheets: StudentSheet[] | null; paused?: boolean };
+        if (!left) setNet(paused ? "paused" : "saved");
         if (!left && sheets) return onOpen(sheets);
       } catch {
         if (!left) setNet("offline");

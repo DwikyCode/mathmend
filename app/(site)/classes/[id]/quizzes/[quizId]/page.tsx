@@ -1,6 +1,6 @@
 import { ClassHead } from "@/components/ClassHead";
 import { Results } from "@/components/Results";
-import { listAttempts, listBridgeAttempts, listStudents, requireClass, requireQuiz } from "@/lib/data";
+import { classDb, listAttempts, listBridgeAttempts, listStudents, requireClass, requireQuiz } from "@/lib/data";
 import { classInsight } from "@/lib/insight";
 import { quizLabels } from "@/lib/labels";
 import { pageTitle } from "@/lib/lang";
@@ -11,7 +11,8 @@ export const generateMetadata = pageTitle("home.step2");
 export default async function Page({ params }: { params: Promise<{ id: string; quizId: string }> }) {
   const { id, quizId } = await params;
   const quiz = await requireQuiz(id, quizId);
-  const [room, students, attempts, opened] = await Promise.all([requireClass(id), listStudents(id), listAttempts(quiz.id), listBridgeAttempts(quiz.id)]);
+  const via = await classDb(id);
+  const [room, students, attempts, opened] = await Promise.all([requireClass(id), listStudents(id, via), listAttempts(quiz.id, undefined, via), listBridgeAttempts(quiz.id, undefined, via)]);
   const result = classResult(quiz, students, attempts, opened);
   const insight = classInsight(quiz, students.map((s) => s.id), attempts, opened, result.start.skill, result.enough);
   return (

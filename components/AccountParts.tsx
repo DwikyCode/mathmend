@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
+import { unstable_rethrow } from "next/navigation";
 import { clock, MAX_PASSWORD, type AccountProblem, type AccountResult } from "@/lib/account";
 import { useSite } from "@/lib/site-text";
 
@@ -48,6 +49,12 @@ export function PasswordField({ value, onChange, problem, hint, isNew, id = "pas
   );
 }
 
+/** Email pengelola dari pengaturan server; tidak tampil selama belum diisi. */
+const Contact = ({ email }: { email: string }) => {
+  const t = useSite();
+  return <p>{t("account.contact")} <a href={`mailto:${email}`}>{email}</a></p>;
+};
+
 /** Pesan untuk seluruh formulir, tepat di atas tombolnya. */
 export function Problem({ problem, contact }: { problem?: AccountProblem; contact?: string }) {
   const t = useSite();
@@ -74,22 +81,34 @@ export function useWait(start = 0): [number, (seconds: number) => void] {
   return [left, (seconds) => { setUntil(undefined); setLeft(seconds); }];
 }
 
+/** Internet putus menjadi pesan biasa; pengalihan halaman setelah berhasil diteruskan ke Next. */
+export async function safely(work: () => Promise<AccountResult>): Promise<AccountResult> {
+  try {
+    return (await work()) ?? {};
+  } catch (e) {
+    unstable_rethrow(e);
+    return { problem: "offline" };
+  }
+}
+
 /** Mengirim formulir akun: satu masalah, satu hitungan tunggu, dan satu keadaan selesai. */
 export function useSend(first?: AccountResult) {
   const [problem, setProblem] = useState(first?.problem);
+  const [contact, setContact] = useState(first?.contact);
   const [left, setLeft] = useWait(first?.wait);
   const [done, setDone] = useState(false);
   const [busy, start] = useTransition();
   const run = (work: () => Promise<AccountResult>) => {
     setProblem(undefined);
     start(async () => {
-      const r = await work().catch((): AccountResult => ({ problem: "offline" }));
+      const r = await safely(work);
       setProblem(r.problem);
+      setContact(r.contact);
       if (r.wait) setLeft(r.wait);
       setDone(!r.problem);
     });
   };
-  return { problem, setProblem, left, busy, done, run };
+  return { problem, setProblem, contact, left, busy, done, run };
 }
 
 export function SendButton({ busy, left = 0, label, busyLabel, danger }: { busy: boolean; left?: number; label: string; busyLabel: string; danger?: boolean }) {
@@ -98,11 +117,12 @@ export function SendButton({ busy, left = 0, label, busyLabel, danger }: { busy:
 }
 
 /** Layar penutup: apa yang sudah terjadi dan satu tombol ke tempat berikutnya. */
-export function Finished({ title, text, href, label }: { title: string; text?: string; href: string; label: string }) {
+export function Finished({ title, text, href, label, contact }: { title: string; text?: string; href: string; label: string; contact?: string }) {
   return (
     <div className="account rise" role="status">
       <h1>{title}</h1>
       {text && <p>{text}</p>}
+      {contact && <Contact email={contact} />}
       <Link href={href} className="btn">{label}</Link>
     </div>
   );

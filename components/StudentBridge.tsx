@@ -107,8 +107,9 @@ export function StudentBridge({ code, demo, studentId, name: student, sheets, to
         <div className="sq-body">
           <h1 ref={heading} tabIndex={-1}>{t("sheetOpening")}</h1>
           {net === "offline" && <p role="status">{t("sheetOpeningText")}</p>}
+          {net === "paused" && <p role="status">{t("paused")}</p>}
         </div>
-        {net === "offline" && <div className="sq-foot"><button type="button" className="btn" onClick={retry}>{t("retry")}</button></div>}
+        {(net === "offline" || net === "paused") && <div className="sq-foot"><button type="button" className="btn" onClick={retry}>{t("retry")}</button></div>}
       </main>
     );
   }

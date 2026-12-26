@@ -1,12 +1,11 @@
-import { pretend } from "@/app/(site)/account-actions";
-import { AppShell } from "@/components/AppShell";
-import { exampleOnly, exampleTeacher } from "@/lib/account-example";
+import { deleteTeacher } from "@/app/(site)/account-actions";
 import { AdminDelete } from "@/components/Admin";
+import { Shell } from "@/components/Shell";
+import { requireTeacherRow } from "@/lib/data";
 import { pageTitle } from "@/lib/lang";
 
 export const generateMetadata = pageTitle("admin.delete");
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  exampleOnly();
-  return <AppShell who="admin"><main className="panel"><AdminDelete teacher={exampleTeacher((await params).id)} send={pretend} /></main></AppShell>;
+  return <Shell><main className="panel"><AdminDelete teacher={await requireTeacherRow((await params).id)} send={deleteTeacher} /></main></Shell>;
 }

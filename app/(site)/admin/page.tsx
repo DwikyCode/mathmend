@@ -1,11 +1,10 @@
-import { AppShell } from "@/components/AppShell";
-import { exampleOnly, exampleTeachers } from "@/lib/account-example";
 import { AdminTeachers } from "@/components/Admin";
+import { Shell } from "@/components/Shell";
+import { listTeachers } from "@/lib/data";
 import { pageTitle } from "@/lib/lang";
 
 export const generateMetadata = pageTitle("nav.teachers");
 
 export default async function Page() {
-  exampleOnly();
-  return <AppShell who="admin"><main className="panel"><AdminTeachers teachers={exampleTeachers} /></main></AppShell>;
+  return <Shell><main className="panel"><AdminTeachers teachers={await listTeachers()} /></main></Shell>;
 }

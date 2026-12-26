@@ -397,6 +397,8 @@ a.link { display: inline-flex; align-items: center; }
 .move-list input { flex: none; width: 22px; height: 22px; accent-color: var(--navy); }
 .move-list label > span { min-width: 0; overflow-wrap: anywhere; }
 .move-list .small { display: block; }
+.move-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 18px; }
+.move-notice p { flex: 1 1 220px; }
 .admin-table td { overflow-wrap: anywhere; }
 .admin-table .open-cell .btn { min-width: 100px; }
 .tag.off { background: var(--marker-soft); }

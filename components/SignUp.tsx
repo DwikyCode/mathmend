@@ -4,22 +4,23 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { clock, looksLikeEmail, MIN_PASSWORD, type AccountProblem, type AccountResult } from "@/lib/account";
 import { useSite } from "@/lib/site-text";
-import { EmailField, PasswordField, Problem, useWait } from "./AccountParts";
+import { EmailField, PasswordField, Problem, safely, useWait } from "./AccountParts";
 
 type Input = { name: string; email: string; password: string };
-type Props = { send: (input: Input) => Promise<AccountResult>; first?: AccountResult };
+type Props = { send: (input: Input) => Promise<AccountResult>; /** Tujuan kalau ternyata sudah punya akun. */ next?: string };
 
 /** Dua layar: isi data, lalu lihat emailnya sekali lagi, karena belum ada email konfirmasi. */
-export function SignUp({ send, first }: Props) {
+export function SignUp({ send, next: after }: Props) {
   const t = useSite();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [checking, setChecking] = useState(false);
-  const [problem, setProblem] = useState(first?.problem);
-  const [left, setLeft] = useWait(first?.wait);
+  const [problem, setProblem] = useState<AccountProblem>();
+  const [left, setLeft] = useWait();
   const [busy, start] = useTransition();
   const waiting = left > 0;
+  const signInPath = after ? `/sign-in?next=${encodeURIComponent(after)}` : "/sign-in";
   // Pesan hilang begitu isian yang salah diperbaiki.
   const edit = (set: (v: string) => void, own: AccountProblem) => (v: string) => { set(v); if (problem === own) setProblem(undefined); };
 
@@ -52,7 +53,7 @@ export function SignUp({ send, first }: Props) {
     e.preventDefault();
     setProblem(undefined);
     start(async () => {
-      const r = await send({ name: name.trim(), email: email.trim(), password });
+      const r = await safely(() => send({ name: name.trim(), email: email.trim(), password }));
       setProblem(r.problem);
       if (r.wait) setLeft(r.wait);
     });
@@ -68,7 +69,7 @@ export function SignUp({ send, first }: Props) {
         <Problem problem={general} />
         {/* Email yang sudah terdaftar pasti gagal lagi, jadi yang ditawarkan adalah masuk. */}
         {general === "taken"
-          ? <Link href="/sign-in" className="btn">{t("signIn.button")}</Link>
+          ? <Link href={signInPath} className="btn">{t("signIn.button")}</Link>
           : <button className="btn" disabled={busy || waiting}>{waiting ? t("account.waiting", { time: clock(left) }) : busy ? t("signUp.busy") : t("signUp.button")}</button>}
         <button type="button" className="btn light" disabled={busy} onClick={() => window.history.back()}>{t("signUp.fix")}</button>
       </form>
@@ -89,7 +90,7 @@ export function SignUp({ send, first }: Props) {
       <EmailField value={email} onChange={edit(setEmail, "email")} problem={problem === "email" ? problem : undefined} hint={t("signUp.emailHint")} />
       <PasswordField value={password} onChange={edit(setPassword, "short")} problem={problem === "short" ? problem : undefined} hint={t("signUp.passwordHint")} isNew />
       <button className="btn">{t("signUp.next")}</button>
-      <p className="account-other">{t("signUp.have")} <Link href="/sign-in">{t("signIn.button")}</Link></p>
+      <p className="account-other">{t("signUp.have")} <Link href={signInPath}>{t("signIn.button")}</Link></p>
     </form>
   );
 }

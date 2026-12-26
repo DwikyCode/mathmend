@@ -1,4 +1,7 @@
 {
+  "paused": "This quiz is not available right now. Your answers are safe on this phone. Ask your teacher.",
+  "pausedTitle": "This quiz is not available right now",
+  "pausedText": "Ask your teacher. If you already started, your answers are safe on this phone.",
   "lang.label": "Language", "title": "Warm-up quiz",
   "hello": "Hi, {name}!",
   "great": "Great work, {name}!",

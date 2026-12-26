@@ -1,5 +1,5 @@
 /** Kode masalah akun; kalimatnya ada di messages/site.*.json bagian "account". */
-export type AccountProblem = "name" | "email" | "password" | "short" | "wrong" | "taken" | "wrongNow" | "pick" | "wait" | "off" | "offline";
+export type AccountProblem = "name" | "email" | "password" | "short" | "wrong" | "taken" | "wrongNow" | "same" | "expired" | "pick" | "wait" | "off" | "offline";
 /**
  * `wait` adalah lama menunggu dalam detik sebelum boleh mencoba lagi. `contact` adalah email pengelola,
  * hanya dikirim bersama `off` dan hanya kalau ADMIN_CONTACT_EMAIL sudah diisi.

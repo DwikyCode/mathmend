@@ -17,6 +17,7 @@ type Context = { params: Promise<{ code: string }> };
 export async function GET(_request: Request, { params }: Context) {
   try {
     const quiz = await quizByCode((await params).code);
+    if (quiz?.paused) return Response.json({ sheets: null, paused: true }, { headers: { "Cache-Control": "no-store" } });
     const sheets = quiz && (await studentSheets(quiz));
     return Response.json({ sheets }, { status: quiz ? 200 : 404, headers: { "Cache-Control": "no-store" } });
   } catch (e) {
@@ -32,6 +33,8 @@ export async function POST(request: Request, { params }: Context) {
     const { studentId, key, body } = sent;
     const quiz = await quizByCode((await params).code);
     if (!quiz) return reply({ ok: false, reason: "gone" }, 404);
+    // Akun gurunya nonaktif: tidak ada yang disimpan atau diubah. HP siswa menyimpan jawabannya dan mencoba lagi.
+    if (quiz.paused) return reply({ ok: false, reason: "paused" }, 403);
 
     const owner = hashKey(key);
     // Lembar yang disebut HP siswa, atau yang belum selesai.
