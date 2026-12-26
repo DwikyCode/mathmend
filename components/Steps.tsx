@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { stepPath, stepsDone, type Progress, type StepNo } from "@/lib/next-action";
+import { stepNext, stepPath, stepsDone, type Progress, type StepNo } from "@/lib/next-action";
 import { useSite } from "@/lib/site-text";
 import { Done } from "./Icons";
 import { STEPS, StepArt } from "./StepArt";
@@ -12,8 +12,7 @@ type Props = { classId: string; total: number; quiz: (Progress & { id: string })
 export function Steps({ classId, total, quiz, at }: Props) {
   const t = useSite();
   const done = quiz ? stepsDone(total, quiz, at) : [];
-  // Penanda "Berikutnya" hanya untuk satu langkah: yang pertama belum selesai setelah langkah ini.
-  const next = STEPS.find(([n]) => n !== at && !done.includes(n) && n > (at ?? 0))?.[0];
+  const next = stepNext(total, quiz, at);
   return (
     <nav className="step-nav" aria-label={t("steps.label")}>
       <ol>

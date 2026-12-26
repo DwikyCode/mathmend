@@ -45,7 +45,7 @@ export function ClassList({ classes, old }: { classes: ClassCard[]; /** Kelas la
                   : next === "quiz" ? [`${base}/new-quiz`, "nq.create"]
                   : [stepPath(c.id, latest!.id, next), `home.step${next}`];
                 return (
-                  <OpenRow key={c.id} name={c.name} href={href} label={t(label)}>
+                  <OpenRow key={c.id} name={c.name} href={href} label={t(label)} more={typeof next === "number" ? { href: `${base}/new-quiz`, label: t("quizzes.new") } : undefined}>
                     <td><b>{c.name}</b>{c.is_sample && <span className="tag">{t("demo.tag")}</span>}<span className="muted small">{t("students.count", { n: c.students })}</span></td>
                     <td>
                       {latest ? (

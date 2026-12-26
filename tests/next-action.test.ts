@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextAction, stepPath, stepsDone } from "@/lib/next-action";
+import { nextAction, stepNext, stepPath, stepsDone } from "@/lib/next-action";
 
 const quiz = (finished: number, more: { isOpen?: boolean; shared?: boolean } = {}) => ({ finished, isOpen: true, shared: false, ...more });
 
@@ -37,6 +37,20 @@ describe("langkah yang diberi centang", () => {
   });
   it("semuanya setelah latihan dibagikan", () => {
     for (const at of [1, 2, 3, null] as const) expect(stepsDone(24, quiz(21, { shared: true }), at)).toEqual([1, 2, 3]);
+  });
+});
+
+describe("langkah yang bertanda Berikutnya", () => {
+  it("langkah 3 baru ditandai setelah ada siswa yang selesai kuis", () => {
+    expect(stepNext(24, quiz(0), 2)).toBeUndefined();
+    expect(stepNext(24, quiz(1), 2)).toBe(3);
+    expect(stepNext(24, quiz(0), 1)).toBe(2);
+    expect(stepNext(24, quiz(12), 1)).toBe(2);
+  });
+  it("tidak ada lagi setelah latihan dibagikan, dan di luar langkah mulai dari yang belum selesai", () => {
+    expect(stepNext(24, quiz(21, { shared: true }), 2)).toBeUndefined();
+    expect(stepNext(24, quiz(12), null)).toBe(2);
+    expect(stepNext(24, null, 1)).toBe(2);
   });
 });
 

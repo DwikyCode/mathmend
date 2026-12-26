@@ -7,14 +7,19 @@ import { useSite } from "@/lib/site-text";
 import { NumberLine } from "./NumberLine";
 import { Lines, useStudent } from "./SheetBody";
 
+/** Batas cara membaca pola jawaban. */
+export function HowText() {
+  const t = useSite();
+  return <><p>{t("insight.how1")}</p><p>{t("insight.how2")}</p></>;
+}
+
 /** Tautan kecil yang membuka batas cara membaca hasil di tempat yang sama. */
-export function HowToRead() {
+function HowToRead() {
   const t = useSite();
   return (
     <details className="how">
       <summary>{t("insight.how")}</summary>
-      <p>{t("insight.how1")}</p>
-      <p>{t("insight.how2")}</p>
+      <HowText />
     </details>
   );
 }
@@ -41,23 +46,25 @@ function Pattern({ p, practiced }: { p: PatternView; practiced: boolean }) {
 }
 
 /** Cara berpikir di balik jawaban salah untuk satu kelas, tepat di bawah "Ulangi dulu". Tidak tampil kalau tidak ada pola yang cukup kuat. */
-export function Insight({ patterns: [main, ...others], practiced, hint }: { patterns: PatternView[]; /** Sudah ada siswa yang selesai latihan, jadi "di kuis" perlu disebut. */ practiced: boolean; /** Ajakan demo, tepat di bawah pola utama. */ hint?: ReactNode }) {
-  const t = useSite();
+export function Insight({ main, practiced, hint }: { main?: PatternView; /** Sudah ada siswa yang selesai latihan, jadi "di kuis" perlu disebut. */ practiced: boolean; /** Ajakan demo, tepat di bawah pola utama. */ hint?: ReactNode }) {
   if (!main) return null;
   return (
     <div className="insight">
       <Pattern p={main} practiced={practiced} />
       {hint}
-      <div className="insight-foot">
-        <HowToRead />
-        {others.length > 0 && (
-          <details className="fold">
-            <summary>{t("insight.more")} ({others.length})</summary>
-            <ul>{others.map((p) => <li key={p.id}><Pattern p={p} practiced={practiced} /></li>)}</ul>
-          </details>
-        )}
-      </div>
     </div>
+  );
+}
+
+/** Pola selain yang utama, di dalam "Lihat rincian". */
+export function OtherPatterns({ patterns, practiced }: { patterns: PatternView[]; practiced: boolean }) {
+  const t = useSite();
+  if (!patterns.length) return null;
+  return (
+    <section>
+      <h2>{t("insight.more")}</h2>
+      <ul className="patterns">{patterns.map((p) => <li key={p.id}><Pattern p={p} practiced={practiced} /></li>)}</ul>
+    </section>
   );
 }
 

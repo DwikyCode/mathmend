@@ -135,6 +135,9 @@ export const readersOf = (rows: ResultRow[], skill: string, quizOpen: boolean) =
 /** Siswa yang sudah menyelesaikan lembar satu dasar. Setelah selesai, ia tidak lagi termasuk `readersOf` dasar itu. */
 export const doneWith = (rows: ResultRow[], skill: string) => rows.filter((r) => r.sheets.some((s) => s.skill === skill && s.check));
 
+/** Masih ada yang ditunggu guru: kuis yang belum selesai, atau latihan yang sudah dibagikan. */
+export const stillWaiting = (rows: ResultRow[], shared: boolean) => rows.some((r) => r.status !== "finished" || (shared && r.sheet !== null));
+
 /** Di kelas demo, hanya siswa ini yang bisa dicoba pengunjung; nama lain sudah dipakai data karangan. */
 export const canTakeQuiz = (r: ResultRow) => r.status === "none";
 export const canOpenSheet = (r: ResultRow) => r.status === "finished" && r.sheet !== null && r.sheets.every((s) => s.check !== null);

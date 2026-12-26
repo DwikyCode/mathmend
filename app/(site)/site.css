@@ -80,11 +80,12 @@
 .tabs a { display: inline-flex; flex: none; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 999px; color: var(--muted); font-weight: 500; text-decoration: none; }
 .tabs a[aria-current] { background: var(--tint); color: var(--navy); font-weight: 600; }
 /* Kelas: satu baris nama kelas dan bab, tiga langkah, lalu isinya */
-.class-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin-bottom: 8px; padding: 0 4px; }
+.class-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-height: 40px; margin-bottom: 8px; padding: 0 4px; }
 .class-name { max-width: 200px; overflow: hidden; color: var(--navy); font-size: 19px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .class-bar .demo-tag { margin: 0; background: var(--marker); }
 .bar-link { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border-radius: 999px; font-weight: 500; text-decoration: none; }
 .bar-link[aria-current] { background: var(--tint); font-weight: 600; }
+.bar-chapter { padding: 6px 4px; color: var(--navy); font-weight: 600; }
 .demo-note { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin-left: auto; color: var(--muted); font-size: 15px; }
 .menu { position: relative; }
 .menu > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 14px; border-radius: 999px; color: var(--navy); font-weight: 600; list-style: none; cursor: pointer; }
@@ -142,8 +143,7 @@ th:first-child, td:first-child { padding-left: 4px; }
 td.num, th.num { font-variant-numeric: tabular-nums; }
 td a { font-weight: 600; text-decoration: none; }
 td a:hover { text-decoration: underline; }
-/* Daftar kelas dan daftar kuis: seluruh barisnya bisa diklik */
-.open-row { cursor: pointer; }
+/* Daftar kelas dan daftar guru: hanya tombolnya yang bisa ditekan */
 .open-row b { font-weight: 600; }
 .open-cell { width: 1%; white-space: nowrap; text-align: right; }
 .open-cell .btn + .btn { margin-left: 8px; }
@@ -266,6 +266,18 @@ a.link { display: inline-flex; align-items: center; }
 .list-head .demo-hint .btn { display: inline-flex; margin: 0 -6px 0 10px; min-height: 34px; padding: 3px 14px; }
 .under .demo-hint { margin-top: 14px; }
 
+/* Penutup demo: kotak biru tua selebar halaman, supaya tidak tertukar dengan ajakan kuning. */
+.demo-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; margin-bottom: 24px; padding: 18px 24px; border-radius: 16px; background: var(--navy); color: #fff; font-size: 18px; }
+.demo-end p { flex: 1 1 300px; text-wrap: balance; }
+.demo-end b { display: block; font-size: 22px; font-weight: 650; }
+.demo-end > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.demo-end .btn { min-height: 48px; border-color: var(--marker); background: var(--marker); color: var(--navy-deep); }
+.demo-end .btn:hover:not(:disabled) { background: #ffdf7f; }
+.demo-end .link { padding-inline: 0; color: #fff; text-decoration: underline; }
+.demo-end .problem { flex-basis: 100%; }
+/* "Ulangi demo" cukup satu di layar ini. */
+.app:has(.demo-end) .demo-note button { display: none; }
+
 /* Kepala setiap langkah: apa yang sudah terjadi, apa artinya, lalu satu tombol di tempat yang sama */
 .verdict { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 32px; }
 .verdict-text { display: grid; gap: 6px; }
@@ -274,7 +286,7 @@ a.link { display: inline-flex; align-items: center; }
 .verdict mark { padding: .04em .22em; border-radius: .2em; background: var(--marker); color: var(--navy-deep); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .verdict-text p { text-wrap: pretty; }
 /* Cara berpikir di balik jawaban salah: satu pola dan satu pertanyaan untuk kelas. */
-.insight { display: grid; gap: 4px; max-width: 760px; margin-top: 8px; padding: 14px 18px 10px; border-left: 5px solid var(--marker); border-radius: 4px 12px 12px 4px; background: var(--wash); }
+.insight { display: grid; gap: 4px; max-width: 760px; margin-top: 8px; padding: 14px 18px; border-left: 5px solid var(--marker); border-radius: 4px 12px 12px 4px; background: var(--wash); }
 .way { font-size: 18px; }
 .ask-class { margin-top: 6px; font-size: 18px; }
 .ask-class q { font-weight: 600; }
@@ -282,10 +294,7 @@ a.link { display: inline-flex; align-items: center; }
 /* Tombol utamanya tetap di atas saat bagian di bawah pola dibuka. */
 .verdict:has(.insight) { align-items: start; }
 .verdict:has(.insight) .verdict-act { margin-top: 26px; }
-.insight-foot { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 0 24px; }
-.insight-foot > [open] { flex-basis: 100%; }
-.insight .fold li { padding: 12px 0; border-top: 1px solid var(--line); }
-.insight .fold summary { font-size: 15px; }
+.patterns li + li { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .how > summary { display: inline-flex; align-items: center; min-height: 40px; color: var(--navy); font-size: 15px; text-decoration: underline; cursor: pointer; list-style: none; }
 .how > summary::-webkit-details-marker { display: none; }
 .how p { max-width: 64ch; margin-bottom: 8px; color: var(--muted); font-size: 15px; }
@@ -303,15 +312,14 @@ a.link { display: inline-flex; align-items: center; }
 .verdict-foot a.link { text-decoration: none; }
 .share-link { max-width: 640px; margin-top: 6px; }
 .share-link input { flex: 1 1 260px; min-width: 0; width: auto; }
-.tallies { display: flex; flex-wrap: wrap; gap: 6px 10px; }
-.tallies a { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 6px 4px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; }
-.tallies strong { font-size: 19px; font-weight: 600; line-height: 1.1; }
-.tallies .level { font-size: 14px; }
-/* Rinciannya terbuka selebar kepala halaman, di bawah jumlah per kelompok. */
-.class-detail { justify-self: end; }
-.class-detail[open] { grid-column: 1 / -1; justify-self: stretch; max-width: 720px; }
-.class-detail .topics { margin-top: 4px; }
-.class-detail .topics + p { margin-top: 12px; }
+/* Semua rincian kelas di satu bagian tertutup, terbuka selebar kepala halaman. */
+.class-detail { grid-column: 1 / -1; justify-self: start; }
+.class-detail[open] { justify-self: stretch; max-width: 760px; }
+.class-detail section { padding: 14px 0; }
+.class-detail section + section { border-top: 1px solid var(--line); }
+.class-detail h2 { margin-bottom: 8px; color: var(--ink); font-size: 17px; }
+.class-detail section p + p { margin-top: 6px; }
+.verdict-act > .link { justify-self: center; text-decoration: none; }
 .refresh { display: inline-flex; align-items: center; gap: 6px; }
 .refresh svg { width: 19px; height: 19px; }
 /* Judul daftar siswa, dengan filter dan tombol muat ulang di ujung kanan */
@@ -363,6 +371,8 @@ a.link { display: inline-flex; align-items: center; }
 .menu.more > summary { padding: 6px 10px; font-size: 15px; font-weight: 500; }
 .menu.more > summary::before { content: "⋯"; font-size: 20px; line-height: 1; }
 .menu.more .menu-box { top: auto; bottom: calc(100% + 4px); left: 0; width: max-content; max-width: min(330px, calc(100vw - 48px)); }
+/* Menu di atas daftar siswa terbuka ke bawah, dari tepi kanan. */
+.menu.more.drop .menu-box { top: calc(100% + 4px); bottom: auto; left: auto; right: 0; min-width: 180px; }
 .menu.more .link { display: block; width: 100%; text-align: left; }
 .beside, .under { padding: 14px 18px 18px; border-radius: var(--radius); background: var(--wash); }
 .beside { position: sticky; top: 12px; }
@@ -468,11 +478,9 @@ a.link { display: inline-flex; align-items: center; }
 @media (hover: hover) {
   .folder:hover .folder-sheet { translate: 0 -6px; }
   .choice:hover { border-color: var(--navy); }
-  .tabs a:hover, .link:hover, .chip:hover { background: var(--tint); }
-  tbody tr:hover { background: #fafbfe; }
-  tbody .open-row:hover { background: var(--wash); }
-  .open-row:hover .btn.light { border-color: var(--navy); background: var(--tint); }
-  .bar-link:hover, .menu > summary:hover, .chapters li a:hover, .tallies a:hover, .s-row:hover, .fold summary:hover { background: var(--tint); }
+  .tabs a:hover, .link:hover:not(.demo-end *), .chip:hover { background: var(--tint); }
+  tbody tr:not(.open-row):hover { background: #fafbfe; }
+  .bar-link:hover, .menu > summary:hover, .chapters li a:hover, .s-row:hover, .fold summary:hover { background: var(--tint); }
   .step-tab > a:not([aria-current]):hover { transform: translateY(-3px); }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -499,7 +507,6 @@ a.link { display: inline-flex; align-items: center; }
 }
 @media (max-width: 760px) {
   .verdict { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .class-detail { justify-self: start; }
 }
 @media (max-width: 860px) {
   .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; padding-top: 40px; padding-bottom: 40px; }
@@ -579,8 +586,6 @@ a.link { display: inline-flex; align-items: center; }
   .share-link { gap: 0; }
   .share-link .link { margin-left: -10px; }
   .panel { padding: 20px 16px; border-width: 1px 0 0; border-radius: 18px 18px 0 0; }
-  .verdict .tallies { display: grid; grid-template-columns: 1fr 1fr; }
-  .verdict .tallies .level { font-size: 13px; }
   .s-row { grid-template-columns: 78px 1fr 20px; gap: 2px 10px; padding-inline: 10px 6px; }
   .group > h3 { padding-inline: 10px; font-size: 16px; }
   .group > h3 small { font-size: 14px; }

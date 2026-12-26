@@ -8,6 +8,7 @@ import { cleanSheet, originalSheet } from "@/lib/bridge";
 import { getBridge, getMap, GRADES_READY, pickQuestionIds, readySkillIds } from "@/lib/content";
 import { isId, listAttempts, listBridgeAttempts, listBridgeEdits, listStudents, ownClass, requireQuiz } from "@/lib/data";
 import { buildDemo, DEMO_GRADE, demoPractice } from "@/lib/demo";
+import { demoFinished, isExample } from "@/lib/demo-guide";
 import { ensureTeacherHash, newQuizCode } from "@/lib/device";
 import { MAX_STUDENTS, parseNames } from "@/lib/names";
 import { db, must } from "@/lib/supabase";
@@ -60,7 +61,8 @@ const SAMPLE_DAYS = 7;
 
 /**
  * Membuka kelas contoh. Setiap pengunjung mendapat salinannya sendiri, jadi perubahannya
- * tidak terlihat oleh pengunjung lain. Isian `fresh` mengganti salinan lama dengan yang baru.
+ * tidak terlihat oleh pengunjung lain. Demo yang belum selesai dilanjutkan; yang sudah selesai,
+ * atau isian `fresh`, mengganti salinan lama dengan yang baru.
  */
 export async function openDemo(_: Result, form: FormData): Promise<Result> {
   const fresh = form.get("fresh") === "1";
@@ -70,11 +72,11 @@ export async function openDemo(_: Result, form: FormData): Promise<Result> {
     const classes = () => db().from("classes");
     if (!fresh) {
       const mine = must(
-        await classes().select("id, quizzes(id, created_at)").eq("is_sample", true).eq("device_key_hash", owner).order("created_at", { ascending: false }).limit(1),
-      ) as { id: string; quizzes: { id: string; created_at: string }[] }[];
+        await classes().select("id, quizzes(id, created_at, bridge_open, bridge_attempts(student_id, device_key_hash, submitted_at))").eq("is_sample", true).eq("device_key_hash", owner).order("created_at", { ascending: false }).limit(1),
+      ) as { id: string; quizzes: { id: string; created_at: string; bridge_open: boolean; bridge_attempts: Parameters<typeof demoFinished>[1] }[] }[];
       // Kuis contoh adalah yang paling lama; pengunjung bisa saja sudah menambah kuis lain.
       const quiz = mine[0]?.quizzes.sort((a, b) => a.created_at.localeCompare(b.created_at))[0];
-      if (quiz) {
+      if (quiz && !demoFinished(quiz.bridge_open, quiz.bridge_attempts)) {
         path = `/classes/${mine[0].id}/quizzes/${quiz.id}`;
         return {};
       }
@@ -230,7 +232,8 @@ export async function deleteQuiz(classId: string, quizId: string): Promise<Resul
 /** Siswa contoh langsung mengerjakan latihannya, sekali saja, saat pengunjung demo membagikannya. */
 async function fillDemoPractice(classId: string, quizId: string) {
   const [quiz, students, attempts, opened] = await Promise.all([requireQuiz(classId, quizId), listStudents(classId), listAttempts(quizId), listBridgeAttempts(quizId)]);
-  if (opened.length) return;
+  // Kuis yang dibuat pengunjung sendiri tidak diisi jawaban karangan.
+  if (opened.length || !isExample(attempts)) return;
   const rows = demoPractice(quiz, students, attempts, new Date());
   if (rows.length) must(await db().from("bridge_attempts").insert(rows.map((b) => ({ ...b, quiz_id: quizId }))));
 }

@@ -13,6 +13,8 @@ import { Cheer, DemoNext, NetStatus, Question, Rest, Review, Sending, StudentTop
 type Props = {
   code: string; demo: Demo | null; studentId: string; name: string; sheets: StudentSheet[];
   topicOf: (id: string) => string;
+  /** Langsung ke dua soal terakhir begitu latihannya terbuka. Hanya di demo. */
+  skip: boolean;
   /** Guru menutup lembar latihan sebelum siswa ini membukanya. */
   onClosed: () => void;
   /** Siswa ini perlu mengerjakan kuis dulu, misalnya karena guru meminta kuisnya diulang. */
@@ -38,7 +40,7 @@ function Note({ note }: { note: StudentNote }) {
 }
 
 /** Latihan soal satu siswa, terbuka tanpa memilih nama lagi. */
-export function StudentBridge({ code, demo, studentId, name: student, sheets, topicOf, onClosed, onQuiz, onAgain, onDone }: Props) {
+export function StudentBridge({ code, demo, studentId, name: student, sheets, topicOf, skip, onClosed, onQuiz, onAgain, onDone }: Props) {
   const t = useStudent();
   const { lang } = useLang();
   const blockTitle = useBlockTitle();
@@ -48,6 +50,7 @@ export function StudentBridge({ code, demo, studentId, name: student, sheets, to
   const [checking, setChecking] = useState(false);
   /** Layar latihan yang jawabannya sudah dibuka. */
   const [shown, setShown] = useState<number[]>([]);
+  const [skipping, setSkipping] = useState(skip);
 
   const asked = useRef(false);
   useEffect(() => {
@@ -67,6 +70,11 @@ export function StudentBridge({ code, demo, studentId, name: student, sheets, to
   const parts = screens.length;
   const total = parts + checks.length;
   const answered = checks.map((q) => Boolean(state?.answers[q.id]));
+  useEffect(() => {
+    if (!skipping || !mine || state?.done) return;
+    setSkipping(false);
+    if (checks.length) update({ index: parts });
+  }, [skipping, mine, state?.done, checks.length, parts, update]);
   // Nomor setelah soal terakhir berarti layar periksa, yang hanya ada selama belum semua soal terisi.
   const last = checks.length > 0 && answered.every(Boolean) ? total - 1 : total;
   const index = Math.min(state?.index ?? 0, last);
@@ -74,7 +82,7 @@ export function StudentBridge({ code, demo, studentId, name: student, sheets, to
   const step = refused === "taken" || refused === "goneName" || refused === "none" ? "stop"
     : state?.done ? "done"
     : state?.finish ? "sending"
-    : !mine ? "opening"
+    : !mine || skipping ? "opening"
     : index < parts ? "part"
     : index < total ? "check"
     : checks.length ? "review" : "end";

@@ -14,6 +14,7 @@ import type { Reason } from "@/lib/types";
 import { Ask } from "./Ask";
 import { CopyButton } from "./CopyButton";
 import { Hint, useDemoKept } from "./DemoGuide";
+import { QuizAct } from "./QuizAct";
 import { QuestionKey } from "./QuestionKey";
 import { SheetBody, useBlockTitle } from "./SheetBody";
 import { SheetEditor } from "./SheetEditor";
@@ -21,7 +22,9 @@ import { useTopic } from "./Topic";
 
 type Ids = { classId: string; quizId: string };
 type Props = Ids & {
-  code: string; isOpen: boolean; quizOpen: boolean; isSample: boolean;
+  code: string; isOpen: boolean; quizOpen: boolean;
+  /** Kuis contoh di kelas demo; kuis buatan pengunjung sendiri tidak dipandu. */
+  isSample: boolean;
   labels: ReturnType<typeof quizLabels>; result: ClassResult; sheets: QuizSheet[];
 };
 
@@ -98,9 +101,11 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, lab
     ? t(waiting > same ? "bridge.split" : "bridge.same", { a: students(same), topic: topic(main.skill, true), b: students(waiting - same) })
     : t(waiting === 1 ? "bridge.waitingOne" : "bridge.waiting", { n: waiting });
   const canShare = rows.some((r) => r.sheet);
+  // Belum ada hasil kuis satu pun, jadi belum ada yang bisa dilatih.
+  const early = !isOpen && counts.finished === 0;
   // Di demo, tombol utamanya disorot sampai latihannya dibagikan dan hasilnya dilihat lagi.
   const [kept] = useDemoKept(quizId);
-  const guided = isSample && (isOpen ? !kept.seen && rows.some((r) => r.sheets.length > 0) : canShare);
+  const guided = isSample && (isOpen ? !kept.seen && rows.some((r) => r.sheets.length > 0) : canShare && !early);
   const primary = guided ? "btn demo-target" : "btn";
   const ready = rows.filter((r) => !r.sheet && (r.step.outcome ?? r.result?.level) === "ready");
   const teacher = rows.filter((r) => !r.sheet && r.step.outcome === "teacher");
@@ -112,7 +117,7 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, lab
         {others.map((s) => (
           <li key={s.skill} className="sheet-card">
             <h3>{topic(s.skill)}</h3>
-            <p className="muted for-whom">{forWhom(s.skill)}</p>
+            {!early && <p className="muted for-whom">{forWhom(s.skill)}</p>}
             <SheetContent classId={classId} quizId={quizId} item={s} />
             {s.reason && <Why reason={s.reason} />}
           </li>
@@ -128,14 +133,15 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, lab
       <section className="verdict">
         <div className="verdict-text">
           <p>{isOpen ? <span className="state finished">{t("bridge.shared")}</span>
-            : waiting ? split
+            : waiting && !early ? split
             : t(counts.finished ? "bridge.nobody" : "classes.none")}</p>
-          <h1>{main ? <>{t("bridge.main")} <mark>{topic(main.skill, true)}</mark></> : t(enough ? "bridge.allReady" : "bridge.title")}</h1>
-          <p>{t(isOpen ? (isSample ? "demo.shared" : "bridge.openText") : "bridge.sameLink")}</p>
+          <h1>{main ? <>{t("bridge.main")} <mark>{topic(main.skill, true)}</mark></> : t(early ? "bridge.early" : enough ? "bridge.allReady" : "bridge.title")}</h1>
+          <p>{t(isOpen ? (isSample ? "demo.shared" : "bridge.openText") : early && rows.length && !quizOpen ? "quiz.closedText" : "bridge.sameLink")}</p>
           {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
         </div>
         <div className="verdict-act">
-          {isOpen || !canShare ? <Link href={stepPath(classId, quizId, 2)} className={primary}>{t("next.back")}</Link>
+          {early ? <QuizAct classId={classId} quizId={quizId} code={code} isOpen={quizOpen} total={rows.length} />
+            : isOpen || !canShare ? <Link href={stepPath(classId, quizId, 2)} className={primary}>{t("next.back")}</Link>
             : <button type="button" className={primary} disabled={busy} onClick={() => share(true)}>{t("bridge.open")}</button>}
           {guided && <Hint point="up">{isOpen ? t("demo.back", { button: t("next.back") }) : t("demo.pressShare", { button: t("bridge.open") })}</Hint>}
           {isOpen && <CopyButton path={`/q/${code}`} label="quiz.copy" className="btn light" />}
