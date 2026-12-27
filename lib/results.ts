@@ -17,6 +17,7 @@ type Attempt = {
   left_page_count: number;
   started_at: string;
   submitted_at: string | null;
+  source?: "link" | "paper";
 };
 
 type Opened = { student_id: string; skill_id: string; correct: number | null; question_count: number | null; submitted_at: string | null };
@@ -38,6 +39,8 @@ export type ResultRow = {
     blank: number;
     doubts: Doubt[];
     scores: SkillTally[];
+    /** Nilainya diketik guru dari kertas, jadi jawaban per soalnya tidak ada. */
+    paper: boolean;
     /** Titik mulai; kosong untuk siswa yang siap lanjut. */
     start: SkillTally | null;
   };
@@ -66,7 +69,8 @@ export function groupOf(level: Level | null, outcome: Outcome | null): Group {
   return level ? AFTER_QUIZ[level] : "unfinished";
 }
 
-const seconds = (a: Attempt) => (a.submitted_at ? Math.max(0, (Date.parse(a.submitted_at) - Date.parse(a.started_at)) / 1000) : null);
+/** Nilai dari kertas tidak punya lama pengerjaan, dan tidak ikut dibandingkan. */
+const seconds = (a: Attempt) => (a.submitted_at && a.source !== "paper" ? Math.max(0, (Date.parse(a.submitted_at) - Date.parse(a.started_at)) / 1000) : null);
 
 export function classResult(quiz: Quiz, students: { id: string; name: string }[], attempts: Attempt[], opened: Opened[] = []): ClassResult {
   // Setiap dasar di satu kuis punya jumlah soal yang sama.
@@ -105,7 +109,7 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
     return {
       id: s.id, name: s.name, status: "finished", ...bridge(level, own),
       result: {
-        level, correct, blank, scores,
+        level, correct, blank, scores, paper: a.source === "paper",
         doubts: doubts({ blank, left: a.left_page_count, seconds: seconds(a) }, times),
         start: level === "ready" ? null : (scores.find((x) => x.skill === own[0]) ?? null),
       },

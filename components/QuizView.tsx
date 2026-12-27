@@ -80,6 +80,7 @@ export function QuizView({ classId, quizId, code, isOpen, finished, total, enoug
         </ol>
       </details>
       <div className="row quiet">
+        {total > 0 && <Link href={`${stepPath(classId, quizId, 2)}/paper`} className="link">{t("paper.title")}</Link>}
         <Menu className="more" label={t("more")}>
           {isOpen && <button type="button" className="link" disabled={busy} onClick={(e) => { e.currentTarget.closest("details")!.open = false; setOpen(false); }}>{t("quiz.close")}</button>}
           <Ask label="quiz.delete" ask="quiz.deleteAsk" yes="quiz.deleteYes" run={() => deleteQuiz(classId, quizId)} />

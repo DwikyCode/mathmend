@@ -24,6 +24,8 @@ export type QuizRow = {
 };
 export type AttemptRow = {
   id: string;
+  /** paper: guru mengetik nilainya dari kertas. */
+  source: "link" | "paper";
   student_id: string;
   device_key_hash: string | null;
   answers: Answers;
@@ -49,7 +51,7 @@ export type BridgeAttemptRow = {
 
 const CLASS = "id, name, grade, is_sample, created_at";
 const QUIZ = "id, class_id, code, chapter_id, custom_chapter, skill_ids, question_ids, start_skill, bridge_open, is_open, created_at";
-const ATTEMPT = "id, student_id, device_key_hash, answers, correct_by_skill, total_correct, blank_count, left_page_count, started_at, submitted_at";
+const ATTEMPT = "id, source, student_id, device_key_hash, answers, correct_by_skill, total_correct, blank_count, left_page_count, started_at, submitted_at";
 const BRIDGE = "id, student_id, skill_id, device_key_hash, answers, correct, question_count, started_at, submitted_at";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export const isId = (id: unknown): id is string => typeof id === "string" && UUID.test(id);

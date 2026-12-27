@@ -12,11 +12,12 @@ import { isExample } from "@/lib/demo-guide";
 import { openDemoClass } from "@/lib/demo-open";
 import { demoStore, newDemo } from "@/lib/demo-store";
 import { ensureTeacherHash, newQuizCode } from "@/lib/device";
+import { cleanPaper } from "@/lib/paper";
 import { MAX_STUDENTS, parseNames } from "@/lib/names";
 import { db, must } from "@/lib/supabase";
 
 /** Kode masalah; kalimatnya ada di messages/site.*.json bagian "errors". */
-export type Problem = "name" | "grade" | "students" | "tooMany" | "duplicate" | "chapter" | "skills" | "sheet" | "gone" | "signin" | "server";
+export type Problem = "name" | "grade" | "students" | "tooMany" | "duplicate" | "chapter" | "skills" | "sheet" | "paper" | "paperLink" | "gone" | "signin" | "server";
 export type Result = { problem: Problem } | { problem?: undefined };
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
@@ -194,6 +195,46 @@ export async function deleteQuiz(classId: string, quizId: string): Promise<Resul
   });
   if (result.problem) return result;
   redirect(`/classes/${classId}`);
+}
+
+/**
+ * Nilai dari kertas. Ditulis lewat server, karena di database guru sengaja tidak diberi izin menulis jawaban siswa.
+ * Izinnya diperiksa dulu: kelas dan kuisnya dibaca dengan akses guru itu sendiri. Jawaban yang masuk lewat link tidak pernah ditimpa.
+ */
+export async function savePaper(classId: string, quizId: string, sent: unknown): Promise<Result> {
+  const result = await attempt(async () => {
+    const owned = await ownClass(classId);
+    if (!owned || !isId(quizId)) return { problem: "gone" };
+    const quiz = must(await owned.via.from("quizzes").select("skill_ids, question_ids").eq("id", quizId).eq("class_id", owned.id).maybeSingle()) as { skill_ids: string[]; question_ids: string[] } | null;
+    if (!quiz) return { problem: "gone" };
+    const [students, attempts] = await Promise.all([listStudents(owned.id, owned.via), listAttempts(quizId, undefined, owned.via)]);
+    const rows = cleanPaper(sent, quiz.skill_ids, quiz.question_ids.length / quiz.skill_ids.length, students.map((s) => s.id));
+    if (!rows?.length) return { problem: "paper" };
+
+    const before = new Map(attempts.map((a) => [a.student_id, a]));
+    const now = new Date().toISOString();
+    const table = () => db().from("quiz_attempts");
+    const fresh = rows.filter((r) => !before.has(r.student_id));
+    const changed = rows.filter((r) => {
+      const old = before.get(r.student_id);
+      return old?.source === "paper" && quiz.skill_ids.some((s) => old.correct_by_skill?.[s] !== r.correct_by_skill[s]);
+    });
+    // Siswa yang baru saja mulai lewat link dilewati, bukan ditimpa.
+    const added = fresh.length
+      ? (must(await table().upsert(
+          fresh.map((r) => ({ ...r, quiz_id: quizId, source: "paper", blank_count: 0, started_at: now, saved_at: now, submitted_at: now })),
+          { onConflict: "quiz_id,student_id", ignoreDuplicates: true },
+        ).select("student_id")) as unknown[])
+      : [];
+    const updates = await Promise.all(changed.map(({ student_id, ...score }) =>
+      table().update({ ...score, saved_at: now }).eq("quiz_id", quizId).eq("student_id", student_id).eq("source", "paper")));
+    updates.forEach(must);
+    refreshClass(owned.id);
+    const viaLink = rows.some((r) => before.get(r.student_id)?.source === "link");
+    return viaLink || added.length < fresh.length ? { problem: "paperLink" } : {};
+  });
+  if (result.problem) return result;
+  redirect(`/classes/${classId}/quizzes/${quizId}`);
 }
 
 /** Siswa contoh langsung mengerjakan latihannya, sekali saja, saat pengunjung demo membagikannya. */

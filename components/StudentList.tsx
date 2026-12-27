@@ -88,6 +88,7 @@ function Detail({ row, classId, quizId, labels, result, wrong }: { row: ResultRo
             {r.scores.map((s) => <div key={s.skill}><dt>{topic(s.skill)}</dt><dd>{t("quizzes.of", { n: s.correct, total: s.of })}</dd></div>)}
             <div className="sum"><dt>{t("detail.total")}</dt><dd>{t("quizzes.of", { n: r.correct, total: result.questions })}</dd></div>
           </dl>
+          {r.paper && <p className="muted small">{t("paper.note")}</p>}
           {r.blank > 0 && !r.doubts.includes("blank") && <p className="muted small">{t("detail.blank", { n: r.blank })}</p>}
         </section>
       )}
