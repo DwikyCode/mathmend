@@ -484,6 +484,8 @@ a.link { display: inline-flex; align-items: center; }
 .verdict-act > .link { justify-self: center; text-decoration: none; }
 .refresh { display: inline-flex; align-items: center; gap: 6px; }
 .refresh svg { width: 19px; height: 19px; }
+.refresh[aria-expanded="true"] { background: var(--tint); }
+.list-head > .link:last-child { margin-right: -10px; }
 /* Judul daftar siswa, dengan filter dan tombol muat ulang di ujung kanan */
 .list-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 8px; }
 .list-head p { flex: 1 1 200px; }
@@ -534,8 +536,6 @@ a.link { display: inline-flex; align-items: center; }
 .menu.more > summary::before { content: "⋯"; font-size: 20px; line-height: 1; }
 .menu.more .menu-box { top: auto; bottom: calc(100% + 4px); left: 0; width: max-content; max-width: min(330px, calc(100vw - 48px)); }
 /* Menu di atas daftar siswa terbuka ke bawah, dari tepi kanan. */
-.menu.more.drop .menu-box { top: calc(100% + 4px); bottom: auto; left: auto; right: 0; min-width: 180px; }
-.list-head .menu.more > summary { margin-right: -10px; }
 .menu.more .link { display: block; width: 100%; text-align: left; }
 .beside, .under { padding: 14px 18px 18px; border-radius: var(--radius); background: var(--wash); }
 .beside { position: sticky; top: 12px; }
@@ -776,8 +776,7 @@ a.link { display: inline-flex; align-items: center; }
   .app-top:has(.tabs a:nth-child(3)) { gap: 6px; padding-inline: 10px; }
   .tabs a:nth-child(2):not(:last-child), .tabs a:nth-child(3) { padding: 8px 7px; font-size: 15px; letter-spacing: -.01em; }
   .sheet-read { grid-template-columns: 1fr; padding: 12px; }
-  .share-link { gap: 0; }
-  .share-link .link { margin-left: -10px; }
+  .share-link .btn { width: 100%; }
   .panel { padding: 20px 16px; border-width: 1px 0 0; border-radius: 18px 18px 0 0; }
   .s-row { grid-template-columns: 78px 1fr 20px; gap: 2px 10px; padding-inline: 10px 6px; }
   .group > h3 { padding-inline: 10px; font-size: 16px; }
@@ -785,6 +784,10 @@ a.link { display: inline-flex; align-items: center; }
 }
 /* HP paling kecil: nama langkah tidak terpotong di tengah kata. */
 @media (max-width: 350px) {
+  .app-top { gap: 8px; padding-inline: 10px; }
+  .tabs .demo-exit { padding: 6px 10px 6px 4px; font-size: 14px; }
+  .class-bar { gap: 0 6px; }
+  .class-bar .bar-chapter, .demo-note { font-size: 14px; }
   .step-tab > * { gap: 4px; padding-inline: 6px 4px; }
   .step-tab .step-no { width: 22px; height: 22px; font-size: 13px; }
   .step-name b { font-size: 12px; }

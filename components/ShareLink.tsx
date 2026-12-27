@@ -11,7 +11,7 @@ export function ShareLink({ path, label }: { path: string; label: string }) {
   return (
     <div className="row share-link">
       <input className="inline-input" readOnly value={origin && origin + path} aria-label={label} onFocus={(e) => e.target.select()} />
-      <a className="link" href={path} target="_blank" rel="noreferrer">{t("quiz.preview")}</a>
+      <a className="btn light" href={path}>{t("quiz.preview")}</a>
     </div>
   );
 }
