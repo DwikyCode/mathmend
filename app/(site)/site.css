@@ -473,7 +473,14 @@ a.link { display: inline-flex; align-items: center; }
 .verdict-foot.row { gap: 4px; margin: -8px 0 0 -10px; }
 .verdict-foot a.link { text-decoration: none; }
 .share-link { max-width: 640px; margin-top: 6px; }
-.share-link input { flex: 1 1 260px; min-width: 0; width: auto; }
+.share-link { display: flex; align-items: center; gap: 6px; padding: 5px; border: 1px solid #aab4d3; border-radius: 12px; background: var(--paper); }
+.share-link:focus-within { border-color: var(--navy); }
+.share-link input { flex: 1; min-width: 0; padding: 0 0 0 10px; border: 0; background: none; text-overflow: ellipsis; }
+.copy-icon { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; min-width: 46px; height: 42px; padding: 0 11px; border: 0; border-radius: 9px; background: var(--tint); color: var(--navy); font-size: 15px; font-weight: 600; }
+.copy-icon.main { background: var(--navy); color: #fff; }
+.copy-icon.copied { background: var(--ok-soft); color: var(--ok); }
+.copy-icon svg { width: 22px; height: 22px; }
+.copy-icon span:empty { display: none; }
 /* Semua rincian kelas di satu bagian tertutup, terbuka selebar kepala halaman. */
 .class-detail { grid-column: 1 / -1; justify-self: start; }
 .class-detail[open] { justify-self: stretch; max-width: 760px; }
@@ -776,7 +783,6 @@ a.link { display: inline-flex; align-items: center; }
   .app-top:has(.tabs a:nth-child(3)) { gap: 6px; padding-inline: 10px; }
   .tabs a:nth-child(2):not(:last-child), .tabs a:nth-child(3) { padding: 8px 7px; font-size: 15px; letter-spacing: -.01em; }
   .sheet-read { grid-template-columns: 1fr; padding: 12px; }
-  .share-link .btn { width: 100%; }
   .panel { padding: 20px 16px; border-width: 1px 0 0; border-radius: 18px 18px 0 0; }
   .s-row { grid-template-columns: 78px 1fr 20px; gap: 2px 10px; padding-inline: 10px 6px; }
   .group > h3 { padding-inline: 10px; font-size: 16px; }

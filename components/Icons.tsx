@@ -4,6 +4,9 @@ const box = { viewBox: "0 0 24 24", "aria-hidden": true } as const;
 export const Sheet = () => <svg {...box}><path {...path} d="M6 3h9l4 4v14H6zM9 11h7M9 15h7" /></svg>;
 export const Levels = () => <svg {...box}><path {...path} d="M5 20v-5M12 20V10M19 20V4" /></svg>;
 
+/** Dua lembar bertumpuk, untuk "Salin". */
+export const Copy = () => <svg {...box}><path {...path} d="M9 9h10v11H9zM15 9V4H5v11h4" /></svg>;
+
 /** Garis yang makin pendek seperti anak tangga, untuk "Filter". */
 export const Funnel = () => <svg {...box}><path {...path} d="M4 7h16M7.5 12h9M10.5 17h3" /></svg>;
 
