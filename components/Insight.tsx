@@ -24,7 +24,7 @@ function HowToRead() {
   );
 }
 
-/** Satu pola: berapa jawaban yang cocok, satu contoh, satu pertanyaan, lalu keadaannya setelah latihan. */
+/** Satu pola: berapa jawaban yang cocok, satu contoh, keadaannya setelah latihan, lalu satu pertanyaan. Di laptop, pertanyaannya di samping pola. */
 function Pattern({ p, practiced }: { p: PatternView; practiced: boolean }) {
   const t = useSite();
   const { lang } = useLang();
@@ -33,14 +33,16 @@ function Pattern({ p, practiced }: { p: PatternView; practiced: boolean }) {
   const still = (n: number) => t(n === 0 ? "insight.afterNone" : n === 1 ? "insight.afterOne" : "insight.after", { n });
   return (
     <>
-      <p className="way">{t(practiced ? "insight.matchQuiz" : "insight.match", { n: total })} <b>{holdMath(pick(p, "teacher", lang))}.</b></p>
-      {example && <p className="muted example">{holdMath(pick(example, "text", lang))}</p>}
+      <div className="pattern">
+        <p className="way">{t(practiced ? "insight.matchQuiz" : "insight.match", { n: total })} <b>{holdMath(pick(p, "teacher", lang))}.</b></p>
+        {example && <p className="muted example">{holdMath(pick(example, "text", lang))}</p>}
+        {after && (
+          <p className="after-way">
+            <span className="muted">{done(after.done)}</span> {after.done > 0 && <b>{still(after.still)}</b>}
+          </p>
+        )}
+      </div>
       <p className="ask-class"><span className="muted">{t("insight.ask")}</span> <q>{holdMath(pick(p, "question", lang))}</q></p>
-      {after && (
-        <p className="after-way">
-          <span className="muted">{done(after.done)}</span> {after.done > 0 && <b>{still(after.still)}</b>}
-        </p>
-      )}
     </>
   );
 }

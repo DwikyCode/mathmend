@@ -79,6 +79,8 @@
 .tabs { display: flex; gap: 4px; min-width: 0; overflow-x: auto; }
 .tabs a { display: inline-flex; flex: none; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 999px; color: var(--muted); font-weight: 500; text-decoration: none; }
 .tabs a[aria-current] { background: var(--tint); color: var(--navy); font-weight: 600; }
+/* Tulisan paling kiri dan paling kanan sejajar dengan baris kelas di bawahnya. */
+@media (min-width: 641px) { .tabs .to-home, .tabs a:only-child:not([aria-current]) { padding-left: 0; } }
 /* Kelas: satu baris nama kelas dan bab, tiga langkah, lalu isinya */
 .class-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-height: 40px; margin-bottom: 8px; padding: 0 4px; }
 .class-name { max-width: 200px; overflow: hidden; color: var(--navy); font-size: 19px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
@@ -87,6 +89,7 @@
 .bar-link[aria-current] { background: var(--tint); font-weight: 600; }
 .bar-chapter { padding: 6px 4px; color: var(--navy); font-weight: 600; }
 .demo-note { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin-left: auto; color: var(--muted); font-size: 15px; }
+.demo-note .link { padding-right: 0; }
 .menu { position: relative; }
 .menu > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 14px; border-radius: 999px; color: var(--navy); font-weight: 600; list-style: none; cursor: pointer; }
 .menu > summary::-webkit-details-marker { display: none; }
@@ -288,13 +291,14 @@ a.link { display: inline-flex; align-items: center; }
 .phone-only, .bar-chapter .brief { display: none; }
 /* Cara berpikir di balik jawaban salah: satu pola dan satu pertanyaan untuk kelas. */
 .insight { display: grid; gap: 4px; max-width: 760px; margin-top: 8px; padding: 14px 18px; border-left: 5px solid var(--marker); border-radius: 4px 12px 12px 4px; background: var(--wash); }
+.pattern { display: grid; align-content: start; gap: 4px; }
 .way { font-size: 18px; }
 .ask-class { margin-top: 6px; font-size: 18px; }
 .ask-class q { font-weight: 600; }
 .after-way { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
 /* Tombol utamanya tetap di atas saat bagian di bawah pola dibuka. */
 .verdict:has(.insight) { align-items: start; }
-.verdict:has(.insight) .verdict-act { margin-top: 26px; }
+.verdict > .insight { grid-column: 1 / -1; width: 100%; margin-top: 0; }
 .patterns li + li { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .how > summary { display: inline-flex; align-items: center; min-height: 40px; color: var(--navy); font-size: 15px; text-decoration: underline; cursor: pointer; list-style: none; }
 .how > summary::-webkit-details-marker { display: none; }
@@ -374,6 +378,7 @@ a.link { display: inline-flex; align-items: center; }
 .menu.more .menu-box { top: auto; bottom: calc(100% + 4px); left: 0; width: max-content; max-width: min(330px, calc(100vw - 48px)); }
 /* Menu di atas daftar siswa terbuka ke bawah, dari tepi kanan. */
 .menu.more.drop .menu-box { top: calc(100% + 4px); bottom: auto; left: auto; right: 0; min-width: 180px; }
+.list-head .menu.more > summary { padding-right: 0; }
 .menu.more .link { display: block; width: 100%; text-align: left; }
 .beside, .under { padding: 14px 18px 18px; border-radius: var(--radius); background: var(--wash); }
 .beside { position: sticky; top: 12px; }
@@ -414,7 +419,19 @@ a.link { display: inline-flex; align-items: center; }
 .admin-table .open-cell .btn { min-width: 100px; }
 .tag.off { background: var(--marker-soft); }
 
+/* Mulai 761 px, tombol utama di samping kesimpulan dan polanya selebar halaman. */
+@media (min-width: 761px) {
+  .verdict:has(.insight):has(.verdict-act) { align-items: center; }
+  .verdict-text, .verdict-act { grid-row: 1; }
+  .verdict:has(.insight) .verdict-act { grid-column: 2; }
+}
 @media (min-width: 900px) {
+  /* Pola dan pertanyaannya bersebelahan, dengan lebar kolom yang sama seperti daftar siswa dan rinciannya. */
+  .verdict > .insight { grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 28px; max-width: none; padding: 0; border: 0; background: none; }
+  .insight > * { padding: 16px 20px; border-radius: 12px; background: var(--wash); }
+  .insight > .pattern { border-left: 5px solid var(--marker); border-radius: 4px 12px 12px 4px; }
+  .insight > .ask-class { display: grid; align-content: center; gap: 4px; margin: 0; background: var(--tint); font-size: 19px; }
+  .insight > .ask-class .muted { font-size: 16px; }
   .demo-hint.phone { display: none; }
   .list-head:has(.demo-hint) > p:empty { display: none; }
   .under { display: none; }
@@ -423,7 +440,6 @@ a.link { display: inline-flex; align-items: center; }
   .s-row.side svg { color: var(--navy); }
 }
 @media (max-width: 899px) {
-  .verdict:has(.insight) .verdict-act { margin-top: 0; }
   .ask-class q { display: block; }
   .demo-hint.wide { display: none; }
   /* Selama rincian siswa terbuka, panduannya ada di bawah rincian itu, jadi tidak tampil dua kali. */
@@ -562,7 +578,7 @@ a.link { display: inline-flex; align-items: center; }
   .bar-chapter .brief { display: inline; }
   /* Halaman hasil: materi, pola, dan pertanyaannya dulu. Sisanya di "Lihat rincian" atau di bawahnya. */
   .phone-only { display: block; }
-  .not-phone, .verdict-text .example { display: none; }
+  .not-phone, .verdict > .insight .example { display: none; }
   .insight { gap: 10px; padding: 12px 14px; }
   .insight .ask-class { margin-top: 0; }
   .demo-note .link { padding-inline: 0; }

@@ -100,8 +100,8 @@ function Verdict({ classId, quizId, isDemo, isSample, shared, labels, result, in
           <p className="verdict-near">{t("results.near", { topics: near })} <button type="button" className="link" disabled={busy} onClick={change}>{t("results.change")}</button></p>
         )}
         {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
-        <Insight main={insight.patterns[0]} practiced={practiced > 0} hint={look} />
       </div>
+      <Insight main={insight.patterns[0]} practiced={practiced > 0} hint={look} />
       <div className={calm ? "verdict-act not-phone" : "verdict-act"}>
         <Link href={stepPath(classId, quizId, 3)} className={shared || calm ? "btn light" : point ? "btn demo-target" : "btn"}>{t(shared ? "results.seePractice" : "next.practice")}</Link>
         {shared && !isDemo && <Link href={`/classes/${classId}/new-quiz`} className="link">{t("quizzes.new")}</Link>}
@@ -137,10 +137,10 @@ export function Results(props: Props) {
   useEffect(() => {
     if (isSample && shared) keep({ seen: true });
   }, [isSample, shared, keep]);
-  // Kotak pola membuat daftar siswa turun, jadi ajakannya pindah ke dekat pola dan tombol utama yang langsung terlihat.
+  // Di HP, kotak pola membuat daftar siswa turun, jadi ajakannya di dekat pola dan tombol utama. Di laptop selalu di baris judul daftar.
   const pattern = props.insight.patterns.length > 0;
-  const hint = (only: "wide" | "phone") => guide && !pattern && <ResultsHint guide={guide} code={code} only={only} />;
-  const near = guide && pattern && <ResultsHint guide={guide} code={code} pattern />;
+  const hint = (only: "wide" | "phone") => guide && !(pattern && only === "phone") && <ResultsHint guide={guide} code={code} only={only} pattern={pattern} />;
+  const near = guide && pattern && <ResultsHint guide={guide} code={code} only="phone" pattern />;
   const above = (only: "wide" | "phone") => guide?.step === "share" && <Hint only={only} jump={{ to: "up", href: "#summary" }}>{t("demo.pressAbove", { button: t("next.practice") })}</Hint>;
   return (
     <div className="rise">
@@ -150,7 +150,7 @@ export function Results(props: Props) {
         <StudentList
           classId={classId} quizId={quizId} labels={labels} result={result} shared={shared} wrong={props.insight.wrong}
           refresh={!isSample && stillWaiting(result.rows, shared)}
-          hint={pattern ? above("wide") : hint("wide")} after={above("phone")}
+          hint={guide?.step === "share" && pattern ? above("wide") : hint("wide")} after={above("phone")}
           look={guide?.step === "look" ? { id: guide.student.id, done: () => keep({ looked: true }) } : undefined}
         />
       )}
