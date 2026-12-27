@@ -9,6 +9,7 @@ MathMend is a website for junior high school math teachers in Indonesia who use 
 - **Classes and students.** Create a class and paste the student names from a spreadsheet. Nicknames or initials are fine.
 - **Three steps for every class.** 1. Share the quiz, 2. See results, 3. Share practice. The home page and the class page use the same steps, colors, and pictures. A class opens at the step that needs attention now, finished steps get a check mark, and each step has one main button.
 - **New quiz in two clicks.** Pick the next grade 7 chapter, then create the quiz. MathMend picks three earlier topics, and the teacher can change them. Nine questions, about five minutes.
+- **Other chapters with AI.** A teacher can type any other math chapter. AI names three earlier topics and searches ERIC, a public list of education journals. A second AI model reads the abstracts and keeps only the journals that fit. The first model then writes questions and a short practice. Code calculates every number and answer key, and the second model solves each question without seeing the key. Questions that do not match are dropped. The teacher sees everything before using it, and it is marked as an AI suggestion that has not been tested. No student names, answers, or scores are sent to AI.
 - **Two versions of every question.** Versions A and B use the same wording and the same number of steps, with different numbers. Each student gets one of them at random, so students who sit together rarely see the same quiz. The teacher can see both versions with their answer keys.
 - **One student link.** Students open a link and pick their name. They do not need an account. The same link shows the quiz first and the practice later. Between the two, one screen says what is finished, what comes next, and why. Practice never opens by itself. Answers are kept on the phone and sent again when the connection comes back.
 - **Results.** Once half of the class has finished, the page shows one conclusion: the topic to review before the new chapter. Students are grouped by what the teacher should do: needs help, practice alone, ready, or not finished. Press a student to see what to do, the result after practice, and the quiz score per topic.
@@ -21,7 +22,7 @@ MathMend is a website for junior high school math teachers in Indonesia who use 
 - **One admin account.** The admin sees the list of teachers and how many classes each one has, and can turn an account off, turn it on again, or delete it. The admin cannot see class names, student names, or results. While an account is off, its student links are closed and answers stay on the students' phones.
 - **Deleting data.** A teacher can delete a class together with all of its students, quizzes, and answers, or delete their account with all of its classes.
 
-Questions and practice are ready for all six grade 7 chapters. The keys are recalculated by code; no person has reviewed every item.
+Questions and practice are ready for all six grade 7 chapters. The keys are recalculated by code; no person has reviewed every item. Questions written by AI for other chapters have one version, not two.
 
 ## Run it on your computer
 

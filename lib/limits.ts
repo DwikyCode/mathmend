@@ -13,6 +13,10 @@ export const LIMITS = {
   signUp: { free: 40, waits: [300] },
   forgot: { free: 3, waits: [60, 300, 900] },
   forgotNetwork: { free: 20, waits: [300] },
+  /** Soal dari AI. Jatah Groq gratis 100 permintaan per hari untuk setiap model, dan satu kuis memakai sekitar 4 sampai 7. */
+  ai: { free: 4, waits: [900] },
+  aiAll: { free: 10, waits: [900] },
+  aiTopic: { free: 6, waits: [3600] },
 } as const;
 export type Limit = keyof typeof LIMITS;
 

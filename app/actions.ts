@@ -13,6 +13,7 @@ import { openDemoClass } from "@/lib/demo-open";
 import { demoStore, newDemo } from "@/lib/demo-store";
 import { ensureTeacherHash, newQuizCode } from "@/lib/device";
 import { MAX_STUDENTS, parseNames } from "@/lib/names";
+import { loadPack } from "@/lib/packs";
 import { db, must } from "@/lib/supabase";
 
 /** Kode masalah; kalimatnya ada di messages/site.*.json bagian "errors". */
@@ -225,6 +226,7 @@ export async function saveSheet(classId: string, quizId: string, skill: string, 
     const quiz = must(await owned.via.from("quizzes").select("chapter_id, skill_ids").eq("id", quizId).eq("class_id", owned.id).maybeSingle()) as
       | { chapter_id: string | null; skill_ids: string[] }
       | null;
+    if (quiz) await loadPack({ id: quizId, skill_ids: quiz.skill_ids }, owned.via);
     const item = quiz?.skill_ids.includes(skill) ? getBridge(skill, quiz.chapter_id) : undefined;
     if (!item) return { problem: "gone" };
     if (draft === null) must(await owned.via.from("bridge_edits").delete().eq("quiz_id", quizId).eq("skill_id", skill));

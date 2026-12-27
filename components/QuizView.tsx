@@ -62,7 +62,7 @@ export function QuizView({ classId, quizId, code, isOpen, finished, total, enoug
             </div>
           </div>
         )}
-        {numbers.flat().some((q) => q.status !== "human_reviewed") && <p className="muted small">{t("quiz.unreviewed")}</p>}
+        {numbers.flat().some((q) => q.status !== "human_reviewed") && <p className="muted small">{t(numbers.flat().some((q) => q.source === "ai") ? "ai.label" : "quiz.unreviewed")}</p>}
         <ol className="qlist">
           {numbers.map((versions, n) => {
             const q = versions[version] ?? versions[0];

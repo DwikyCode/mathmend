@@ -10,6 +10,7 @@ import { numbers } from "@/content/grade-7/blueprint.json";
 import { mistakes } from "@/content/grade-7/mistakes.json";
 import references from "@/content/references.json";
 import why from "@/content/why.json";
+import type { Pack } from "@/lib/ai/make";
 import type { Blueprint, Chapter, ChapterFile, GradeMap, Item, Mistake, Reason, Reference, Skill, StudentQuestion } from "@/lib/types";
 
 const maps = [map7] as unknown as GradeMap[];
@@ -22,6 +23,18 @@ const items: Item[] = files.flatMap((f) => f.items).filter((i) => i.status === "
 export const QUESTIONS_PER_SKILL = 3;
 export const GRADES_READY = maps.map((m) => m.grade);
 
+/** Isi buatan AI yang sudah disetujui guru, dikenali dari awalan id-nya. Dimuat lib/packs.ts per kuis; isinya tidak pernah berubah. */
+const packs = new Map<string, Pack[]>();
+const MOST_PACKS = 300;
+export const hasPack = (prefix: string) => packs.has(prefix);
+export function addPack(prefix: string, content: Pack[]) {
+  if (packs.size >= MOST_PACKS) packs.delete(packs.keys().next().value!);
+  packs.set(prefix, content);
+}
+const packOf = (id: string) => packs.get(id.slice(0, id.indexOf("-")));
+/** Tempat mencari sebuah soal atau materi: paket AI-nya, atau isi bawaan. */
+const itemsFor = (id: string) => packOf(id)?.flatMap((p) => p.items) ?? items;
+
 export function getMap(grade: number): GradeMap | undefined {
   return maps.find((m) => m.grade === grade);
 }
@@ -31,12 +44,20 @@ export function getChapter(id: string | null): Chapter | undefined {
 }
 
 export function getSkill(id: string): Skill | undefined {
-  return maps.flatMap((m) => m.skills).find((s) => s.id === id);
+  const own = packOf(id)?.find((p) => p.skill.id === id)?.skill;
+  return own ? { ...own, sources: ["draft"] } : maps.flatMap((m) => m.skills).find((s) => s.id === id);
 }
 
-export const getMistake = (id: string) => (mistakes as Mistake[]).find((m) => m.id === id);
+export const getMistake = (id: string) => (packOf(id)?.flatMap((p) => p.mistakes) ?? (mistakes as Mistake[])).find((m) => m.id === id);
 /** Kisi-kisi satu nomor kuis, dari id soal versi A-nya. */
-export const getBlueprint = (id: string) => (numbers as Blueprint[]).find((n) => n.id === id);
+export function getBlueprint(id: string): Pick<Blueprint, "example_en" | "example_id" | "mistakes"> | undefined {
+  const q = packOf(id) && itemsFor(id).find((i) => i.id === id);
+  if (!q) return (numbers as Blueprint[]).find((n) => n.id === id);
+  return {
+    example_en: `The question “${q.text_en}” was answered {answer}.`, example_id: `Soal “${q.text_id}” dijawab {answer}.`,
+    mistakes: q.options!.flatMap((o) => (o.mistake ? [{ mistake: o.mistake, how: o.how ?? "" }] : [])),
+  };
+}
 
 /** Nomor kuis satu dasar, dikenali dari soal versi A-nya. */
 function quizItems(skillId: string): Item[] {
@@ -56,12 +77,19 @@ export function pickQuestionIds(skillIds: string[]): string[] {
 
 /** Lembar jembatan untuk satu dasar. Yang ditulis untuk bab ini didahulukan. */
 export function getBridge(skillId: string, chapterId: string | null): Item | undefined {
-  const found = items.filter((i) => i.type === "bridge" && i.skill === skillId);
+  const found = itemsFor(skillId).filter((i) => i.type === "bridge" && i.skill === skillId);
   return found.find((i) => i.chapter === chapterId) ?? found[0];
 }
 
 /** Alasan cara mengajar di lembar satu dasar, beserta sumbernya. */
 export function getReason(skillId: string): Reason | undefined {
+  const own = packOf(skillId)?.find((p) => p.skill.id === skillId);
+  if (own)
+    return {
+      text_en: own.journals.length ? "An AI wrote this practice. A second AI read the abstracts of these journals and found that they fit this topic." : "An AI wrote this practice. No journal that fits this topic was found.",
+      text_id: own.journals.length ? "Latihan ini ditulis AI. AI kedua membaca abstrak jurnal ini dan menilainya cocok untuk materi ini." : "Latihan ini ditulis AI. Tidak ditemukan jurnal yang cocok untuk materi ini.",
+      references: own.journals.map((j) => ({ label_en: `${j.authors} (${j.year}), ${j.title}`, label_id: `${j.authors} (${j.year}), ${j.title}`, url: j.url, read: "abstract" as const })),
+    };
   const found = (why.reasons as Record<string, { text_en: string; text_id: string; references: string[] }>)[skillId];
   const all = references as Record<string, Reference>;
   return found && { ...found, references: found.references.map((code) => all[code]) };
@@ -69,13 +97,13 @@ export function getReason(skillId: string): Reason | undefined {
 
 /** Soal cek di akhir jembatan untuk satu dasar. Yang ditulis untuk bab ini didahulukan. */
 export function getChecks(skillId: string, chapterId: string | null): Item[] {
-  const found = items.filter((i) => i.type === "check" && i.skill === skillId).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  const found = itemsFor(skillId).filter((i) => i.type === "check" && i.skill === skillId).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   const chapter = found.some((i) => i.chapter === chapterId) ? chapterId : found[0]?.chapter;
   return found.filter((i) => i.chapter === chapter);
 }
 
 export function getQuestions(ids: string[]): Item[] {
-  return ids.map((id) => items.find((i) => i.id === id)).filter((i) => i !== undefined);
+  return ids.map((id) => itemsFor(id).find((i) => i.id === id)).filter((i) => i !== undefined);
 }
 
 /** Semua versi yang siap dipakai untuk setiap nomor kuis, versi A di depan. Versi untuk satu siswa dipilih oleh versionsFor(). */

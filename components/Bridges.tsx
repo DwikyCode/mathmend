@@ -162,7 +162,7 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, lab
           {others.length > 0 && <details className="fold line"><summary>{t("bridge.others")}</summary>{list}</details>}
         </div>
       ) : <section className="section">{list}</section>}
-      {sheets.some((s) => !s.reviewed) && <p className="muted small folds-note">{t("quiz.unreviewed")}</p>}
+      {sheets.some((s) => !s.reviewed) && <p className="muted small folds-note">{t(sheets.some((s) => s.checks.some((q) => q.source === "ai")) ? "ai.label" : "quiz.unreviewed")}</p>}
     </div>
   );
 }

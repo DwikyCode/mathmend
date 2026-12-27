@@ -141,8 +141,12 @@ export function wrongEquations(text: string, lang: Lang): string[] {
   const line = grouped(text);
   for (const m of line.matchAll(/[\d\s+−×÷()=.,/-]*=[\d\s+−×÷()=.,/-]*/g)) {
     // Titik atau koma yang diikuti spasi mengakhiri kalimat, bukan bagian dari angka.
-    for (const part of m[0].split(/[.,](?=\s|$)/)) {
+    const parts = m[0].split(/[.,](?=\s|$)/);
+    for (const [n, part] of parts.entries()) {
       if (!part.includes("=")) continue;
+      // "x − 5 = 10" atau "10 = 2x" adalah persamaan dengan huruf, jadi potongan angkanya saja tidak bisa dinilai.
+      if (n === 0 && /[a-z□]/i.test(line[m.index - 1] ?? "") && /^\s*[+−×÷] /.test(part)) continue;
+      if (n === parts.length - 1 && /\d$/.test(part) && /[a-z□]/i.test(line[m.index + m[0].length] ?? "")) continue;
       let sides: number[];
       try {
         sides = part.split("=").map((side) => evaluate(toExpr(side.trim(), lang)) as number);
@@ -227,6 +231,13 @@ function checkCalc(expr: string, value: Value, problems: string[], where: string
   }
 }
 
+/** Materi dari AI bisa apa saja, jadi bilangan tetap yang umum boleh dipakai. */
+const AI_CONSTANTS = [1, 2, 10, 60, 90, 100, 180, 360, 1000];
+
+/** Bilangan yang didapat dari dua bilangan di soal, misalnya penyebut bersama 12 dari 3 dan 4. Hanya untuk langkah yang ditulis AI. */
+const derived = (x: number, known: Set<number>) =>
+  [...known].some((a) => [...known].some((b) => [a + b, a - b, a * b, a / b, ...(a > 0 && b > 0 && Number.isInteger(a) && Number.isInteger(b) ? [(a * b) / gcd(a, b)] : [])].some((n) => same(n, x))));
+
 /** Pilihan salah yang kesalahannya belum jelas. Hanya sementara, sampai pilihannya diganti. */
 export const UNCLEAR = "unclear";
 
@@ -265,18 +276,18 @@ function checkQuestion(item: Item, mistakes: Mistake[], problems: string[]) {
   }
 
   // Langkah pertama harus memakai angka soal lengkap dengan tandanya; langkah berikutnya boleh memakai −6 sebagai 6.
-  const given = new Set([...numbersIn(text.en, "en"), ...options.flatMap((o) => [...flat(o.value), ...(o.expr && /^\d+\/\d+$/.test(o.expr) ? literals(o.expr) : [])]), ...figureNumbers(item.figure), ...(CONSTANTS[item.skill] ?? [])]);
+  const given = new Set([...numbersIn(text.en, "en"), ...options.flatMap((o) => [...flat(o.value), ...(o.expr && /^\d+\/\d+$/.test(o.expr) ? literals(o.expr) : [])]), ...figureNumbers(item.figure), ...(item.source === "ai" ? [...AI_CONSTANTS, ...numbersIn(text.en, "en").flatMap((n) => [Math.abs(n), -Math.abs(n)])] : (CONSTANTS[item.skill] ?? []))]);
   const known = new Set([...given].flatMap((n) => [n, Math.abs(n)]));
   // "80 + 16" yang hasilnya 96 memecah angka di soal, jadi kedua bagiannya boleh dipakai.
   const asked = new Set(numbersIn(text.en, "en").map(Math.abs));
   const splits = (s?: Step) => s !== undefined && /^\d+ \+ \d+$/.test(s.expr) && asked.has(s.value as number);
-  if (!splits(steps[0])) for (const x of signed(steps[0]?.expr ?? "")) if (!given.has(x)) problems.push(`step 1: ${x} is not in the question`);
+  if (!splits(steps[0])) for (const x of signed(steps[0]?.expr ?? "")) if (!given.has(x) && !(item.source === "ai" && derived(x, given))) problems.push(`step 1: ${x} is not in the question`);
   if (!steps.length) problems.push("solution_steps are missing");
   steps.forEach((s, n) => {
     const where = `step ${n + 1}`;
     checkCalc(s.expr, s.value, problems, where);
     if (splits(s)) for (const x of literals(s.expr)) known.add(x);
-    for (const x of literals(s.expr)) if (!known.has(x)) problems.push(`${where}: ${x} is not in the question`);
+    for (const x of literals(s.expr)) if (!known.has(x) && !(item.source === "ai" && derived(x, known))) problems.push(`${where}: ${x} is not in the question`);
     const t = pair(s, "text", problems, where);
     for (const l of LANGS)
       if (!flat(s.value).every((v) => shows(t[l], l, v))) problems.push(`${where}: text_${l} does not show the result`);

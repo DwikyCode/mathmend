@@ -4,6 +4,7 @@ import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import { gate, readAccount, requireAdmin, teacherAccess } from "@/lib/auth";
 import { teacherHash } from "@/lib/device";
+import { loadPack } from "@/lib/packs";
 import { db, must } from "@/lib/supabase";
 import type { Answers, Sheet } from "@/lib/types";
 
@@ -156,7 +157,9 @@ export async function requireQuiz(classId: string, quizId: string): Promise<Quiz
   const { via } = await need(classId);
   if (!isId(quizId)) notFound();
   const quiz = must(await via.from("quizzes").select(QUIZ).eq("id", quizId).eq("class_id", classId).maybeSingle()) as QuizRow | null;
-  return quiz ?? notFound();
+  if (!quiz) return notFound();
+  await loadPack(quiz, via);
+  return quiz;
 }
 
 /** Pengerjaan kuis; bisa dibatasi untuk satu siswa. */
@@ -184,6 +187,7 @@ export async function quizByCode(code: string): Promise<StudentQuizRow | null> {
     | (QuizRow & { classes: { is_sample: boolean; owner_id: string | null } })
     | null;
   if (!quiz) return null;
+  await loadPack(quiz, db());
   const { is_sample, owner_id } = quiz.classes;
   const owner = owner_id && (must(await db().from("profiles").select("active").eq("user_id", owner_id).maybeSingle()) as { active: boolean } | null);
   return { ...quiz, classes: { is_sample }, paused: owner_id !== null && !(owner && owner.active) };

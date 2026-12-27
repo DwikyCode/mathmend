@@ -331,6 +331,20 @@ a.link { display: inline-flex; align-items: center; }
 .pick-topics { display: grid; gap: 6px; }
 .pick-topics b { margin-right: 6px; font-weight: 600; }
 .pick-topics .small { display: inline-block; }
+/* Soal dari AI */
+.pick-ai { padding-bottom: 12px; }
+.ai-start { display: grid; gap: 12px; justify-items: start; }
+.ai-start .field { width: 100%; }
+.ai-steps { display: grid; gap: 8px; margin: 12px 0; }
+.ai-steps li { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.ai-steps li::before { content: ""; flex: none; width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; }
+.ai-steps .now { color: var(--navy); font-weight: 600; }
+.ai-steps .now::before { background: var(--marker); border-color: var(--navy); }
+.ai-steps .done::before { background: var(--ok); border-color: var(--ok); }
+.ai-topic + .ai-topic { margin-top: 22px; }
+.ai-block + .ai-block { margin-top: 14px; }
+.ai-block .sheet { margin-top: 6px; }
+.ai-journals { display: grid; gap: 14px; margin: 6px 0 12px; }
 .topic-more { padding: 18px 4px 8px; color: var(--muted); font-size: 15px; }
 .choice[aria-pressed="true"] { border-color: var(--navy); background: var(--tint); box-shadow: inset 0 0 0 1px var(--navy); }
 .topic { display: flex; gap: 14px; align-items: flex-start; padding: 12px 4px; border-top: 1px solid var(--line); }

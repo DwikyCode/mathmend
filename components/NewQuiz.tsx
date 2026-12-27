@@ -5,6 +5,7 @@ import { createQuiz, type Problem } from "@/app/actions";
 import { pick, useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site-text";
 import type { Chapter, Skill } from "@/lib/types";
+import { AiQuiz } from "./AiQuiz";
 import { Fractions } from "./Fractions";
 
 const OTHER = "other";
@@ -85,7 +86,19 @@ export function NewQuiz({ classId, chapters, skills, ready, perSkill }: Props) {
   );
 
   // Selalu tepat di bawah kelompok yang baru ditekan.
-  const details = choice && (
+  const bottom = (
+    <div className="bottom">
+      <p aria-live="polite">{questions ? t("nq.summary", { q: questions, m: Math.max(1, Math.round((questions * 5) / 9)) }) : t("nq.pick")}</p>
+      <button type="button" className="btn" disabled={busy || !questions} onClick={create}>{busy ? t("saving") : t("nq.create")}</button>
+    </div>
+  );
+  const failed = problem && <p className="problem" role="alert">{t(`errors.${problem}`)}</p>;
+  const details = choice === OTHER ? (
+    <section key={choice} ref={panel} className="pick pick-ai rise">
+      <AiQuiz classId={classId} chapter={custom} onChapter={setCustom} />
+      <details className="fold line"><summary>{t("nq.own")}</summary><p>{t("nq.otherText")}</p>{topics}{failed}{bottom}</details>
+    </section>
+  ) : choice && (
     <section key={choice} ref={panel} className="pick rise">
       {chapter && chapterReady(chapter) ? (
         <>
@@ -95,21 +108,12 @@ export function NewQuiz({ classId, chapters, skills, ready, perSkill }: Props) {
         </>
       ) : (
         <>
-          {choice === OTHER && (
-            <div className="field">
-              <label htmlFor="custom">{t("nq.otherHint")}</label>
-              <input id="custom" value={custom} maxLength={120} autoFocus onChange={(e) => setCustom(e.target.value)} />
-            </div>
-          )}
-          <p>{t(choice === OTHER ? "nq.otherText" : "nq.noneReady")}</p>
+          <p>{t("nq.noneReady")}</p>
           {topics}
         </>
       )}
-      {problem && <p className="problem" role="alert">{t(`errors.${problem}`)}</p>}
-      <div className="bottom">
-        <p aria-live="polite">{questions ? t("nq.summary", { q: questions, m: Math.max(1, Math.round((questions * 5) / 9)) }) : t("nq.pick")}</p>
-        <button type="button" className="btn" disabled={busy || !questions} onClick={create}>{busy ? t("saving") : t("nq.create")}</button>
-      </div>
+      {failed}
+      {bottom}
     </section>
   );
 
@@ -125,7 +129,7 @@ export function NewQuiz({ classId, chapters, skills, ready, perSkill }: Props) {
         {chapters.filter((c) => !chapterReady(c)).map(card)}
         <button type="button" className="choice" aria-pressed={choice === OTHER} onClick={() => choose(OTHER)}>
           <b>{t("nq.other")}</b>
-          <span className="muted small">{t("nq.otherHint")}</span>
+          <span className="muted small">{t("nq.otherShort")}</span>
         </button>
       </div>
       {!isFirst && details}

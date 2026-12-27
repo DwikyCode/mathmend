@@ -218,6 +218,7 @@ describe("alat hitung", () => {
   it("menghitung ulang persamaan di teks", () => {
     expect(wrongEquations("Jadi 4 × 20 + 4 × 3 = 80 + 12 = 92. Lalu 1.000 ÷ 4 = 250.", "id")).toEqual([]);
     expect(wrongEquations("6 × 10 + 6 × □ = 84, 3x − 5x = −2x, and x = 5, so 2 × 5 = 10.", "en")).toEqual([]);
+    expect(wrongEquations("Jika x − 5 = 10, maka x = 15. Lalu 10 = 2x.", "id")).toEqual([]);
     expect(wrongEquations("Then −3 × 7 = 21.", "en")).toEqual(['"−3 × 7 = 21" is not true']);
   });
 });

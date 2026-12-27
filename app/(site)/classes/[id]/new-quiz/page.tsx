@@ -5,6 +5,9 @@ import { getMap, QUESTIONS_PER_SKILL, readySkillIds } from "@/lib/content";
 import { requireClass } from "@/lib/data";
 import { pageTitle } from "@/lib/lang";
 
+/** Menulis dan memeriksa satu materi dengan AI bisa lebih dari satu menit. */
+export const maxDuration = 300;
+
 export const generateMetadata = pageTitle("nq.title");
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
