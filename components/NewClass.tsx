@@ -41,7 +41,7 @@ export function NewClass() {
   }
 
   return (
-    <form className="stack rise" onSubmit={submit}>
+    <form className="stack new-class rise" onSubmit={submit}>
       <div>
         <Link href="/classes" className="crumb">← {t("nav.classes")}</Link>
         <h1>{t("new.title")}</h1>

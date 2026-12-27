@@ -273,6 +273,11 @@
 .muted { color: var(--muted); }
 .small { font-size: 15px; }
 .stack { display: grid; gap: 22px; max-width: 760px; }
+/* Kelas baru: satu kolom di tengah seperti formulir akun. Tidak ditengahkan atas-bawah, karena daftar namanya bertambah saat ditempel. */
+.new-class { width: 100%; max-width: 520px; margin: 0 auto; }
+.new-class h1 { text-align: center; }
+.new-class .btn { width: 100%; min-height: 50px; }
+@media (min-width: 641px) { .new-class { padding-top: 16px; } }
 .stack > * { min-width: 0; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .section { margin-top: 40px; }
