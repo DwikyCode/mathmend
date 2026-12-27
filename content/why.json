@@ -35,6 +35,14 @@
     "fraction-decimal-percent": {
       "text_en": "Students write one number as a fraction, a decimal, and a percent, so they see that the value stays the same. Worked examples come before practice.",
       "text_id": "Siswa menulis satu bilangan sebagai pecahan, desimal, dan persen, supaya terlihat nilainya tetap sama. Contoh dikerjakan dulu sebelum siswa berlatih.",
-      "references": ["E", "A"] }
+      "references": ["E", "A"] },
+    "decimal-multiply-divide": {
+      "text_en": "Students multiply easy whole numbers first, then decide where the decimal point goes. Worked examples come before practice.",
+      "text_id": "Siswa mengalikan bilangan bulat yang mudah dulu, baru menentukan letak komanya. Contoh dikerjakan dulu sebelum siswa berlatih.",
+      "references": ["A", "E"] },
+    "units-conversion": {
+      "text_en": "Students first decide whether the number should get larger or smaller, then calculate. Worked examples come before practice.",
+      "text_id": "Siswa menentukan dulu apakah bilangannya menjadi lebih besar atau lebih kecil, baru menghitung. Contoh dikerjakan dulu sebelum siswa berlatih.",
+      "references": ["A"] }
   }
 }

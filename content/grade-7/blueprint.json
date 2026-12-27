@@ -459,6 +459,108 @@
         { "mistake": "fdp-one-over", "how": "1 / a", "see": "Contoh: 60% menjadi pecahan" }
       ],
       "fits": ["gcd(a, 100) = 5", "ones(a) = 5", "tens(a) > 2", "a < 50"]
+    },
+    {
+      "id": "g7-ch3-dec-q1",
+      "example_en": "0.3 × 0.2 was answered {answer}.", "example_id": "0,3 × 0,2 dijawab {answer}.",
+      "tests_en": "Placing the decimal point in a product.", "tests_id": "Menentukan letak koma pada hasil kali.",
+      "form_en": "a × b", "form_id": "a × b",
+      "same_en": "Two decimals with one decimal place, and a product less than 0.1.", "same_id": "Dua desimal satu angka di belakang koma, dan hasil kalinya kurang dari 0,1.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a * b",
+      "mistakes": [
+        { "mistake": "dec-one-place", "how": "a * b * 10", "see": "Contoh: 0,6 × 0,3" },
+        { "mistake": "dec-ignores-point", "how": "a * b * 100", "see": "Contoh: 0,6 × 0,3" },
+        { "mistake": "dec-adds", "how": "a + b", "see": "Contoh: 0,6 × 0,3" }
+      ],
+      "fits": ["a < 1", "b < 1", "a != b", "a * b < 0.1"]
+    },
+    {
+      "id": "g7-ch3-dec-q2",
+      "example_en": "6 ÷ 0.5 was answered {answer}.", "example_id": "6 ÷ 0,5 dijawab {answer}.",
+      "tests_en": "Dividing a whole number by a decimal.", "tests_id": "Membagi bilangan bulat dengan desimal.",
+      "form_en": "a ÷ b", "form_id": "a ÷ b",
+      "same_en": "A one-digit number divided by 0.5, with a two-digit result.", "same_id": "Bilangan satu angka dibagi 0,5, dan hasilnya dua angka.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a / b",
+      "mistakes": [
+        { "mistake": "dec-ignores-point", "how": "a / (b * 10)", "see": "Contoh: 4 ÷ 0,2" },
+        { "mistake": "dec-multiplies-instead", "how": "a * b", "see": "Contoh: 4 ÷ 0,2" },
+        { "mistake": "dec-subtracts", "how": "a - b", "see": "Contoh: 4 ÷ 0,2" }
+      ],
+      "fits": ["b = 0.5", "a < 10", "a / b >= 10"]
+    },
+    {
+      "id": "g7-ch3-dec-q3",
+      "example_en": "The question “One kilogram costs Rp14,000. How much do 2.5 kg cost?” was answered {answer}.", "example_id": "Soal “Satu kilogram harganya Rp14.000. Berapa harga 2,5 kg?” dijawab {answer}.",
+      "tests_en": "Multiplying a price by a decimal amount.", "tests_id": "Mengalikan harga dengan banyaknya yang berupa desimal.",
+      "form_en": "The price of b kg if one kilogram costs a", "form_id": "Harga b kg kalau harga satu kilogram a",
+      "same_en": "A price in thousands, and an amount that ends in a half.", "same_id": "Harga dalam ribuan, dan banyaknya berakhir setengah.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a * b",
+      "mistakes": [
+        { "mistake": "dec-whole-part-only", "how": "a * floor(b)", "see": "Contoh: harga 3,5 kg tepung" },
+        { "mistake": "dec-ignores-point", "how": "a * b * 10", "see": "Contoh: harga 3,5 kg tepung" },
+        { "mistake": "dec-divides-instead", "how": "a / b", "see": "Contoh: harga 3,5 kg tepung" }
+      ],
+      "fits": ["a >= 10000", "a <= 20000", "b - floor(b) = 0.5", "b < 3"]
+    },
+    {
+      "id": "g7-ch3-uni-q1",
+      "example_en": "3.5 km in meters was answered {answer}.", "example_id": "3,5 km dalam meter dijawab {answer}.",
+      "tests_en": "Changing a large unit of length to a small one.", "tests_id": "Mengubah satuan panjang yang besar ke yang kecil.",
+      "form_en": "a km in meters", "form_id": "a km dalam meter",
+      "same_en": "Kilometers with one decimal place, and a four-digit result.", "same_id": "Kilometer satu angka di belakang koma, dan hasilnya empat angka.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a * 1000",
+      "mistakes": [
+        { "mistake": "uni-uses-hundred", "how": "a * 100", "see": "Contoh: 4,2 km ke meter" },
+        { "mistake": "uni-uses-ten", "how": "a * 10", "see": "Contoh: 4,2 km ke meter" },
+        { "mistake": "uni-wrong-way", "how": "a / 1000", "see": "Contoh: 4,2 km ke meter" }
+      ],
+      "fits": ["a > 1", "a < 10", "floor(a) < a"]
+    },
+    {
+      "id": "g7-ch3-uni-q2",
+      "example_en": "750 grams in kilograms was answered {answer}.", "example_id": "750 gram dalam kilogram dijawab {answer}.",
+      "tests_en": "Changing a small unit of mass to a large one.", "tests_id": "Mengubah satuan berat yang kecil ke yang besar.",
+      "form_en": "a grams in kilograms", "form_id": "a gram dalam kilogram",
+      "same_en": "Three-digit grams that end in 50, and a result less than 1.", "same_id": "Gram tiga angka yang berakhir 50, dan hasilnya kurang dari 1.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a / 1000",
+      "mistakes": [
+        { "mistake": "uni-uses-hundred", "how": "a / 100", "see": "Contoh: 300 gram ke kilogram" },
+        { "mistake": "uni-wrong-way", "how": "a * 1000", "see": "Contoh: 300 gram ke kilogram" },
+        { "mistake": "uni-uses-ten", "how": "a / 10", "see": "Contoh: 300 gram ke kilogram" }
+      ],
+      "fits": ["a < 1000", "a > 100", "tens(a) = 5", "ones(a) = 0"]
+    },
+    {
+      "id": "g7-ch3-uni-q3",
+      "example_en": "2.5 hours in minutes was answered {answer}.", "example_id": "2,5 jam dalam menit dijawab {answer}.",
+      "tests_en": "Changing hours to minutes when the hours are a decimal.", "tests_id": "Mengubah jam ke menit kalau jamnya berupa desimal.",
+      "form_en": "a hours in minutes", "form_id": "a jam dalam menit",
+      "same_en": "A number of hours that ends in a half, and a three-digit result.", "same_id": "Banyaknya jam berakhir setengah, dan hasilnya tiga angka.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a * 60",
+      "mistakes": [
+        { "mistake": "uni-point-as-minutes", "how": "floor(a) * 60 + (a - floor(a)) * 10", "see": "Contoh: 1,5 jam ke menit" },
+        { "mistake": "uni-uses-hundred", "how": "a * 100", "see": "Contoh: 1,5 jam ke menit" },
+        { "mistake": "uni-whole-hours-only", "how": "floor(a) * 60", "see": "Contoh: 1,5 jam ke menit" }
+      ],
+      "fits": ["a - floor(a) = 0.5", "a > 2", "a < 5"]
     }
   ]
 }
