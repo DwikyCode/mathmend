@@ -5,6 +5,7 @@ import { isExample } from "@/lib/demo-guide";
 import { classInsight } from "@/lib/insight";
 import { quizLabels } from "@/lib/labels";
 import { pageTitle } from "@/lib/lang";
+import { stampOf } from "@/lib/live";
 import { classResult } from "@/lib/results";
 
 export const generateMetadata = pageTitle("home.step2");
@@ -21,7 +22,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; q
       <ClassHead classId={id} quizId={quiz.id} at={2} />
       <main className="panel">
         <Results
-          classId={id} quizId={quiz.id} code={quiz.code} isOpen={quiz.is_open} shared={quiz.bridge_open} isDemo={room.is_sample} isSample={room.is_sample && isExample(attempts)} labels={quizLabels(quiz)} result={result} insight={insight}
+          classId={id} quizId={quiz.id} code={quiz.code} isOpen={quiz.is_open} shared={quiz.bridge_open} isDemo={room.is_sample} isSample={room.is_sample && isExample(attempts)} stamp={stampOf(attempts, opened)} labels={quizLabels(quiz)} result={result} insight={insight}
           mine={room.is_sample ? opened.filter((o) => o.device_key_hash).map((o) => o.student_id) : []}
         />
       </main>

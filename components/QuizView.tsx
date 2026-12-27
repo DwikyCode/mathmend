@@ -6,10 +6,12 @@ import { deleteQuiz, setQuizOpen } from "@/app/actions";
 import { pick, useLang } from "@/lib/i18n";
 import type { quizLabels } from "@/lib/labels";
 import { stepPath } from "@/lib/next-action";
+import type { Progress } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import type { Item } from "@/lib/types";
 import { Ask } from "./Ask";
 import { CopyButton } from "./CopyButton";
+import { Live } from "./Live";
 import { Menu } from "./Menu";
 import { QuestionKey } from "./QuestionKey";
 import { ShareLink } from "./ShareLink";
@@ -18,13 +20,17 @@ type Props = {
   classId: string; quizId: string; code: string; isOpen: boolean; finished: number; total: number;
   /** Sudah cukup siswa yang selesai untuk melihat hasil kelas. */
   enough: boolean;
+  /** Siswa yang selesai, sedang mengerjakan, dan belum membuka. */
+  counts: Progress;
+  /** Sidik keadaan kuis ini, untuk status langsung. */
+  stamp: string;
   labels: ReturnType<typeof quizLabels>;
   /** Semua versi soal untuk setiap nomor, versi A di depan. */
   numbers: Item[][];
 };
 
 /** Langkah 1: menyalin link kuis, lalu melihat hasil setelah cukup siswa selesai. Soal dan kuncinya tertutup. */
-export function QuizView({ classId, quizId, code, isOpen, finished, total, enough, labels, numbers }: Props) {
+export function QuizView({ classId, quizId, code, isOpen, finished, total, enough, counts, stamp, labels, numbers }: Props) {
   const t = useSite();
   const { lang } = useLang();
   const [busy, start] = useTransition();
@@ -45,6 +51,8 @@ export function QuizView({ classId, quizId, code, isOpen, finished, total, enoug
         <div className="verdict-text">
           <h1>{enough ? t("share.enough", n) : finished ? t("results.few", n) : t("share.title")}</h1>
           <p>{t(!isOpen ? "quiz.closedText" : enough ? "share.enoughText" : finished ? "share.fewText" : "quiz.linkText")}</p>
+          {/* Jumlah yang selesai sudah ada di judulnya. */}
+          <Live classId={classId} quizId={quizId} stamp={stamp} quiz={finished < total ? { ...counts, finished: 0 } : null} practice={null} />
           {isOpen && <ShareLink path={`/q/${code}`} label={t("share.title")} />}
           {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
         </div>

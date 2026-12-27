@@ -1,14 +1,12 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState, useTransition, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { resetAttempt, resetSheet } from "@/app/actions";
 import type { Insight } from "@/lib/insight";
 import type { quizLabels } from "@/lib/labels";
 import { GROUPS, type ClassResult, type Group, type ResultRow } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import { Ask } from "./Ask";
-import { Again } from "./Icons";
 import { WrongAnswers } from "./Insight";
 import { Menu } from "./Menu";
 import { useTopic } from "./Topic";
@@ -21,8 +19,8 @@ type Props = Ids & {
   /** Panduan demo: di baris judul daftar, dan di bawah rincian siswa yang terbuka di HP. */
   hint?: ReactNode;
   after?: ReactNode;
-  /** Masih ada siswa yang ditunggu, jadi hasilnya bisa dimuat ulang. */
-  refresh: boolean;
+  /** Ringkasan pengerjaan yang berubah sendiri. */
+  live?: ReactNode;
   /** Hanya diisi selama panduan demo mengajak menekan sebuah nama: nama yang disorot. Nama mana pun boleh ditekan. */
   look?: { id: string; done: () => void };
 };
@@ -62,7 +60,7 @@ function useAdvice({ labels }: Pick<Props, "labels">) {
 }
 
 /** Rincian satu siswa: tindakan guru dulu, lalu hasil setelah latihan, jawaban yang belum tepat, dan nilai kuis per materi. */
-function Detail({ row, classId, quizId, labels, result, wrong }: { row: ResultRow } & Omit<Props, "shared" | "hint" | "after" | "refresh" | "look">) {
+function Detail({ row, classId, quizId, labels, result, wrong }: { row: ResultRow } & Omit<Props, "shared" | "hint" | "after" | "live" | "look">) {
   const t = useSite();
   const topic = useTopic(labels);
   const advice = useAdvice({ labels });
@@ -107,12 +105,10 @@ function Detail({ row, classId, quizId, labels, result, wrong }: { row: ResultRo
 type Filters = { group?: Group; start?: string; doubt?: "yes" };
 
 /** Daftar siswa menurut tindakan guru. Hanya satu siswa yang terbuka: di laptop di samping daftar, di HP di bawah namanya. */
-export function StudentList({ classId, quizId, labels, result, shared, wrong, hint, after, refresh, look }: Props) {
+export function StudentList({ classId, quizId, labels, result, shared, wrong, hint, after, live, look }: Props) {
   const t = useSite();
   const topic = useTopic(labels);
   const line = useLine({ labels, result, shared });
-  const router = useRouter();
-  const [busy, begin] = useTransition();
   const [filters, setFilters] = useState<Filters>({});
   const [choosing, setChoosing] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
@@ -143,11 +139,11 @@ export function StudentList({ classId, quizId, labels, result, shared, wrong, hi
         <h2>{t("results.students")}</h2>
         <p className="muted small" aria-live="polite">{shown.length < rows.length ? t("filter.count", { n: shown.length, total: rows.length }) : ""}</p>
         {hint}
-        {refresh && <button type="button" className="link refresh" disabled={busy} aria-busy={busy} onClick={() => begin(() => router.refresh())}><Again />{t("quiz.refresh")}</button>}
         <Menu className="more drop" label={t("more")}>
           <button type="button" className="link" aria-expanded={choosing} onClick={(e) => { setChoosing(!choosing); e.currentTarget.closest("details")!.open = false; }}>{t(choosing ? "filter.hide" : "filter")}</button>
         </Menu>
       </div>
+      {live}
       {Object.values(filters).some(Boolean) && (
         <div className="chips">
           {options.map(({ key, name, options }) => {

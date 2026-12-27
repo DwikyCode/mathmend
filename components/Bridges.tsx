@@ -7,13 +7,14 @@ import { pick, useLang } from "@/lib/i18n";
 import type { quizLabels } from "@/lib/labels";
 import { stepPath } from "@/lib/next-action";
 import { sheetScreens } from "@/lib/screens";
-import { doneWith, readersOf, type ClassResult, type ResultRow } from "@/lib/results";
+import { doneWith, progressOf, readersOf, stillWaiting, type ClassResult, type ResultRow } from "@/lib/results";
 import type { QuizSheet } from "@/lib/sheets";
 import { useSite } from "@/lib/site-text";
 import type { Reason } from "@/lib/types";
 import { Ask } from "./Ask";
 import { CopyButton } from "./CopyButton";
 import { Hint, useDemoKept } from "./DemoGuide";
+import { Live } from "./Live";
 import { QuizAct } from "./QuizAct";
 import { QuestionKey } from "./QuestionKey";
 import { SheetBody, useBlockTitle } from "./SheetBody";
@@ -25,6 +26,8 @@ type Props = Ids & {
   code: string; isOpen: boolean; quizOpen: boolean;
   /** Kuis contoh di kelas demo; kuis buatan pengunjung sendiri tidak dipandu. */
   isSample: boolean;
+  /** Sidik keadaan kuis ini, untuk status langsung. */
+  stamp: string;
   labels: ReturnType<typeof quizLabels>; result: ClassResult; sheets: QuizSheet[];
 };
 
@@ -75,7 +78,7 @@ function Why({ reason }: { reason: Reason }) {
 }
 
 /** Langkah 3: latihan yang dipakai kelas di atas dengan satu tombol, sisanya tertutup. */
-export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, labels, result, sheets }: Props) {
+export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, stamp, labels, result, sheets }: Props) {
   const t = useSite();
   const topic = useTopic(labels);
   const [busy, begin] = useTransition();
@@ -137,6 +140,7 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, lab
             : t(counts.finished ? "bridge.nobody" : "classes.none")}</p>
           <h1>{main ? <>{t("bridge.main")} <mark>{topic(main.skill, true)}</mark></> : t(early ? "bridge.early" : enough ? "bridge.allReady" : "bridge.title")}</h1>
           <p>{t(isOpen ? (isSample ? "demo.shared" : "bridge.openText") : early && rows.length && !quizOpen ? "quiz.closedText" : "bridge.sameLink")}</p>
+          <Live classId={classId} quizId={quizId} stamp={stamp} quiz={null} practice={progressOf(rows, isOpen).practice} watch={stillWaiting(rows, isOpen)} />
           {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
         </div>
         <div className="verdict-act">

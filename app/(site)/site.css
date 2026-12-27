@@ -498,9 +498,15 @@ a.link { display: inline-flex; align-items: center; }
 .class-detail h2 { margin-bottom: 8px; color: var(--ink); font-size: 17px; }
 .class-detail section p + p { margin-top: 6px; }
 .verdict-act > .link { justify-self: center; text-decoration: none; }
-.refresh { display: inline-flex; align-items: center; gap: 6px; }
-.refresh svg { width: 19px; height: 19px; }
-/* Judul daftar siswa, dengan filter dan tombol muat ulang di ujung kanan */
+/* Status pengerjaan yang berubah sendiri */
+.live { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; }
+.live b { font-weight: 600; }
+.live .auto { display: inline-flex; align-items: baseline; gap: 7px; }
+.live .auto::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
+.live .auto.lost { color: #6b4e00; }
+.live .auto.lost::before { background: #c9a227; }
+.list-head + .live { margin: -2px 0 12px; }
+/* Judul daftar siswa, dengan filter di ujung kanan */
 .list-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 8px; }
 .list-head p { flex: 1 1 200px; }
 .list-head p:empty { flex-basis: 0; }
@@ -692,8 +698,8 @@ a.link { display: inline-flex; align-items: center; }
   @keyframes call { 50% { box-shadow: 0 0 0 3px var(--paper), 0 0 0 10px rgb(255 211 77 / .55); } }
   .demo-form button[aria-busy="true"]::after { animation: sweep 1.1s ease-in-out infinite alternate; }
   @keyframes sweep { to { background-position: 100% 0; } }
-  .refresh[aria-busy="true"] svg { animation: turn 900ms linear infinite; }
-  @keyframes turn { to { rotate: 1turn; } }
+  .live .auto:not(.lost)::before { animation: live 2.4s ease-in-out infinite; }
+  @keyframes live { 50% { opacity: .35; } }
   .rise.d1 { animation-delay: 60ms; }
   .rise.d2 { animation-delay: 120ms; }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } }

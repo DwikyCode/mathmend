@@ -138,6 +138,22 @@ export const doneWith = (rows: ResultRow[], skill: string) => rows.filter((r) =>
 /** Masih ada yang ditunggu guru: kuis yang belum selesai, atau latihan yang sudah dibagikan. */
 export const stillWaiting = (rows: ResultRow[], shared: boolean) => rows.some((r) => r.status !== "finished" || (shared && r.sheet !== null));
 
+export type Progress = Record<Status, number>;
+
+/** Berapa siswa yang selesai, sedang mengerjakan, dan belum membuka. null kalau tidak ada lagi yang ditunggu. */
+export function progressOf(rows: ResultRow[], shared: boolean): { quiz: Progress | null; practice: Progress | null } {
+  const count = (list: Status[]): Progress | null => {
+    const n = (s: Status) => list.filter((x) => x === s).length;
+    return list.some((s) => s !== "finished") ? { finished: n("finished"), working: n("working"), none: n("none") } : null;
+  };
+  // Latihan hanya menghitung siswa yang sudah selesai kuis dan memang mendapat latihan.
+  const readers = shared ? rows.filter((r) => r.status === "finished" && (r.sheet || r.sheets.length)) : [];
+  return {
+    quiz: count(rows.map((r) => r.status)),
+    practice: count(readers.map((r) => (r.sheets.some((s) => !s.check) ? "working" : r.sheet ? "none" : "finished"))),
+  };
+}
+
 /** Di kelas demo, hanya siswa ini yang bisa dicoba pengunjung; nama lain sudah dipakai data karangan. */
 export const canTakeQuiz = (r: ResultRow) => r.status === "none";
 export const canOpenSheet = (r: ResultRow) => r.status === "finished" && r.sheet !== null && r.sheets.every((s) => s.check !== null);
