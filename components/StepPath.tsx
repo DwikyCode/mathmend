@@ -62,12 +62,14 @@ const STACK = "(max-width: 860px) and (min-height: 540px)";
 const GAP = 0.45;
 /** Ayunan sejauh ini, dalam tinggi layar, sudah cukup untuk berganti langkah. */
 const NUDGE = 0.08;
-/** Langkah yang baru muncul tetap terlihat paling sedikit selama ini. */
-const REST = 700;
+/** Setiap langkah tetap terlihat paling sedikit selama ini. Langkah kedua dan ketiga sedikit lebih lama daripada yang pertama. */
+const REST = [700, 1_150, 1_150];
 /** Roda atau trackpad yang diam selama ini, lalu bergerak lagi, berarti ayunan baru. */
 const PAUSE = 160;
-/** Roda yang diputar tanpa henti tetap berganti langkah setelah selama ini. */
+/** Roda yang diputar tanpa henti tetap berganti langkah setelah selama ini. Usapan jari tidak: sisa lajunya bisa lebih lama dari ini. */
 const STAY = 1_500;
+/** Gulirannya baru dianggap bukan dari jari, roda, atau tombol kalau ayunan terakhir sudah selama ini. */
+const IDLE = 4_000;
 
 /**
  * Tiga langkah di halaman depan. Gulirannya hanya memicu; geraknya lalu berjalan sendiri sampai selesai (lihat site.css).
@@ -103,6 +105,7 @@ export function StepPath() {
     let changed = 0;
     let scrolled = 0;
     let begun = 0;
+    let touched = false;
 
     const place = () => -section.getBoundingClientRect().top;
     const start = () => {
@@ -132,7 +135,7 @@ export function StepPath() {
         hold(p);
       } else if (!leaving) {
         const move = p - origin;
-        const free = now - changed > (spent ? STAY : REST);
+        const free = now - changed > (!spent ? REST[shown] : touched ? Infinity : STAY);
         if (free && (spent || Math.abs(move) > NUDGE * innerHeight)) {
           const next = shown + (spent ? Math.sign(p - GAP * (shown + 1) * innerHeight) : Math.sign(move));
           if (next < 0 || next > last) {
@@ -167,11 +170,15 @@ export function StepPath() {
     const scroll = () => {
       const now = performance.now();
       // Bergerak lagi setelah diam, tanpa ada ayunan baru.
-      if (now - scrolled > 400 && begun < scrolled) loose = true;
+      if (now - scrolled > 400 && begun < scrolled && now - begun > IDLE) loose = true;
       scrolled = now;
       // Langsung, bukan di gambar berikutnya, supaya ayunan kencang tertahan sebelum terlihat keluar.
       if (held()) draw();
       else ask();
+    };
+    const touch = () => {
+      touched = true;
+      start();
     };
     let wheeled = 0;
     let pace = 0;
@@ -179,12 +186,18 @@ export function StepPath() {
       const now = performance.now();
       const push = Math.abs(e.deltaY);
       // Trackpad: dorongan baru di tengah sisa laju terlihat dari lajunya yang tiba-tiba naik.
-      if (now - wheeled > PAUSE || (push > 40 && push > pace * 2.5)) start();
+      if (now - wheeled > PAUSE || (push > 40 && push > pace * 2.5)) {
+        touched = false;
+        start();
+      }
       [wheeled, pace] = [now, now - wheeled > PAUSE ? push : pace * 0.7 + push * 0.3];
     };
     const key = (e: KeyboardEvent) => {
       if (e.key === "Home" || e.key === "End") loose = true;
-      else if (!e.repeat) start();
+      else if (!e.repeat) {
+        touched = false;
+        start();
+      }
     };
     const click = (e: MouseEvent) => {
       if ((e.target as Element).closest?.('a[href*="#"]')) loose = true;
@@ -192,7 +205,7 @@ export function StepPath() {
     draw();
     const quiet = { passive: true };
     addEventListener("scroll", scroll, quiet);
-    addEventListener("touchstart", start, quiet);
+    addEventListener("touchstart", touch, quiet);
     addEventListener("wheel", wheel, quiet);
     addEventListener("keydown", key);
     addEventListener("click", click);
@@ -201,7 +214,7 @@ export function StepPath() {
     return () => {
       cancelAnimationFrame(frame);
       removeEventListener("scroll", scroll);
-      removeEventListener("touchstart", start);
+      removeEventListener("touchstart", touch);
       removeEventListener("wheel", wheel);
       removeEventListener("keydown", key);
       removeEventListener("click", click);
