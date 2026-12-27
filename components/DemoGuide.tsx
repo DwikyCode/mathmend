@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import type { Guide, Kept } from "@/lib/demo-guide";
 import { groupOf, type ResultRow } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
@@ -41,13 +41,32 @@ type HintProps = {
   children: ReactNode;
 };
 
+/** Lama tombol tujuan memanggil, sama dengan animasi `called` di site.css. */
+const CALL = 2_400;
+
+/** Membawa pengunjung ke bagian yang harus ditekan, lalu bagian itu bergerak sebentar supaya jelas yang mana. */
+function callTarget(e: MouseEvent) {
+  const target = [...document.querySelectorAll<HTMLElement>(".demo-target")].find((x) => x.getClientRects().length > 0);
+  if (!target) return; // Tautannya tetap membawa ke bagian halamannya.
+  e.preventDefault();
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const { top, bottom } = target.getBoundingClientRect();
+  if (top < 70 || bottom > innerHeight - 20) target.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+  target.focus({ preventScroll: true });
+  // Dilepas dulu supaya panggilannya berulang kalau ajakannya ditekan lagi.
+  target.classList.remove("called");
+  void target.offsetWidth;
+  target.classList.add("called");
+  setTimeout(() => target.classList.remove("called"), CALL);
+}
+
 /** Satu ajakan di kelas demo. Selalu menempati ruangnya sendiri, jadi tidak pernah menutupi isi halaman. */
 export function Hint({ point, only, jump, children }: HintProps) {
   const t = useSite();
   const text = <p><b>{t("demo.lead")}</b> {children}</p>;
   return (
     <aside className={["demo-hint", point, only].filter(Boolean).join(" ")} aria-live="polite">
-      {jump ? <a className="demo-jump" href={jump.href}>{text}<Jump to={jump.to} /></a> : text}
+      {jump ? <a className="demo-jump" href={jump.href} onClick={callTarget}>{text}<Jump to={jump.to} /></a> : text}
     </aside>
   );
 }

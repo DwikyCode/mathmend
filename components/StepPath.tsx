@@ -60,6 +60,8 @@ const WIDE = "(min-width: 861px) and (min-height: 560px)";
 const STACK = "(max-width: 860px) and (min-height: 540px)";
 /** Pindah ke langkah kedua dan ketiga setelah digulir sejauh ini, dalam tinggi layar. */
 const TURNS = [0.35, 1.05];
+/** Kembalinya sedikit lebih akhir, supaya guliran kecil di sekitar batas tidak membolak-balik halamannya. */
+const SLACK = 0.1;
 
 /**
  * Tiga langkah di halaman depan. Gulirannya hanya memicu; geraknya lalu berjalan sendiri sampai selesai (lihat site.css).
@@ -79,6 +81,7 @@ export function StepPath() {
     const stack = matchMedia(STACK);
     const steps = [...ol.children] as HTMLElement[];
     let frame = 0;
+    let turned = 0;
     const draw = () => {
       frame = 0;
       const pinned = !calm.matches && wide.matches;
@@ -90,7 +93,8 @@ export function StepPath() {
       // Jumlah langkah yang sudah dimulai.
       let begun = steps.length;
       if (pinned || stacked) {
-        begun = top > innerHeight * 0.4 ? 0 : 1 + TURNS.filter((t) => -top >= t * innerHeight).length;
+        turned = TURNS.filter((t, i) => -top >= (t - (i < turned ? SLACK : 0)) * innerHeight).length;
+        begun = top > innerHeight * 0.4 ? 0 : 1 + turned;
         ol.style.setProperty("--page", String(Math.max(0, begun - 1)));
       } else if (!calm.matches) {
         const tops = steps.map((li) => li.getBoundingClientRect().top);

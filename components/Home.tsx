@@ -79,10 +79,29 @@ export function Home({ known }: { known: boolean }) {
             <StepPath />
           </div>
         </section>
-        <div className="wrap">
-          <footer className="home-foot"><Both text="home.note" /></footer>
-        </div>
       </main>
+      <footer className="home-foot">
+        <div className="wrap">
+          <div className="foot-call">
+            <div>
+              <h2><Both text="foot.title" /></h2>
+              <p><Both text="foot.scope" /></p>
+            </div>
+            <div className="hero-actions">
+              <DemoButton><Both text="home.demo" /></DemoButton>
+              <Link href="/classes/new" className="btn light"><Both text="home.cta" /></Link>
+            </div>
+          </div>
+          <div className="foot-end">
+            <span className="brand"><Mark /><span>MathMend</span></span>
+            <p><Both text="home.note" /></p>
+            <nav aria-label={t("foot.links")}>
+              <a href="#how"><Both text="nav.how" /></a>
+              <Link href={known ? "/classes" : "/sign-in"}><Both text={known ? "nav.classes" : "nav.open"} /></Link>
+            </nav>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
