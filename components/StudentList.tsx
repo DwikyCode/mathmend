@@ -7,6 +7,7 @@ import type { quizLabels } from "@/lib/labels";
 import { GROUPS, type ClassResult, type Group, type ResultRow } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import { Ask } from "./Ask";
+import { Funnel } from "./Icons";
 import { WrongAnswers } from "./Insight";
 import { Menu } from "./Menu";
 import { useTopic } from "./Topic";
@@ -75,7 +76,7 @@ function Detail({ row, classId, quizId, labels, result, wrong }: { row: ResultRo
           <h4>{t("after.title")}</h4>
           <dl>
             {sheets.map((s) => (
-              <div key={s.skill}><dt>{topic(s.skill)}</dt><dd>{s.check ? t("quizzes.of", { n: s.check.correct, total: s.check.of }) : t("line.practicing")}</dd></div>
+              <div key={s.skill}><dt>{topic(s.skill)}</dt><dd>{s.check ? t("line.score", { n: s.check.correct, total: s.check.of }) : t("line.practicing")}</dd></div>
             ))}
           </dl>
         </section>
@@ -85,8 +86,8 @@ function Detail({ row, classId, quizId, labels, result, wrong }: { row: ResultRo
         <section>
           <h4>{t("detail.quiz")}</h4>
           <dl>
-            {r.scores.map((s) => <div key={s.skill}><dt>{topic(s.skill)}</dt><dd>{t("quizzes.of", { n: s.correct, total: s.of })}</dd></div>)}
-            <div className="sum"><dt>{t("detail.total")}</dt><dd>{t("quizzes.of", { n: r.correct, total: result.questions })}</dd></div>
+            {r.scores.map((s) => <div key={s.skill}><dt>{topic(s.skill)}</dt><dd>{t("line.score", { n: s.correct, total: s.of })}</dd></div>)}
+            <div className="sum"><dt>{t("detail.total")}</dt><dd>{t("line.score", { n: r.correct, total: result.questions })}</dd></div>
           </dl>
           {r.paper && <p className="muted small">{t("paper.note")}</p>}
           {r.blank > 0 && !r.doubts.includes("blank") && <p className="muted small">{t("detail.blank", { n: r.blank })}</p>}
@@ -140,9 +141,7 @@ export function StudentList({ classId, quizId, labels, result, shared, wrong, hi
         <h2>{t("results.students")}</h2>
         <p className="muted small" aria-live="polite">{shown.length < rows.length ? t("filter.count", { n: shown.length, total: rows.length }) : ""}</p>
         {hint}
-        <Menu className="more drop" label={t("more")}>
-          <button type="button" className="link" aria-expanded={choosing} onClick={(e) => { setChoosing(!choosing); e.currentTarget.closest("details")!.open = false; }}>{t(choosing ? "filter.hide" : "filter")}</button>
-        </Menu>
+        {rows.length > 0 && <button type="button" className="link list-tool" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}><Funnel />{t("filter")}</button>}
       </div>
       {live}
       {Object.values(filters).some(Boolean) && (

@@ -10,7 +10,6 @@ import type { Progress } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import type { Item } from "@/lib/types";
 import { Ask } from "./Ask";
-import { CopyButton } from "./CopyButton";
 import { Live } from "./Live";
 import { Menu } from "./Menu";
 import { QuestionKey } from "./QuestionKey";
@@ -40,8 +39,9 @@ export function QuizView({ classId, quizId, code, isOpen, finished, total, enoug
   // Tombol utamanya menyalin link sampai cukup siswa selesai; sesudah itu, melihat hasil.
   const done = enough || (!isOpen && finished > 0);
   const n = { n: finished, total };
+  // Selama kuisnya dibuka, menyalin link ada di kotak link-nya, jadi di sini tinggal melihatnya seperti siswa.
   const link = isOpen
-    ? <CopyButton key="link" path={`/q/${code}`} label="quiz.copy" className={done ? "btn light" : "btn"} />
+    ? <a key="link" href={`/q/${code}`} className="btn light">{t("quiz.preview")}</a>
     : <button key="link" type="button" className={done ? "btn light" : "btn"} disabled={busy} onClick={() => setOpen(true)}>{t("quiz.reopen")}</button>;
   const next = <Link key="next" href={stepPath(classId, quizId, 2)} className={done ? "btn" : "btn light"}>{t("next.results")}</Link>;
 
@@ -53,10 +53,10 @@ export function QuizView({ classId, quizId, code, isOpen, finished, total, enoug
           <p>{t(!isOpen ? "quiz.closedText" : enough ? "share.enoughText" : finished ? "share.fewText" : "quiz.linkText")}</p>
           {/* Jumlah yang selesai sudah ada di judulnya. */}
           <Live classId={classId} quizId={quizId} stamp={stamp} quiz={finished < total ? { ...counts, finished: 0 } : null} practice={null} />
-          {isOpen && <ShareLink path={`/q/${code}`} label={t("share.title")} />}
+          {isOpen && <ShareLink path={`/q/${code}`} label={t("share.title")} main={!done} />}
           {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
         </div>
-        <div className="verdict-act">{done ? [next, link] : [link, next]}</div>
+        <div className="verdict-act">{done || isOpen ? [next, link] : [link, next]}</div>
         <p className="verdict-foot muted small"><b>{t("nq.step2")}:</b> {labels.skills.map((s, i) => (i ? pick(s, "short", lang).toLowerCase() : pick(s, "short", lang))).join(", ")}. {!done && isOpen && `${t("quiz.once")} ${t("quiz.tip")}`}</p>
       </section>
 

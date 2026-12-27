@@ -152,7 +152,7 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, sta
         </div>
         {isOpen && (
           <div className="row verdict-foot">
-            <a className="link" href={`/q/${code}`} target="_blank" rel="noreferrer">{t("quiz.preview")}</a>
+            <a className="link" href={`/q/${code}`}>{t("quiz.preview")}</a>
             <button type="button" className="link" disabled={busy} onClick={() => share(false)}>{t("bridge.close")}</button>
           </div>
         )}

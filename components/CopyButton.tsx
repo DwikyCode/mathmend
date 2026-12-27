@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useSite, type SiteKey } from "@/lib/site-text";
+import { Copy, Done } from "./Icons";
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -20,10 +21,10 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-type Props = { path: string; label: SiteKey; className?: string; /** Nama kelas atau bab, untuk pembaca layar. */ name?: string };
+type Props = { path: string; label: SiteKey; className?: string; /** Nama kelas atau bab, untuk pembaca layar. */ name?: string; /** Hanya ikon. Setelah tersalin, ikonnya menjadi centang dan gelembung kecil muncul di atasnya. */ icon?: boolean };
 
 /** Menyalin link untuk siswa. Kalau browser menolak, link-nya ditampilkan supaya bisa disalin sendiri. */
-export function CopyButton({ path, label, className = "btn", name }: Props) {
+export function CopyButton({ path, label, className = "btn", name, icon }: Props) {
   const t = useSite();
   const [copied, setCopied] = useState(false);
   const text = t(copied ? "quiz.copied" : label);
@@ -35,5 +36,10 @@ export function CopyButton({ path, label, className = "btn", name }: Props) {
     setTimeout(() => setCopied(false), 2000);
   }
 
+  if (icon) return (
+    <button type="button" className={copied ? `${className} copied` : className} onClick={copy} aria-label={text} title={t(label)}>
+      {copied ? <Done /> : <Copy />}<span className="copy-bubble" role="status">{copied && t("quiz.copiedShort")}</span>
+    </button>
+  );
   return <button type="button" className={className} onClick={copy} aria-live="polite" aria-label={name && `${text}: ${name}`}>{text}</button>;
 }

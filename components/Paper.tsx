@@ -91,7 +91,7 @@ export function Paper({ classId, quizId, skills, most, students, photo }: Props)
                       />
                     </td>
                   ))}
-                  <td className="sum">{state(s) === "full" ? t("quizzes.of", { n: ids.reduce((sum, k) => sum + Number(drafts[s.id][k]), 0), total: most * ids.length }) : ""}</td>
+                  <td className="sum">{state(s) === "full" ? t("line.score", { n: ids.reduce((sum, k) => sum + Number(drafts[s.id][k]), 0), total: most * ids.length }) : ""}</td>
                 </>
               )}
             </tr>
