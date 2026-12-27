@@ -36,13 +36,15 @@ function Piece({ step }: { step: 1 | 2 | 3 }) {
 const START = 0.6;
 /** Mendatar hanya di layar yang cukup lebar dan cukup tinggi untuk satu halaman penuh. */
 const WIDE = "(min-width: 861px) and (min-height: 560px)";
-/** Mendatar: pindah ke halaman kedua dan ketiga setelah digulir sejauh ini, dalam tinggi layar. */
+/** HP dan tablet: kartunya bertumpuk di satu tempat, kalau layarnya cukup tinggi untuk satu kartu. */
+const STACK = "(max-width: 860px) and (min-height: 540px)";
+/** Pindah ke langkah kedua dan ketiga setelah digulir sejauh ini, dalam tinggi layar. */
 const TURNS = [0.35, 1.05];
 
 /**
  * Tiga langkah di halaman depan. Gulirannya hanya memicu; geraknya lalu berjalan sendiri sampai selesai (lihat site.css).
- * Di laptop, bagiannya tertahan dan setiap langkah berganti seperti pindah halaman. Di HP, garisnya tumbuh ke titik berikutnya,
- * lalu langkahnya menyala. Digulir ke atas, semuanya kembali.
+ * Bagiannya tertahan: di laptop setiap langkah berganti ke samping seperti pindah halaman, di HP kartu berikutnya naik menutupi
+ * yang sebelumnya. Digulir ke atas, semuanya kembali. Di layar yang terlalu pendek, langkahnya berurutan ke bawah.
  * Tanpa JavaScript, atau untuk pengguna yang mengurangi animasi, semua langkah tegak dan langsung terlihat.
  */
 export function StepPath() {
@@ -53,17 +55,20 @@ export function StepPath() {
     if (!ol || !section) return;
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
     const wide = matchMedia(WIDE);
+    const stack = matchMedia(STACK);
     const steps = [...ol.children] as HTMLElement[];
     let frame = 0;
     const draw = () => {
       frame = 0;
       const pinned = !calm.matches && wide.matches;
+      const stacked = !calm.matches && stack.matches;
       ol.classList.toggle("live", !calm.matches);
       section.classList.toggle("pinned", pinned);
+      section.classList.toggle("stacked", stacked);
       const top = section.getBoundingClientRect().top;
       // Jumlah langkah yang sudah dimulai.
       let begun = steps.length;
-      if (pinned) {
+      if (pinned || stacked) {
         begun = top > innerHeight * 0.4 ? 0 : 1 + TURNS.filter((t) => -top >= t * innerHeight).length;
         ol.style.setProperty("--page", String(Math.max(0, begun - 1)));
       } else if (!calm.matches) {
