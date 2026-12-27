@@ -7,7 +7,7 @@ import { Both } from "./Both";
 import { DemoButton } from "./DemoButton";
 import { Levels, Mark, Sheet } from "./Icons";
 import { LangToggle } from "./LangToggle";
-import { STEPS, StepArt } from "./StepArt";
+import { StepPath } from "./StepPath";
 
 /** Map kertas. Sisi kiri dan kanan saling bercermin dengan ukuran yang sama. */
 function Folder({ side, label, icon, children }: { side: "left" | "right"; label: string; icon: ReactNode; children: ReactNode }) {
@@ -23,9 +23,6 @@ function Folder({ side, label, icon, children }: { side: "left" | "right"; label
     </div>
   );
 }
-
-/** Penjelasan setiap langkah; nama dan gambarnya sama dengan di dashboard. */
-const STEP_TEXT = { 1: "home.step1text", 2: "home.step2text", 3: "home.step3text" } as const;
 
 /** `known`: browser ini masih menyimpan sesi guru. */
 export function Home({ known }: { known: boolean }) {
@@ -79,18 +76,7 @@ export function Home({ known }: { known: boolean }) {
               <h2><Both text="home.stepsTitle" /></h2>
               <p><Both text="home.stepsText" /></p>
             </div>
-            <ol className="cards">
-              {STEPS.map(([n, title]) => (
-                <li key={n} className="card reveal">
-                  <div>
-                    <span className="step-no" aria-hidden="true">{n}</span>
-                    <h3><Both text={title} /></h3>
-                    <p><Both text={STEP_TEXT[n]} /></p>
-                  </div>
-                  <StepArt step={n} />
-                </li>
-              ))}
-            </ol>
+            <StepPath />
           </section>
           <footer className="home-foot"><Both text="home.note" /></footer>
         </div>

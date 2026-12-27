@@ -63,13 +63,43 @@
 .steps-head h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 650; }
 .steps-head p { color: var(--muted); }
 .step-no { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 14px; border: 2px solid; border-radius: 50%; font-weight: 600; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.card { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 340px; padding: 28px; border-radius: 12px; }
-.card:first-child { border-radius: 40px 12px 12px 40px; background: var(--marker); }
-.card:nth-child(2) { background: var(--tint); }
-.card:last-child { border-radius: 12px 40px 40px 12px; background: var(--navy); color: #fff; }
-.card h3 { margin-bottom: 8px; font-size: 24px; font-weight: 650; }
-.card svg { width: 100%; height: 130px; }
+/* Tiga langkah di sepanjang satu garis. `live`: garis dan langkahnya mengikuti arah gulir; tanpa itu semuanya langsung terlihat. */
+.path-step { --fill: 1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: center; gap: 0 56px; min-height: 400px; }
+.path-step > * { grid-row: 1; }
+.path-art { grid-column: 1; }
+.path-dot { grid-column: 2; }
+.path-text { grid-column: 3; }
+.path-step.s2 .path-art { grid-column: 3; }
+.path-step.s2 .path-text { grid-column: 1; }
+.path-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border: 4px solid var(--paper); border-radius: 50%; background: var(--navy); color: #fff; font-weight: 650; }
+.path-step:not(:last-child)::before, .path-step:not(:last-child)::after { content: ""; position: absolute; top: 50%; left: calc(50% - 2px); width: 4px; height: 100%; background: var(--line); }
+.path-step:not(:last-child)::after { background: var(--navy); transform: scaleY(var(--fill)); transform-origin: top; }
+.path-text p { text-wrap: balance; }
+.path-text { padding: 30px 32px; border-radius: 20px; background: var(--paper); box-shadow: 0 10px 34px rgb(20 31 77 / .13); }
+.path-text h3 { margin-bottom: 8px; font-size: 26px; font-weight: 650; }
+.path-text p { font-size: 17px; }
+/* Potongan halaman di atas bentuk berwarna. */
+.path-art { position: relative; display: grid; place-items: center; min-height: 300px; }
+.path-art::before { content: ""; position: absolute; width: 270px; height: 270px; border-radius: 50%; background: var(--marker); }
+.s2 .path-art::before { width: 220px; height: 220px; border-radius: 28px; background: var(--tint); rotate: 45deg; }
+.s3 .path-art::before { background: var(--navy); }
+.piece { position: relative; display: grid; gap: 10px; width: 250px; padding: 18px 20px; border-radius: 14px; background: var(--paper); box-shadow: 0 12px 30px rgb(20 31 77 / .2); font-size: 15px; }
+.piece b { font-size: 20px; }
+.piece mark { padding: 2px 6px; background: var(--marker); color: inherit; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.piece-top { display: grid; gap: 5px; color: var(--muted); font-size: 13px; }
+.piece-top i { height: 4px; border-radius: 2px; background: var(--navy); }
+.piece-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.piece-options span { display: flex; align-items: center; justify-content: space-between; min-height: 36px; padding: 4px 12px; border: 1px solid transparent; border-radius: 9px; background: var(--wash); }
+.piece-options .picked { border-color: var(--navy); background: var(--tint); font-weight: 600; }
+.piece-options .right { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+.piece-options svg { width: 18px; height: 18px; }
+.piece-row { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--line); }
+/* Belum sampai: titiknya abu-abu, tulisannya samar, gambarnya belum muncul. */
+.live .path-art, .live .path-text, .live .path-dot { transition: opacity 450ms ease-out, transform 450ms ease-out, background-color 300ms, color 300ms, box-shadow 450ms; }
+.live .path-step:not(.on) .path-dot { background: var(--line); color: var(--muted); transform: scale(.8); }
+.live .path-step:not(.on) .path-art { opacity: 0; transform: translateX(-48px) scale(.92); }
+.live .path-step.s2:not(.on) .path-art { transform: translateX(48px) scale(.92); }
+.live .path-step:not(.on) .path-text { opacity: .3; transform: translateY(28px); box-shadow: none; }
 .home-foot { padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); }
 
 /* ---------- Halaman guru ---------- */
@@ -522,9 +552,8 @@ a.link { display: inline-flex; align-items: center; }
   .rise.d1 { animation-delay: 60ms; }
   .rise.d2 { animation-delay: 120ms; }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
-  @media (hover: hover) { .card:hover { transform: translateY(-3px); } }
   .folder-sheet { transition: translate 200ms ease-out; }
-  .choice, .tabs a, .link, .chip, .card, .topic, .bar-link, .s-row, .step-tab > a { transition: background-color 150ms, border-color 150ms, transform 150ms; }
+  .choice, .tabs a, .link, .chip, .topic, .bar-link, .s-row, .step-tab > a { transition: background-color 150ms, border-color 150ms, transform 150ms; }
   .choice:active, .chip:active { transform: scale(.98); }
   @supports (animation-timeline: view()) {
     .reveal { animation: rise 1ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
@@ -551,9 +580,18 @@ a.link { display: inline-flex; align-items: center; }
   .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; padding-top: 40px; padding-bottom: 40px; }
   .hero-mid { grid-column: 1 / -1; order: 1; padding: 0 0 8px; }
   .folder { order: 2; }
-  .cards { grid-template-columns: 1fr; }
   .steps { padding: 44px 0 40px; }
-  .card, .card:first-child, .card:last-child { min-height: 0; border-radius: 24px; }
+  /* Garisnya di kiri; tulisan lalu gambarnya di kanan. */
+  .path-step, .path-step.s2 { grid-template-columns: 34px minmax(0, 1fr); align-items: start; gap: 6px 14px; min-height: 0; padding-bottom: 28px; }
+  .path-step .path-dot { grid-area: 1 / 1; width: 34px; height: 34px; border-width: 3px; font-size: 15px; }
+  .path-step .path-text, .path-step.s2 .path-text { grid-area: 1 / 2; padding: 2px 0 0; border-radius: 0; background: none; box-shadow: none; }
+  .path-step .path-art, .path-step.s2 .path-art { grid-area: 2 / 2; min-height: 0; margin-top: 8px; padding: 22px 0; }
+  .path-art::before, .s2 .path-art::before { inset: 0; width: auto; height: auto; border-radius: 20px; rotate: none; }
+  .path-text h3 { margin-bottom: 4px; font-size: 21px; }
+  .path-text p { font-size: 16px; }
+  .piece { width: min(230px, calc(100% - 32px)); }
+  .path-step:not(:last-child)::before, .path-step:not(:last-child)::after { top: 17px; left: 15px; }
+  .live .path-step:not(.on) .path-art, .live .path-step.s2:not(.on) .path-art { transform: translateY(36px) scale(.94); }
 }
 @media (max-width: 640px) {
   .home-nav nav a:not(.btn) { display: none; }
