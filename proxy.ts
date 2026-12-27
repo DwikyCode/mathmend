@@ -32,4 +32,4 @@ export async function proxy(request: NextRequest) {
 }
 
 // Halaman siswa (/q, /b, /api) tidak pernah memakai akun.
-export const config = { matcher: ["/classes/:path*", "/account/:path*", "/admin/:path*", "/move-classes", "/sign-in", "/sign-up", "/forgot-password", "/new-password"] };
+export const config = { matcher: ["/classes/:path*", "/account/:path*", "/admin/:path*", "/move-classes", "/about", "/sign-in", "/sign-up", "/forgot-password", "/new-password"] };

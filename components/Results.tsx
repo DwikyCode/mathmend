@@ -12,7 +12,7 @@ import { OUTCOMES, stillWaiting, type ClassResult } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import type { Tally } from "@/lib/support";
 import { DemoEnd, Hint, ResultsHint, useDemoKept } from "./DemoGuide";
-import { HowText, Insight, OtherPatterns, PhoneExample } from "./Insight";
+import { AboutLink, HowText, Insight, OtherPatterns, PhoneExample } from "./Insight";
 import { QuizAct } from "./QuizAct";
 import { StudentList } from "./StudentList";
 import { useTopic } from "./Topic";
@@ -61,6 +61,7 @@ function Details({ labels, result: { topics, outcomes }, patterns, practiced }: 
         <h2>{t("insight.how")}</h2>
         {patterns.length > 0 && <HowText />}
         <p>{t("results.estimate")}{OUTCOMES.some((o) => outcomes[o] > 0) && ` ${t("after.note")}`}</p>
+        <AboutLink />
       </section>
     </details>
   );

@@ -8,6 +8,12 @@ import { FigureView } from "./FigureView";
 import { Fractions } from "./Fractions";
 import { Lines } from "./SheetBody";
 
+/** Ke penjelasan lengkap di halaman Tentang. Tab baru, supaya guru tidak kehilangan halaman hasilnya. */
+export function AboutLink() {
+  const t = useSite();
+  return <p><a href="/about#read" target="_blank" aria-label={`${t("about.more")} (${t("about.newTab")})`}>{t("about.more")}</a></p>;
+}
+
 /** Batas cara membaca pola jawaban. */
 export function HowText() {
   const t = useSite();
@@ -21,6 +27,7 @@ function HowToRead() {
     <details className="how">
       <summary>{t("insight.how")}</summary>
       <HowText />
+      <AboutLink />
     </details>
   );
 }

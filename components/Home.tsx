@@ -98,6 +98,7 @@ export function Home({ known }: { known: boolean }) {
             <p><Both text="home.note" /></p>
             <nav aria-label={t("foot.links")}>
               <a href="#how"><Both text="nav.how" /></a>
+              <Link href="/about"><Both text="nav.about" /></Link>
               <Link href={known ? "/classes" : "/sign-in"}><Both text={known ? "nav.classes" : "nav.open"} /></Link>
             </nav>
           </div>

@@ -595,6 +595,16 @@ a.link { display: inline-flex; align-items: center; }
 .admin-table .open-cell .btn { min-width: 100px; }
 .tag.off { background: var(--marker-soft); }
 
+/* ---------- Tentang ---------- */
+.about { display: grid; gap: 30px; max-width: 720px; margin: 0 auto; }
+.about section { display: grid; gap: 10px; padding-top: 26px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+.about h1 { margin-bottom: 8px; }
+.about p { text-wrap: pretty; }
+.about dl { display: grid; gap: 10px; margin: 4px 0; }
+.about dl div { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.about dd { margin: 0; font-weight: 600; }
+.about .source { padding: 12px 16px; border-radius: 10px; background: var(--wash); font-size: 15px; overflow-wrap: anywhere; }
+
 /* Mulai 761 px, tombol utama di samping kesimpulan dan polanya selebar halaman. */
 @media (min-width: 761px) {
   .verdict:has(.insight):has(.verdict-act) { align-items: center; }
