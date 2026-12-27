@@ -32,33 +32,54 @@ function Piece({ step }: { step: 1 | 2 | 3 }) {
   );
 }
 
-/** Garis dan titik menyala saat sampai di bagian layar ini, dihitung dari atas. */
+/** HP: garis dan titik menyala saat sampai di bagian layar ini, dihitung dari atas. */
 const LINE = 0.65;
+/** Laptop: ketiga langkah berjajar. Mulai lebar ini, sama dengan batas di site.css. */
+const WIDE = "(min-width: 861px)";
+/** Di layar yang lebih pendek dari ini, bagiannya tidak muat, jadi halamannya tidak ditahan. */
+const ROOM = 560;
+
+const part = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
- * Tiga langkah di halaman depan. Saat digulir ke bawah, garisnya terisi dan langkahnya muncul; saat digulir ke atas, semuanya kembali.
+ * Tiga langkah di halaman depan: mendatar di laptop, tegak di HP. Saat digulir ke bawah, garisnya terisi dan langkahnya muncul;
+ * saat digulir ke atas, semuanya kembali. Di laptop, bagian ini tertahan sebentar sampai ketiganya muncul.
  * Tanpa JavaScript, atau untuk pengguna yang mengurangi animasi, semua langkah langsung terlihat.
  */
 export function StepPath() {
   const list = useRef<HTMLOListElement>(null);
   useEffect(() => {
     const ol = list.current;
+    const section = ol?.closest<HTMLElement>(".steps");
+    if (!ol || !section) return;
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
-    if (!ol) return;
+    const wide = matchMedia(WIDE);
     const steps = [...ol.children] as HTMLElement[];
+    const last = steps.length - 1;
     let frame = 0;
+    const show = (on: (i: number) => boolean, fill: (i: number) => number) => steps.forEach((li, i) => {
+      li.classList.toggle("on", on(i));
+      if (i < last) li.style.setProperty("--fill", String(part(fill(i))));
+    });
     const draw = () => {
       frame = 0;
+      const pinned = !calm.matches && wide.matches && innerHeight >= ROOM;
       ol.classList.toggle("live", !calm.matches);
+      section.classList.toggle("pinned", pinned);
+      if (calm.matches) return show(() => true, () => 1);
+      if (wide.matches) {
+        const box = section.getBoundingClientRect();
+        const top = ol.getBoundingClientRect().top;
+        const gone = pinned ? -box.top / (box.height - innerHeight) : (innerHeight * 0.7 - top) / (innerHeight * 0.6);
+        // Sedikit jeda di awal dan di akhir, supaya langkah terakhir sempat dibaca.
+        const at = part((gone - 0.04) / 0.8) * last;
+        return show((i) => (i ? at >= i : pinned ? box.top <= innerHeight * 0.45 : gone > 0), (i) => at - i);
+      }
       const dots = steps.map((li) => { const r = li.querySelector(".path-dot")!.getBoundingClientRect(); return r.top + r.height / 2; });
       // Di layar yang tinggi, langkah terakhir tetap tercapai saat halamannya habis digulir.
       const rest = document.documentElement.scrollHeight - innerHeight - scrollY;
-      const line = Math.max(innerHeight * LINE, dots[dots.length - 1] - rest + 1);
-      steps.forEach((li, i) => {
-        li.classList.toggle("on", dots[i] <= line);
-        if (calm.matches) li.style.removeProperty("--fill");
-        else if (i < steps.length - 1) li.style.setProperty("--fill", String(Math.min(1, Math.max(0, (line - dots[i]) / (dots[i + 1] - dots[i])))));
-      });
+      const line = Math.max(innerHeight * LINE, dots[last] - rest + 1);
+      show((i) => dots[i] <= line, (i) => (line - dots[i]) / (dots[i + 1] - dots[i]));
     };
     const ask = () => { frame ||= requestAnimationFrame(draw); };
     draw();

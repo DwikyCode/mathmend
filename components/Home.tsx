@@ -72,11 +72,13 @@ export function Home({ known }: { known: boolean }) {
         </div>
         <div className="wrap">
           <section className="steps" id="how">
-            <div className="steps-head reveal">
-              <h2><Both text="home.stepsTitle" /></h2>
-              <p><Both text="home.stepsText" /></p>
+            <div className="steps-pin">
+              <div className="steps-head reveal">
+                <h2><Both text="home.stepsTitle" /></h2>
+                <p><Both text="home.stepsText" /></p>
+              </div>
+              <StepPath />
             </div>
-            <StepPath />
           </section>
           <footer className="home-foot"><Both text="home.note" /></footer>
         </div>
