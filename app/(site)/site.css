@@ -71,7 +71,7 @@
 .path-step:not(:last-child)::after { background: var(--navy); transform: scaleX(var(--fill)); transform-origin: left; }
 .path-text h3 { margin-bottom: 6px; font-size: 25px; font-weight: 650; }
 .path-text p { max-width: 30ch; margin: 0 auto; font-size: 17px; text-wrap: balance; }
-@media (min-width: 861px) { .steps-head { display: grid; justify-items: center; text-align: center; } }
+@media (min-width: 861px) { .steps-head { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } }
 /* Laptop: bagiannya tertahan selama ketiga langkah muncul. */
 .steps.pinned { height: calc(190vh + 40px); padding: 0; }
 .pinned .steps-pin { position: sticky; top: 0; display: grid; align-content: center; height: 100vh; }
