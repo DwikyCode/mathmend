@@ -26,6 +26,22 @@
 .hero .btn { min-height: 52px; padding: 12px 30px; font-size: 17px; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
 .hero-mid .hero-actions + p { margin-top: -10px; }
+/* Laptop: bagian pertama setinggi layar. Tautan di tepi bawahnya memberi tahu bahwa halamannya masih berlanjut. */
+.hero-down { display: none; }
+@media (min-width: 861px) {
+  .home-nav { min-height: 80px; padding-block: 0; }
+  .hero-bg { display: grid; grid-template-rows: 1fr auto; min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); }
+  .hero { align-content: center; width: 100%; padding-block: clamp(16px, 5vh, 56px) 12px; }
+  .hero-down { justify-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 10px; padding: 8px 18px; border-radius: 999px; font-weight: 500; text-decoration: none; }
+}
+/* Laptop berlayar pendek: judul dan mapnya mengecil supaya tautannya tetap terlihat. */
+@media (min-width: 861px) and (max-height: 700px) {
+  .hero { padding-block: 16px 0; }
+  .hero h1 { font-size: 44px; }
+  .hero .folder { --row: 34px; --pocket: 84px; }
+  .hero-mid { padding: 0 0 12px; gap: 18px; }
+  .hero-down { margin-bottom: 4px; }
+}
 /* Sepasang map: sisi belakang bermotif, lembar terselip, lalu saku depan yang melengkung.
    Lembar yang berisi teks selalu tegak supaya tajam; yang miring hanya mapnya. */
 .folder { --row: 38px; --pocket: 96px; --edge: 20px; position: relative; margin-bottom: 8px; padding-bottom: 24px; font-size: 15px; line-height: 1.3; text-align: left; }
@@ -44,7 +60,9 @@
 .sheet-row.question mark { padding: 1px 6px; margin-left: -6px; background: var(--marker); color: inherit; }
 /* Setinggi dua baris, supaya kedua map tetap sama besar walaupun teksnya terlipat. */
 .sheet-row.pattern { height: calc(var(--row) * 2); justify-content: flex-start; font-weight: 600; }
-.sheet-row.pattern mark { max-width: 17ch; text-wrap: balance; padding: 1px 6px; margin-left: -6px; background: var(--marker); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Sorotannya mengikuti setiap baris tulisan, jadi jarak kiri dan kanannya selalu sama. */
+.sheet-row.pattern > span { max-width: 17ch; margin-left: -6px; line-height: 1.5; text-wrap: balance; }
+.sheet-row.pattern mark { padding: 1px 6px; background: var(--marker); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .sheet-row.option { justify-content: flex-start; gap: 14px; }
 .sheet-row.option svg { position: absolute; left: -14px; top: 0; width: 82px; height: 37px; fill: none; stroke: #2f49c8; stroke-width: 2.2; stroke-linecap: round; }
 .folder-front { pointer-events: none; }
@@ -572,6 +590,7 @@ a.link { display: inline-flex; align-items: center; }
 .move-list .small { display: block; }
 .move-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 18px; }
 .move-notice p { flex: 1 1 220px; }
+.move-notice > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .admin-table td { overflow-wrap: anywhere; }
 .admin-table .open-cell .btn { min-width: 100px; }
 .tag.off { background: var(--marker-soft); }
@@ -648,7 +667,7 @@ a.link { display: inline-flex; align-items: center; }
   .choice:hover { border-color: var(--navy); }
   .tabs a:hover, .link:hover:not(.demo-end *), .chip:hover { background: var(--tint); }
   tbody tr:not(.open-row):hover { background: #fafbfe; }
-  .bar-link:hover, .menu > summary:hover, .chapters li a:hover, .s-row:hover, .fold summary:hover { background: var(--tint); }
+  .hero-down:hover, .bar-link:hover, .menu > summary:hover, .chapters li a:hover, .s-row:hover, .fold summary:hover { background: var(--tint); }
   .step-tab > a:not([aria-current]):hover { transform: translateY(-3px); }
 }
 @media (prefers-reduced-motion: no-preference) {

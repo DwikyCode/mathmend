@@ -63,12 +63,13 @@ export function Home({ known }: { known: boolean }) {
             </div>
             <Folder side="right" label={t("home.folderResults")} icon={<Levels />}>
               <div className="sheet-row top"><span>7A</span><span>{t("sample")}</span></div>
-              <div className="sheet-row pattern"><mark>{t("home.pattern")}</mark></div>
+              <div className="sheet-row pattern"><span><mark>{t("home.pattern")}</mark></span></div>
               {([["Ayu", "help"], ["Bima", "monitor"], ["Citra", "ready"]] as const).map(([name, level]) => (
                 <div key={name} className="sheet-row"><span>{name}</span><span className={`level ${level}`}>{t(`level.${level}`)}</span></div>
               ))}
             </Folder>
           </div>
+          <a href="#how" className="hero-down">{t("nav.how")}<span aria-hidden="true">↓</span></a>
         </div>
         <section className="steps" id="how">
           <div className="steps-pin">

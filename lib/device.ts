@@ -22,6 +22,19 @@ export async function ensureTeacherHash(): Promise<string> {
   return hashKey(key);
 }
 
+// Akun yang menekan "Bukan milik saya" di browser ini. Yang disimpan hanya sidik pendek akunnya.
+const NOT_MINE = "mm_not_mine";
+const mark = (userId: string) => hashKey(userId).slice(0, 16);
+const marks = async () => ((await cookies()).get(NOT_MINE)?.value ?? "").split(".").filter((m) => /^[0-9a-f]{16}$/.test(m));
+
+export const saidNotMine = async (userId: string) => (await marks()).includes(mark(userId));
+
+/** Hanya boleh dipanggil dari server action. */
+export async function rememberNotMine(userId: string) {
+  const all = [...new Set([mark(userId), ...(await marks())])].slice(0, 30);
+  (await cookies()).set(NOT_MINE, all.join("."), { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: YEAR });
+}
+
 /** Kode link tanpa huruf yang mudah tertukar (0/o, 1/l/i). */
 export function newQuizCode(): string {
   const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";

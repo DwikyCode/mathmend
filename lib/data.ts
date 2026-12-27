@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import { gate, readAccount, requireAdmin, teacherAccess } from "@/lib/auth";
-import { teacherHash } from "@/lib/device";
+import { saidNotMine, teacherHash } from "@/lib/device";
 import { db, must } from "@/lib/supabase";
 import type { Answers, Sheet } from "@/lib/types";
 
@@ -128,6 +128,9 @@ export async function listOldClasses(): Promise<OldClassRow[]> {
   ) as unknown as (Omit<OldClassRow, "students"> & { students: Count })[];
   return rows.map((r) => ({ ...r, students: r.students[0]?.count ?? 0 }));
 }
+
+/** Kelas lama yang masih ditawarkan ke akun ini. Kosong setelah guru menekan "Bukan milik saya". */
+export const offeredClasses = async (userId: string) => ((await saidNotMine(userId)) ? [] : listOldClasses());
 
 /** Memindahkan kelas ke akun guru. Kunci browsernya dikosongkan, jadi browser lama tidak bisa membukanya lagi tanpa masuk. */
 export async function takeOldClasses(owner: string, ids: string[]): Promise<number> {

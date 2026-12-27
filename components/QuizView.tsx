@@ -72,8 +72,10 @@ export function QuizView({ classId, quizId, code, isOpen, finished, total, enoug
         </ol>
       </details>
       <div className="row quiet">
-        {isOpen && <button type="button" className="link" disabled={busy} onClick={() => setOpen(false)}>{t("quiz.close")}</button>}
-        <Menu className="more" label={t("more")}><Ask label="quiz.delete" ask="quiz.deleteAsk" yes="quiz.deleteYes" run={() => deleteQuiz(classId, quizId)} /></Menu>
+        <Menu className="more" label={t("more")}>
+          {isOpen && <button type="button" className="link" disabled={busy} onClick={(e) => { e.currentTarget.closest("details")!.open = false; setOpen(false); }}>{t("quiz.close")}</button>}
+          <Ask label="quiz.delete" ask="quiz.deleteAsk" yes="quiz.deleteYes" run={() => deleteQuiz(classId, quizId)} />
+        </Menu>
       </div>
     </div>
   );
