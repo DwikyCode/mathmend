@@ -58,24 +58,22 @@ const START = 0.6;
 const WIDE = "(min-width: 861px) and (min-height: 560px)";
 /** HP dan tablet: kartunya bertumpuk di satu tempat, kalau layarnya cukup tinggi untuk satu kartu. */
 const STACK = "(max-width: 860px) and (min-height: 540px)";
-/** Tempat setiap langkah di bagian yang tertahan, dalam tinggi layar. Jarak sebelum dan sesudahnya sama. */
-const GAP = 0.45;
-/** Ayunan sejauh ini, dalam tinggi layar, sudah cukup untuk berganti langkah. */
-const NUDGE = 0.08;
-/** Setiap langkah tetap terlihat paling sedikit selama ini. Langkah kedua dan ketiga sedikit lebih lama daripada yang pertama. */
+/** Usapan jari sejauh ini, dalam piksel, berarti maju atau mundur satu langkah. */
+const SWIPE = 36;
+/** Setiap langkah tetap terlihat paling sedikit selama ini. Usapan yang lebih cepat disimpan dan dijalankan sesudahnya. */
 const REST = [700, 1_150, 1_150];
 /** Roda atau trackpad yang diam selama ini, lalu bergerak lagi, berarti ayunan baru. */
 const PAUSE = 160;
-/** Roda yang diputar tanpa henti tetap berganti langkah setelah selama ini. Usapan jari tidak: sisa lajunya bisa lebih lama dari ini. */
+/** Roda yang diputar tanpa henti tetap berganti langkah setelah selama ini. */
 const STAY = 1_500;
-/** Gulirannya baru dianggap bukan dari jari, roda, atau tombol kalau ayunan terakhir sudah selama ini. */
-const IDLE = 4_000;
 
 /**
  * Tiga langkah di halaman depan. Gulirannya hanya memicu; geraknya lalu berjalan sendiri sampai selesai (lihat site.css).
  * Bagiannya tertahan: di laptop setiap langkah berganti ke samping seperti pindah halaman, di HP kartu berikutnya naik menutupi
- * yang sebelumnya. Satu ayunan jari atau roda memindahkan satu langkah, dan halamannya ditahan sampai ayunan berikutnya, jadi laju
- * ayunan yang kencang tidak melompati langkah. Penahanannya tidak terlihat, karena isinya memang sedang diam di layar.
+ * yang sebelumnya. Satu ayunan jari atau roda memindahkan satu langkah.
+ * Selama tertahan, ayunannya dibaca langsung dan halamannya tidak ikut bergulir. Halaman tidak pernah ditarik balik saat sedang
+ * bergulir, karena di iPhone itu bertabrakan dengan guliran bawaannya. Laju ayunan yang datang dari luar dihentikan sekali saat
+ * masuk, setelah jarinya diangkat; sisanya habis di ruang tertahan.
  * Digulir ke atas, semuanya kembali. Di layar yang terlalu pendek, langkahnya berurutan ke bawah.
  * Tanpa JavaScript, atau untuk pengguna yang mengurangi animasi, semua langkah tegak dan langsung terlihat.
  */
@@ -96,125 +94,163 @@ export function StepPath() {
     /** Langkah yang tampil di bagian yang tertahan. */
     let shown = 0;
     let inside = false;
-    /** Ayunan yang sedang berjalan: mulai dari mana, sudah dipakai berganti langkah, atau sedang keluar dari bagian ini. */
-    let origin = 0;
-    let spent = false;
-    let leaving = false;
-    /** Gulirannya bukan dari jari, roda, atau tombol, misalnya tautan "Cara kerja". Langkahnya cukup mengikuti tempatnya. */
-    let loose = true;
     let changed = 0;
-    let scrolled = 0;
-    let begun = 0;
-    let touched = false;
+    /** Ayunan yang datang sebelum langkahnya cukup lama terlihat. */
+    let waiting = 0;
+    /** Sedang dibawa keluar dari bagian ini. */
+    let leaving = 0;
+    /** Dibawa oleh tautan atau tombol, bukan ayunan: langkahnya cukup mengikuti tempatnya. */
+    let loose = true;
+    let finger = false;
+    /** Laju dari luar masih perlu dihentikan sejak masuk. */
+    let rushing = false;
+    let brake = 0;
 
     const place = () => -section.getBoundingClientRect().top;
-    const start = () => {
-      [origin, spent, leaving, loose, begun] = [place(), false, false, false, performance.now()];
-    };
+    const room = () => section.offsetHeight - innerHeight;
     const paint = (count: number) => steps.forEach((li, i) => {
       li.classList.toggle("on", i < count);
       li.classList.toggle("past", i < count - 1);
     });
-    const hold = (p: number) => {
-      const to = GAP * (shown + 1) * innerHeight;
-      if (Math.abs(p - to) > 1) scrollBy({ top: to - p, behavior: "instant" });
-    };
-    /** Berganti atau menahan langkah menurut tempat halamannya. */
-    const follow = () => {
-      const p = place();
-      const end = section.offsetHeight - innerHeight;
-      const now = performance.now();
-      if (p < 0 || p > end) {
-        [inside, leaving, shown] = [false, false, p < 0 ? 0 : last];
-      } else if (loose) {
-        inside = true;
-        shown = Math.min(last, Math.max(0, Math.round(p / innerHeight / GAP) - 1));
-      } else if (!inside) {
-        // Baru masuk, dari atas atau dari bawah: ayunan ini sudah terpakai.
-        [inside, spent, changed] = [true, true, now];
-        hold(p);
-      } else if (!leaving) {
-        const move = p - origin;
-        const free = now - changed > (!spent ? REST[shown] : touched ? Infinity : STAY);
-        if (free && (spent || Math.abs(move) > NUDGE * innerHeight)) {
-          const next = shown + (spent ? Math.sign(p - GAP * (shown + 1) * innerHeight) : Math.sign(move));
-          if (next < 0 || next > last) {
-            leaving = !spent;
-            // Langsung ke tepi bagian ini, supaya keluarnya terasa seketika.
-            if (leaving) scrollBy({ top: (next < 0 ? 0 : end) - p, behavior: "instant" });
-          }
-          else if (next !== shown) [shown, spent, changed] = [next, true, now];
-        }
-        if (!leaving && (spent || !free)) hold(p);
-      }
-      paint(p < -0.4 * innerHeight ? 0 : shown + 1);
+    /** Mematikan sisa laju ayunan: halamannya dikunci sebentar, lalu dibuka lagi. Isinya sedang diam, jadi tidak terlihat. */
+    const stop = () => {
+      const root = document.documentElement;
+      root.style.overflow = "hidden";
+      scrollBy({ top: room() * 0.4 - place(), behavior: "instant" });
+      clearTimeout(brake);
+      brake = window.setTimeout(() => root.style.removeProperty("overflow"), 120);
     };
     const draw = () => {
       frame = 0;
       ol.classList.toggle("live", !calm.matches);
       section.classList.toggle("pinned", !calm.matches && wide.matches);
       section.classList.toggle("stacked", !calm.matches && !wide.matches && stack.matches);
-      if (calm.matches) paint(steps.length);
-      else if (held()) {
-        follow();
-        ol.style.setProperty("--page", String(shown));
-      } else {
+      if (calm.matches) return paint(steps.length);
+      if (!held()) {
         const tops = steps.map((li) => li.getBoundingClientRect().top);
         // Di layar yang tinggi, langkah terakhir tetap tercapai saat halamannya habis digulir.
         const rest = document.documentElement.scrollHeight - innerHeight - scrollY;
         const line = Math.max(innerHeight * START, tops[last] - rest + 1);
-        paint(tops.filter((y) => y <= line).length);
+        return paint(tops.filter((y) => y <= line).length);
       }
+      const p = place();
+      if (p < 0 || p > room()) {
+        // Di luar: yang terlihat di tepi adalah langkah pertama atau terakhir.
+        [inside, waiting, leaving, rushing] = [false, 0, 0, false];
+        shown = p < 0 ? 0 : last;
+      } else {
+        if (loose) shown = Math.round((p / room()) * last);
+        const now = performance.now();
+        if (!inside) [inside, changed, rushing] = [true, now, !loose];
+        if (rushing && !finger) {
+          rushing = false;
+          stop();
+        }
+      }
+      paint(p < -0.4 * innerHeight ? 0 : shown + 1);
+      ol.style.setProperty("--page", String(shown));
     };
     const ask = () => { frame ||= requestAnimationFrame(draw); };
-    const scroll = () => {
+
+    /** Keluar ke atas atau ke bawah. Sisa ruang tertahan dilewati dulu, karena di situ tidak ada yang terlihat bergerak. */
+    const leave = (way: number) => {
+      const edge = scrollY - place() + (way < 0 ? 0 : room());
+      leaving = performance.now();
+      scrollTo({ top: edge, behavior: "instant" });
+      scrollTo({ top: edge + way * innerHeight * 0.85, behavior: "smooth" });
+    };
+    const go = (way: number) => {
       const now = performance.now();
-      // Bergerak lagi setelah diam, tanpa ada ayunan baru.
-      if (now - scrolled > 400 && begun < scrolled && now - begun > IDLE) loose = true;
-      scrolled = now;
-      // Langsung, bukan di gambar berikutnya, supaya ayunan kencang tertahan sebelum terlihat keluar.
-      if (held()) draw();
-      else ask();
+      if (now - leaving < 700) return;
+      const wait = REST[shown] - (now - changed);
+      if (wait > 0) {
+        if (!waiting) setTimeout(() => {
+          const next = waiting;
+          waiting = 0;
+          if (next && inside) go(next);
+        }, wait + 10);
+        waiting = way;
+        return;
+      }
+      const next = shown + way;
+      if (next < 0 || next > last) return leave(way);
+      [shown, changed] = [next, now];
+      ask();
     };
-    const touch = () => {
-      touched = true;
-      start();
+    const steering = () => held() && inside && place() >= 0 && place() <= room();
+
+    const hand = (e: TouchEvent) => {
+      finger = e.touches.length > 0;
+      // Usapan berikutnya sudah dibaca langsung, jadi tidak ada lagi laju yang perlu dihentikan.
+      if (e.type === "touchstart" && inside) rushing = false;
     };
+    let from = 0;
+    /** Usapan ini dimulai saat bagiannya tertahan, jadi milik langkah-langkah ini sampai jarinya diangkat. */
+    let mine = false;
+    const down = (e: TouchEvent) => {
+      loose = false;
+      mine = e.touches.length === 1 && steering();
+      from = e.touches[0].clientY;
+    };
+    const drag = (e: TouchEvent) => {
+      if (!mine || e.touches.length !== 1) return;
+      if (e.cancelable) e.preventDefault();
+      const move = from - e.touches[0].clientY;
+      if (from < 0 || Math.abs(move) < SWIPE) return;
+      from = -1;
+      go(Math.sign(move));
+    };
+
     let wheeled = 0;
     let pace = 0;
+    let spent = false;
     const wheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return;
+      loose = false;
       const now = performance.now();
       const push = Math.abs(e.deltaY);
+      const fresh = now - wheeled > PAUSE;
       // Trackpad: dorongan baru di tengah sisa laju terlihat dari lajunya yang tiba-tiba naik.
-      if (now - wheeled > PAUSE || (push > 40 && push > pace * 2.5)) {
-        touched = false;
-        start();
-      }
-      [wheeled, pace] = [now, now - wheeled > PAUSE ? push : pace * 0.7 + push * 0.3];
+      if (fresh || (push > 40 && push > pace * 2.5)) spent = false;
+      [wheeled, pace] = [now, fresh ? push : pace * 0.7 + push * 0.3];
+      if (!steering()) return void (spent = true);
+      if (e.cancelable) e.preventDefault();
+      if (push < 2 || (spent && now - changed < STAY)) return;
+      spent = true;
+      go(Math.sign(e.deltaY));
     };
+
     const key = (e: KeyboardEvent) => {
-      if (e.key === "Home" || e.key === "End") loose = true;
-      else if (!e.repeat) {
-        touched = false;
-        start();
-      }
+      const down = ["ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !e.shiftKey);
+      const up = ["ArrowUp", "PageUp"].includes(e.key) || (e.key === " " && e.shiftKey);
+      loose = !down && !up;
+      if (loose || !steering() || (e.target as Element).closest("a, button, input, textarea, select")) return;
+      e.preventDefault();
+      if (!e.repeat) go(down ? 1 : -1);
     };
     const click = (e: MouseEvent) => {
-      if ((e.target as Element).closest?.('a[href*="#"]')) loose = true;
+      if ((e.target as Element).closest('a[href*="#"]')) loose = true;
     };
+
     draw();
-    const quiet = { passive: true };
-    addEventListener("scroll", scroll, quiet);
-    addEventListener("touchstart", touch, quiet);
-    addEventListener("wheel", wheel, quiet);
+    const live = { passive: false };
+    addEventListener("scroll", ask, { passive: true });
+    section.addEventListener("touchstart", down, { passive: true });
+    section.addEventListener("touchmove", drag, live);
+    for (const kind of ["touchstart", "touchend", "touchcancel"] as const) addEventListener(kind, hand, { passive: true });
+    addEventListener("wheel", wheel, live);
     addEventListener("keydown", key);
     addEventListener("click", click);
     addEventListener("resize", ask);
     calm.addEventListener("change", ask);
     return () => {
       cancelAnimationFrame(frame);
-      removeEventListener("scroll", scroll);
-      removeEventListener("touchstart", touch);
+      clearTimeout(brake);
+      document.documentElement.style.removeProperty("overflow");
+      removeEventListener("scroll", ask);
+      section.removeEventListener("touchstart", down);
+      section.removeEventListener("touchmove", drag);
+      for (const kind of ["touchstart", "touchend", "touchcancel"] as const) removeEventListener(kind, hand);
       removeEventListener("wheel", wheel);
       removeEventListener("keydown", key);
       removeEventListener("click", click);

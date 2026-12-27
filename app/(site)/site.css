@@ -102,7 +102,7 @@
   .path .level { padding-inline: 7px; font-size: 12px; }
 }
 /* HP dan tablet: satu layar saja. Garis dan titiknya diam di kiri; kartunya bertumpuk di kanan. */
-.steps.stacked { height: 265vh; height: 265svh; padding: 0; }
+.steps.stacked { height: 340vh; height: 340svh; padding: 0; }
 .stacked .steps-pin { position: sticky; top: 0; display: grid; grid-template-rows: auto minmax(0, 490px); align-content: center; gap: 30px; height: 100vh; height: 100svh; overflow: hidden; padding: 28px 0 24px; }
 .stacked .steps-head { gap: 4px; margin-bottom: 0; }
 .stacked .steps-head h2 { font-size: clamp(18px, 5.7vw, 34px); }
@@ -121,7 +121,7 @@
 /* Hiasan ini hanya untuk halaman lebar di laptop. */
 .path-big, .map-second, .map-note, .map-back svg, .map-front span { display: none; }
 /* Laptop: satu halaman selebar layar. Bagian ini tertahan, dan deretnya bergeser satu halaman penuh setiap kali. */
-.steps.pinned { height: 265vh; padding: 0; }
+.steps.pinned { height: 300vh; padding: 0; }
 .pinned .steps-pin { position: sticky; top: 0; display: grid; grid-template-rows: auto 1fr; gap: clamp(16px, 3.4vh, 34px); height: 100vh; overflow: hidden; padding: clamp(24px, 5vh, 52px) 0 clamp(20px, 4vh, 40px); }
 .pinned .steps-head { margin-bottom: 0; }
 .pinned .path { display: flex; width: 300%; max-width: none; margin: 0; padding: 0; transform: translateX(calc(var(--page, 0) * -100% / 3)); }
