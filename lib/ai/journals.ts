@@ -8,11 +8,14 @@ const plain = (s: string) =>
 /** Kata kunci dari AI hanya boleh berisi huruf, angka, spasi, dan tanda hubung, supaya tidak mengubah pencariannya. */
 const safe = (s: string) => s.toLowerCase().replace(/[^a-z0-9 -]/g, " ").replace(/\b(?:and|or|not|to)\b/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
 
-type Doc = { id?: string; title?: string; author?: string[]; description?: string; publicationdateyear?: number };
+type Doc = { id?: string; title?: string; author?: string[]; description?: string; publicationdateyear?: number; educationlevel?: string[] };
+
+/** Penelitian yang hanya tentang mahasiswa atau calon guru tidak dipakai. Kalau ERIC tidak mencatat jenjangnya, AI kedua yang menilai. */
+const schoolAge = (levels: string[] = []) => !levels.length || levels.some((x) => /elementary|primary|intermediate|middle|junior high|grade [3-9]\b/i.test(x));
 
 export function readJournals(docs: Doc[]): Journal[] {
   return docs.flatMap((d) => {
-    if (!d.id || !/^E[JD]\d+$/.test(d.id) || !d.title || !d.description || !d.publicationdateyear) return [];
+    if (!d.id || !/^E[JD]\d+$/.test(d.id) || !d.title || !d.description || !d.publicationdateyear || !schoolAge(d.educationlevel)) return [];
     const authors = d.author ?? [];
     return [{
       id: d.id, title: plain(d.title), year: d.publicationdateyear, abstract: plain(d.description).slice(0, 1100), url: `https://eric.ed.gov/?id=${d.id}`,
@@ -22,7 +25,7 @@ export function readJournals(docs: Doc[]): Journal[] {
 }
 
 async function search(query: string, rows: number): Promise<Journal[]> {
-  const params = new URLSearchParams({ search: query, format: "json", rows: String(rows), fields: "id,title,author,publicationdateyear,description" });
+  const params = new URLSearchParams({ search: query, format: "json", rows: String(rows), fields: "id,title,author,publicationdateyear,description,educationlevel" });
   const reply = await fetch(`https://api.ies.ed.gov/eric/?${params}`, { signal: AbortSignal.timeout(12_000) });
   if (!reply.ok) throw new Error(`ERIC ${reply.status}`);
   return readJournals(((await reply.json()) as { response?: { docs?: Doc[] } }).response?.docs ?? []);

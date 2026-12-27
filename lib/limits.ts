@@ -13,7 +13,7 @@ export const LIMITS = {
   signUp: { free: 40, waits: [300] },
   forgot: { free: 3, waits: [60, 300, 900] },
   forgotNetwork: { free: 20, waits: [300] },
-  /** Soal dari AI. Jatah Groq gratis 100 permintaan per hari untuk setiap model, dan satu kuis memakai sekitar 4 sampai 7. */
+  /** Soal dari AI. Jatah Groq gratis 200.000 token per hari untuk setiap model, kira-kira cukup untuk 8 kuis. */
   ai: { free: 4, waits: [900] },
   aiAll: { free: 10, waits: [900] },
   aiTopic: { free: 6, waits: [3600] },

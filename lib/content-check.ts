@@ -235,8 +235,8 @@ function checkCalc(expr: string, value: Value, problems: string[], where: string
 const AI_CONSTANTS = [1, 2, 10, 60, 90, 100, 180, 360, 1000];
 
 /** Bilangan yang didapat dari dua bilangan di soal, misalnya penyebut bersama 12 dari 3 dan 4. Hanya untuk langkah yang ditulis AI. */
-const derived = (x: number, known: Set<number>) =>
-  [...known].some((a) => [...known].some((b) => [a + b, a - b, a * b, a / b, ...(a > 0 && b > 0 && Number.isInteger(a) && Number.isInteger(b) ? [(a * b) / gcd(a, b)] : [])].some((n) => same(n, x))));
+export const derived = (x: number, known: Set<number>, distinct = false) =>
+  [...known].some((a) => [...known].some((b) => !(distinct && a === b) && [a + b, a - b, a * b, a / b, ...(a > 0 && b > 0 && Number.isInteger(a) && Number.isInteger(b) ? [(a * b) / gcd(a, b)] : [])].some((n) => same(n, x))));
 
 /** Pilihan salah yang kesalahannya belum jelas. Hanya sementara, sampai pilihannya diganti. */
 export const UNCLEAR = "unclear";

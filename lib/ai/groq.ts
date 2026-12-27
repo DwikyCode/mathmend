@@ -2,7 +2,7 @@ import "server-only";
 
 /**
  * AI 1 membuat, AI 2 memeriksa. Modelnya sengaja berbeda supaya tidak mudah mengulang kesalahan yang sama, jadi keduanya tidak pernah saling menggantikan.
- * Jatah gratis per model, dicek 28 Desember 2026: 100 permintaan per hari dan 8.000 token per menit. Model Qwen hanya boleh menulis 1.000 token per menit, terlalu sedikit untuk memeriksa.
+ * Jatah gratis per model, dicek 28 Desember 2026: 100 permintaan dan 200.000 token per hari, dan 8.000 token per menit. Model Qwen hanya boleh menulis 1.000 token per menit, terlalu sedikit untuk memeriksa.
  */
 export const MODELS = { maker: "openai/gpt-oss-120b", checker: "openai/gpt-oss-20b" } as const;
 

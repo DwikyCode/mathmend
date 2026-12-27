@@ -1,6 +1,6 @@
 // Mengubah usulan AI menjadi soal dan latihan. Angka, pilihan jawaban, kunci, dan setiap langkah dihitung komputer dari hitungan yang ditulis AI,
 // lalu diperiksa dengan pemeriksa yang sama seperti isi lainnya. AI tidak pernah menentukan kunci jawaban.
-import { checkItem, evaluate, plain } from "../content-check.ts";
+import { checkItem, derived, evaluate, numbersIn, plain } from "../content-check.ts";
 import type { Block, GradeMap, Item, Lang, Mistake, Step } from "../types.ts";
 
 type Two<K extends string> = Record<`${K}_en` | `${K}_id`, string>;
@@ -25,7 +25,7 @@ function count(calc: string): number {
   if (typeof v !== "number" || !Number.isFinite(v) || Math.abs(v) >= 1e7) throw new Error(`"${clean}" has no usable result`);
   return round(v);
 }
-const tidy = (calc: string) => calc.split("=")[0].replaceAll("×", "*").replaceAll("÷", "/").replace(/[\u2010-\u2013\u2212]/g, "-").replace(/\s+/g, " ").trim();
+const tidy = (calc: string) => calc.split("=")[0].replaceAll("×", "*").replaceAll("÷", "/").replace(/[\u2010-\u2013\u2212]/g, "-").replace(/(?<![\d.])(\d+) (\d+\/\d+)(?![\d.])/g, "($1 + $2)").replace(/\s+/g, " ").trim();
 
 /** Angka seperti di buku: 1,234.5 di bahasa Inggris dan 1.234,5 di bahasa Indonesia. */
 export function show(n: number, lang: Lang): string {
@@ -124,8 +124,8 @@ export function buildQuestion(raw: RawQuestion, { id, skill, type, order, at }: 
     ...raw.steps.slice(0, -1).map((s) => ({ calc: s.calc, way_en: "stop before the last step", way_id: "berhenti sebelum langkah terakhir" })).reverse().slice(0, 1),
     ...(/[−-]\d/.test(neat(raw.text_en)) ? [{ calc: `-(${tidy(raw.answer)})`, way_en: "write the opposite sign", way_id: "menulis tanda yang berlawanan" }] : []),
   ];
-  // "Menambah satu ekstra" bukan kesalahan yang bisa dibahas di kelas.
-  const real = raw.wrong.filter((w) => !/\bextra\b|random|guess|arbitrar|wrong (?:number|divisor|amount)/i.test(w.way_en));
+  // Guru membacanya sebagai cara berpikir di balik jawaban salah, jadi angkanya harus ada alasannya dan keterangannya harus cocok.
+  const real = raw.wrong.filter((w) => grounded(w.calc, raw.text_en) && describes(w.calc, w.way_en) && !/\bextra\b|random|guess|arbitrar|wrong (?:number|divisor|amount)/i.test(w.way_en));
   const usable = [...real, ...spare].flatMap((w) => {
     try {
       const o = option(count(w.calc));
@@ -158,6 +158,7 @@ export function buildQuestion(raw: RawQuestion, { id, skill, type, order, at }: 
   const problems = checkItem(item, map, mistakes);
   // "Berapa banyak mawar?" tidak boleh dijawab 33,6. Satuan ukur seperti cangkir atau kilometer boleh.
   if (!Number.isInteger(right.value) && /\bhow many (?!cups?|liters?|litres?|milliliters?|kilometers?|meters?|centimeters?|kilograms?|grams?|hours?|minutes?|tons?)/i.test(raw.text_en)) problems.push("counts things but the answer is not whole");
+  if (/\bsquare of (?:a |the )?\d+(?:\.\d+)? ?(?:m|cm|km|meters?|centimeters?)\b/i.test(item.text_en)) problems.push("a squared length is not a length");
   if (item.text_en.length > 260 || item.text_id.length > 260) problems.push("question is too long");
   if (/gambar|diagram|grafik|tabel|figure|picture|diagram|graph|table/i.test(`${item.text_en} ${item.text_id}`)) problems.push("question needs a picture");
   if (problems.length) throw new Error(problems.join("; "));
@@ -199,6 +200,21 @@ export function agrees(given: string, answer: number): boolean {
   } catch {
     return false;
   }
+}
+
+/** Hitungannya hanya memakai bilangan yang ada alasannya di soal. "9 × 12 + 1" ditolak, karena 1 tidak berasal dari mana pun. */
+export function grounded(calc: string, question: string): boolean {
+  const own = numbersIn(neat(question), "en").map(Math.abs);
+  const known = new Set([...own, ...(question.includes("%") ? own.map((n) => n / 100) : [])]);
+  return (tidy(calc).match(/\d+(?:\.\d+)?/g) ?? []).map(Number).every((n) => [2, 100, 180, 360].includes(n) || known.has(n) || derived(n, known, true));
+}
+
+const VERBS: [RegExp, string][] = [[/\badd(?:s|ing)?\b|\bsum\b/i, "+"], [/\bsubtract|\bminus\b/i, "-"], [/\bmultipl/i, "*"], [/\bdivid/i, "/"]];
+/** Keterangannya menyebut operasi yang memang ada di hitungannya. "Membagi" untuk 12 × 12 ditolak. */
+export function describes(calc: string, way: string): boolean {
+  // Yang disebut setelah "instead of" atau "before" justru operasi yang tidak dilakukan.
+  const done = way.split(/\b(?:instead|rather|before|without|not)\b/i)[0];
+  return VERBS.every(([verb, sign]) => !verb.test(done) || tidy(calc).includes(sign));
 }
 
 /** Dua soal yang isinya sama, walaupun tanda bacanya berbeda. */

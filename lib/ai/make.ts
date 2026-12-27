@@ -39,15 +39,16 @@ The teacher will start a new math chapter. Name exactly 3 EARLIER topics that st
 }
 
 /** AI 2: apakah setiap jurnal cocok untuk materinya, untuk latihan, dan untuk kuis. Kutipannya dicek ke abstrak. */
-async function auditJournals(sets: { topic: string; journals: Journal[] }[]): Promise<Map<string, Audit>> {
+export async function auditJournals(sets: { topic: string; journals: Journal[] }[]): Promise<Map<string, Audit>> {
   const all = sets.flatMap(({ topic, journals }, n) => journals.map((j) => ({ key: `${n}:${j.id}`, topic, j })));
   if (!all.length) return new Map();
   const fit = oneOf("yes", "no", "unsure");
-  const { journals } = await ask<{ journals: ({ key: string } & Audit)[] }>({
-    role: "checker", most: 2600,
+  const { journals } = await ask<{ journals: ({ key: string; studied: string } & Audit)[] }>({
+    role: "checker", most: 3000, effort: "medium",
     system: `${RULES}
 You are a strict auditor. Another system found these journal abstracts. For each one, judge from the abstract only:
-- topic: is it about teaching or learning this math topic with students around ages 9 to 14?
+- studied: first name the exact math content and the age group that the abstract is about, in at most 12 words.
+- topic: "yes" only if that content is the SAME concept as the given topic, with the same operation and the same kind of numbers or shapes, for students around ages 9 to 14. It is "no" if the content is a neighbor or a more advanced topic that only uses the given one. Examples of "no": fractions for whole numbers, square roots for squares, surface area of prisms for area of rectangles.
 - practice: does it say something usable for designing a short practice sheet (a teaching approach, representation, or worked example)?
 - quiz: does it say something usable for writing quiz questions (typical student errors, misconceptions, or task types)?
 Use "unsure" if the abstract does not say. Being only loosely related is "no". Studies about teachers, university students, or technology only are "no" for topic.
@@ -55,9 +56,9 @@ Use "unsure" if the abstract does not say. Being only loosely related is "no". S
 - quote: 6 to 20 consecutive words copied exactly from the abstract that support your judgement.
 Return every key once.`,
     user: all.map(({ key, topic, j }) => `<data key="${key}" topic="${topic}">\n${j.title} (${j.year})\n${j.abstract}\n</data>`).join("\n"),
-    answer: shape({ journals: list(shape({ key: words, topic: fit, practice: fit, quiz: fit, ...two("reason"), quote: words })) }),
+    answer: shape({ journals: list(shape({ key: words, studied: words, topic: fit, practice: fit, quiz: fit, ...two("reason"), quote: words })) }),
   });
-  return new Map(journals.flatMap(({ key, ...audit }) => {
+  return new Map(journals.flatMap(({ key, studied: _, ...audit }) => {
     const found = all.find((x) => x.key === key);
     // Tanpa kutipan yang benar-benar ada di abstrak, penilaiannya tidak dipakai.
     return found && quoted(found.j, audit.quote) ? [[key, audit] as const] : [];
@@ -106,11 +107,11 @@ QUESTION TEXT:
 - Use × ÷ − in text, never * or a plain hyphen for minus. Write negative numbers as −3, and in brackets after an operation: 4 × (−3). Write fractions as 3/4.
 - Simple natural sentences. Address the student as "kamu" in Indonesian. Do not use the letter x for multiplication.
 - Do not write an equation with = in the text unless it contains a letter such as x.
-- Stories must be possible in real life: never a negative number of objects or people. Negative numbers fit temperature, debt, depth, or plain calculations.
+- Stories must be possible in real life: never a negative number of objects or people, and never a part of an object that cannot be split. Never call the square of a length a length. Negative numbers fit temperature, debt, depth, or plain calculations.
 - Fractions in calculations have no spaces, like 3/4 * 5. Divisions have spaces, like 12 / 4.
 - Vary the question types: plain calculations, a short everyday story, a missing number, or a comparison. At most half are plain calculations.
 - Small friendly numbers. Every option must come out as a whole number, a short decimal, or (style "fraction") a simple fraction.
-WRONG: 5 wrong ways, most likely first. Each is a calculation that a real student might do by a specific mistake. All 5 results must differ from each other and from the answer; work out each result before you write it. "way" describes the calculation in 3 to 9 words without numbers, starting with a verb in lowercase, for example "add before multiplying" / "menjumlahkan dulu sebelum mengalikan". Never guess what the student thinks. Never use arbitrary changes such as "add one extra"; every wrong way must be a real misunderstanding of the topic.
+WRONG: 6 wrong ways, most likely first. Each is a calculation that a real student might do by a specific mistake. All 6 results must differ from each other and from the answer; work out each result before you write it. "way" describes the calculation in 3 to 9 words without numbers, starting with a verb in lowercase, for example "add before multiplying" / "menjumlahkan dulu sebelum mengalikan". Never guess what the student thinks. Never use arbitrary changes such as "add one extra"; every wrong way must be a real misunderstanding of the topic.
 STEPS: 1 to 4 steps. Every step is a real calculation with an operation. Never repeat a step or restate the answer. The last step gives the answer. "note" is a short instruction without any digits, for example "Multiply first" / "Kalikan dulu".`;
 
 const SHEET = `${WRITE.slice(0, WRITE.indexOf("QUESTION TEXT:"))}Write a short practice sheet about the EARLIER topic only, not questions with options. Do not teach the new chapter in it.
