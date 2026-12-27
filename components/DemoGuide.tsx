@@ -63,7 +63,7 @@ export function ResultsHint({ guide, code, only, pattern }: Props) {
   const t = useSite();
   if (guide.step === "share" || guide.step === "end") return null;
   if (guide.step === "look") return only === "wide"
-    ? <Hint only={only} point="down">{t("demo.look")}</Hint>
+    ? <Hint only={only} point="down">{pattern ? t("demo.lookPattern", { name: guide.student.name }) : t("demo.look")}</Hint>
     : <Hint only={only} jump={{ to: "down", href: "#students" }}>{t(pattern ? "demo.lookPattern" : "demo.lookBelow", { name: guide.student.name })}</Hint>;
   const { id, name } = guide.student;
   return (

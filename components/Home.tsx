@@ -7,7 +7,7 @@ import { Both } from "./Both";
 import { DemoButton } from "./DemoButton";
 import { Levels, Mark, Sheet } from "./Icons";
 import { LangToggle } from "./LangToggle";
-import { STEPS, StepArt } from "./StepArt";
+import { StepPath } from "./StepPath";
 
 /** Map kertas. Sisi kiri dan kanan saling bercermin dengan ukuran yang sama. */
 function Folder({ side, label, icon, children }: { side: "left" | "right"; label: string; icon: ReactNode; children: ReactNode }) {
@@ -24,10 +24,8 @@ function Folder({ side, label, icon, children }: { side: "left" | "right"; label
   );
 }
 
-/** Penjelasan setiap langkah; nama dan gambarnya sama dengan di dashboard. */
-const STEP_TEXT = { 1: "home.step1text", 2: "home.step2text", 3: "home.step3text" } as const;
-
-export function Home() {
+/** `known`: browser ini masih menyimpan sesi guru. */
+export function Home({ known }: { known: boolean }) {
   const t = useSite();
   return (
     <div className="home">
@@ -37,7 +35,7 @@ export function Home() {
           <nav aria-label={t("nav.menu")}>
             <a href="#how"><Both text="nav.how" /></a>
             <LangToggle label={t("lang.label")} />
-            <Link href="/classes" className="btn light"><Both text="nav.open" /></Link>
+            <Link href={known ? "/classes" : "/sign-in"} className="btn light"><Both text={known ? "nav.classes" : "nav.open"} /></Link>
           </nav>
         </div>
       </header>
@@ -72,25 +70,16 @@ export function Home() {
             </Folder>
           </div>
         </div>
-        <div className="wrap">
-          <section className="steps" id="how">
-            <div className="steps-head reveal">
+        <section className="steps" id="how">
+          <div className="steps-pin">
+            <div className="wrap steps-head">
               <h2><Both text="home.stepsTitle" /></h2>
               <p><Both text="home.stepsText" /></p>
             </div>
-            <ol className="cards">
-              {STEPS.map(([n, title]) => (
-                <li key={n} className="card reveal">
-                  <div>
-                    <span className="step-no" aria-hidden="true">{n}</span>
-                    <h3><Both text={title} /></h3>
-                    <p><Both text={STEP_TEXT[n]} /></p>
-                  </div>
-                  <StepArt step={n} />
-                </li>
-              ))}
-            </ol>
-          </section>
+            <StepPath />
+          </div>
+        </section>
+        <div className="wrap">
           <footer className="home-foot"><Both text="home.note" /></footer>
         </div>
       </main>

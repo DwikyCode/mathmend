@@ -34,7 +34,7 @@ function Pattern({ p, practiced }: { p: PatternView; practiced: boolean }) {
   return (
     <>
       <p className="way">{t(practiced ? "insight.matchQuiz" : "insight.match", { n: total })} <b>{holdMath(pick(p, "teacher", lang))}.</b></p>
-      {example && <p className="muted">{holdMath(pick(example, "text", lang))}</p>}
+      {example && <p className="muted example">{holdMath(pick(example, "text", lang))}</p>}
       <p className="ask-class"><span className="muted">{t("insight.ask")}</span> <q>{holdMath(pick(p, "question", lang))}</q></p>
       {after && (
         <p className="after-way">
@@ -53,6 +53,19 @@ export function Insight({ main, practiced, hint }: { main?: PatternView; /** Sud
       <Pattern p={main} practiced={practiced} />
       {hint}
     </div>
+  );
+}
+
+/** Di HP, contoh jawaban pola utama ada di "Lihat rincian", supaya kotak polanya cukup berisi pola dan pertanyaannya. */
+export function PhoneExample({ main }: { main?: PatternView }) {
+  const t = useSite();
+  const { lang } = useLang();
+  if (!main?.example) return null;
+  return (
+    <section className="phone-only">
+      <h2>{t("insight.example")}</h2>
+      <p>{holdMath(pick(main.example, "text", lang))}</p>
+    </section>
   );
 }
 

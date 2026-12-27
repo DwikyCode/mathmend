@@ -12,7 +12,7 @@ import { OUTCOMES, stillWaiting, type ClassResult } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import type { Tally } from "@/lib/support";
 import { DemoEnd, Hint, ResultsHint, useDemoKept } from "./DemoGuide";
-import { HowText, Insight, OtherPatterns } from "./Insight";
+import { HowText, Insight, OtherPatterns, PhoneExample } from "./Insight";
 import { QuizAct } from "./QuizAct";
 import { StudentList } from "./StudentList";
 import { useTopic } from "./Topic";
@@ -37,12 +37,13 @@ type Shown = Props & { hint?: ReactNode; point?: boolean; /** Panduan demo masih
 const percent = ({ correct, of }: Tally) => (of ? Math.round((correct * 100) / of) : 0);
 
 /** Semua rincian di balik kesimpulan kelas, dalam satu bagian yang tertutup: nilai per materi, pola lain, dan cara membacanya. */
-function Details({ labels, result: { topics, outcomes }, others, practiced, pattern }: Pick<Props, "labels" | "result"> & { others: PatternView[]; practiced: boolean; pattern: boolean }) {
+function Details({ labels, result: { topics, outcomes }, patterns, practiced }: Pick<Props, "labels" | "result"> & { patterns: PatternView[]; practiced: boolean }) {
   const t = useSite();
   const topic = useTopic(labels);
   return (
     <details className="fold class-detail">
       <summary>{t("results.more")}</summary>
+      <PhoneExample main={patterns[0]} />
       <section>
         <h2>{t("results.topics")}</h2>
         <ul className="topics">
@@ -55,10 +56,10 @@ function Details({ labels, result: { topics, outcomes }, others, practiced, patt
           ))}
         </ul>
       </section>
-      <OtherPatterns patterns={others} practiced={practiced} />
+      <OtherPatterns patterns={patterns.slice(1)} practiced={practiced} />
       <section className="muted small">
         <h2>{t("insight.how")}</h2>
-        {pattern && <HowText />}
+        {patterns.length > 0 && <HowText />}
         <p>{t("results.estimate")}{OUTCOMES.some((o) => outcomes[o] > 0) && ` ${t("after.note")}`}</p>
       </section>
     </details>
@@ -93,22 +94,22 @@ function Verdict({ classId, quizId, isDemo, isSample, shared, labels, result, in
   return (
     <section className="verdict" id="summary">
       <div className="verdict-text">
-        <p>{happened}</p>
+        <p className={isSample && !shared ? "not-phone" : undefined}>{happened}</p>
         <h1>{meaning} {mark && <mark>{mark}</mark>}</h1>
         {!practiced && start.near.length > 0 && (
           <p className="verdict-near">{t("results.near", { topics: near })} <button type="button" className="link" disabled={busy} onClick={change}>{t("results.change")}</button></p>
         )}
         {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
-        <Insight main={insight.patterns[0]} practiced={practiced > 0} hint={look} />
       </div>
-      <div className="verdict-act">
+      <Insight main={insight.patterns[0]} practiced={practiced > 0} hint={look} />
+      <div className={calm ? "verdict-act not-phone" : "verdict-act"}>
         <Link href={stepPath(classId, quizId, 3)} className={shared || calm ? "btn light" : point ? "btn demo-target" : "btn"}>{t(shared ? "results.seePractice" : "next.practice")}</Link>
         {shared && !isDemo && <Link href={`/classes/${classId}/new-quiz`} className="link">{t("quizzes.new")}</Link>}
         {next}
         {point && <Hint point="up" only={insight.patterns.length ? "phone" : undefined}>{t("demo.press", { button: t("next.practice") })}</Hint>}
       </div>
       {hint}
-      <Details labels={labels} result={result} others={insight.patterns.slice(1)} practiced={practiced > 0} pattern={insight.patterns.length > 0} />
+      <Details labels={labels} result={result} patterns={insight.patterns} practiced={practiced > 0} />
     </section>
   );
 }
@@ -136,10 +137,10 @@ export function Results(props: Props) {
   useEffect(() => {
     if (isSample && shared) keep({ seen: true });
   }, [isSample, shared, keep]);
-  // Kotak pola membuat daftar siswa turun, jadi ajakannya pindah ke dekat pola dan tombol utama yang langsung terlihat.
+  // Di HP, kotak pola membuat daftar siswa turun, jadi ajakannya di dekat pola dan tombol utama. Di laptop selalu di baris judul daftar.
   const pattern = props.insight.patterns.length > 0;
-  const hint = (only: "wide" | "phone") => guide && !pattern && <ResultsHint guide={guide} code={code} only={only} />;
-  const near = guide && pattern && <ResultsHint guide={guide} code={code} pattern />;
+  const hint = (only: "wide" | "phone") => guide && !(pattern && only === "phone") && <ResultsHint guide={guide} code={code} only={only} pattern={pattern} />;
+  const near = guide && pattern && <ResultsHint guide={guide} code={code} only="phone" pattern />;
   const above = (only: "wide" | "phone") => guide?.step === "share" && <Hint only={only} jump={{ to: "up", href: "#summary" }}>{t("demo.pressAbove", { button: t("next.practice") })}</Hint>;
   return (
     <div className="rise">
@@ -149,7 +150,7 @@ export function Results(props: Props) {
         <StudentList
           classId={classId} quizId={quizId} labels={labels} result={result} shared={shared} wrong={props.insight.wrong}
           refresh={!isSample && stillWaiting(result.rows, shared)}
-          hint={pattern ? above("wide") : hint("wide")} after={above("phone")}
+          hint={guide?.step === "share" && pattern ? above("wide") : hint("wide")} after={above("phone")}
           look={guide?.step === "look" ? { id: guide.student.id, done: () => keep({ looked: true }) } : undefined}
         />
       )}
