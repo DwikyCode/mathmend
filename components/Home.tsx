@@ -70,16 +70,16 @@ export function Home({ known }: { known: boolean }) {
             </Folder>
           </div>
         </div>
-        <div className="wrap">
-          <section className="steps" id="how">
-            <div className="steps-pin">
-              <div className="steps-head reveal">
-                <h2><Both text="home.stepsTitle" /></h2>
-                <p><Both text="home.stepsText" /></p>
-              </div>
-              <StepPath />
+        <section className="steps" id="how">
+          <div className="steps-pin">
+            <div className="wrap steps-head">
+              <h2><Both text="home.stepsTitle" /></h2>
+              <p><Both text="home.stepsText" /></p>
             </div>
-          </section>
+            <StepPath />
+          </div>
+        </section>
+        <div className="wrap">
           <footer className="home-foot"><Both text="home.note" /></footer>
         </div>
       </main>

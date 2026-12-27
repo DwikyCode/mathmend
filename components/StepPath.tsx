@@ -32,19 +32,19 @@ function Piece({ step }: { step: 1 | 2 | 3 }) {
   );
 }
 
-/** HP: garis dan titik menyala saat sampai di bagian layar ini, dihitung dari atas. */
+/** Tegak: garis dan titik menyala saat sampai di bagian layar ini, dihitung dari atas. */
 const LINE = 0.65;
-/** Laptop: ketiga langkah berjajar. Mulai lebar ini, sama dengan batas di site.css. */
-const WIDE = "(min-width: 861px)";
-/** Di layar yang lebih pendek dari ini, bagiannya tidak muat, jadi halamannya tidak ditahan. */
-const ROOM = 560;
+/** Mendatar hanya di layar yang cukup lebar dan cukup tinggi untuk satu langkah penuh. */
+const WIDE = "(min-width: 861px) and (min-height: 560px)";
+/** Mendatar: langkah berikutnya mulai jelas sebelum titiknya sampai di tengah layar. */
+const EARLY = 0.4;
 
 const part = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
- * Tiga langkah di halaman depan: mendatar di laptop, tegak di HP. Saat digulir ke bawah, garisnya terisi dan langkahnya muncul;
- * saat digulir ke atas, semuanya kembali. Di laptop, bagian ini tertahan sebentar sampai ketiganya muncul.
- * Tanpa JavaScript, atau untuk pengguna yang mengurangi animasi, semua langkah langsung terlihat.
+ * Tiga langkah di halaman depan. Di laptop, setiap langkah selebar layar dan bergeser ke samping selama bagiannya tertahan;
+ * di HP, langkahnya tegak di sepanjang satu garis. Digulir ke bawah garisnya terisi, digulir ke atas semuanya kembali.
+ * Tanpa JavaScript, atau untuk pengguna yang mengurangi animasi, semua langkah tegak dan langsung terlihat.
  */
 export function StepPath() {
   const list = useRef<HTMLOListElement>(null);
@@ -57,29 +57,35 @@ export function StepPath() {
     const steps = [...ol.children] as HTMLElement[];
     const last = steps.length - 1;
     let frame = 0;
-    const show = (on: (i: number) => boolean, fill: (i: number) => number) => steps.forEach((li, i) => {
+    /** `on`: langkahnya jelas; `hit`: garisnya sudah sampai di titiknya. */
+    const show = (on: (i: number) => boolean, hit: (i: number) => boolean, fill: (i: number) => number) => steps.forEach((li, i) => {
       li.classList.toggle("on", on(i));
+      li.classList.toggle("hit", hit(i));
       if (i < last) li.style.setProperty("--fill", String(part(fill(i))));
     });
     const draw = () => {
       frame = 0;
-      const pinned = !calm.matches && wide.matches && innerHeight >= ROOM;
+      const pinned = !calm.matches && wide.matches;
       ol.classList.toggle("live", !calm.matches);
       section.classList.toggle("pinned", pinned);
-      if (calm.matches) return show(() => true, () => 1);
-      if (wide.matches) {
+      if (!pinned) ol.style.removeProperty("--at");
+      if (pinned) {
         const box = section.getBoundingClientRect();
-        const top = ol.getBoundingClientRect().top;
-        const gone = pinned ? -box.top / (box.height - innerHeight) : (innerHeight * 0.7 - top) / (innerHeight * 0.6);
-        // Sedikit jeda di awal dan di akhir, supaya langkah terakhir sempat dibaca.
-        const at = part((gone - 0.04) / 0.8) * last;
-        return show((i) => (i ? at >= i : pinned ? box.top <= innerHeight * 0.45 : gone > 0), (i) => at - i);
+        // Jeda pendek di awal dan di akhir, supaya langkah pertama dan terakhir sempat dibaca.
+        const at = part((-box.top / (box.height - innerHeight) - 0.06) / 0.86) * last;
+        ol.style.setProperty("--at", String(at));
+        const near = box.top <= innerHeight * 0.45;
+        return show((i) => (i ? at >= i - EARLY : near), (i) => (i ? at >= i - 0.01 : near), (i) => at - i);
       }
       const dots = steps.map((li) => { const r = li.querySelector(".path-dot")!.getBoundingClientRect(); return r.top + r.height / 2; });
+      // Tinggi kartu bisa berbeda, jadi panjang garisnya mengikuti jarak titiknya.
+      steps.forEach((li, i) => i < last && li.style.setProperty("--gap", `${dots[i + 1] - dots[i]}px`));
+      if (calm.matches) return show(() => true, () => true, () => 1);
       // Di layar yang tinggi, langkah terakhir tetap tercapai saat halamannya habis digulir.
       const rest = document.documentElement.scrollHeight - innerHeight - scrollY;
       const line = Math.max(innerHeight * LINE, dots[last] - rest + 1);
-      show((i) => dots[i] <= line, (i) => (line - dots[i]) / (dots[i + 1] - dots[i]));
+      const reached = (i: number) => dots[i] <= line;
+      show(reached, reached, (i) => (line - dots[i]) / (dots[i + 1] - dots[i]));
     };
     const ask = () => { frame ||= requestAnimationFrame(draw); };
     draw();
@@ -98,8 +104,9 @@ export function StepPath() {
       {STEPS.map(([n, title]) => (
         <li key={n} className={`path-step s${n}`}>
           <div className="path-art" aria-hidden="true"><div className="piece"><Piece step={n} /></div></div>
-          <span className="path-dot" aria-hidden="true">{n}</span>
+          <span className="path-dot" aria-hidden="true" />
           <div className="path-text">
+            <span className="path-no" aria-hidden="true">0{n}</span>
             <h3><Both text={title} /></h3>
             <p><Both text={STEP_TEXT[n]} /></p>
           </div>
