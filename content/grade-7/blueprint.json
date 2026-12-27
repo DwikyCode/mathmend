@@ -306,6 +306,159 @@
         { "mistake": "dis-writes-multiplier", "how": "a", "see": "Contoh dengan pengurangan: 6 × (50 − 1)" }
       ],
       "fits": ["ones(b) = 0", "b >= 20", "b <= 60", "c >= 2", "c <= 3", "a != c", "a * c >= 10"]
+    },
+    {
+      "id": "g7-ch2-feq-q1",
+      "example_en": "The box in 3/4 = □/20 was filled with {answer}.", "example_id": "Kotak di 3/4 = □/20 diisi {answer}.",
+      "tests_en": "Finding the missing top number of an equivalent fraction.", "tests_id": "Mencari pembilang yang belum diketahui pada pecahan senilai.",
+      "form_en": "a/b = □/c", "form_id": "a/b = □/c",
+      "same_en": "The bottom number is multiplied by a whole number, and the answer has two digits.", "same_id": "Penyebutnya dikali bilangan bulat, dan jawabannya dua angka.",
+      "basis": "research", "references": ["E"],
+      "source_en": "IES guide p. 33: fractions at the same point on the number line are equivalent. It does not use this box form.",
+      "source_id": "Panduan IES hlm. 33: pecahan di titik yang sama pada garis bilangan itu senilai. Bentuk soal dengan kotak tidak ada di sana.",
+      "answer": "a * c / b",
+      "mistakes": [
+        { "mistake": "feq-adds-same", "how": "a + (c - b)", "see": "Contoh: 3/5 = 6/10" },
+        { "mistake": "feq-bottom-only", "how": "a", "see": "Contoh: 3/5 = 6/10" },
+        { "mistake": "feq-writes-factor", "how": "c / b", "see": "Contoh: 3/5 = 6/10" }
+      ],
+      "fits": ["floor(c / b) = c / b", "c <= 30", "a < b", "gcd(a, b) = 1", "a * c / b >= 10"]
+    },
+    {
+      "id": "g7-ch2-feq-q2",
+      "example_en": "The simplest form of 12/18 was answered {answer}.", "example_id": "Bentuk paling sederhana dari 12/18 dijawab {answer}.",
+      "tests_en": "Dividing the top and bottom number by the same number.", "tests_id": "Membagi pembilang dan penyebut dengan bilangan yang sama.",
+      "form_en": "The simplest form of a/b", "form_id": "Bentuk paling sederhana dari a/b",
+      "same_en": "Two-digit numbers whose greatest common factor is 6.", "same_id": "Dua bilangan puluhan yang faktor persekutuan terbesarnya 6.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a / b",
+      "mistakes": [
+        { "mistake": "feq-top-only", "how": "a / gcd(a, b) / b", "see": "Contoh: menyederhanakan 18/30" },
+        { "mistake": "feq-adds-same", "how": "(a - gcd(a, b)) / (b - gcd(a, b))", "see": "Contoh: menyederhanakan 18/30" },
+        { "mistake": "feq-different-divisors", "how": "a / gcd(a, b) / (b / 2)", "see": "Contoh: menyederhanakan 18/30" }
+      ],
+      "fits": ["gcd(a, b) = 6", "a < b", "b <= 30", "a / 6 < 10", "b / 6 < 10"]
+    },
+    {
+      "id": "g7-ch2-feq-q3",
+      "example_en": "The question “Which has the same value as 2/3?” was answered {answer}.", "example_id": "Soal “Mana yang nilainya sama dengan 2/3?” dijawab {answer}.",
+      "tests_en": "Recognizing an equivalent fraction.", "tests_id": "Mengenali pecahan yang senilai.",
+      "form_en": "The fraction with the same value as a/b", "form_id": "Pecahan yang nilainya sama dengan a/b",
+      "same_en": "One-digit numbers, and both are multiplied by 4 in the answer.", "same_id": "Semua bilangan satu angka, dan di jawabannya keduanya dikali 4.",
+      "basis": "research", "references": ["E"],
+      "source_en": "IES guide p. 6 and 33: comparing fractions such as two-fourths and one-half.",
+      "source_id": "Panduan IES hlm. 6 dan 33: membandingkan pecahan seperti dua per empat dan satu per dua.",
+      "answer": "a / b",
+      "mistakes": [
+        { "mistake": "feq-adds-same", "how": "(a + 4) / (b + 4)", "see": "Atas dan bawah dikali atau dibagi bilangan yang sama" },
+        { "mistake": "feq-top-only", "how": "a * 4 / b", "see": "Atas dan bawah dikali atau dibagi bilangan yang sama" },
+        { "mistake": "feq-bottom-only", "how": "a / (b * 4)", "see": "Atas dan bawah dikali atau dibagi bilangan yang sama" }
+      ],
+      "fits": ["a < b", "b < 10", "gcd(a, b) = 1", "a * 4 < 10", "b * 4 >= 10"]
+    },
+    {
+      "id": "g7-ch2-fop-q1",
+      "example_en": "2/3 + 1/4 was answered {answer}.", "example_id": "2/3 + 1/4 dijawab {answer}.",
+      "tests_en": "Adding fractions with different bottom numbers.", "tests_id": "Menjumlahkan pecahan yang penyebutnya berbeda.",
+      "form_en": "a/b + c/d", "form_id": "a/b + c/d",
+      "same_en": "One-digit numbers, different bottom numbers, and a result less than 1.", "same_id": "Semua bilangan satu angka, penyebutnya berbeda, dan hasilnya kurang dari 1.",
+      "basis": "research", "references": ["E"],
+      "source_en": "IES guide p. 6 and 36: fractions with unlike denominators need an equivalent fraction before adding.",
+      "source_id": "Panduan IES hlm. 6 dan 36: pecahan yang penyebutnya berbeda perlu diubah ke pecahan senilai sebelum dijumlahkan.",
+      "answer": "a / b + c / d",
+      "mistakes": [
+        { "mistake": "fop-adds-across", "how": "(a + c) / (b + d)", "see": "Contoh: 1/3 + 2/5" },
+        { "mistake": "fop-keeps-tops", "how": "(a + c) / lcm(b, d)", "see": "Contoh: 1/3 + 2/5" },
+        { "mistake": "fop-multiplies-instead", "how": "a * c / (b * d)", "see": "Contoh: 1/3 + 2/5" }
+      ],
+      "fits": ["gcd(b, d) = 1", "c = 1", "a > 1", "a < b", "a / b + c / d < 1"]
+    },
+    {
+      "id": "g7-ch2-fop-q2",
+      "example_en": "2/3 × 4/5 was answered {answer}.", "example_id": "2/3 × 4/5 dijawab {answer}.",
+      "tests_en": "Multiplying two fractions.", "tests_id": "Mengalikan dua pecahan.",
+      "form_en": "a/b × c/d", "form_id": "a/b × c/d",
+      "same_en": "One-digit numbers, and the result cannot be simplified.", "same_id": "Semua bilangan satu angka, dan hasilnya tidak bisa disederhanakan.",
+      "basis": "research", "references": ["E"],
+      "source_en": "IES guide p. 6: multiplying fractions does not need an equivalent fraction. Its examples on p. 38 use a fraction and a whole number.",
+      "source_id": "Panduan IES hlm. 6: perkalian pecahan tidak perlu pecahan senilai. Contohnya di hlm. 38 memakai pecahan dan bilangan bulat.",
+      "answer": "a * c / (b * d)",
+      "mistakes": [
+        { "mistake": "fop-flips-second", "how": "a * d / (b * c)", "see": "Contoh: 3/4 × 5/7" },
+        { "mistake": "fop-adds-instead", "how": "a / b + c / d", "see": "Contoh: 3/4 × 5/7" },
+        { "mistake": "fop-adds-across", "how": "(a + c) / (b + d)", "see": "Contoh: 3/4 × 5/7" }
+      ],
+      "fits": ["gcd(a * c, b * d) = 1", "a < b", "c < d", "a * c < 10", "b * d >= 10"]
+    },
+    {
+      "id": "g7-ch2-fop-q3",
+      "example_en": "3/4 ÷ 2/5 was answered {answer}.", "example_id": "3/4 ÷ 2/5 dijawab {answer}.",
+      "tests_en": "Dividing by a fraction.", "tests_id": "Membagi dengan pecahan.",
+      "form_en": "a/b ÷ c/d", "form_id": "a/b ÷ c/d",
+      "same_en": "One-digit numbers, and the result is more than 1 and cannot be simplified.", "same_id": "Semua bilangan satu angka, hasilnya lebih dari 1 dan tidak bisa disederhanakan.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a * d / (b * c)",
+      "mistakes": [
+        { "mistake": "fop-multiplies-instead", "how": "a * c / (b * d)", "see": "Contoh: 2/5 ÷ 3/4" },
+        { "mistake": "fop-flips-first", "how": "b * c / (a * d)", "see": "Contoh: 2/5 ÷ 3/4" },
+        { "mistake": "fop-flips-both", "how": "b * d / (a * c)", "see": "Contoh: 2/5 ÷ 3/4" }
+      ],
+      "fits": ["gcd(a * d, b * c) = 1", "a < b", "c < d", "a * d > b * c", "b * c <= 10"]
+    },
+    {
+      "id": "g7-ch2-fdp-q1",
+      "example_en": "The decimal for 3/5 was answered {answer}.", "example_id": "Bentuk desimal dari 3/5 dijawab {answer}.",
+      "tests_en": "Writing a fraction as a decimal.", "tests_id": "Menulis pecahan sebagai desimal.",
+      "form_en": "a/b as a decimal", "form_id": "a/b sebagai desimal",
+      "same_en": "A fraction with 5 at the bottom and a result with one decimal place.", "same_id": "Pecahan berpenyebut 5, dan hasilnya satu angka di belakang koma.",
+      "basis": "research", "references": ["E"],
+      "source_en": "IES guide p. 34: fractions, decimals, and percents that are equivalent share one point on the number line.",
+      "source_id": "Panduan IES hlm. 34: pecahan, desimal, dan persen yang senilai menempati satu titik di garis bilangan.",
+      "answer": "a / b",
+      "mistakes": [
+        { "mistake": "fdp-digits-dot", "how": "a + b / 10", "see": "Contoh: 3/4 menjadi desimal dan persen" },
+        { "mistake": "fdp-side-by-side", "how": "(a * 10 + b) / 100", "see": "Contoh: 3/4 menjadi desimal dan persen" },
+        { "mistake": "fdp-top-as-tenths", "how": "a / 10", "see": "Contoh: 3/4 menjadi desimal dan persen" }
+      ],
+      "fits": ["b = 5", "a > 1", "a < b"]
+    },
+    {
+      "id": "g7-ch2-fdp-q2",
+      "example_en": "0.4 as a percent was answered {answer}.", "example_id": "0,4 dalam bentuk persen dijawab {answer}.",
+      "tests_en": "Writing a decimal as a percent.", "tests_id": "Menulis desimal sebagai persen.",
+      "form_en": "a as a percent", "form_id": "a sebagai persen",
+      "same_en": "A decimal with one decimal place, less than 1.", "same_id": "Desimal satu angka di belakang koma, kurang dari 1.",
+      "basis": "research", "references": ["E"],
+      "source_en": "IES guide p. 34: decimals and percents are shown as equivalent numbers. It does not list the mistakes.",
+      "source_id": "Panduan IES hlm. 34: desimal dan persen ditunjukkan sebagai bilangan yang senilai. Kesalahannya tidak dibahas.",
+      "answer": "a * 100",
+      "mistakes": [
+        { "mistake": "fdp-ten-not-hundred", "how": "a * 10", "see": "Contoh: 0,2 menjadi persen" },
+        { "mistake": "fdp-sign-only", "how": "a", "see": "Contoh: 0,2 menjadi persen" },
+        { "mistake": "fdp-one-place-more", "how": "a * 1000", "see": "Contoh: 0,2 menjadi persen" }
+      ],
+      "fits": ["a < 1", "a > 0.1"]
+    },
+    {
+      "id": "g7-ch2-fdp-q3",
+      "example_en": "35% as a fraction was answered {answer}.", "example_id": "35% dalam bentuk pecahan dijawab {answer}.",
+      "tests_en": "Writing a percent as a simple fraction.", "tests_id": "Menulis persen sebagai pecahan sederhana.",
+      "form_en": "a% as a fraction", "form_id": "a% sebagai pecahan",
+      "same_en": "A two-digit percent that ends in 5, and the fraction has 20 at the bottom.", "same_id": "Persen dua angka yang satuannya 5, dan penyebut hasilnya 20.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a / 100",
+      "mistakes": [
+        { "mistake": "fdp-digits-fraction", "how": "tens(a) / ones(a)", "see": "Contoh: 60% menjadi pecahan" },
+        { "mistake": "fdp-ten-not-hundred", "how": "a / 10", "see": "Contoh: 60% menjadi pecahan" },
+        { "mistake": "fdp-one-over", "how": "1 / a", "see": "Contoh: 60% menjadi pecahan" }
+      ],
+      "fits": ["gcd(a, 100) = 5", "ones(a) = 5", "tens(a) > 2", "a < 50"]
     }
   ]
 }

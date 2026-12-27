@@ -1,0 +1,528 @@
+{
+  "grade": 7,
+  "chapter": "g7-ch2",
+  "items": [
+    {
+      "id": "g7-ch2-feq-q1", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-equivalent", "type": "quiz", "order": 1,
+      "text_en": "Which number goes in the box?\n3/4 = □/20", "text_id": "Bilangan berapa yang mengisi kotak?\n3/4 = □/20",
+      "options": [
+        { "id": "a", "value": 19, "text_en": "19", "text_id": "19", "mistake": "feq-adds-same", "how": "3 + (20 - 4)" },
+        { "id": "b", "value": 15, "text_en": "15", "text_id": "15" },
+        { "id": "c", "value": 3, "text_en": "3", "text_id": "3", "mistake": "feq-bottom-only", "how": "3" },
+        { "id": "d", "value": 5, "text_en": "5", "text_id": "5", "mistake": "feq-writes-factor", "how": "20 / 4" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "20 / 4", "value": 5, "text_en": "The bottom number is multiplied by 5: 4 × 5 = 20.", "text_id": "Penyebutnya dikali 5: 4 × 5 = 20." },
+        { "expr": "3 * 5", "value": 15, "text_en": "Multiply the top number by 5 too: 3 × 5 = 15.", "text_id": "Pembilangnya juga dikali 5: 3 × 5 = 15." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-feq-q1b", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-equivalent", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "Which number goes in the box?\n2/5 = □/30", "text_id": "Bilangan berapa yang mengisi kotak?\n2/5 = □/30",
+      "options": [
+        { "id": "a", "value": 2, "text_en": "2", "text_id": "2", "mistake": "feq-bottom-only", "how": "2" },
+        { "id": "b", "value": 6, "text_en": "6", "text_id": "6", "mistake": "feq-writes-factor", "how": "30 / 5" },
+        { "id": "c", "value": 12, "text_en": "12", "text_id": "12" },
+        { "id": "d", "value": 27, "text_en": "27", "text_id": "27", "mistake": "feq-adds-same", "how": "2 + (30 - 5)" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "30 / 5", "value": 6, "text_en": "The bottom number is multiplied by 6: 5 × 6 = 30.", "text_id": "Penyebutnya dikali 6: 5 × 6 = 30." },
+        { "expr": "2 * 6", "value": 12, "text_en": "Multiply the top number by 6 too: 2 × 6 = 12.", "text_id": "Pembilangnya juga dikali 6: 2 × 6 = 12." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-feq-q2", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-equivalent", "type": "quiz", "order": 2,
+      "text_en": "Which one is the simplest form of 12/18?", "text_id": "Manakah bentuk paling sederhana dari 12/18?",
+      "options": [
+        { "id": "a", "value": 0.111111111111, "expr": "2/18", "text_en": "2/18", "text_id": "2/18", "mistake": "feq-top-only", "how": "12 / gcd(12, 18) / 18" },
+        { "id": "b", "value": 0.5, "expr": "6/12", "text_en": "6/12", "text_id": "6/12", "mistake": "feq-adds-same", "how": "(12 - gcd(12, 18)) / (18 - gcd(12, 18))" },
+        { "id": "c", "value": 0.222222222222, "expr": "2/9", "text_en": "2/9", "text_id": "2/9", "mistake": "feq-different-divisors", "how": "12 / gcd(12, 18) / (18 / 2)" },
+        { "id": "d", "value": 0.666666666667, "expr": "2/3", "text_en": "2/3", "text_id": "2/3" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "gcd(12, 18)", "value": 6, "text_en": "The largest number that divides both 12 and 18 is 6.", "text_id": "Bilangan terbesar yang membagi habis 12 dan 18 adalah 6." },
+        { "expr": "12 / 6", "value": 2, "text_en": "Divide the top number: 12 ÷ 6 = 2.", "text_id": "Bagi pembilangnya: 12 ÷ 6 = 2." },
+        { "expr": "18 / 6", "value": 3, "text_en": "Divide the bottom number: 18 ÷ 6 = 3.", "text_id": "Bagi penyebutnya: 18 ÷ 6 = 3." },
+        { "expr": "2 / 3", "value": 0.666666666667, "text_en": "The simplest form is 2/3.", "text_id": "Bentuk paling sederhananya 2/3." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-feq-q2b", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-equivalent", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "Which one is the simplest form of 18/24?", "text_id": "Manakah bentuk paling sederhana dari 18/24?",
+      "options": [
+        { "id": "a", "value": 0.75, "expr": "3/4", "text_en": "3/4", "text_id": "3/4" },
+        { "id": "b", "value": 0.666666666667, "expr": "12/18", "text_en": "12/18", "text_id": "12/18", "mistake": "feq-adds-same", "how": "(18 - gcd(18, 24)) / (24 - gcd(18, 24))" },
+        { "id": "c", "value": 0.25, "expr": "3/12", "text_en": "3/12", "text_id": "3/12", "mistake": "feq-different-divisors", "how": "18 / gcd(18, 24) / (24 / 2)" },
+        { "id": "d", "value": 0.125, "expr": "3/24", "text_en": "3/24", "text_id": "3/24", "mistake": "feq-top-only", "how": "18 / gcd(18, 24) / 24" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "gcd(18, 24)", "value": 6, "text_en": "The largest number that divides both 18 and 24 is 6.", "text_id": "Bilangan terbesar yang membagi habis 18 dan 24 adalah 6." },
+        { "expr": "18 / 6", "value": 3, "text_en": "Divide the top number: 18 ÷ 6 = 3.", "text_id": "Bagi pembilangnya: 18 ÷ 6 = 3." },
+        { "expr": "24 / 6", "value": 4, "text_en": "Divide the bottom number: 24 ÷ 6 = 4.", "text_id": "Bagi penyebutnya: 24 ÷ 6 = 4." },
+        { "expr": "3 / 4", "value": 0.75, "text_en": "The simplest form is 3/4.", "text_id": "Bentuk paling sederhananya 3/4." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-feq-q3", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-equivalent", "type": "quiz", "order": 3,
+      "text_en": "Which fraction has the same value as 2/3?", "text_id": "Pecahan mana yang nilainya sama dengan 2/3?",
+      "options": [
+        { "id": "a", "value": 0.666666666667, "expr": "8/12", "text_en": "8/12", "text_id": "8/12" },
+        { "id": "b", "value": 0.857142857143, "expr": "6/7", "text_en": "6/7", "text_id": "6/7", "mistake": "feq-adds-same", "how": "(2 + 4) / (3 + 4)" },
+        { "id": "c", "value": 2.66666666667, "expr": "8/3", "text_en": "8/3", "text_id": "8/3", "mistake": "feq-top-only", "how": "2 * 4 / 3" },
+        { "id": "d", "value": 0.166666666667, "expr": "2/12", "text_en": "2/12", "text_id": "2/12", "mistake": "feq-bottom-only", "how": "2 / (3 * 4)" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "8 / 2", "value": 4, "text_en": "Compare the top numbers: 8 ÷ 2 = 4.", "text_id": "Bandingkan pembilangnya: 8 ÷ 2 = 4." },
+        { "expr": "12 / 3", "value": 4, "text_en": "Compare the bottom numbers: 12 ÷ 3 = 4.", "text_id": "Bandingkan penyebutnya: 12 ÷ 3 = 4." },
+        { "expr": "8 / 12", "value": 0.666666666667, "text_en": "Both are multiplied by 4, so 2/3 = 8/12.", "text_id": "Keduanya dikali 4, jadi 2/3 = 8/12." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-feq-q3b", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-equivalent", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "Which fraction has the same value as 2/5?", "text_id": "Pecahan mana yang nilainya sama dengan 2/5?",
+      "options": [
+        { "id": "a", "value": 1.6, "expr": "8/5", "text_en": "8/5", "text_id": "8/5", "mistake": "feq-top-only", "how": "2 * 4 / 5" },
+        { "id": "b", "value": 0.1, "expr": "2/20", "text_en": "2/20", "text_id": "2/20", "mistake": "feq-bottom-only", "how": "2 / (5 * 4)" },
+        { "id": "c", "value": 0.666666666667, "expr": "6/9", "text_en": "6/9", "text_id": "6/9", "mistake": "feq-adds-same", "how": "(2 + 4) / (5 + 4)" },
+        { "id": "d", "value": 0.4, "expr": "8/20", "text_en": "8/20", "text_id": "8/20" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "8 / 2", "value": 4, "text_en": "Compare the top numbers: 8 ÷ 2 = 4.", "text_id": "Bandingkan pembilangnya: 8 ÷ 2 = 4." },
+        { "expr": "20 / 5", "value": 4, "text_en": "Compare the bottom numbers: 20 ÷ 5 = 4.", "text_id": "Bandingkan penyebutnya: 20 ÷ 5 = 4." },
+        { "expr": "8 / 20", "value": 0.4, "text_en": "Both are multiplied by 4, so 2/5 = 8/20.", "text_id": "Keduanya dikali 4, jadi 2/5 = 8/20." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-feq-b1", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-equivalent", "type": "bridge",
+      "text_en": "Goal: find fractions with the same value and write a fraction in its simplest form.",
+      "text_id": "Tujuan: mencari pecahan yang nilainya sama dan menulis pecahan dalam bentuk paling sederhana.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "Fractions with the same value", "heading_id": "Pecahan yang nilainya sama",
+          "text_en": "In a fraction, the top number is the numerator and the bottom number is the denominator.\nCut a cake into 2 equal parts and take 1 part. You have 1/2.\nNow cut every part in two again. There are 4 parts, and you have 2 of them.\nThe amount of cake is the same, so 1/2 = 2/4.",
+          "text_id": "Di sebuah pecahan, angka atas disebut pembilang dan angka bawah disebut penyebut.\nPotong kue menjadi 2 bagian yang sama, lalu ambil 1 bagian. Kamu punya 1/2.\nSekarang setiap bagian dipotong dua lagi. Ada 4 bagian, dan kamu punya 2 bagian.\nBanyaknya kue tetap sama, jadi 1/2 = 2/4." },
+        { "kind": "example", "heading_en": "Example: 3/5 = 6/10", "heading_id": "Contoh: 3/5 = 6/10",
+          "text_en": "The bottom number changes from 5 to 10, so it is multiplied by 2.\nMultiply the top number by 2 too: 3 × 2 = 6.\nSo 3/5 = 6/10.",
+          "text_id": "Penyebutnya berubah dari 5 menjadi 10, jadi dikali 2.\nPembilangnya juga dikali 2: 3 × 2 = 6.\nJadi 3/5 = 6/10.",
+          "calc": [{ "expr": "10 / 5", "value": 2 }, { "expr": "3 * 2", "value": 6 }, { "expr": "6 / 10", "value": 0.6 }] },
+        { "kind": "explain", "heading_en": "Multiply or divide top and bottom by the same number", "heading_id": "Atas dan bawah dikali atau dibagi bilangan yang sama",
+          "text_en": "Adding does not work. If you add 1 to both numbers of 1/2, you get 2/3. That is more than 1/2.\nSo multiply or divide, and always do it to both numbers.\nTo simplify, divide both by the largest number that goes into both.",
+          "text_id": "Menambah tidak bisa dipakai. Kalau kedua angka di 1/2 ditambah 1, hasilnya 2/3. Itu lebih besar dari 1/2.\nJadi, kalikan atau bagi, dan selalu lakukan pada kedua angkanya.\nUntuk menyederhanakan, bagi keduanya dengan bilangan terbesar yang membagi habis keduanya." },
+        { "kind": "example", "heading_en": "Example: simplify 18/30", "heading_id": "Contoh: menyederhanakan 18/30",
+          "text_en": "The largest number that divides both 18 and 30 is 6.\n18 ÷ 6 = 3.\n30 ÷ 6 = 5.\nSo the simplest form is 3/5.",
+          "text_id": "Bilangan terbesar yang membagi habis 18 dan 30 adalah 6.\n18 ÷ 6 = 3.\n30 ÷ 6 = 5.\nJadi bentuk paling sederhananya 3/5.",
+          "calc": [{ "expr": "gcd(18, 30)", "value": 6 }, { "expr": "18 / 6", "value": 3 }, { "expr": "30 / 6", "value": 5 }, { "expr": "18 / 30", "value": 0.6 }] },
+        { "kind": "try", "text_en": "Which number goes in the box?\n4/7 = □/21", "text_id": "Bilangan berapa yang mengisi kotak?\n4/7 = □/21",
+          "answer_en": "12, because 7 and 4 are both multiplied by 3.", "answer_id": "12, karena 7 dan 4 sama-sama dikali 3.",
+          "calc": [{ "expr": "4 * 21 / 7", "value": 12 }] },
+        { "kind": "try", "text_en": "Write 20/25 in its simplest form.", "text_id": "Tulis 20/25 dalam bentuk paling sederhana.",
+          "answer_en": "20 ÷ 5 = 4.\n25 ÷ 5 = 5.\nSo 20/25 = 4/5.", "answer_id": "20 ÷ 5 = 4.\n25 ÷ 5 = 5.\nJadi 20/25 = 4/5.",
+          "calc": [{ "expr": "20 / 5", "value": 4 }, { "expr": "25 / 5", "value": 5 }, { "expr": "20 / 25", "value": 0.8 }] },
+        { "kind": "try", "text_en": "Write 24/36 in its simplest form.", "text_id": "Tulis 24/36 dalam bentuk paling sederhana.",
+          "answer_en": "The largest number that divides both is 12.\n24 ÷ 12 = 2.\n36 ÷ 12 = 3.\nSo 24/36 = 2/3.", "answer_id": "Bilangan terbesar yang membagi habis keduanya adalah 12.\n24 ÷ 12 = 2.\n36 ÷ 12 = 3.\nJadi 24/36 = 2/3.",
+          "calc": [{ "expr": "gcd(24, 36)", "value": 12 }, { "expr": "24 / 12", "value": 2 }, { "expr": "36 / 12", "value": 3 }, { "expr": "24 / 36", "value": 0.666666666667 }] },
+        { "kind": "next", "heading_en": "You will use this in Chapter 2: Rational Numbers", "heading_id": "Nanti dipakai di Bab 2: Bilangan Rasional",
+          "text_en": "In Rational Numbers, you compare fractions. Give them the same bottom number first.\n2/3 = 8/12.\n3/4 = 9/12.\nSo 2/3 is less than 3/4.",
+          "text_id": "Di bab Bilangan Rasional, kamu membandingkan pecahan. Samakan dulu penyebutnya.\n2/3 = 8/12.\n3/4 = 9/12.\nJadi 2/3 lebih kecil dari 3/4." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-feq-c1", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-equivalent", "type": "check", "order": 1,
+      "text_en": "Which number goes in the box?\n5/6 = 20/□", "text_id": "Bilangan berapa yang mengisi kotak?\n5/6 = 20/□",
+      "options": [
+        { "id": "a", "value": 21, "text_en": "21", "text_id": "21", "mistake": "feq-adds-same", "how": "6 + (20 - 5)" },
+        { "id": "b", "value": 6, "text_en": "6", "text_id": "6", "mistake": "feq-top-only", "how": "6" },
+        { "id": "c", "value": 24, "text_en": "24", "text_id": "24" },
+        { "id": "d", "value": 4, "text_en": "4", "text_id": "4", "mistake": "feq-writes-factor", "how": "20 / 5" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "20 / 5", "value": 4, "text_en": "The top number is multiplied by 4: 5 × 4 = 20.", "text_id": "Pembilangnya dikali 4: 5 × 4 = 20." },
+        { "expr": "6 * 4", "value": 24, "text_en": "Multiply the bottom number by 4 too: 6 × 4 = 24.", "text_id": "Penyebutnya juga dikali 4: 6 × 4 = 24." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-feq-c2", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-equivalent", "type": "check", "order": 2,
+      "text_en": "Which one is the simplest form of 21/28?", "text_id": "Manakah bentuk paling sederhana dari 21/28?",
+      "options": [
+        { "id": "a", "value": 0.75, "expr": "3/4", "text_en": "3/4", "text_id": "3/4" },
+        { "id": "b", "value": 0.666666666667, "expr": "14/21", "text_en": "14/21", "text_id": "14/21", "mistake": "feq-adds-same", "how": "(21 - 7) / (28 - 7)" },
+        { "id": "c", "value": 0.214285714286, "expr": "3/14", "text_en": "3/14", "text_id": "3/14", "mistake": "feq-different-divisors", "how": "21 / 7 / (28 / 2)" },
+        { "id": "d", "value": 0.107142857143, "expr": "3/28", "text_en": "3/28", "text_id": "3/28", "mistake": "feq-top-only", "how": "21 / 7 / 28" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "gcd(21, 28)", "value": 7, "text_en": "The largest number that divides both 21 and 28 is 7.", "text_id": "Bilangan terbesar yang membagi habis 21 dan 28 adalah 7." },
+        { "expr": "21 / 7", "value": 3, "text_en": "Divide the top number: 21 ÷ 7 = 3.", "text_id": "Bagi pembilangnya: 21 ÷ 7 = 3." },
+        { "expr": "28 / 7", "value": 4, "text_en": "Divide the bottom number: 28 ÷ 7 = 4.", "text_id": "Bagi penyebutnya: 28 ÷ 7 = 4." },
+        { "expr": "3 / 4", "value": 0.75, "text_en": "The simplest form is 3/4.", "text_id": "Bentuk paling sederhananya 3/4." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+
+    {
+      "id": "g7-ch2-fop-q1", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-operations", "type": "quiz", "order": 1,
+      "text_en": "What is 2/3 + 1/4?", "text_id": "Berapa hasil 2/3 + 1/4?",
+      "options": [
+        { "id": "a", "value": 0.428571428571, "expr": "3/7", "text_en": "3/7", "text_id": "3/7", "mistake": "fop-adds-across", "how": "(2 + 1) / (3 + 4)" },
+        { "id": "b", "value": 0.25, "expr": "3/12", "text_en": "3/12", "text_id": "3/12", "mistake": "fop-keeps-tops", "how": "(2 + 1) / lcm(3, 4)" },
+        { "id": "c", "value": 0.916666666667, "expr": "11/12", "text_en": "11/12", "text_id": "11/12" },
+        { "id": "d", "value": 0.166666666667, "expr": "2/12", "text_en": "2/12", "text_id": "2/12", "mistake": "fop-multiplies-instead", "how": "2 * 1 / (3 * 4)" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "lcm(3, 4)", "value": 12, "text_en": "The smallest number that both 3 and 4 divide is 12.", "text_id": "Bilangan terkecil yang habis dibagi 3 dan 4 adalah 12." },
+        { "expr": "2 * 12 / 3", "value": 8, "text_en": "Change the first fraction: 2/3 = 8/12.", "text_id": "Ubah pecahan pertama: 2/3 = 8/12." },
+        { "expr": "1 * 12 / 4", "value": 3, "text_en": "Change the second fraction: 1/4 = 3/12.", "text_id": "Ubah pecahan kedua: 1/4 = 3/12." },
+        { "expr": "(8 + 3) / 12", "value": 0.916666666667, "text_en": "Add the top numbers: 8/12 + 3/12 = 11/12.", "text_id": "Jumlahkan pembilangnya: 8/12 + 3/12 = 11/12." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fop-q1b", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-operations", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "What is 3/4 + 1/5?", "text_id": "Berapa hasil 3/4 + 1/5?",
+      "options": [
+        { "id": "a", "value": 0.2, "expr": "4/20", "text_en": "4/20", "text_id": "4/20", "mistake": "fop-keeps-tops", "how": "(3 + 1) / lcm(4, 5)" },
+        { "id": "b", "value": 0.95, "expr": "19/20", "text_en": "19/20", "text_id": "19/20" },
+        { "id": "c", "value": 0.15, "expr": "3/20", "text_en": "3/20", "text_id": "3/20", "mistake": "fop-multiplies-instead", "how": "3 * 1 / (4 * 5)" },
+        { "id": "d", "value": 0.444444444444, "expr": "4/9", "text_en": "4/9", "text_id": "4/9", "mistake": "fop-adds-across", "how": "(3 + 1) / (4 + 5)" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "lcm(4, 5)", "value": 20, "text_en": "The smallest number that both 4 and 5 divide is 20.", "text_id": "Bilangan terkecil yang habis dibagi 4 dan 5 adalah 20." },
+        { "expr": "3 * 20 / 4", "value": 15, "text_en": "Change the first fraction: 3/4 = 15/20.", "text_id": "Ubah pecahan pertama: 3/4 = 15/20." },
+        { "expr": "1 * 20 / 5", "value": 4, "text_en": "Change the second fraction: 1/5 = 4/20.", "text_id": "Ubah pecahan kedua: 1/5 = 4/20." },
+        { "expr": "(15 + 4) / 20", "value": 0.95, "text_en": "Add the top numbers: 15/20 + 4/20 = 19/20.", "text_id": "Jumlahkan pembilangnya: 15/20 + 4/20 = 19/20." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fop-q2", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-operations", "type": "quiz", "order": 2,
+      "text_en": "What is 2/3 × 4/5?", "text_id": "Berapa hasil 2/3 × 4/5?",
+      "options": [
+        { "id": "a", "value": 0.533333333333, "expr": "8/15", "text_en": "8/15", "text_id": "8/15" },
+        { "id": "b", "value": 0.833333333333, "expr": "10/12", "text_en": "10/12", "text_id": "10/12", "mistake": "fop-flips-second", "how": "2 * 5 / (3 * 4)" },
+        { "id": "c", "value": 1.46666666667, "expr": "22/15", "text_en": "22/15", "text_id": "22/15", "mistake": "fop-adds-instead", "how": "2 / 3 + 4 / 5" },
+        { "id": "d", "value": 0.75, "expr": "6/8", "text_en": "6/8", "text_id": "6/8", "mistake": "fop-adds-across", "how": "(2 + 4) / (3 + 5)" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "2 * 4", "value": 8, "text_en": "Multiply the top numbers: 2 × 4 = 8.", "text_id": "Kalikan pembilangnya: 2 × 4 = 8." },
+        { "expr": "3 * 5", "value": 15, "text_en": "Multiply the bottom numbers: 3 × 5 = 15.", "text_id": "Kalikan penyebutnya: 3 × 5 = 15." },
+        { "expr": "8 / 15", "value": 0.533333333333, "text_en": "The result is 8/15.", "text_id": "Hasilnya 8/15." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fop-q2b", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-operations", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "What is 2/5 × 4/7?", "text_id": "Berapa hasil 2/5 × 4/7?",
+      "options": [
+        { "id": "a", "value": 0.971428571429, "expr": "34/35", "text_en": "34/35", "text_id": "34/35", "mistake": "fop-adds-instead", "how": "2 / 5 + 4 / 7" },
+        { "id": "b", "value": 0.5, "expr": "6/12", "text_en": "6/12", "text_id": "6/12", "mistake": "fop-adds-across", "how": "(2 + 4) / (5 + 7)" },
+        { "id": "c", "value": 0.228571428571, "expr": "8/35", "text_en": "8/35", "text_id": "8/35" },
+        { "id": "d", "value": 0.7, "expr": "14/20", "text_en": "14/20", "text_id": "14/20", "mistake": "fop-flips-second", "how": "2 * 7 / (5 * 4)" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "2 * 4", "value": 8, "text_en": "Multiply the top numbers: 2 × 4 = 8.", "text_id": "Kalikan pembilangnya: 2 × 4 = 8." },
+        { "expr": "5 * 7", "value": 35, "text_en": "Multiply the bottom numbers: 5 × 7 = 35.", "text_id": "Kalikan penyebutnya: 5 × 7 = 35." },
+        { "expr": "8 / 35", "value": 0.228571428571, "text_en": "The result is 8/35.", "text_id": "Hasilnya 8/35." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fop-q3", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-operations", "type": "quiz", "order": 3,
+      "text_en": "What is 3/4 ÷ 2/5?", "text_id": "Berapa hasil 3/4 ÷ 2/5?",
+      "options": [
+        { "id": "a", "value": 0.3, "expr": "6/20", "text_en": "6/20", "text_id": "6/20", "mistake": "fop-multiplies-instead", "how": "3 * 2 / (4 * 5)" },
+        { "id": "b", "value": 0.533333333333, "expr": "8/15", "text_en": "8/15", "text_id": "8/15", "mistake": "fop-flips-first", "how": "4 * 2 / (3 * 5)" },
+        { "id": "c", "value": 3.33333333333, "expr": "20/6", "text_en": "20/6", "text_id": "20/6", "mistake": "fop-flips-both", "how": "4 * 5 / (3 * 2)" },
+        { "id": "d", "value": 1.875, "expr": "15/8", "text_en": "15/8", "text_id": "15/8" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "3 * 5", "value": 15, "text_en": "Flip the second fraction, then multiply: 3/4 × 5/2.\nTop numbers: 3 × 5 = 15.", "text_id": "Balik pecahan kedua, lalu kalikan: 3/4 × 5/2.\nPembilangnya: 3 × 5 = 15." },
+        { "expr": "4 * 2", "value": 8, "text_en": "Bottom numbers: 4 × 2 = 8.", "text_id": "Penyebutnya: 4 × 2 = 8." },
+        { "expr": "15 / 8", "value": 1.875, "text_en": "The result is 15/8.", "text_id": "Hasilnya 15/8." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fop-q3b", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-operations", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "What is 2/3 ÷ 3/5?", "text_id": "Berapa hasil 2/3 ÷ 3/5?",
+      "options": [
+        { "id": "a", "value": 0.9, "expr": "9/10", "text_en": "9/10", "text_id": "9/10", "mistake": "fop-flips-first", "how": "3 * 3 / (2 * 5)" },
+        { "id": "b", "value": 1.11111111111, "expr": "10/9", "text_en": "10/9", "text_id": "10/9" },
+        { "id": "c", "value": 2.5, "expr": "15/6", "text_en": "15/6", "text_id": "15/6", "mistake": "fop-flips-both", "how": "3 * 5 / (2 * 3)" },
+        { "id": "d", "value": 0.4, "expr": "6/15", "text_en": "6/15", "text_id": "6/15", "mistake": "fop-multiplies-instead", "how": "2 * 3 / (3 * 5)" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "2 * 5", "value": 10, "text_en": "Flip the second fraction, then multiply: 2/3 × 5/3.\nTop numbers: 2 × 5 = 10.", "text_id": "Balik pecahan kedua, lalu kalikan: 2/3 × 5/3.\nPembilangnya: 2 × 5 = 10." },
+        { "expr": "3 * 3", "value": 9, "text_en": "Bottom numbers: 3 × 3 = 9.", "text_id": "Penyebutnya: 3 × 3 = 9." },
+        { "expr": "10 / 9", "value": 1.11111111111, "text_en": "The result is 10/9.", "text_id": "Hasilnya 10/9." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fop-b1", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-operations", "type": "bridge",
+      "text_en": "Goal: add, subtract, multiply, and divide fractions.",
+      "text_id": "Tujuan: menjumlahkan, mengurangkan, mengalikan, dan membagi pecahan.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "Adding and subtracting need equal parts", "heading_id": "Tambah dan kurang perlu bagian yang sama besar",
+          "text_en": "Half a cake and a quarter of a cake are pieces of different sizes, so you cannot count them together yet.\nCut the half into quarters first: 1/2 = 2/4.\nNow the pieces are equal: 2/4 + 1/4 = 3/4.\nOnly the top numbers are added. The bottom number stays.",
+          "text_id": "Setengah kue dan seperempat kue adalah potongan yang besarnya berbeda, jadi belum bisa dihitung bersama.\nPotong dulu setengah kue itu menjadi perempatan: 1/2 = 2/4.\nSekarang potongannya sama besar: 2/4 + 1/4 = 3/4.\nYang dijumlahkan hanya pembilangnya. Penyebutnya tetap." },
+        { "kind": "example", "heading_en": "Example: 1/3 + 2/5", "heading_id": "Contoh: 1/3 + 2/5",
+          "text_en": "The smallest number that both 3 and 5 divide is 15.\n1/3 = 5/15.\n2/5 = 6/15.\n5/15 + 6/15 = 11/15.",
+          "text_id": "Bilangan terkecil yang habis dibagi 3 dan 5 adalah 15.\n1/3 = 5/15.\n2/5 = 6/15.\n5/15 + 6/15 = 11/15.",
+          "calc": [{ "expr": "lcm(3, 5)", "value": 15 }, { "expr": "1 / 3 + 2 / 5", "value": 0.733333333333 }] },
+        { "kind": "explain", "heading_en": "Multiplying and dividing", "heading_id": "Mengalikan dan membagi",
+          "text_en": "To multiply, multiply top with top and bottom with bottom. The bottom numbers may be different.\nTo divide, keep the first fraction, flip the second one, then multiply.\nWhy flip? 3 ÷ 1/2 asks how many halves fit in 3. Each whole holds 2 halves, so 3 × 2 = 6.",
+          "text_id": "Untuk mengalikan, kalikan atas dengan atas dan bawah dengan bawah. Penyebutnya boleh berbeda.\nUntuk membagi, pecahan pertama tetap, pecahan kedua dibalik, lalu kalikan.\nKenapa dibalik? 3 ÷ 1/2 menanyakan ada berapa setengah di dalam 3. Setiap satu utuh berisi 2 setengah, jadi 3 × 2 = 6." },
+        { "kind": "example", "heading_en": "Example: 3/4 × 5/7", "heading_id": "Contoh: 3/4 × 5/7",
+          "text_en": "Top numbers: 3 × 5 = 15.\nBottom numbers: 4 × 7 = 28.\nThe result is 15/28.",
+          "text_id": "Pembilangnya: 3 × 5 = 15.\nPenyebutnya: 4 × 7 = 28.\nHasilnya 15/28.",
+          "calc": [{ "expr": "3 * 5", "value": 15 }, { "expr": "4 * 7", "value": 28 }, { "expr": "(3 / 4) * (5 / 7)", "value": 0.535714285714 }] },
+        { "kind": "example", "heading_en": "Example: 2/5 ÷ 3/4", "heading_id": "Contoh: 2/5 ÷ 3/4",
+          "text_en": "Keep 2/5 and flip 3/4, so it becomes 4/3.\n2/5 × 4/3 = 8/15.\nOnly the second fraction is flipped.",
+          "text_id": "2/5 tetap dan 3/4 dibalik, jadi 4/3.\n2/5 × 4/3 = 8/15.\nHanya pecahan kedua yang dibalik.",
+          "calc": [{ "expr": "(2 / 5) / (3 / 4)", "value": 0.533333333333 }] },
+        { "kind": "try", "text_en": "What is 1/2 + 2/7?", "text_id": "Berapa hasil 1/2 + 2/7?",
+          "answer_en": "1/2 = 7/14.\n2/7 = 4/14.\n7/14 + 4/14 = 11/14.", "answer_id": "1/2 = 7/14.\n2/7 = 4/14.\n7/14 + 4/14 = 11/14.",
+          "calc": [{ "expr": "1 / 2 + 2 / 7", "value": 0.785714285714 }] },
+        { "kind": "try", "text_en": "What is 5/6 × 1/2?", "text_id": "Berapa hasil 5/6 × 1/2?",
+          "answer_en": "Top numbers: 5 × 1 = 5.\nBottom numbers: 6 × 2 = 12.\nThe result is 5/12.", "answer_id": "Pembilangnya: 5 × 1 = 5.\nPenyebutnya: 6 × 2 = 12.\nHasilnya 5/12.",
+          "calc": [{ "expr": "(5 / 6) * (1 / 2)", "value": 0.416666666667 }] },
+        { "kind": "try", "text_en": "What is 4/5 ÷ 3/7?", "text_id": "Berapa hasil 4/5 ÷ 3/7?",
+          "answer_en": "Flip only the second fraction:\n4/5 × 7/3 = 28/15.", "answer_id": "Balik pecahan kedua saja:\n4/5 × 7/3 = 28/15.",
+          "calc": [{ "expr": "(4 / 5) / (3 / 7)", "value": 1.86666666667 }] },
+        { "kind": "next", "heading_en": "You will use this in Chapter 2: Rational Numbers", "heading_id": "Nanti dipakai di Bab 2: Bilangan Rasional",
+          "text_en": "In Rational Numbers, fractions can also be negative. The steps stay the same.\n−1/2 = −3/6.\n1/3 = 2/6.\nSo −3/6 + 2/6 = −1/6.",
+          "text_id": "Di bab Bilangan Rasional, pecahan juga bisa negatif. Langkahnya tetap sama.\n−1/2 = −3/6.\n1/3 = 2/6.\nJadi −3/6 + 2/6 = −1/6." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fop-c1", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-operations", "type": "check", "order": 1,
+      "text_en": "What is 5/6 − 1/4?", "text_id": "Berapa hasil 5/6 − 1/4?",
+      "options": [
+        { "id": "a", "value": 2, "expr": "4/2", "text_en": "4/2", "text_id": "4/2", "mistake": "fop-adds-across", "how": "(5 - 1) / (6 - 4)" },
+        { "id": "b", "value": 0.333333333333, "expr": "4/12", "text_en": "4/12", "text_id": "4/12", "mistake": "fop-keeps-tops", "how": "(5 - 1) / lcm(6, 4)" },
+        { "id": "c", "value": 0.208333333333, "expr": "5/24", "text_en": "5/24", "text_id": "5/24", "mistake": "fop-multiplies-instead", "how": "5 * 1 / (6 * 4)" },
+        { "id": "d", "value": 0.583333333333, "expr": "7/12", "text_en": "7/12", "text_id": "7/12" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "lcm(6, 4)", "value": 12, "text_en": "The smallest number that both 6 and 4 divide is 12.", "text_id": "Bilangan terkecil yang habis dibagi 6 dan 4 adalah 12." },
+        { "expr": "5 * 12 / 6", "value": 10, "text_en": "Change the first fraction: 5/6 = 10/12.", "text_id": "Ubah pecahan pertama: 5/6 = 10/12." },
+        { "expr": "1 * 12 / 4", "value": 3, "text_en": "Change the second fraction: 1/4 = 3/12.", "text_id": "Ubah pecahan kedua: 1/4 = 3/12." },
+        { "expr": "(10 - 3) / 12", "value": 0.583333333333, "text_en": "Subtract the top numbers: 10/12 − 3/12 = 7/12.", "text_id": "Kurangkan pembilangnya: 10/12 − 3/12 = 7/12." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fop-c2", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-operations", "type": "check", "order": 2,
+      "text_en": "What is 4/5 ÷ 3/8?", "text_id": "Berapa hasil 4/5 ÷ 3/8?",
+      "options": [
+        { "id": "a", "value": 0.46875, "expr": "15/32", "text_en": "15/32", "text_id": "15/32", "mistake": "fop-flips-first", "how": "5 * 3 / (4 * 8)" },
+        { "id": "b", "value": 2.13333333333, "expr": "32/15", "text_en": "32/15", "text_id": "32/15" },
+        { "id": "c", "value": 3.33333333333, "expr": "40/12", "text_en": "40/12", "text_id": "40/12", "mistake": "fop-flips-both", "how": "5 * 8 / (4 * 3)" },
+        { "id": "d", "value": 0.3, "expr": "12/40", "text_en": "12/40", "text_id": "12/40", "mistake": "fop-multiplies-instead", "how": "4 * 3 / (5 * 8)" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "4 * 8", "value": 32, "text_en": "Flip the second fraction, then multiply: 4/5 × 8/3.\nTop numbers: 4 × 8 = 32.", "text_id": "Balik pecahan kedua, lalu kalikan: 4/5 × 8/3.\nPembilangnya: 4 × 8 = 32." },
+        { "expr": "5 * 3", "value": 15, "text_en": "Bottom numbers: 5 × 3 = 15.", "text_id": "Penyebutnya: 5 × 3 = 15." },
+        { "expr": "32 / 15", "value": 2.13333333333, "text_en": "The result is 32/15.", "text_id": "Hasilnya 32/15." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+
+    {
+      "id": "g7-ch2-fdp-q1", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-decimal-percent", "type": "quiz", "order": 1,
+      "text_en": "Which decimal has the same value as 3/5?", "text_id": "Bilangan desimal mana yang nilainya sama dengan 3/5?",
+      "options": [
+        { "id": "a", "value": 3.5, "text_en": "3.5", "text_id": "3,5", "mistake": "fdp-digits-dot", "how": "3 + 5 / 10" },
+        { "id": "b", "value": 0.6, "text_en": "0.6", "text_id": "0,6" },
+        { "id": "c", "value": 0.35, "text_en": "0.35", "text_id": "0,35", "mistake": "fdp-side-by-side", "how": "(3 * 10 + 5) / 100" },
+        { "id": "d", "value": 0.3, "text_en": "0.3", "text_id": "0,3", "mistake": "fdp-top-as-tenths", "how": "3 / 10" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "10 / 5", "value": 2, "text_en": "Make the bottom number 10: 5 × 2 = 10.", "text_id": "Jadikan penyebutnya 10: 5 × 2 = 10." },
+        { "expr": "3 * 2", "value": 6, "text_en": "Multiply the top number by 2 too: 3 × 2 = 6.", "text_id": "Pembilangnya juga dikali 2: 3 × 2 = 6." },
+        { "expr": "6 / 10", "value": 0.6, "text_en": "So 3/5 = 6/10 = 0.6.", "text_id": "Jadi 3/5 = 6/10 = 0,6." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fdp-q1b", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-decimal-percent", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "Which decimal has the same value as 2/5?", "text_id": "Bilangan desimal mana yang nilainya sama dengan 2/5?",
+      "options": [
+        { "id": "a", "value": 0.25, "text_en": "0.25", "text_id": "0,25", "mistake": "fdp-side-by-side", "how": "(2 * 10 + 5) / 100" },
+        { "id": "b", "value": 0.2, "text_en": "0.2", "text_id": "0,2", "mistake": "fdp-top-as-tenths", "how": "2 / 10" },
+        { "id": "c", "value": 2.5, "text_en": "2.5", "text_id": "2,5", "mistake": "fdp-digits-dot", "how": "2 + 5 / 10" },
+        { "id": "d", "value": 0.4, "text_en": "0.4", "text_id": "0,4" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "10 / 5", "value": 2, "text_en": "Make the bottom number 10: 5 × 2 = 10.", "text_id": "Jadikan penyebutnya 10: 5 × 2 = 10." },
+        { "expr": "2 * 2", "value": 4, "text_en": "Multiply the top number by 2 too: 2 × 2 = 4.", "text_id": "Pembilangnya juga dikali 2: 2 × 2 = 4." },
+        { "expr": "4 / 10", "value": 0.4, "text_en": "So 2/5 = 4/10 = 0.4.", "text_id": "Jadi 2/5 = 4/10 = 0,4." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fdp-q2", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-decimal-percent", "type": "quiz", "order": 2,
+      "text_en": "Which percent has the same value as 0.4?", "text_id": "Persen mana yang nilainya sama dengan 0,4?",
+      "options": [
+        { "id": "a", "value": 4, "text_en": "4%", "text_id": "4%", "mistake": "fdp-ten-not-hundred", "how": "0.4 * 10" },
+        { "id": "b", "value": 0.4, "text_en": "0.4%", "text_id": "0,4%", "mistake": "fdp-sign-only", "how": "0.4" },
+        { "id": "c", "value": 40, "text_en": "40%", "text_id": "40%" },
+        { "id": "d", "value": 400, "text_en": "400%", "text_id": "400%", "mistake": "fdp-one-place-more", "how": "0.4 * 1000" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "0.4 * 100", "value": 40, "text_en": "Percent means per hundred, so multiply by 100: 0.4 × 100 = 40.\nThe answer is 40%.", "text_id": "Persen berarti per seratus, jadi kalikan dengan 100: 0,4 × 100 = 40.\nJawabannya 40%." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fdp-q2b", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-decimal-percent", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "Which percent has the same value as 0.7?", "text_id": "Persen mana yang nilainya sama dengan 0,7?",
+      "options": [
+        { "id": "a", "value": 70, "text_en": "70%", "text_id": "70%" },
+        { "id": "b", "value": 0.7, "text_en": "0.7%", "text_id": "0,7%", "mistake": "fdp-sign-only", "how": "0.7" },
+        { "id": "c", "value": 700, "text_en": "700%", "text_id": "700%", "mistake": "fdp-one-place-more", "how": "0.7 * 1000" },
+        { "id": "d", "value": 7, "text_en": "7%", "text_id": "7%", "mistake": "fdp-ten-not-hundred", "how": "0.7 * 10" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "0.7 * 100", "value": 70, "text_en": "Percent means per hundred, so multiply by 100: 0.7 × 100 = 70.\nThe answer is 70%.", "text_id": "Persen berarti per seratus, jadi kalikan dengan 100: 0,7 × 100 = 70.\nJawabannya 70%." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fdp-q3", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-decimal-percent", "type": "quiz", "order": 3,
+      "text_en": "Which fraction has the same value as 35%?", "text_id": "Pecahan mana yang nilainya sama dengan 35%?",
+      "options": [
+        { "id": "a", "value": 0.35, "expr": "7/20", "text_en": "7/20", "text_id": "7/20" },
+        { "id": "b", "value": 0.6, "expr": "3/5", "text_en": "3/5", "text_id": "3/5", "mistake": "fdp-digits-fraction", "how": "tens(35) / ones(35)" },
+        { "id": "c", "value": 3.5, "expr": "7/2", "text_en": "7/2", "text_id": "7/2", "mistake": "fdp-ten-not-hundred", "how": "35 / 10" },
+        { "id": "d", "value": 0.0285714285714, "expr": "1/35", "text_en": "1/35", "text_id": "1/35", "mistake": "fdp-one-over", "how": "1 / 35" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "gcd(35, 100)", "value": 5, "text_en": "35% means 35/100. The largest number that divides both 35 and 100 is 5.", "text_id": "35% berarti 35/100. Bilangan terbesar yang membagi habis 35 dan 100 adalah 5." },
+        { "expr": "35 / 5", "value": 7, "text_en": "Divide the top number: 35 ÷ 5 = 7.", "text_id": "Bagi pembilangnya: 35 ÷ 5 = 7." },
+        { "expr": "100 / 5", "value": 20, "text_en": "Divide the bottom number: 100 ÷ 5 = 20.", "text_id": "Bagi penyebutnya: 100 ÷ 5 = 20." },
+        { "expr": "7 / 20", "value": 0.35, "text_en": "So 35% = 7/20.", "text_id": "Jadi 35% = 7/20." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fdp-q3b", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-decimal-percent", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "Which fraction has the same value as 45%?", "text_id": "Pecahan mana yang nilainya sama dengan 45%?",
+      "options": [
+        { "id": "a", "value": 4.5, "expr": "9/2", "text_en": "9/2", "text_id": "9/2", "mistake": "fdp-ten-not-hundred", "how": "45 / 10" },
+        { "id": "b", "value": 0.45, "expr": "9/20", "text_en": "9/20", "text_id": "9/20" },
+        { "id": "c", "value": 0.0222222222222, "expr": "1/45", "text_en": "1/45", "text_id": "1/45", "mistake": "fdp-one-over", "how": "1 / 45" },
+        { "id": "d", "value": 0.8, "expr": "4/5", "text_en": "4/5", "text_id": "4/5", "mistake": "fdp-digits-fraction", "how": "tens(45) / ones(45)" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "gcd(45, 100)", "value": 5, "text_en": "45% means 45/100. The largest number that divides both 45 and 100 is 5.", "text_id": "45% berarti 45/100. Bilangan terbesar yang membagi habis 45 dan 100 adalah 5." },
+        { "expr": "45 / 5", "value": 9, "text_en": "Divide the top number: 45 ÷ 5 = 9.", "text_id": "Bagi pembilangnya: 45 ÷ 5 = 9." },
+        { "expr": "100 / 5", "value": 20, "text_en": "Divide the bottom number: 100 ÷ 5 = 20.", "text_id": "Bagi penyebutnya: 100 ÷ 5 = 20." },
+        { "expr": "9 / 20", "value": 0.45, "text_en": "So 45% = 9/20.", "text_id": "Jadi 45% = 9/20." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fdp-b1", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-decimal-percent", "type": "bridge",
+      "text_en": "Goal: write the same number as a fraction, a decimal, or a percent.",
+      "text_id": "Tujuan: menulis bilangan yang sama sebagai pecahan, desimal, atau persen.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "Percent means per hundred", "heading_id": "Persen berarti per seratus",
+          "text_en": "30% means 30 out of 100. So you can write it in three ways:\n30% = 30/100 = 0.3.\nTo change a fraction, make the bottom number 10 or 100 first.",
+          "text_id": "30% berarti 30 dari 100. Jadi bisa ditulis dengan tiga cara:\n30% = 30/100 = 0,3.\nUntuk mengubah pecahan, jadikan dulu penyebutnya 10 atau 100." },
+        { "kind": "example", "heading_en": "Example: 3/4 as a decimal and a percent", "heading_id": "Contoh: 3/4 menjadi desimal dan persen",
+          "text_en": "Make the bottom number 100: 4 × 25 = 100.\nThe top number too: 3 × 25 = 75.\nSo 3/4 = 75/100.\nAs a decimal it is 0.75, and as a percent it is 75%.",
+          "text_id": "Jadikan penyebutnya 100: 4 × 25 = 100.\nPembilangnya juga: 3 × 25 = 75.\nJadi 3/4 = 75/100.\nBentuk desimalnya 0,75, dan bentuk persennya 75%.",
+          "calc": [{ "expr": "100 / 4", "value": 25 }, { "expr": "3 * 25", "value": 75 }, { "expr": "75 / 100", "value": 0.75 }] },
+        { "kind": "example", "heading_en": "Example: 0.2 as a percent", "heading_id": "Contoh: 0,2 menjadi persen",
+          "text_en": "Multiply by 100: 0.2 × 100 = 20.\nSo 0.2 = 20%.",
+          "text_id": "Kalikan dengan 100: 0,2 × 100 = 20.\nJadi 0,2 = 20%.",
+          "calc": [{ "expr": "0.2 * 100", "value": 20 }] },
+        { "kind": "explain", "heading_en": "From percent to a fraction or a decimal", "heading_id": "Dari persen ke pecahan atau desimal",
+          "text_en": "Write the number over 100. For a fraction, simplify it. For a decimal, divide by 100.",
+          "text_id": "Tulis bilangannya per 100. Untuk pecahan, sederhanakan. Untuk desimal, bagi dengan 100." },
+        { "kind": "example", "heading_en": "Example: 60% as a fraction", "heading_id": "Contoh: 60% menjadi pecahan",
+          "text_en": "60% = 60/100.\nThe largest number that divides both is 20.\n60 ÷ 20 = 3.\n100 ÷ 20 = 5.\nSo 60% = 3/5.",
+          "text_id": "60% = 60/100.\nBilangan terbesar yang membagi habis keduanya adalah 20.\n60 ÷ 20 = 3.\n100 ÷ 20 = 5.\nJadi 60% = 3/5.",
+          "calc": [{ "expr": "gcd(60, 100)", "value": 20 }, { "expr": "60 / 20", "value": 3 }, { "expr": "100 / 20", "value": 5 }, { "expr": "60 / 100", "value": 0.6 }] },
+        { "kind": "example", "heading_en": "Example: 8% as a decimal", "heading_id": "Contoh: 8% menjadi desimal",
+          "text_en": "8 ÷ 100 = 0.08.\nIt is not 0.8, because 0.8 is 80%.",
+          "text_id": "8 ÷ 100 = 0,08.\nBukan 0,8, karena 0,8 adalah 80%.",
+          "calc": [{ "expr": "8 / 100", "value": 0.08 }] },
+        { "kind": "try", "text_en": "Write 7/10 as a percent.", "text_id": "Tulis 7/10 dalam bentuk persen.",
+          "answer_en": "7/10 = 70/100.\nSo the answer is 70%.", "answer_id": "7/10 = 70/100.\nJadi jawabannya 70%.",
+          "calc": [{ "expr": "7 / 10 * 100", "value": 70 }] },
+        { "kind": "try", "text_en": "Write 0.9 as a percent.", "text_id": "Tulis 0,9 dalam bentuk persen.",
+          "answer_en": "0.9 × 100 = 90.\nSo the answer is 90%.", "answer_id": "0,9 × 100 = 90.\nJadi jawabannya 90%.",
+          "calc": [{ "expr": "0.9 * 100", "value": 90 }] },
+        { "kind": "try", "text_en": "Write 15% as a fraction in its simplest form.", "text_id": "Tulis 15% sebagai pecahan paling sederhana.",
+          "answer_en": "15% = 15/100.\nDivide both by 5: 15/100 = 3/20.", "answer_id": "15% = 15/100.\nBagi keduanya dengan 5: 15/100 = 3/20.",
+          "calc": [{ "expr": "15 / 100", "value": 0.15 }] },
+        { "kind": "next", "heading_en": "You will use this in Chapter 2: Rational Numbers", "heading_id": "Nanti dipakai di Bab 2: Bilangan Rasional",
+          "text_en": "In Rational Numbers, the same number can have different forms. Use one form to compare them.\n1/2 = 0.5.\n30% = 0.3.\nSo 1/2 is more than 30%.",
+          "text_id": "Di bab Bilangan Rasional, satu bilangan bisa punya beberapa bentuk. Pakai satu bentuk untuk membandingkannya.\n1/2 = 0,5.\n30% = 0,3.\nJadi 1/2 lebih besar dari 30%." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fdp-c1", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-decimal-percent", "type": "check", "order": 1,
+      "text_en": "Which percent has the same value as 1/4?", "text_id": "Persen mana yang nilainya sama dengan 1/4?",
+      "options": [
+        { "id": "a", "value": 25, "text_en": "25%", "text_id": "25%" },
+        { "id": "b", "value": 2.5, "text_en": "2.5%", "text_id": "2,5%", "mistake": "fdp-ten-not-hundred", "how": "1 / 4 * 10" },
+        { "id": "c", "value": 0.25, "text_en": "0.25%", "text_id": "0,25%", "mistake": "fdp-sign-only", "how": "1 / 4" },
+        { "id": "d", "value": 14, "text_en": "14%", "text_id": "14%", "mistake": "fdp-side-by-side", "how": "1 * 10 + 4" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "100 / 4", "value": 25, "text_en": "Make the bottom number 100: 4 × 25 = 100.", "text_id": "Jadikan penyebutnya 100: 4 × 25 = 100." },
+        { "expr": "1 * 25", "value": 25, "text_en": "Multiply the top number by 25 too: 1 × 25 = 25.\nSo 1/4 = 25/100 = 25%.", "text_id": "Pembilangnya juga dikali 25: 1 × 25 = 25.\nJadi 1/4 = 25/100 = 25%." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch2-fdp-c2", "grade": 7, "chapter": "g7-ch2", "skill": "fraction-decimal-percent", "type": "check", "order": 2,
+      "text_en": "Which decimal has the same value as 6%?", "text_id": "Bilangan desimal mana yang nilainya sama dengan 6%?",
+      "options": [
+        { "id": "a", "value": 0.6, "text_en": "0.6", "text_id": "0,6", "mistake": "fdp-ten-not-hundred", "how": "6 / 10" },
+        { "id": "b", "value": 6, "text_en": "6", "text_id": "6", "mistake": "fdp-sign-only", "how": "6" },
+        { "id": "c", "value": 0.06, "text_en": "0.06", "text_id": "0,06" },
+        { "id": "d", "value": 0.006, "text_en": "0.006", "text_id": "0,006", "mistake": "fdp-one-place-more", "how": "6 / 1000" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "6 / 100", "value": 0.06, "text_en": "Percent means per hundred: 6 ÷ 100 = 0.06.", "text_id": "Persen berarti per seratus: 6 ÷ 100 = 0,06." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    }
+  ]
+}

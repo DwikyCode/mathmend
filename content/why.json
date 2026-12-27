@@ -23,6 +23,18 @@
     "distributive-property": {
       "text_en": "This practice starts with marbles in bags, then moves to numbers. Linking real objects to numbers is recommended for teaching the distributive property.",
       "text_id": "Lembar ini mulai dari kelereng di dalam kantong, lalu angkanya. Menghubungkan benda nyata dengan angka disarankan untuk mengajarkan sifat distributif.",
-      "references": ["D", "E"] }
+      "references": ["D", "E"] },
+    "fraction-equivalent": {
+      "text_en": "Cutting a cake into smaller parts shows why the amount stays the same. Then students see worked examples before they practice.",
+      "text_id": "Kue yang dipotong lagi menunjukkan bahwa banyaknya tetap sama. Setelah itu siswa melihat contoh yang dikerjakan sebelum berlatih.",
+      "references": ["E", "A"] },
+    "fraction-operations": {
+      "text_en": "Adding starts from pieces of cake that must be the same size, so students see why the bottom numbers must match. Worked examples come before practice.",
+      "text_id": "Penjumlahan mulai dari potongan kue yang harus sama besar, supaya terlihat kenapa penyebutnya disamakan. Contoh dikerjakan dulu sebelum siswa berlatih.",
+      "references": ["E", "A"] },
+    "fraction-decimal-percent": {
+      "text_en": "Students write one number as a fraction, a decimal, and a percent, so they see that the value stays the same. Worked examples come before practice.",
+      "text_id": "Siswa menulis satu bilangan sebagai pecahan, desimal, dan persen, supaya terlihat nilainya tetap sama. Contoh dikerjakan dulu sebelum siswa berlatih.",
+      "references": ["E", "A"] }
   }
 }
