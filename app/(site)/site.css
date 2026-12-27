@@ -500,10 +500,19 @@ a.link { display: inline-flex; align-items: center; }
     .reveal { animation: rise 1ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
   }
 }
-@media (max-width: 900px) {
-  .step-tab > * { gap: 10px; padding: 0 14px; }
+/* Gambar langkah mengecil supaya "Bagikan latihan" tetap satu baris. */
+@media (max-width: 1160px) {
+  .step-tab > * { gap: 12px; padding: 0 16px; }
   .step-tab > * > svg { width: 60px; height: 34px; }
+}
+@media (max-width: 940px) {
+  .step-tab > * { gap: 10px; padding: 0 14px; }
   .step-name b { font-size: 16px; }
+}
+/* Tablet tegak: ruangnya dipakai untuk nama langkah, bukan gambarnya. */
+@media (min-width: 641px) and (max-width: 860px) {
+  .step-tab > * > svg { display: none; }
+  .step-name b { font-size: 15px; letter-spacing: -.01em; }
 }
 @media (max-width: 760px) {
   .verdict { grid-template-columns: minmax(0, 1fr); gap: 14px; }

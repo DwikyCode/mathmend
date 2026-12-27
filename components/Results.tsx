@@ -19,6 +19,8 @@ import { useTopic } from "./Topic";
 
 type Props = {
   classId: string; quizId: string; code: string; isOpen: boolean;
+  /** Kelas demo. */
+  isDemo: boolean;
   /** Kuis contoh di kelas demo, jadi panduannya tampil. Kuis buatan pengunjung sendiri tidak dipandu. */
   isSample: boolean;
   /** Latihannya sudah dibagikan. */
@@ -64,7 +66,7 @@ function Details({ labels, result: { topics, outcomes }, others, practiced, patt
 }
 
 /** Kesimpulan kelas: apa yang sudah terjadi, apa artinya, dan satu tombol ke langkah berikutnya. */
-function Verdict({ classId, quizId, isSample, shared, labels, result, insight, hint, point, calm, look, next }: Shown) {
+function Verdict({ classId, quizId, isDemo, isSample, shared, labels, result, insight, hint, point, calm, look, next }: Shown) {
   const t = useSite();
   const { lang } = useLang();
   const topic = useTopic(labels);
@@ -101,7 +103,7 @@ function Verdict({ classId, quizId, isSample, shared, labels, result, insight, h
       </div>
       <div className="verdict-act">
         <Link href={stepPath(classId, quizId, 3)} className={shared || calm ? "btn light" : point ? "btn demo-target" : "btn"}>{t(shared ? "results.seePractice" : "next.practice")}</Link>
-        {shared && <Link href={`/classes/${classId}/new-quiz`} className="link">{t("quizzes.new")}</Link>}
+        {shared && !isDemo && <Link href={`/classes/${classId}/new-quiz`} className="link">{t("quizzes.new")}</Link>}
         {next}
         {point && <Hint point="up" only={insight.patterns.length ? "phone" : undefined}>{t("demo.press", { button: t("next.practice") })}</Hint>}
       </div>

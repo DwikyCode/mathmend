@@ -307,6 +307,7 @@
   "home.demo": "Try the demo",
   "home.demoNote": "The demo opens a sample class. No sign-up needed.",
   "demo.opening": "Preparing your sample class…",
+  "demo.long": "Still getting ready, please wait a moment",
   "demo.failed": "Could not open the sample class. Check your internet connection and try again.",
   "demo.bar": "All students here are made up.",
   "demo.again": "Restart demo",

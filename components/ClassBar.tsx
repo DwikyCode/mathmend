@@ -13,7 +13,7 @@ type Props = {
   total: number; quizzes: QuizCard[]; quiz: QuizCard | null; at: StepNo | "students" | "new";
 };
 
-/** Satu baris: nama kelas, bab yang bisa diganti, dan daftar siswa. Di demo cukup nama babnya, kecuali pengunjung sudah membuat kuis lain. */
+/** Satu baris: nama kelas, bab yang bisa diganti, dan daftar siswa. Di demo cukup nama babnya. */
 export function ClassBar({ room, total, quizzes, quiz, at }: Props) {
   const t = useSite();
   const { lang } = useLang();
@@ -22,7 +22,7 @@ export function ClassBar({ room, total, quizzes, quiz, at }: Props) {
     const next = nextAction(total, q);
     return stepPath(room.id, q.id, typeof next === "number" ? next : 1);
   };
-  const choosable = room.isSample ? quizzes.length > 1 : quizzes.length > 0;
+  const choosable = !room.isSample && quizzes.length > 0;
   return (
     <nav className="class-bar" aria-label={t("nav.class", { name: room.name })}>
       <b className="class-name" title={room.name}>{room.name}</b>

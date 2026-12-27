@@ -1,14 +1,16 @@
 "use server";
 
-import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { teacherAccess } from "@/lib/auth";
 import { cleanSheet, originalSheet } from "@/lib/bridge";
 import { getBridge, getMap, GRADES_READY, pickQuestionIds, readySkillIds } from "@/lib/content";
 import { isId, listAttempts, listBridgeAttempts, listBridgeEdits, listStudents, ownClass, requireQuiz } from "@/lib/data";
-import { buildDemo, DEMO_GRADE, demoPractice } from "@/lib/demo";
-import { demoFinished, isExample } from "@/lib/demo-guide";
+import { demoPractice } from "@/lib/demo";
+import { isExample } from "@/lib/demo-guide";
+import { openDemoClass } from "@/lib/demo-open";
+import { demoStore, newDemo } from "@/lib/demo-store";
 import { ensureTeacherHash, newQuizCode } from "@/lib/device";
 import { MAX_STUDENTS, parseNames } from "@/lib/names";
 import { db, must } from "@/lib/supabase";
@@ -56,50 +58,15 @@ export async function createClass(input: { name: string; grade: number; names: s
   redirect(`/classes/${id}/new-quiz`);
 }
 
-/** Salinan kelas contoh yang lebih lama dari ini dihapus otomatis. */
-const SAMPLE_DAYS = 7;
-
 /**
  * Membuka kelas contoh. Setiap pengunjung mendapat salinannya sendiri, jadi perubahannya
  * tidak terlihat oleh pengunjung lain. Demo yang belum selesai dilanjutkan; yang sudah selesai,
  * atau isian `fresh`, mengganti salinan lama dengan yang baru.
  */
 export async function openDemo(_: Result, form: FormData): Promise<Result> {
-  const fresh = form.get("fresh") === "1";
   let path = "";
   const result = await attempt(async () => {
-    const owner = await ensureTeacherHash();
-    const classes = () => db().from("classes");
-    if (!fresh) {
-      const mine = must(
-        await classes().select("id, quizzes(id, created_at, bridge_open, bridge_attempts(student_id, device_key_hash, submitted_at))").eq("is_sample", true).eq("device_key_hash", owner).order("created_at", { ascending: false }).limit(1),
-      ) as { id: string; quizzes: { id: string; created_at: string; bridge_open: boolean; bridge_attempts: Parameters<typeof demoFinished>[1] }[] }[];
-      // Kuis contoh adalah yang paling lama; pengunjung bisa saja sudah menambah kuis lain.
-      const quiz = mine[0]?.quizzes.sort((a, b) => a.created_at.localeCompare(b.created_at))[0];
-      if (quiz && !demoFinished(quiz.bridge_open, quiz.bridge_attempts)) {
-        path = `/classes/${mine[0].id}/quizzes/${quiz.id}`;
-        return {};
-      }
-    }
-
-    const demo = buildDemo(randomUUID, new Date(), newQuizCode());
-    const [classId, quizId] = [randomUUID(), randomUUID()];
-    must(await classes().insert({ id: classId, name: "7A", grade: DEMO_GRADE, is_sample: true, device_key_hash: owner }));
-    try {
-      const saved = await Promise.all([
-        db().from("students").insert(demo.students.map((s) => ({ ...s, class_id: classId }))),
-        db().from("quizzes").insert({ ...demo.quiz, id: quizId, class_id: classId }),
-      ]);
-      saved.forEach(must);
-      must(await db().from("quiz_attempts").insert(demo.attempts.map((a) => ({ ...a, quiz_id: quizId }))));
-    } catch (e) {
-      await classes().delete().eq("id", classId);
-      throw e;
-    }
-    // Salinan lama milik pengunjung ini, dan salinan siapa pun yang sudah lewat batas hari.
-    must(await classes().delete().eq("is_sample", true).eq("device_key_hash", owner).neq("id", classId));
-    must(await classes().delete().eq("is_sample", true).lt("created_at", new Date(Date.now() - SAMPLE_DAYS * 86_400_000).toISOString()));
-    path = `/classes/${classId}/quizzes/${quizId}`;
+    path = await openDemoClass({ store: demoStore, owner: await ensureTeacherHash(), fresh: form.get("fresh") === "1", make: newDemo, later: after });
     return {};
   });
   if (result.problem) return result;

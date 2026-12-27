@@ -307,6 +307,7 @@
   "home.demo": "Coba demo",
   "home.demoNote": "Demo berisi kelas contoh, tanpa perlu mendaftar.",
   "demo.opening": "Menyiapkan kelas contoh…",
+  "demo.long": "Masih menyiapkan, tunggu sebentar",
   "demo.failed": "Kelas contoh belum bisa dibuka. Periksa koneksi internet, lalu coba lagi.",
   "demo.bar": "Semua siswa di sini karangan.",
   "demo.again": "Ulangi demo",
