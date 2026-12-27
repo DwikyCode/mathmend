@@ -714,6 +714,159 @@
         { "mistake": "rat-ignores-total", "how": "a / c", "see": "Contoh: membagi 28 permen 3 : 4" }
       ],
       "fits": ["b < c", "gcd(b, c) = 1", "floor(a / (b + c)) = a / (b + c)", "floor(a / c) = a / c", "a >= 30", "a <= 40"]
+    },
+    {
+      "id": "g7-ch6-dat-q1",
+      "example_en": "A bar that ends halfway between two lines, at 25, was read as {answer}.", "example_id": "Batang yang berakhir di tengah dua garis, di angka 25, dibaca {answer}.",
+      "tests_en": "Reading a bar that ends between two lines.", "tests_id": "Membaca batang yang berakhir di antara dua garis.",
+      "form_en": "The third of four bars, with values a, b, c, d", "form_id": "Batang ketiga dari empat batang yang nilainya a, b, c, d",
+      "same_en": "Four bars, lines at every 10, and a bar that ends halfway between two lines.", "same_id": "Empat batang, garis setiap 10, dan batangnya berakhir di tengah dua garis.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "c",
+      "mistakes": [
+        { "mistake": "dat-line-below", "how": "c - 5", "see": "Contoh: batang di antara dua garis" },
+        { "mistake": "dat-line-above", "how": "c + 5", "see": "Contoh: batang di antara dua garis" },
+        { "mistake": "dat-other-row", "how": "b", "see": "Contoh: batang di antara dua garis" }
+      ],
+      "fits": ["ones(c) = 5", "b != c - 5", "b != c + 5", "c >= 25", "c <= 35"]
+    },
+    {
+      "id": "g7-ch6-dat-q2",
+      "example_en": "Tuesday is 32 and Monday is 18. The difference was answered {answer}.", "example_id": "Selasa 32 dan Senin 18. Selisihnya dijawab {answer}.",
+      "tests_en": "Comparing two rows of a table.", "tests_id": "Membandingkan dua baris di tabel.",
+      "form_en": "The difference between the second and first of three rows a, b, c", "form_id": "Selisih baris kedua dan pertama dari tiga baris a, b, c",
+      "same_en": "Three two-digit rows, and the subtraction needs borrowing.", "same_id": "Tiga baris puluhan, dan pengurangannya perlu meminjam.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "b - a",
+      "mistakes": [
+        { "mistake": "dat-adds-rows", "how": "a + b", "see": "Contoh: membandingkan dua baris" },
+        { "mistake": "dat-one-value", "how": "b", "see": "Contoh: membandingkan dua baris" },
+        { "mistake": "dat-other-row", "how": "b - c", "see": "Contoh: membandingkan dua baris" }
+      ],
+      "fits": ["a < c", "c < b", "ones(b) < ones(a)", "b - a >= 10"]
+    },
+    {
+      "id": "g7-ch6-dat-q3",
+      "example_en": "Three bars with 4, 7, and 5. The total was answered {answer}.", "example_id": "Tiga batang bernilai 4, 7, dan 5. Jumlah seluruhnya dijawab {answer}.",
+      "tests_en": "Finding the total of a bar chart.", "tests_id": "Mencari jumlah seluruh data di diagram batang.",
+      "form_en": "The total of three bars a, b, c", "form_id": "Jumlah tiga batang a, b, c",
+      "same_en": "Three one-digit bars with a line for every 1, and a two-digit total.", "same_id": "Tiga batang satu angka dengan garis setiap 1, dan jumlahnya dua angka.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a + b + c",
+      "mistakes": [
+        { "mistake": "dat-one-value", "how": "b", "see": "Contoh: jumlah semua data" },
+        { "mistake": "dat-counts-rows", "how": "3", "see": "Contoh: jumlah semua data" },
+        { "mistake": "dat-misses-one", "how": "a + b", "see": "Contoh: jumlah semua data" }
+      ],
+      "fits": ["a < 10", "b < 10", "c < 10", "b > a", "b > c", "a + b + c >= 10", "a > 3", "c > 3"]
+    },
+    {
+      "id": "g7-ch6-fpw-q1",
+      "example_en": "12 out of 40 students as a percent was answered {answer}.", "example_id": "12 dari 40 siswa dalam persen dijawab {answer}.",
+      "tests_en": "Writing a part of a whole as a percent.", "tests_id": "Menulis bagian dari keseluruhan sebagai persen.",
+      "form_en": "b out of a as a percent", "form_id": "b dari a dalam persen",
+      "same_en": "A whole of 40 or 50, and the answer is a multiple of 10.", "same_id": "Keseluruhannya 40 atau 50, dan jawabannya kelipatan 10.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "b / a * 100",
+      "mistakes": [
+        { "mistake": "fpw-amount-as-percent", "how": "b", "see": "Contoh: 9 dari 20 siswa" },
+        { "mistake": "fpw-other-part", "how": "100 - b / a * 100", "see": "Contoh: 9 dari 20 siswa" },
+        { "mistake": "fpw-subtracts", "how": "a - b", "see": "Contoh: 9 dari 20 siswa" }
+      ],
+      "fits": ["a >= 40", "a <= 50", "b >= 10", "b < 20", "ones(b / a * 100) = 0", "b / a < 0.5"]
+    },
+    {
+      "id": "g7-ch6-fpw-q2",
+      "example_en": "20% of 60 was answered {answer}.", "example_id": "20% dari 60 dijawab {answer}.",
+      "tests_en": "Finding a percent of an amount.", "tests_id": "Mencari persen dari sebuah jumlah.",
+      "form_en": "a% of b", "form_id": "a% dari b",
+      "same_en": "Multiples of 10, and a two-digit result.", "same_id": "Kelipatan 10, dan hasilnya dua angka.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a / 100 * b",
+      "mistakes": [
+        { "mistake": "fpw-subtracts", "how": "b - a", "see": "Contoh: 15% dari 200" },
+        { "mistake": "fpw-divides-by-percent", "how": "b / a", "see": "Contoh: 15% dari 200" },
+        { "mistake": "fpw-other-part", "how": "b - a / 100 * b", "see": "Contoh: 15% dari 200" }
+      ],
+      "fits": ["ones(a) = 0", "ones(b) = 0", "a < 50", "b < 100", "b / a = 3"]
+    },
+    {
+      "id": "g7-ch6-fpw-q3",
+      "example_en": "3/4 of 24 students was answered {answer}.", "example_id": "3/4 dari 24 siswa dijawab {answer}.",
+      "tests_en": "Finding a fraction of an amount.", "tests_id": "Mencari pecahan dari sebuah jumlah.",
+      "form_en": "a/b of c", "form_id": "a/b dari c",
+      "same_en": "One part is 6, and the answer has two digits.", "same_id": "Satu bagian bernilai 6, dan jawabannya dua angka.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "c / b * a",
+      "mistakes": [
+        { "mistake": "fpw-one-part", "how": "c / b", "see": "Contoh: 2/3 dari 18" },
+        { "mistake": "fpw-divides-by-top", "how": "c / a", "see": "Contoh: 2/3 dari 18" },
+        { "mistake": "fpw-subtracts", "how": "c - a", "see": "Contoh: 2/3 dari 18" }
+      ],
+      "fits": ["a < b", "gcd(a, b) = 1", "a > 1", "c / b = 6", "floor(c / a) = c / a"]
+    },
+    {
+      "id": "g7-ch6-aft-q1",
+      "example_en": "A full turn has angles of 100° and 60°. The third angle was answered {answer}.", "example_id": "Satu putaran penuh punya sudut 100° dan 60°. Sudut ketiganya dijawab {answer}.",
+      "tests_en": "Finding the missing angle in a full turn.", "tests_id": "Mencari sudut yang belum diketahui dalam satu putaran.",
+      "form_en": "A full turn with angles a and b", "form_id": "Satu putaran dengan sudut a dan b",
+      "same_en": "Multiples of 10 whose sum is less than 180°.", "same_id": "Kelipatan 10 yang jumlahnya kurang dari 180°.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "360 - a - b",
+      "mistakes": [
+        { "mistake": "aft-stops-at-sum", "how": "a + b", "see": "Contoh: sudut 130° dan 110°" },
+        { "mistake": "aft-uses-straight", "how": "180 - a - b", "see": "Contoh: sudut 130° dan 110°" },
+        { "mistake": "aft-subtracts-once", "how": "360 - a", "see": "Contoh: sudut 130° dan 110°" }
+      ],
+      "fits": ["ones(a) = 0", "ones(b) = 0", "a + b >= 150", "a + b < 180", "a > b"]
+    },
+    {
+      "id": "g7-ch6-aft-q2",
+      "example_en": "A circle has 8 equal parts. The angle of one part was answered {answer}.", "example_id": "Lingkaran dibagi 8 sama besar. Sudut satu bagiannya dijawab {answer}.",
+      "tests_en": "Finding the angle of one equal part of a circle.", "tests_id": "Mencari sudut satu bagian lingkaran yang dibagi rata.",
+      "form_en": "One of a equal parts of a circle", "form_id": "Satu dari a bagian lingkaran yang sama besar",
+      "same_en": "A one-digit number of parts, and a two-digit angle.", "same_id": "Banyaknya bagian satu angka, dan sudutnya dua angka.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "360 / a",
+      "mistakes": [
+        { "mistake": "aft-uses-straight", "how": "180 / a", "see": "Contoh: 6 bagian yang sama besar" },
+        { "mistake": "aft-uses-hundred", "how": "100 / a", "see": "Contoh: 6 bagian yang sama besar" },
+        { "mistake": "aft-subtracts-once", "how": "360 - a", "see": "Contoh: 6 bagian yang sama besar" }
+      ],
+      "fits": ["a < 10", "floor(360 / a) = 360 / a", "360 / a < 100"]
+    },
+    {
+      "id": "g7-ch6-aft-q3",
+      "example_en": "The angle for 30% of a circle was answered {answer}.", "example_id": "Sudut untuk 30% lingkaran dijawab {answer}.",
+      "tests_en": "Changing a percent of a circle to an angle.", "tests_id": "Mengubah persen dari lingkaran menjadi sudut.",
+      "form_en": "The angle for a% of a circle", "form_id": "Sudut untuk a% dari lingkaran",
+      "same_en": "A multiple of 10, and a three-digit angle.", "same_id": "Kelipatan 10, dan sudutnya tiga angka.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a / 100 * 360",
+      "mistakes": [
+        { "mistake": "aft-percent-as-degrees", "how": "a", "see": "Contoh: 15% dari lingkaran" },
+        { "mistake": "aft-subtracts-once", "how": "360 - a", "see": "Contoh: 15% dari lingkaran" },
+        { "mistake": "aft-uses-straight", "how": "a / 100 * 180", "see": "Contoh: 15% dari lingkaran" }
+      ],
+      "fits": ["ones(a) = 0", "a / 100 * 360 > 100", "a < 50"]
     }
   ]
 }

@@ -1,0 +1,515 @@
+{
+  "grade": 7,
+  "chapter": "g7-ch6",
+  "items": [
+    {
+      "id": "g7-ch6-dat-q1", "grade": 7, "chapter": "g7-ch6", "skill": "read-tables-bars", "type": "quiz", "order": 1,
+      "text_en": "The chart shows the number of books borrowed each day.\nHow many books were borrowed on Wednesday?", "text_id": "Diagram ini menunjukkan banyaknya buku yang dipinjam setiap hari.\nBerapa buku yang dipinjam pada hari Rabu?",
+      "figure": { "type": "bars", "max": 40, "step": 10, "rows": [{ "name_en": "Mon", "name_id": "Senin", "count": 15 }, { "name_en": "Tue", "name_id": "Selasa", "count": 35 }, { "name_en": "Wed", "name_id": "Rabu", "count": 25 }, { "name_en": "Thu", "name_id": "Kamis", "count": 40 }] },
+      "options": [
+        { "id": "a", "value": 20, "text_en": "20", "text_id": "20", "mistake": "dat-line-below", "how": "25 - 5" },
+        { "id": "b", "value": 25, "text_en": "25", "text_id": "25" },
+        { "id": "c", "value": 30, "text_en": "30", "text_id": "30", "mistake": "dat-line-above", "how": "25 + 5" },
+        { "id": "d", "value": 35, "text_en": "35", "text_id": "35", "mistake": "dat-other-row", "how": "35" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "between(20, 30, 15, 35, 25, 40)", "value": 25, "text_en": "The bar for Wednesday ends halfway between 20 and 30, so the number is 25.", "text_id": "Batang hari Rabu berakhir di tengah antara 20 dan 30, jadi banyaknya 25." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-dat-q1b", "grade": 7, "chapter": "g7-ch6", "skill": "read-tables-bars", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "The chart shows the number of books borrowed each day.\nHow many books were borrowed on Wednesday?", "text_id": "Diagram ini menunjukkan banyaknya buku yang dipinjam setiap hari.\nBerapa buku yang dipinjam pada hari Rabu?",
+      "figure": { "type": "bars", "max": 40, "step": 10, "rows": [{ "name_en": "Mon", "name_id": "Senin", "count": 25 }, { "name_en": "Tue", "name_id": "Selasa", "count": 15 }, { "name_en": "Wed", "name_id": "Rabu", "count": 35 }, { "name_en": "Thu", "name_id": "Kamis", "count": 10 }] },
+      "options": [
+        { "id": "a", "value": 40, "text_en": "40", "text_id": "40", "mistake": "dat-line-above", "how": "35 + 5" },
+        { "id": "b", "value": 15, "text_en": "15", "text_id": "15", "mistake": "dat-other-row", "how": "15" },
+        { "id": "c", "value": 35, "text_en": "35", "text_id": "35" },
+        { "id": "d", "value": 30, "text_en": "30", "text_id": "30", "mistake": "dat-line-below", "how": "35 - 5" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "between(30, 40, 25, 15, 35, 10)", "value": 35, "text_en": "The bar for Wednesday ends halfway between 30 and 40, so the number is 35.", "text_id": "Batang hari Rabu berakhir di tengah antara 30 dan 40, jadi banyaknya 35." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-dat-q2", "grade": 7, "chapter": "g7-ch6", "skill": "read-tables-bars", "type": "quiz", "order": 2,
+      "text_en": "The table shows the number of drinks sold.\nHow many more drinks were sold on Tuesday than on Monday?", "text_id": "Tabel ini menunjukkan banyaknya minuman yang terjual.\nBerapa selisih minuman yang terjual pada hari Selasa dan Senin?",
+      "figure": { "type": "table", "head_en": ["Day", "Drinks"], "head_id": ["Hari", "Minuman"], "rows": [{ "name_en": "Monday", "name_id": "Senin", "count": 18 }, { "name_en": "Tuesday", "name_id": "Selasa", "count": 32 }, { "name_en": "Wednesday", "name_id": "Rabu", "count": 27 }] },
+      "options": [
+        { "id": "a", "value": 50, "text_en": "50", "text_id": "50", "mistake": "dat-adds-rows", "how": "18 + 32" },
+        { "id": "b", "value": 32, "text_en": "32", "text_id": "32", "mistake": "dat-one-value", "how": "32" },
+        { "id": "c", "value": 5, "text_en": "5", "text_id": "5", "mistake": "dat-other-row", "how": "32 - 27" },
+        { "id": "d", "value": 14, "text_en": "14", "text_id": "14" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "32 - 18", "value": 14, "text_en": "Tuesday is 32 and Monday is 18, so subtract: 32 − 18 = 14.", "text_id": "Selasa 32 dan Senin 18, jadi kurangkan: 32 − 18 = 14." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-dat-q2b", "grade": 7, "chapter": "g7-ch6", "skill": "read-tables-bars", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "The table shows the number of drinks sold.\nHow many more drinks were sold on Tuesday than on Monday?", "text_id": "Tabel ini menunjukkan banyaknya minuman yang terjual.\nBerapa selisih minuman yang terjual pada hari Selasa dan Senin?",
+      "figure": { "type": "table", "head_en": ["Day", "Drinks"], "head_id": ["Hari", "Minuman"], "rows": [{ "name_en": "Monday", "name_id": "Senin", "count": 16 }, { "name_en": "Tuesday", "name_id": "Selasa", "count": 41 }, { "name_en": "Wednesday", "name_id": "Rabu", "count": 29 }] },
+      "options": [
+        { "id": "a", "value": 25, "text_en": "25", "text_id": "25" },
+        { "id": "b", "value": 41, "text_en": "41", "text_id": "41", "mistake": "dat-one-value", "how": "41" },
+        { "id": "c", "value": 12, "text_en": "12", "text_id": "12", "mistake": "dat-other-row", "how": "41 - 29" },
+        { "id": "d", "value": 57, "text_en": "57", "text_id": "57", "mistake": "dat-adds-rows", "how": "16 + 41" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "41 - 16", "value": 25, "text_en": "Tuesday is 41 and Monday is 16, so subtract: 41 − 16 = 25.", "text_id": "Selasa 41 dan Senin 16, jadi kurangkan: 41 − 16 = 25." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-dat-q3", "grade": 7, "chapter": "g7-ch6", "skill": "read-tables-bars", "type": "quiz", "order": 3,
+      "text_en": "The chart shows the number of cats in three villages.\nHow many cats are there altogether?", "text_id": "Diagram ini menunjukkan banyaknya kucing di tiga desa.\nBerapa banyak kucing seluruhnya?",
+      "figure": { "type": "bars", "max": 10, "step": 1, "rows": [{ "name_en": "Melati", "name_id": "Melati", "count": 4 }, { "name_en": "Kenanga", "name_id": "Kenanga", "count": 7 }, { "name_en": "Mawar", "name_id": "Mawar", "count": 5 }] },
+      "options": [
+        { "id": "a", "value": 16, "text_en": "16", "text_id": "16" },
+        { "id": "b", "value": 7, "text_en": "7", "text_id": "7", "mistake": "dat-one-value", "how": "7" },
+        { "id": "c", "value": 3, "text_en": "3", "text_id": "3", "mistake": "dat-counts-rows", "how": "3" },
+        { "id": "d", "value": 11, "text_en": "11", "text_id": "11", "mistake": "dat-misses-one", "how": "4 + 7" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "4 + 7 + 5", "value": 16, "text_en": "Read every bar, then add: 4 + 7 + 5 = 16.", "text_id": "Baca setiap batang, lalu jumlahkan: 4 + 7 + 5 = 16." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-dat-q3b", "grade": 7, "chapter": "g7-ch6", "skill": "read-tables-bars", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "The chart shows the number of cats in three villages.\nHow many cats are there altogether?", "text_id": "Diagram ini menunjukkan banyaknya kucing di tiga desa.\nBerapa banyak kucing seluruhnya?",
+      "figure": { "type": "bars", "max": 10, "step": 1, "rows": [{ "name_en": "Melati", "name_id": "Melati", "count": 6 }, { "name_en": "Kenanga", "name_id": "Kenanga", "count": 9 }, { "name_en": "Mawar", "name_id": "Mawar", "count": 4 }] },
+      "options": [
+        { "id": "a", "value": 3, "text_en": "3", "text_id": "3", "mistake": "dat-counts-rows", "how": "3" },
+        { "id": "b", "value": 15, "text_en": "15", "text_id": "15", "mistake": "dat-misses-one", "how": "6 + 9" },
+        { "id": "c", "value": 9, "text_en": "9", "text_id": "9", "mistake": "dat-one-value", "how": "9" },
+        { "id": "d", "value": 19, "text_en": "19", "text_id": "19" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "6 + 9 + 4", "value": 19, "text_en": "Read every bar, then add: 6 + 9 + 4 = 19.", "text_id": "Baca setiap batang, lalu jumlahkan: 6 + 9 + 4 = 19." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-dat-b1", "grade": 7, "chapter": "g7-ch6", "skill": "read-tables-bars", "type": "bridge",
+      "text_en": "Goal: read a table and a bar chart, and calculate with the numbers in them.",
+      "text_id": "Tujuan: membaca tabel dan diagram batang, dan menghitung dengan angka di dalamnya.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "Read the scale first", "heading_id": "Baca skalanya dulu",
+          "text_en": "Look at the numbers on the left side of the chart. How much does each line go up?\nThen follow the top of the bar to the left. A bar can also end between two lines.",
+          "text_id": "Lihat angka di sisi kiri diagram. Setiap garis naik berapa?\nLalu ikuti ujung atas batang ke kiri. Batang juga bisa berakhir di antara dua garis." },
+        { "kind": "example", "heading_en": "Example: a bar between two lines", "heading_id": "Contoh: batang di antara dua garis",
+          "figure": { "type": "bars", "max": 40, "step": 10, "rows": [{ "name_en": "January", "name_id": "Januari", "count": 20 }, { "name_en": "February", "name_id": "Februari", "count": 35 }, { "name_en": "March", "name_id": "Maret", "count": 10 }] },
+          "text_en": "Each line goes up by 10.\nThe bar for February ends halfway between 30 and 40.\nSo its value is 35.",
+          "text_id": "Setiap garis naik 10.\nBatang Februari berakhir di tengah antara 30 dan 40.\nJadi nilainya 35.",
+          "calc": [{ "expr": "(30 + 40) / 2", "value": 35 }] },
+        { "kind": "explain", "heading_en": "Choose what the question asks", "heading_id": "Pilih yang ditanyakan",
+          "text_en": "Find the rows that the question names.\n“How many more” means the difference, so subtract.\n“Altogether” means the total, so add every row.",
+          "text_id": "Cari baris yang disebut di soalnya.\n“Selisih” berarti dikurangkan.\n“Seluruhnya” berarti semua baris dijumlahkan." },
+        { "kind": "example", "heading_en": "Example: compare two rows", "heading_id": "Contoh: membandingkan dua baris",
+          "figure": { "type": "table", "head_en": ["Fruit", "Number"], "head_id": ["Buah", "Banyaknya"], "rows": [{ "name_en": "Apple", "name_id": "Apel", "count": 24 }, { "name_en": "Orange", "name_id": "Jeruk", "count": 18 }, { "name_en": "Mango", "name_id": "Mangga", "count": 30 }] },
+          "text_en": "How many more mangoes than oranges are there?\nThere are 30 mangoes and 18 oranges.\n30 − 18 = 12.",
+          "text_id": "Berapa selisih banyaknya mangga dan jeruk?\nAda 30 mangga dan 18 jeruk.\n30 − 18 = 12.",
+          "calc": [{ "expr": "30 - 18", "value": 12 }] },
+        { "kind": "example", "heading_en": "Example: the total of all the data", "heading_id": "Contoh: jumlah semua data",
+          "text_en": "How many pieces of fruit are in that table altogether?\n24 + 18 + 30 = 72.",
+          "text_id": "Berapa banyak buah di tabel itu seluruhnya?\n24 + 18 + 30 = 72.",
+          "calc": [{ "expr": "24 + 18 + 30", "value": 72 }] },
+        { "kind": "try", "text_en": "How many visitors came on Sunday?", "text_id": "Berapa pengunjung yang datang pada hari Minggu?",
+          "figure": { "type": "bars", "max": 40, "step": 10, "rows": [{ "name_en": "Friday", "name_id": "Jumat", "count": 20 }, { "name_en": "Saturday", "name_id": "Sabtu", "count": 30 }, { "name_en": "Sunday", "name_id": "Minggu", "count": 15 }] },
+          "answer_en": "15, because the bar ends halfway between 10 and 20.", "answer_id": "15, karena batangnya berakhir di tengah antara 10 dan 20.",
+          "calc": [{ "expr": "(10 + 20) / 2", "value": 15 }] },
+        { "kind": "try", "text_en": "How many more students take the bus than walk?", "text_id": "Berapa selisih siswa yang naik bus dan yang berjalan kaki?",
+          "figure": { "type": "table", "head_en": ["To school", "Students"], "head_id": ["Ke sekolah", "Siswa"], "rows": [{ "name_en": "Walk", "name_id": "Jalan kaki", "count": 14 }, { "name_en": "Bus", "name_id": "Bus", "count": 31 }, { "name_en": "Bicycle", "name_id": "Sepeda", "count": 22 }] },
+          "answer_en": "31 − 14 = 17.", "answer_id": "31 − 14 = 17.",
+          "calc": [{ "expr": "31 - 14", "value": 17 }] },
+        { "kind": "try", "text_en": "How many goals were scored altogether?", "text_id": "Berapa gol yang dicetak seluruhnya?",
+          "figure": { "type": "bars", "max": 10, "step": 1, "rows": [{ "name_en": "Team A", "name_id": "Tim A", "count": 3 }, { "name_en": "Team B", "name_id": "Tim B", "count": 8 }, { "name_en": "Team C", "name_id": "Tim C", "count": 6 }] },
+          "answer_en": "3 + 8 + 6 = 17.", "answer_id": "3 + 8 + 6 = 17.",
+          "calc": [{ "expr": "3 + 8 + 6", "value": 17 }] },
+        { "kind": "next", "heading_en": "You will use this in Chapter 6: Data and Diagrams", "heading_id": "Nanti dipakai di Bab 6: Data dan Diagram",
+          "text_en": "In Data and Diagrams, you also draw pie charts. Those start from the total of all the data.\nThree groups have 10, 15, and 25 students.\n10 + 15 + 25 = 50.\nThe first group is 10 out of 50.",
+          "text_id": "Di bab Data dan Diagram, kamu juga membuat diagram lingkaran. Mulainya dari jumlah semua data.\nTiga kelompok berisi 10, 15, dan 25 siswa.\n10 + 15 + 25 = 50.\nKelompok pertama adalah 10 dari 50." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-dat-c1", "grade": 7, "chapter": "g7-ch6", "skill": "read-tables-bars", "type": "check", "order": 1,
+      "text_en": "The chart shows the favorite sports of a group of students.\nHow many students chose badminton?", "text_id": "Diagram ini menunjukkan olahraga kesukaan sekelompok siswa.\nBerapa siswa yang memilih bulu tangkis?",
+      "figure": { "type": "bars", "max": 50, "step": 10, "rows": [{ "name_en": "Running", "name_id": "Lari", "count": 20 }, { "name_en": "Badminton", "name_id": "Bulu tangkis", "count": 45 }, { "name_en": "Soccer", "name_id": "Sepak bola", "count": 35 }, { "name_en": "Swimming", "name_id": "Renang", "count": 10 }] },
+      "options": [
+        { "id": "a", "value": 35, "text_en": "35", "text_id": "35", "mistake": "dat-other-row", "how": "35" },
+        { "id": "b", "value": 40, "text_en": "40", "text_id": "40", "mistake": "dat-line-below", "how": "45 - 5" },
+        { "id": "c", "value": 45, "text_en": "45", "text_id": "45" },
+        { "id": "d", "value": 50, "text_en": "50", "text_id": "50", "mistake": "dat-line-above", "how": "45 + 5" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "between(40, 50, 20, 45, 35, 10)", "value": 45, "text_en": "The bar for badminton ends halfway between 40 and 50, so the number is 45.", "text_id": "Batang bulu tangkis berakhir di tengah antara 40 dan 50, jadi banyaknya 45." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-dat-c2", "grade": 7, "chapter": "g7-ch6", "skill": "read-tables-bars", "type": "check", "order": 2,
+      "text_en": "The table shows the number of trees planted.\nHow many trees were planted altogether?", "text_id": "Tabel ini menunjukkan banyaknya pohon yang ditanam.\nBerapa banyak pohon yang ditanam seluruhnya?",
+      "figure": { "type": "table", "head_en": ["Tree", "Number"], "head_id": ["Pohon", "Banyaknya"], "rows": [{ "name_en": "Mango", "name_id": "Mangga", "count": 12 }, { "name_en": "Teak", "name_id": "Jati", "count": 25 }, { "name_en": "Coconut", "name_id": "Kelapa", "count": 18 }] },
+      "options": [
+        { "id": "a", "value": 55, "text_en": "55", "text_id": "55" },
+        { "id": "b", "value": 37, "text_en": "37", "text_id": "37", "mistake": "dat-misses-one", "how": "12 + 25" },
+        { "id": "c", "value": 25, "text_en": "25", "text_id": "25", "mistake": "dat-one-value", "how": "25" },
+        { "id": "d", "value": 3, "text_en": "3", "text_id": "3", "mistake": "dat-counts-rows", "how": "3" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "12 + 25 + 18", "value": 55, "text_en": "Add all the rows: 12 + 25 + 18 = 55.", "text_id": "Jumlahkan semua barisnya: 12 + 25 + 18 = 55." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+
+    {
+      "id": "g7-ch6-fpw-q1", "grade": 7, "chapter": "g7-ch6", "skill": "fraction-percent-whole", "type": "quiz", "order": 1,
+      "text_en": "There are 40 students in a class. 12 of them walk to school.\nWhat percent of the class walks to school?", "text_id": "Di sebuah kelas ada 40 siswa. 12 siswa berjalan kaki ke sekolah.\nBerapa persen siswa yang berjalan kaki?",
+      "options": [
+        { "id": "a", "value": 12, "text_en": "12%", "text_id": "12%", "mistake": "fpw-amount-as-percent", "how": "12" },
+        { "id": "b", "value": 70, "text_en": "70%", "text_id": "70%", "mistake": "fpw-other-part", "how": "100 - 12 / 40 * 100" },
+        { "id": "c", "value": 30, "text_en": "30%", "text_id": "30%" },
+        { "id": "d", "value": 28, "text_en": "28%", "text_id": "28%", "mistake": "fpw-subtracts", "how": "40 - 12" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "12 / 40", "value": 0.3, "text_en": "Write the part over the whole: 12/40 = 0.3.", "text_id": "Tulis bagian per keseluruhan: 12/40 = 0,3." },
+        { "expr": "0.3 * 100", "value": 30, "text_en": "Multiply by 100: 0.3 × 100 = 30.\nSo it is 30%.", "text_id": "Kalikan dengan 100: 0,3 × 100 = 30.\nJadi 30%." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-fpw-q1b", "grade": 7, "chapter": "g7-ch6", "skill": "fraction-percent-whole", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "There are 50 students in a class. 10 of them walk to school.\nWhat percent of the class walks to school?", "text_id": "Di sebuah kelas ada 50 siswa. 10 siswa berjalan kaki ke sekolah.\nBerapa persen siswa yang berjalan kaki?",
+      "options": [
+        { "id": "a", "value": 80, "text_en": "80%", "text_id": "80%", "mistake": "fpw-other-part", "how": "100 - 10 / 50 * 100" },
+        { "id": "b", "value": 20, "text_en": "20%", "text_id": "20%" },
+        { "id": "c", "value": 40, "text_en": "40%", "text_id": "40%", "mistake": "fpw-subtracts", "how": "50 - 10" },
+        { "id": "d", "value": 10, "text_en": "10%", "text_id": "10%", "mistake": "fpw-amount-as-percent", "how": "10" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "10 / 50", "value": 0.2, "text_en": "Write the part over the whole: 10/50 = 0.2.", "text_id": "Tulis bagian per keseluruhan: 10/50 = 0,2." },
+        { "expr": "0.2 * 100", "value": 20, "text_en": "Multiply by 100: 0.2 × 100 = 20.\nSo it is 20%.", "text_id": "Kalikan dengan 100: 0,2 × 100 = 20.\nJadi 20%." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-fpw-q2", "grade": 7, "chapter": "g7-ch6", "skill": "fraction-percent-whole", "type": "quiz", "order": 2,
+      "text_en": "What is 20% of 60?", "text_id": "Berapa hasil 20% dari 60?",
+      "options": [
+        { "id": "a", "value": 12, "text_en": "12", "text_id": "12" },
+        { "id": "b", "value": 40, "text_en": "40", "text_id": "40", "mistake": "fpw-subtracts", "how": "60 - 20" },
+        { "id": "c", "value": 3, "text_en": "3", "text_id": "3", "mistake": "fpw-divides-by-percent", "how": "60 / 20" },
+        { "id": "d", "value": 48, "text_en": "48", "text_id": "48", "mistake": "fpw-other-part", "how": "60 - 20 / 100 * 60" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "20 * 60", "value": 1200, "text_en": "20% is 20/100, so multiply first: 20 × 60 = 1,200.", "text_id": "20% adalah 20/100, jadi kalikan dulu: 20 × 60 = 1.200." },
+        { "expr": "1200 / 100", "value": 12, "text_en": "Then divide by 100: 1,200 ÷ 100 = 12.", "text_id": "Lalu bagi 100: 1.200 ÷ 100 = 12." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-fpw-q2b", "grade": 7, "chapter": "g7-ch6", "skill": "fraction-percent-whole", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "What is 30% of 90?", "text_id": "Berapa hasil 30% dari 90?",
+      "options": [
+        { "id": "a", "value": 3, "text_en": "3", "text_id": "3", "mistake": "fpw-divides-by-percent", "how": "90 / 30" },
+        { "id": "b", "value": 63, "text_en": "63", "text_id": "63", "mistake": "fpw-other-part", "how": "90 - 30 / 100 * 90" },
+        { "id": "c", "value": 27, "text_en": "27", "text_id": "27" },
+        { "id": "d", "value": 60, "text_en": "60", "text_id": "60", "mistake": "fpw-subtracts", "how": "90 - 30" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "30 * 90", "value": 2700, "text_en": "30% is 30/100, so multiply first: 30 × 90 = 2,700.", "text_id": "30% adalah 30/100, jadi kalikan dulu: 30 × 90 = 2.700." },
+        { "expr": "2700 / 100", "value": 27, "text_en": "Then divide by 100: 2,700 ÷ 100 = 27.", "text_id": "Lalu bagi 100: 2.700 ÷ 100 = 27." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-fpw-q3", "grade": 7, "chapter": "g7-ch6", "skill": "fraction-percent-whole", "type": "quiz", "order": 3,
+      "text_en": "3/4 of 24 students like soccer.\nHow many students like soccer?", "text_id": "3/4 dari 24 siswa menyukai sepak bola.\nBerapa siswa yang menyukai sepak bola?",
+      "options": [
+        { "id": "a", "value": 6, "text_en": "6", "text_id": "6", "mistake": "fpw-one-part", "how": "24 / 4" },
+        { "id": "b", "value": 8, "text_en": "8", "text_id": "8", "mistake": "fpw-divides-by-top", "how": "24 / 3" },
+        { "id": "c", "value": 21, "text_en": "21", "text_id": "21", "mistake": "fpw-subtracts", "how": "24 - 3" },
+        { "id": "d", "value": 18, "text_en": "18", "text_id": "18" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "24 / 4", "value": 6, "text_en": "Divide into 4 equal parts: 24 ÷ 4 = 6.", "text_id": "Bagi menjadi 4 bagian yang sama: 24 ÷ 4 = 6." },
+        { "expr": "3 * 6", "value": 18, "text_en": "Take 3 parts: 3 × 6 = 18.", "text_id": "Ambil 3 bagian: 3 × 6 = 18." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-fpw-q3b", "grade": 7, "chapter": "g7-ch6", "skill": "fraction-percent-whole", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "2/5 of 30 students like soccer.\nHow many students like soccer?", "text_id": "2/5 dari 30 siswa menyukai sepak bola.\nBerapa siswa yang menyukai sepak bola?",
+      "options": [
+        { "id": "a", "value": 15, "text_en": "15", "text_id": "15", "mistake": "fpw-divides-by-top", "how": "30 / 2" },
+        { "id": "b", "value": 12, "text_en": "12", "text_id": "12" },
+        { "id": "c", "value": 28, "text_en": "28", "text_id": "28", "mistake": "fpw-subtracts", "how": "30 - 2" },
+        { "id": "d", "value": 6, "text_en": "6", "text_id": "6", "mistake": "fpw-one-part", "how": "30 / 5" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "30 / 5", "value": 6, "text_en": "Divide into 5 equal parts: 30 ÷ 5 = 6.", "text_id": "Bagi menjadi 5 bagian yang sama: 30 ÷ 5 = 6." },
+        { "expr": "2 * 6", "value": 12, "text_en": "Take 2 parts: 2 × 6 = 12.", "text_id": "Ambil 2 bagian: 2 × 6 = 12." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-fpw-b1", "grade": 7, "chapter": "g7-ch6", "skill": "fraction-percent-whole", "type": "bridge",
+      "text_en": "Goal: find what percent a part is, and find a percent or a fraction of an amount.",
+      "text_id": "Tujuan: mencari berapa persen sebuah bagian, dan mencari persen atau pecahan dari sebuah jumlah.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "A part compared with the whole", "heading_id": "Bagian dibandingkan dengan keseluruhan",
+          "text_en": "A percent tells you how large a part is if the whole were 100.\nWrite the part over the whole, then multiply by 100.",
+          "text_id": "Persen menunjukkan besarnya sebuah bagian kalau keseluruhannya 100.\nTulis bagian per keseluruhan, lalu kalikan dengan 100." },
+        { "kind": "example", "heading_en": "Example: 9 out of 20 students", "heading_id": "Contoh: 9 dari 20 siswa",
+          "text_en": "9/20 = 0.45.\n0.45 × 100 = 45.\nSo it is 45%, not 9%.",
+          "text_id": "9/20 = 0,45.\n0,45 × 100 = 45.\nJadi 45%, bukan 9%.",
+          "calc": [{ "expr": "9 / 20", "value": 0.45 }, { "expr": "9 / 20 * 100", "value": 45 }] },
+        { "kind": "explain", "heading_en": "A percent or a fraction of an amount", "heading_id": "Persen atau pecahan dari sebuah jumlah",
+          "text_en": "In 15% of 200, the word “of” means multiply. 15% is 15/100.\nFor a fraction, divide the amount by the bottom number to get one part. Then multiply by the top number.",
+          "text_id": "Di 15% dari 200, kata “dari” berarti dikalikan. 15% adalah 15/100.\nUntuk pecahan, bagi jumlahnya dengan penyebut supaya didapat satu bagian. Lalu kalikan dengan pembilang." },
+        { "kind": "example", "heading_en": "Example: 15% of 200", "heading_id": "Contoh: 15% dari 200",
+          "text_en": "15 × 200 = 3,000.\n3,000 ÷ 100 = 30.\nSo 15% of 200 is 30.",
+          "text_id": "15 × 200 = 3.000.\n3.000 ÷ 100 = 30.\nJadi 15% dari 200 adalah 30.",
+          "calc": [{ "expr": "15 * 200", "value": 3000 }, { "expr": "15 / 100 * 200", "value": 30 }] },
+        { "kind": "example", "heading_en": "Example: 2/3 of 18", "heading_id": "Contoh: 2/3 dari 18",
+          "text_en": "One part: 18 ÷ 3 = 6.\nTwo parts: 2 × 6 = 12.\nSo 2/3 of 18 is 12.",
+          "text_id": "Satu bagian: 18 ÷ 3 = 6.\nDua bagian: 2 × 6 = 12.\nJadi 2/3 dari 18 adalah 12.",
+          "calc": [{ "expr": "18 / 3", "value": 6 }, { "expr": "2 / 3 * 18", "value": 12 }] },
+        { "kind": "try", "text_en": "7 out of 10 seeds grew. What percent is that?", "text_id": "7 dari 10 biji tumbuh. Berapa persen itu?",
+          "answer_en": "7/10 = 0.7.\n0.7 × 100 = 70.\nSo it is 70%.", "answer_id": "7/10 = 0,7.\n0,7 × 100 = 70.\nJadi 70%.",
+          "calc": [{ "expr": "7 / 10 * 100", "value": 70 }] },
+        { "kind": "try", "text_en": "What is 35% of 40?", "text_id": "Berapa hasil 35% dari 40?",
+          "answer_en": "35 × 40 = 1,400.\n1,400 ÷ 100 = 14.", "answer_id": "35 × 40 = 1.400.\n1.400 ÷ 100 = 14.",
+          "calc": [{ "expr": "35 / 100 * 40", "value": 14 }] },
+        { "kind": "try", "text_en": "What is 3/5 of 45?", "text_id": "Berapa hasil 3/5 dari 45?",
+          "answer_en": "One part: 45 ÷ 5 = 9.\nThree parts: 3 × 9 = 27.", "answer_id": "Satu bagian: 45 ÷ 5 = 9.\nTiga bagian: 3 × 9 = 27.",
+          "calc": [{ "expr": "45 / 5", "value": 9 }, { "expr": "3 / 5 * 45", "value": 27 }] },
+        { "kind": "next", "heading_en": "You will use this in Chapter 6: Data and Diagrams", "heading_id": "Nanti dipakai di Bab 6: Data dan Diagram",
+          "text_en": "In Data and Diagrams, a pie chart shows each part of the whole.\n10 out of 40 students choose dancing.\n10/40 = 0.25.\nThat is 25%, so a quarter of the circle is for dancing.",
+          "text_id": "Di bab Data dan Diagram, diagram lingkaran menunjukkan setiap bagian dari keseluruhan.\n10 dari 40 siswa memilih menari.\n10/40 = 0,25.\nItu 25%, jadi seperempat lingkarannya untuk menari." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-fpw-c1", "grade": 7, "chapter": "g7-ch6", "skill": "fraction-percent-whole", "type": "check", "order": 1,
+      "text_en": "What is 40% of 80?", "text_id": "Berapa hasil 40% dari 80?",
+      "options": [
+        { "id": "a", "value": 40, "text_en": "40", "text_id": "40", "mistake": "fpw-subtracts", "how": "80 - 40" },
+        { "id": "b", "value": 2, "text_en": "2", "text_id": "2", "mistake": "fpw-divides-by-percent", "how": "80 / 40" },
+        { "id": "c", "value": 48, "text_en": "48", "text_id": "48", "mistake": "fpw-other-part", "how": "80 - 40 / 100 * 80" },
+        { "id": "d", "value": 32, "text_en": "32", "text_id": "32" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "40 * 80", "value": 3200, "text_en": "40% is 40/100, so multiply first: 40 × 80 = 3,200.", "text_id": "40% adalah 40/100, jadi kalikan dulu: 40 × 80 = 3.200." },
+        { "expr": "3200 / 100", "value": 32, "text_en": "Then divide by 100: 3,200 ÷ 100 = 32.", "text_id": "Lalu bagi 100: 3.200 ÷ 100 = 32." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-fpw-c2", "grade": 7, "chapter": "g7-ch6", "skill": "fraction-percent-whole", "type": "check", "order": 2,
+      "text_en": "There are 25 marbles in a bag. 8 of them are red.\nWhat percent of the marbles is red?", "text_id": "Di sebuah kantong ada 25 kelereng. 8 kelereng berwarna merah.\nBerapa persen kelereng yang merah?",
+      "options": [
+        { "id": "a", "value": 8, "text_en": "8%", "text_id": "8%", "mistake": "fpw-amount-as-percent", "how": "8" },
+        { "id": "b", "value": 32, "text_en": "32%", "text_id": "32%" },
+        { "id": "c", "value": 17, "text_en": "17%", "text_id": "17%", "mistake": "fpw-subtracts", "how": "25 - 8" },
+        { "id": "d", "value": 68, "text_en": "68%", "text_id": "68%", "mistake": "fpw-other-part", "how": "100 - 8 / 25 * 100" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "8 / 25", "value": 0.32, "text_en": "Write the part over the whole: 8/25 = 0.32.", "text_id": "Tulis bagian per keseluruhan: 8/25 = 0,32." },
+        { "expr": "0.32 * 100", "value": 32, "text_en": "Multiply by 100: 0.32 × 100 = 32.\nSo it is 32%.", "text_id": "Kalikan dengan 100: 0,32 × 100 = 32.\nJadi 32%." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+
+    {
+      "id": "g7-ch6-aft-q1", "grade": 7, "chapter": "g7-ch6", "skill": "angle-full-turn", "type": "quiz", "order": 1,
+      "text_en": "Three angles make a full turn. Two of them are 100° and 60°.\nWhat is the size of the third angle?", "text_id": "Tiga sudut membentuk satu putaran penuh. Dua di antaranya 100° dan 60°.\nBerapa besar sudut ketiganya?",
+      "figure": { "type": "angles", "shape": "turn", "parts": [100, 60, null] },
+      "options": [
+        { "id": "a", "value": 160, "text_en": "160°", "text_id": "160°", "mistake": "aft-stops-at-sum", "how": "100 + 60" },
+        { "id": "b", "value": 200, "text_en": "200°", "text_id": "200°" },
+        { "id": "c", "value": 20, "text_en": "20°", "text_id": "20°", "mistake": "aft-uses-straight", "how": "180 - 100 - 60" },
+        { "id": "d", "value": 260, "text_en": "260°", "text_id": "260°", "mistake": "aft-subtracts-once", "how": "360 - 100" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "100 + 60", "value": 160, "text_en": "Add the two angles: 100° + 60° = 160°.", "text_id": "Jumlahkan kedua sudutnya: 100° + 60° = 160°." },
+        { "expr": "360 - 160", "value": 200, "text_en": "A full turn is 360°: 360° − 160° = 200°.", "text_id": "Satu putaran penuh 360°: 360° − 160° = 200°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-aft-q1b", "grade": 7, "chapter": "g7-ch6", "skill": "angle-full-turn", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "Three angles make a full turn. Two of them are 110° and 40°.\nWhat is the size of the third angle?", "text_id": "Tiga sudut membentuk satu putaran penuh. Dua di antaranya 110° dan 40°.\nBerapa besar sudut ketiganya?",
+      "figure": { "type": "angles", "shape": "turn", "parts": [110, 40, null] },
+      "options": [
+        { "id": "a", "value": 30, "text_en": "30°", "text_id": "30°", "mistake": "aft-uses-straight", "how": "180 - 110 - 40" },
+        { "id": "b", "value": 250, "text_en": "250°", "text_id": "250°", "mistake": "aft-subtracts-once", "how": "360 - 110" },
+        { "id": "c", "value": 150, "text_en": "150°", "text_id": "150°", "mistake": "aft-stops-at-sum", "how": "110 + 40" },
+        { "id": "d", "value": 210, "text_en": "210°", "text_id": "210°" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "110 + 40", "value": 150, "text_en": "Add the two angles: 110° + 40° = 150°.", "text_id": "Jumlahkan kedua sudutnya: 110° + 40° = 150°." },
+        { "expr": "360 - 150", "value": 210, "text_en": "A full turn is 360°: 360° − 150° = 210°.", "text_id": "Satu putaran penuh 360°: 360° − 150° = 210°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-aft-q2", "grade": 7, "chapter": "g7-ch6", "skill": "angle-full-turn", "type": "quiz", "order": 2,
+      "text_en": "A circle is divided into 8 equal parts.\nWhat is the angle of one part?", "text_id": "Sebuah lingkaran dibagi menjadi 8 bagian yang sama besar.\nBerapa besar sudut satu bagiannya?",
+      "options": [
+        { "id": "a", "value": 22.5, "text_en": "22.5°", "text_id": "22,5°", "mistake": "aft-uses-straight", "how": "180 / 8" },
+        { "id": "b", "value": 12.5, "text_en": "12.5°", "text_id": "12,5°", "mistake": "aft-uses-hundred", "how": "100 / 8" },
+        { "id": "c", "value": 45, "text_en": "45°", "text_id": "45°" },
+        { "id": "d", "value": 352, "text_en": "352°", "text_id": "352°", "mistake": "aft-subtracts-once", "how": "360 - 8" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "360 / 8", "value": 45, "text_en": "A full circle is 360°, so divide: 360° ÷ 8 = 45°.", "text_id": "Satu lingkaran penuh 360°, jadi bagi: 360° ÷ 8 = 45°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-aft-q2b", "grade": 7, "chapter": "g7-ch6", "skill": "angle-full-turn", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "A circle is divided into 5 equal parts.\nWhat is the angle of one part?", "text_id": "Sebuah lingkaran dibagi menjadi 5 bagian yang sama besar.\nBerapa besar sudut satu bagiannya?",
+      "options": [
+        { "id": "a", "value": 72, "text_en": "72°", "text_id": "72°" },
+        { "id": "b", "value": 20, "text_en": "20°", "text_id": "20°", "mistake": "aft-uses-hundred", "how": "100 / 5" },
+        { "id": "c", "value": 355, "text_en": "355°", "text_id": "355°", "mistake": "aft-subtracts-once", "how": "360 - 5" },
+        { "id": "d", "value": 36, "text_en": "36°", "text_id": "36°", "mistake": "aft-uses-straight", "how": "180 / 5" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "360 / 5", "value": 72, "text_en": "A full circle is 360°, so divide: 360° ÷ 5 = 72°.", "text_id": "Satu lingkaran penuh 360°, jadi bagi: 360° ÷ 5 = 72°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-aft-q3", "grade": 7, "chapter": "g7-ch6", "skill": "angle-full-turn", "type": "quiz", "order": 3,
+      "text_en": "In a pie chart, one part is 30% of the circle.\nWhat is the angle of that part?", "text_id": "Di sebuah diagram lingkaran, satu bagian besarnya 30% dari lingkaran.\nBerapa besar sudut bagian itu?",
+      "options": [
+        { "id": "a", "value": 108, "text_en": "108°", "text_id": "108°" },
+        { "id": "b", "value": 30, "text_en": "30°", "text_id": "30°", "mistake": "aft-percent-as-degrees", "how": "30" },
+        { "id": "c", "value": 330, "text_en": "330°", "text_id": "330°", "mistake": "aft-subtracts-once", "how": "360 - 30" },
+        { "id": "d", "value": 54, "text_en": "54°", "text_id": "54°", "mistake": "aft-uses-straight", "how": "30 / 100 * 180" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "30 / 100", "value": 0.3, "text_en": "Write the percent as a decimal: 30% = 0.3.", "text_id": "Tulis persennya sebagai desimal: 30% = 0,3." },
+        { "expr": "0.3 * 360", "value": 108, "text_en": "A full circle is 360°: 0.3 × 360° = 108°.", "text_id": "Satu lingkaran penuh 360°: 0,3 × 360° = 108°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-aft-q3b", "grade": 7, "chapter": "g7-ch6", "skill": "angle-full-turn", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "In a pie chart, one part is 40% of the circle.\nWhat is the angle of that part?", "text_id": "Di sebuah diagram lingkaran, satu bagian besarnya 40% dari lingkaran.\nBerapa besar sudut bagian itu?",
+      "options": [
+        { "id": "a", "value": 320, "text_en": "320°", "text_id": "320°", "mistake": "aft-subtracts-once", "how": "360 - 40" },
+        { "id": "b", "value": 144, "text_en": "144°", "text_id": "144°" },
+        { "id": "c", "value": 72, "text_en": "72°", "text_id": "72°", "mistake": "aft-uses-straight", "how": "40 / 100 * 180" },
+        { "id": "d", "value": 40, "text_en": "40°", "text_id": "40°", "mistake": "aft-percent-as-degrees", "how": "40" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "40 / 100", "value": 0.4, "text_en": "Write the percent as a decimal: 40% = 0.4.", "text_id": "Tulis persennya sebagai desimal: 40% = 0,4." },
+        { "expr": "0.4 * 360", "value": 144, "text_en": "A full circle is 360°: 0.4 × 360° = 144°.", "text_id": "Satu lingkaran penuh 360°: 0,4 × 360° = 144°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-aft-b1", "grade": 7, "chapter": "g7-ch6", "skill": "angle-full-turn", "type": "bridge",
+      "text_en": "Goal: find angles in a full turn, and the angle for a part of a circle.",
+      "text_id": "Tujuan: mencari sudut dalam satu putaran, dan sudut untuk sebuah bagian lingkaran.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "One full turn is 360°", "heading_id": "Satu putaran penuh adalah 360°",
+          "text_en": "A straight line is half a turn, 180°. Two halves make a full turn: 2 × 180° = 360°.\nSo all the angles around one point add up to 360°.",
+          "text_id": "Garis lurus adalah setengah putaran, yaitu 180°. Dua setengah putaran menjadi satu putaran penuh: 2 × 180° = 360°.\nJadi semua sudut di sekeliling satu titik jumlahnya 360°." },
+        { "kind": "example", "heading_en": "Example: angles of 130° and 110°", "heading_id": "Contoh: sudut 130° dan 110°",
+          "figure": { "type": "angles", "shape": "turn", "parts": [130, 110, null] },
+          "text_en": "Add the two angles: 130° + 110° = 240°.\nSubtract from a full turn: 360° − 240° = 120°.\nSo the third angle is 120°.",
+          "text_id": "Jumlahkan kedua sudutnya: 130° + 110° = 240°.\nKurangkan dari satu putaran: 360° − 240° = 120°.\nJadi sudut ketiganya 120°.",
+          "calc": [{ "expr": "130 + 110", "value": 240 }, { "expr": "360 - 130 - 110", "value": 120 }] },
+        { "kind": "explain", "heading_en": "A part of the circle", "heading_id": "Sebagian dari lingkaran",
+          "text_en": "A circle is one full turn, so the whole circle is 360°.\nFor equal parts, divide 360° by the number of parts.\nFor a percent, take that percent of 360°.",
+          "text_id": "Lingkaran adalah satu putaran penuh, jadi seluruh lingkaran 360°.\nUntuk bagian yang sama besar, bagi 360° dengan banyaknya bagian.\nUntuk persen, cari persen itu dari 360°." },
+        { "kind": "example", "heading_en": "Example: 6 equal parts", "heading_id": "Contoh: 6 bagian yang sama besar",
+          "figure": { "type": "angles", "shape": "turn", "parts": [60, 60, 60, 60, 60, 60] },
+          "text_en": "360° ÷ 6 = 60°.\nSo each part is 60°.",
+          "text_id": "360° ÷ 6 = 60°.\nJadi setiap bagian 60°.",
+          "calc": [{ "expr": "360 / 6", "value": 60 }] },
+        { "kind": "example", "heading_en": "Example: 15% of the circle", "heading_id": "Contoh: 15% dari lingkaran",
+          "text_en": "15% = 0.15.\n0.15 × 360° = 54°.\nSo the angle is 54°, not 15°.",
+          "text_id": "15% = 0,15.\n0,15 × 360° = 54°.\nJadi sudutnya 54°, bukan 15°.",
+          "calc": [{ "expr": "15 / 100", "value": 0.15 }, { "expr": "15 / 100 * 360", "value": 54 }] },
+        { "kind": "try", "text_en": "Three angles make a full turn. Two of them are 80° and 140°. What is the size of the third angle?", "text_id": "Tiga sudut membentuk satu putaran penuh. Dua di antaranya 80° dan 140°. Berapa besar sudut ketiganya?",
+          "figure": { "type": "angles", "shape": "turn", "parts": [80, 140, null] },
+          "answer_en": "80° + 140° = 220°.\n360° − 220° = 140°.", "answer_id": "80° + 140° = 220°.\n360° − 220° = 140°.",
+          "calc": [{ "expr": "360 - 80 - 140", "value": 140 }] },
+        { "kind": "try", "text_en": "A circle is divided into 9 equal parts. What is the angle of one part?", "text_id": "Sebuah lingkaran dibagi menjadi 9 bagian yang sama besar. Berapa besar sudut satu bagiannya?",
+          "answer_en": "360° ÷ 9 = 40°.", "answer_id": "360° ÷ 9 = 40°.",
+          "calc": [{ "expr": "360 / 9", "value": 40 }] },
+        { "kind": "try", "text_en": "One part is 35% of a circle. What is its angle?", "text_id": "Satu bagian besarnya 35% dari lingkaran. Berapa besar sudutnya?",
+          "answer_en": "35% = 0.35.\n0.35 × 360° = 126°.", "answer_id": "35% = 0,35.\n0,35 × 360° = 126°.",
+          "calc": [{ "expr": "35 / 100 * 360", "value": 126 }] },
+        { "kind": "next", "heading_en": "You will use this in Chapter 6: Data and Diagrams", "heading_id": "Nanti dipakai di Bab 6: Data dan Diagram",
+          "text_en": "In Data and Diagrams, you draw a pie chart from the data.\n10 out of 40 students choose music.\n10/40 = 0.25.\n0.25 × 360° = 90°.\nSo the part for music has an angle of 90°.",
+          "text_id": "Di bab Data dan Diagram, kamu membuat diagram lingkaran dari data.\n10 dari 40 siswa memilih musik.\n10/40 = 0,25.\n0,25 × 360° = 90°.\nJadi bagian untuk musik sudutnya 90°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-aft-c1", "grade": 7, "chapter": "g7-ch6", "skill": "angle-full-turn", "type": "check", "order": 1,
+      "text_en": "Three angles make a full turn. Two of them are 120° and 50°.\nWhat is the size of the third angle?", "text_id": "Tiga sudut membentuk satu putaran penuh. Dua di antaranya 120° dan 50°.\nBerapa besar sudut ketiganya?",
+      "figure": { "type": "angles", "shape": "turn", "parts": [120, 50, null] },
+      "options": [
+        { "id": "a", "value": 190, "text_en": "190°", "text_id": "190°" },
+        { "id": "b", "value": 170, "text_en": "170°", "text_id": "170°", "mistake": "aft-stops-at-sum", "how": "120 + 50" },
+        { "id": "c", "value": 10, "text_en": "10°", "text_id": "10°", "mistake": "aft-uses-straight", "how": "180 - 120 - 50" },
+        { "id": "d", "value": 240, "text_en": "240°", "text_id": "240°", "mistake": "aft-subtracts-once", "how": "360 - 120" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "120 + 50", "value": 170, "text_en": "Add the two angles: 120° + 50° = 170°.", "text_id": "Jumlahkan kedua sudutnya: 120° + 50° = 170°." },
+        { "expr": "360 - 170", "value": 190, "text_en": "A full turn is 360°: 360° − 170° = 190°.", "text_id": "Satu putaran penuh 360°: 360° − 170° = 190°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch6-aft-c2", "grade": 7, "chapter": "g7-ch6", "skill": "angle-full-turn", "type": "check", "order": 2,
+      "text_en": "In a pie chart, one part is 20% of the circle.\nWhat is the angle of that part?", "text_id": "Di sebuah diagram lingkaran, satu bagian besarnya 20% dari lingkaran.\nBerapa besar sudut bagian itu?",
+      "options": [
+        { "id": "a", "value": 36, "text_en": "36°", "text_id": "36°", "mistake": "aft-uses-straight", "how": "20 / 100 * 180" },
+        { "id": "b", "value": 20, "text_en": "20°", "text_id": "20°", "mistake": "aft-percent-as-degrees", "how": "20" },
+        { "id": "c", "value": 72, "text_en": "72°", "text_id": "72°" },
+        { "id": "d", "value": 340, "text_en": "340°", "text_id": "340°", "mistake": "aft-subtracts-once", "how": "360 - 20" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "20 / 100", "value": 0.2, "text_en": "Write the percent as a decimal: 20% = 0.2.", "text_id": "Tulis persennya sebagai desimal: 20% = 0,2." },
+        { "expr": "0.2 * 360", "value": 72, "text_en": "A full circle is 360°: 0.2 × 360° = 72°.", "text_id": "Satu lingkaran penuh 360°: 0,2 × 360° = 72°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    }
+  ]
+}

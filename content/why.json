@@ -55,6 +55,18 @@
     "ratio-basics": {
       "text_en": "Students see a ratio as equal parts of a drink, then find the value of one part. Worked examples come before practice.",
       "text_id": "Siswa melihat rasio sebagai bagian yang sama besar di sebuah minuman, lalu mencari nilai satu bagian. Contoh dikerjakan dulu sebelum siswa berlatih.",
-      "references": ["A", "E"] }
+      "references": ["A", "E"] },
+    "read-tables-bars": {
+      "text_en": "Students read the scale before the bar, because one line is not always worth 1. Worked examples come before practice.",
+      "text_id": "Siswa membaca skalanya dulu sebelum batangnya, karena satu garis tidak selalu bernilai 1. Contoh dikerjakan dulu sebelum siswa berlatih.",
+      "references": ["A"] },
+    "fraction-percent-whole": {
+      "text_en": "Students compare the part with the whole first, then change it to a percent. Worked examples come before practice.",
+      "text_id": "Siswa membandingkan bagian dengan keseluruhan dulu, baru mengubahnya ke persen. Contoh dikerjakan dulu sebelum siswa berlatih.",
+      "references": ["A"] },
+    "angle-full-turn": {
+      "text_en": "Students start from a straight line of 180°, so they see why a full turn is 360°. Worked examples with drawings come before practice.",
+      "text_id": "Siswa mulai dari garis lurus 180°, jadi terlihat kenapa satu putaran penuh 360°. Contoh bergambar dikerjakan dulu sebelum siswa berlatih.",
+      "references": ["A"] }
   }
 }
