@@ -171,7 +171,7 @@
   "share.fewText": "The class result appears after half the class finishes. Remind the others with this link.",
   "share.enough": "{n} of {total} students have taken the quiz",
   "share.enoughText": "You can see the class result now.",
-  "quiz.copy": "Copy quiz link", "quiz.copied": "Link copied", "quiz.preview": "Open as a student",
+  "quiz.copy": "Copy quiz link", "quiz.copied": "Link copied", "quiz.copiedShort": "Copied", "quiz.preview": "Open as a student",
   "quiz.once": "Send it only once. The practice opens later from the same link.",
   "quiz.tip": "Best done in class, at the start of a lesson. The quiz is not graded.",
   "quiz.close": "Close quiz", "quiz.reopen": "Open quiz again", "quiz.closedText": "The quiz is closed. Students who have not started cannot take it.",
