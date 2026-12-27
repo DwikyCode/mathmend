@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { teacherAccess } from "@/lib/auth";
 import { cleanSheet, originalSheet } from "@/lib/bridge";
-import { getBridge, getMap, GRADES_READY, pickQuestionIds, readySkillIds } from "@/lib/content";
+import { getBridge, getMap, getQuestions, GRADES_READY, pickQuestionIds, readySkillIds } from "@/lib/content";
 import { isId, listAttempts, listBridgeAttempts, listBridgeEdits, listStudents, ownClass, requireQuiz } from "@/lib/data";
 import { demoPractice } from "@/lib/demo";
 import { isExample } from "@/lib/demo-guide";
@@ -13,11 +13,12 @@ import { openDemoClass } from "@/lib/demo-open";
 import { demoStore, newDemo } from "@/lib/demo-store";
 import { ensureTeacherHash, newQuizCode } from "@/lib/device";
 import { cleanPaper } from "@/lib/paper";
+import { keepAnswers, recordAnswers, scoreAnswers } from "@/lib/scoring";
 import { MAX_STUDENTS, parseNames } from "@/lib/names";
 import { db, must } from "@/lib/supabase";
 
 /** Kode masalah; kalimatnya ada di messages/site.*.json bagian "errors". */
-export type Problem = "name" | "grade" | "students" | "tooMany" | "duplicate" | "chapter" | "skills" | "sheet" | "paper" | "paperLink" | "gone" | "signin" | "server";
+export type Problem = "name" | "grade" | "students" | "tooMany" | "duplicate" | "chapter" | "skills" | "sheet" | "paper" | "paperLink" | "photoLink" | "gone" | "signin" | "server";
 export type Result = { problem: Problem } | { problem?: undefined };
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
@@ -227,7 +228,8 @@ export async function savePaper(classId: string, quizId: string, sent: unknown):
         ).select("student_id")) as unknown[])
       : [];
     const updates = await Promise.all(changed.map(({ student_id, ...score }) =>
-      table().update({ ...score, saved_at: now }).eq("quiz_id", quizId).eq("student_id", student_id).eq("source", "paper")));
+      // Jumlah yang diketik menggantikan jawaban dari foto, supaya keduanya tidak bertentangan.
+      table().update({ ...score, answers: {}, blank_count: 0, saved_at: now }).eq("quiz_id", quizId).eq("student_id", student_id).eq("source", "paper")));
     updates.forEach(must);
     refreshClass(owned.id);
     const viaLink = rows.some((r) => before.get(r.student_id)?.source === "link");
@@ -235,6 +237,38 @@ export async function savePaper(classId: string, quizId: string, sent: unknown):
   });
   if (result.problem) return result;
   redirect(`/classes/${classId}/quizzes/${quizId}`);
+}
+
+/**
+ * Jawaban satu siswa yang dibaca dari foto dan sudah dicek guru: huruf untuk setiap nomor, "" kalau kosong.
+ * Fotonya tidak pernah sampai ke sini. Dinilai di server dengan kunci versi A, karena kertasnya selalu versi A.
+ */
+export async function savePhoto(classId: string, quizId: string, studentId: string, letters: string[]): Promise<Result & { correct?: number }> {
+  let correct = 0;
+  const result = await attempt(async () => {
+    const owned = await ownClass(classId);
+    if (!owned || !isId(quizId) || !isId(studentId)) return { problem: "gone" };
+    const quiz = must(await owned.via.from("quizzes").select("question_ids").eq("id", quizId).eq("class_id", owned.id).maybeSingle()) as { question_ids: string[] } | null;
+    const [students, [before]] = await Promise.all([listStudents(owned.id, owned.via), listAttempts(quizId, studentId, owned.via)]);
+    if (!quiz || !students.some((s) => s.id === studentId)) return { problem: "gone" };
+    const questions = getQuestions(quiz.question_ids);
+    if (!Array.isArray(letters) || questions.length !== quiz.question_ids.length || letters.length !== questions.length || letters.some((l) => !["", "a", "b", "c", "d"].includes(l))) return { problem: "paper" };
+    if (before?.source === "link") return { problem: "photoLink" };
+    const answers = keepAnswers(questions, Object.fromEntries(questions.map((q, i) => [q.id, letters[i]])));
+    const score = scoreAnswers(questions, answers);
+    const now = new Date().toISOString();
+    const row = { answers: recordAnswers(questions, answers), correct_by_skill: score.correctBySkill, total_correct: score.total, blank_count: score.blank, saved_at: now };
+    const table = () => db().from("quiz_attempts");
+    // Siswa yang baru saja mulai lewat link tidak ditimpa.
+    const saved = must(before
+      ? await table().update(row).eq("id", before.id).eq("source", "paper").select("id")
+      : await table().upsert({ ...row, quiz_id: quizId, student_id: studentId, source: "paper", started_at: now, submitted_at: now }, { onConflict: "quiz_id,student_id", ignoreDuplicates: true }).select("id")) as unknown[];
+    if (!saved.length) return { problem: "photoLink" };
+    correct = score.total;
+    refreshClass(owned.id);
+    return {};
+  });
+  return result.problem ? result : { correct };
 }
 
 /** Siswa contoh langsung mengerjakan latihannya, sekali saja, saat pengunjung demo membagikannya. */

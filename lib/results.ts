@@ -18,6 +18,7 @@ type Attempt = {
   started_at: string;
   submitted_at: string | null;
   source?: "link" | "paper";
+  answers?: Record<string, string>;
 };
 
 type Opened = { student_id: string; skill_id: string; correct: number | null; question_count: number | null; submitted_at: string | null };
@@ -39,7 +40,7 @@ export type ResultRow = {
     blank: number;
     doubts: Doubt[];
     scores: SkillTally[];
-    /** Nilainya diketik guru dari kertas, jadi jawaban per soalnya tidak ada. */
+    /** Nilainya diketik guru dari kertas, jadi jawaban per soalnya tidak ada. Jawaban yang dibaca dari foto punya. */
     paper: boolean;
     /** Titik mulai; kosong untuk siswa yang siap lanjut. */
     start: SkillTally | null;
@@ -109,7 +110,7 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
     return {
       id: s.id, name: s.name, status: "finished", ...bridge(level, own),
       result: {
-        level, correct, blank, scores, paper: a.source === "paper",
+        level, correct, blank, scores, paper: a.source === "paper" && !Object.keys(a.answers ?? {}).length,
         doubts: doubts({ blank, left: a.left_page_count, seconds: seconds(a) }, times),
         start: level === "ready" ? null : (scores.find((x) => x.skill === own[0]) ?? null),
       },

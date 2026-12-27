@@ -17,6 +17,7 @@ MathMend is a website for junior high school math teachers in Indonesia who use 
 - **After practice.** Two questions at the end of each practice are scored automatically, and the student moves to the group that matches the result: ready, practice alone with the next topic, or needs help.
 - **Live status.** While a quiz or practice is running, the teacher sees how many students have finished, are working, or have not opened it. The page checks for changes every few seconds and updates by itself.
 - **Paper quiz.** The teacher can print version A of the questions with one answer table. Students cross a box for each question. The table has black corner marks and a student number, but no name.
+- **Photograph answers (being tested).** The teacher chooses a student and photographs the printed answer table. The browser reads the crosses without AI, and the photo is never sent or saved. Unclear answers are left for the teacher to choose, and nothing is stored until the teacher saves. The server scores the answers.
 - **Scores from paper.** For students without a phone, the teacher types the number of correct answers for each topic. Answers sent through the link are never replaced. Paper scores have no answer choices, so they do not count toward answer patterns.
 - **Try the demo.** The button on the home page opens a sample class with 24 made-up students and their quiz results. When the visitor shares the practice, the made-up students complete it right away, so the change is visible. A guide shows one step at a time, next to the part to press. No sign-up. Every visitor gets a separate copy, and copies older than 7 days are deleted.
 - **About page.** How to read the results, the Eedi data and the textbook we used, and how AI was used.
@@ -68,4 +69,5 @@ While `npm run dev` is running, http://localhost:3000/review shows every questio
 - Versions A and B of a question match in wording, steps, number size, and intended mistakes. They have not been tested with students, so one may still be slightly harder.
 - Every question passes an automatic check of its answer key. Questions and practice that a person has not reviewed yet are marked that way for the teacher.
 - Sign-up does not send a confirmation email, so an email address is not proven to belong to the teacher. “Forgot password” stays closed until an email service is set up (`PASSWORD_RESET_EMAIL=on`).
+- Reading crosses from a photo has only been tested with simulated photos made from the printed sheet, not with real photos yet.
 - Only grade 7 is covered, following *Matematika untuk SMP/MTs Kelas VII* (Kemendikbudristek, 2022).

@@ -657,6 +657,33 @@ a.link { display: inline-flex; align-items: center; }
   .apart .answer-table { break-before: page; margin-top: 0; }
 }
 
+/* ---------- Foto jawaban ---------- */
+.photo-link { margin-top: 12px; }
+.photo { display: grid; gap: 16px; max-width: 1060px; margin: 0 auto; }
+.photo h1 { margin-bottom: 6px; }
+.photo .match { font-weight: 600; }
+.photo-start { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; }
+.photo-start .field { flex: 0 1 300px; }
+.photo select { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #aab4d3; border-radius: 10px; background: var(--paper); }
+.photo .file { position: relative; min-height: 48px; cursor: pointer; }
+.photo .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.photo .file:focus-within { outline: 3px solid var(--marker); outline-offset: 2px; }
+.photo .file:has(:disabled) { opacity: .5; }
+.photo .file :disabled { cursor: not-allowed; }
+.photo-saved { padding: 10px 14px; border-radius: 10px; background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+.photo-check { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(330px, 1fr); align-items: start; gap: 20px; }
+.photo-view { position: sticky; top: 12px; }
+.photo-view img { display: block; width: 100%; max-height: 80vh; object-fit: contain; border: 1px solid var(--line); border-radius: 12px; background: var(--wash); }
+.photo-view i { position: absolute; border: 3px solid #d9a400; border-radius: 8px; }
+.photo-list { display: grid; gap: 6px; margin-top: 10px; }
+.photo-list li { display: grid; grid-template-columns: 26px 1fr; align-items: center; gap: 2px 10px; padding: 5px 8px; border: 2px solid transparent; border-radius: 12px; }
+.photo-list li.look { border-color: #d9a400; background: var(--marker-soft); }
+.photo-list li > small { grid-column: 2; color: #6b4e00; font-weight: 600; }
+.photo-list .letters { display: grid; grid-template-columns: repeat(4, 1fr) 1.7fr; gap: 6px; }
+.photo-list button { min-height: 42px; padding: 0 4px; border: 1px solid #aab4d3; border-radius: 9px; background: var(--paper); font-weight: 600; }
+.photo-list button[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
+@media (max-width: 860px) { .photo-check { grid-template-columns: minmax(0, 1fr); } .photo-view { position: relative; top: 0; } .photo .file, .photo-start .field { flex: 1 1 100%; } }
+
 /* ---------- Tentang ---------- */
 .about { display: grid; gap: 30px; max-width: 720px; margin: 0 auto; }
 .about section { display: grid; gap: 10px; padding-top: 26px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }

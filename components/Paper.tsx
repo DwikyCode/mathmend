@@ -66,6 +66,7 @@ export function Paper({ classId, quizId, skills, most, students }: Props) {
       <div>
         <h1>{t("paper.title")}</h1>
         <p className="muted">{t("paper.lead", { n: most })}</p>
+        <Link href={`${stepPath(classId, quizId, 2)}/paper/photo`} className="btn light photo-link">{t("photo.title")}</Link>
       </div>
       <ol className="legend" aria-hidden="true">{skills.map((s) => <li key={s.id}>{pick(s, "short", lang)}</li>)}</ol>
       <table>
