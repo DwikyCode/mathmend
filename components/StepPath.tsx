@@ -96,6 +96,8 @@ export function StepPath() {
     let changed = 0;
     let scrolled = 0;
     let at = scrollY;
+    /** Halamannya langsung mendarat di sini, misalnya setelah dimuat ulang, jadi langkahnya langsung mengikuti tempatnya. */
+    let landed = true;
     const draw = () => {
       frame = 0;
       const pinned = !calm.matches && wide.matches;
@@ -111,13 +113,14 @@ export function StepPath() {
         const held = top <= 1 && -top <= section.offsetHeight - innerHeight;
         const now = performance.now();
         // Satu ayunan hanya memindahkan satu langkah, jadi guliran kencang tidak melompati langkah mana pun.
-        if (!held) turned = want;
+        if (!held || landed) turned = want;
         else if (!inside) [spent, changed] = [true, now];
         else if (want !== turned && now - changed > (spent ? STAY : REST)) {
           turned += Math.sign(want - turned);
           [spent, changed] = [true, now];
         }
         inside = held;
+        landed = false;
         begun = top > innerHeight * 0.4 ? 0 : 1 + turned;
         ol.style.setProperty("--page", String(Math.max(0, begun - 1)));
       } else if (!calm.matches) {
@@ -136,6 +139,7 @@ export function StepPath() {
     const scroll = () => {
       const now = performance.now();
       if (now - scrolled > PAUSE && Math.abs(scrollY - at) < JOLT) spent = false;
+      if (Math.abs(scrollY - at) > innerHeight * 0.5) landed = true;
       scrolled = now;
       at = scrollY;
       ask();
