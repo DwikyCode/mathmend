@@ -25,8 +25,9 @@ export function DemoButton({ fresh = false, className = "btn", children }: { fre
     <form action={open} className="demo-form">
       {fresh && <input type="hidden" name="fresh" value="1" />}
       <button className={className} disabled={busy} aria-busy={busy}>{children}</button>
-      {busy && <span className="small" role="status">{t(long ? "demo.long" : "demo.opening")}</span>}
-      {!busy && result.problem && <span className="problem" role="alert">{t("demo.failed")}</span>}
+      {/* Keadaannya melayang di bawah tombol, jadi tombol dan isi di sekitarnya tidak pernah bergeser. */}
+      {busy && <span className={long ? "demo-state" : "demo-state quiet"} role="status">{t(long ? "demo.long" : "demo.opening")}</span>}
+      {!busy && result.problem && <span className="demo-state problem" role="alert">{t("demo.failed")}</span>}
     </form>
   );
 }

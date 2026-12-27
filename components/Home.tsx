@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site-text";
 import { Both } from "./Both";
 import { DemoButton } from "./DemoButton";
 import { Levels, Mark, Sheet } from "./Icons";
 import { LangToggle } from "./LangToggle";
-import { STEPS, StepArt } from "./StepArt";
+import { STEPS } from "./StepArt";
 
 /** Map kertas. Sisi kiri dan kanan saling bercermin dengan ukuran yang sama. */
 function Folder({ side, label, icon, children }: { side: "left" | "right"; label: string; icon: ReactNode; children: ReactNode }) {
@@ -24,11 +25,17 @@ function Folder({ side, label, icon, children }: { side: "left" | "right"; label
   );
 }
 
-/** Penjelasan setiap langkah; nama dan gambarnya sama dengan di dashboard. */
-const STEP_TEXT = { 1: "home.step1text", 2: "home.step2text", 3: "home.step3text" } as const;
+/** Penjelasan dan tangkapan layar setiap langkah; nama dan warnanya sama dengan di dashboard. */
+const STEP_VIEW = {
+  1: { text: "home.step1text", alt: "home.step1alt", file: "quiz", width: 780, height: 1240 },
+  2: { text: "home.step2text", alt: "home.step2alt", file: "results", width: 1400, height: 1000 },
+  3: { text: "home.step3text", alt: "home.step3alt", file: "practice", width: 780, height: 1240 },
+} as const;
 
-export function Home() {
+/** `known`: browser ini masih menyimpan sesi guru. */
+export function Home({ known }: { known: boolean }) {
   const t = useSite();
+  const { lang } = useLang();
   return (
     <div className="home">
       <header className="wrap">
@@ -37,7 +44,7 @@ export function Home() {
           <nav aria-label={t("nav.menu")}>
             <a href="#how"><Both text="nav.how" /></a>
             <LangToggle label={t("lang.label")} />
-            <Link href="/classes" className="btn light"><Both text="nav.open" /></Link>
+            <Link href={known ? "/classes" : "/sign-in"} className="btn light"><Both text={known ? "nav.classes" : "nav.open"} /></Link>
           </nav>
         </div>
       </header>
@@ -74,22 +81,52 @@ export function Home() {
         </div>
         <div className="wrap">
           <section className="steps" id="how">
-            <div className="steps-head reveal">
+            <div className="steps-head">
               <h2><Both text="home.stepsTitle" /></h2>
               <p><Both text="home.stepsText" /></p>
             </div>
-            <ol className="cards">
-              {STEPS.map(([n, title]) => (
-                <li key={n} className="card reveal">
-                  <div>
-                    <span className="step-no" aria-hidden="true">{n}</span>
-                    <h3><Both text={title} /></h3>
-                    <p><Both text={STEP_TEXT[n]} /></p>
-                  </div>
-                  <StepArt step={n} />
-                </li>
-              ))}
+            <ol className="tour">
+              {STEPS.map(([n, title]) => {
+                const { text, alt, file, width, height } = STEP_VIEW[n];
+                return (
+                  <li key={n} className={`tour-step s${n}`}>
+                    <div>
+                      <span className="step-no" aria-hidden="true">{n}</span>
+                      <h3><Both text={title} /></h3>
+                      <p><Both text={text} /></p>
+                    </div>
+                    <figure className={file === "results" ? "screen" : "screen phone"}>
+                      <img src={`/home/${file}-${lang}.webp`} alt={t(alt)} width={width} height={height} loading="lazy" decoding="async" />
+                    </figure>
+                  </li>
+                );
+              })}
             </ol>
+          </section>
+          <section className="trail">
+            <h2><Both text="home.trailTitle" /></h2>
+            <ol>
+              <li>
+                <h3><Both text="home.trail1" /></h3>
+                <p className="trail-main">2 + 3 × 4 = <mark>20</mark></p>
+              </li>
+              <li>
+                <h3><Both text="home.trail2" /></h3>
+                <p className="trail-main"><Both text="home.pattern" /></p>
+                <p className="muted">2 + 3 = 5, 5 × 4 = 20</p>
+              </li>
+              <li>
+                <h3><Both text="home.trail3" /></h3>
+                <p className="trail-main"><Both text="home.trailAsk" /></p>
+              </li>
+            </ol>
+          </section>
+          <section className="home-end">
+            <h2><Both text="home.endTitle" /></h2>
+            <div className="hero-actions">
+              <DemoButton><Both text="home.demo" /></DemoButton>
+              <Link href="/classes/new" className="btn light"><Both text="home.cta" /></Link>
+            </div>
           </section>
           <footer className="home-foot"><Both text="home.note" /></footer>
         </div>
