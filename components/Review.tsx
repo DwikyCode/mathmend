@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState, useTransition, type RefObject } from "react";
 import { saveMapStatus, saveMark, type ReviewResult } from "@/app/(site)/review/actions";
-import { fill, holdMath, pick, useDict, useLang } from "@/lib/i18n";
+import { holdMath, pick, useDict, useLang } from "@/lib/i18n";
 import type { Mark } from "@/lib/review";
 import type { Chapter, Item, Skill } from "@/lib/types";
 import en from "@/messages/review.en.json";
 import id from "@/messages/review.id.json";
-import { NumberLine } from "./NumberLine";
-import { Lines, SheetBody, studentDicts, useBlockTitle } from "./SheetBody";
+import { FigureView } from "./FigureView";
+import { Fractions } from "./Fractions";
+import { Lines, SheetBody, useBlockTitle } from "./SheetBody";
 
 export type ReviewChapter = { chapter: Chapter; skills: { skill: Skill; items: Item[] }[] };
 type Key = keyof typeof en;
@@ -31,12 +32,12 @@ function Question({ item }: { item: Item }) {
   const { lang } = useLang();
   return (
     <>
-      <p className="review-ask">{holdMath(pick(item, "text", lang))}</p>
-      {item.figure && <NumberLine figure={item.figure} label={fill(studentDicts[lang].figure, item.figure)} />}
+      <p className="review-ask"><Fractions text={holdMath(pick(item, "text", lang))} /></p>
+      {item.figure && <FigureView figure={item.figure} />}
       <ul className="review-opts">
         {item.options?.map((o) => (
           <li key={o.id} className={o.id === item.answer ? "key" : undefined}>
-            <span>{o.id.toUpperCase()}. {pick(o, "text", lang)}</span>
+            <span>{o.id.toUpperCase()}. <Fractions text={pick(o, "text", lang)} /></span>
             {o.id === item.answer && <b>✓ {t("key")}</b>}
           </li>
         ))}

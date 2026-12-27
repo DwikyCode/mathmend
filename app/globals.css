@@ -52,6 +52,25 @@ a { color: var(--navy); }
 .nl-axis { stroke: var(--navy); stroke-width: 2; fill: none; stroke-linecap: round; }
 .nl-text { fill: var(--ink); font-size: 15px; font-weight: 600; text-anchor: middle; }
 .nl-point { fill: var(--marker); stroke: var(--navy); stroke-width: 2; }
+.fig-small { font-size: 12px; }
+.fig-end { text-anchor: end; }
+.fig-fill { fill: var(--marker); }
+.fig-soft { fill: var(--tint); }
+.fig-shape { fill: var(--wash); stroke: var(--navy); stroke-width: 2; stroke-linejoin: round; }
+.fig-side { stroke: var(--navy); stroke-width: 3; stroke-linecap: round; }
+.fig-grid { stroke: var(--navy); stroke-width: 1; opacity: .22; }
+.fig-bar { fill: var(--navy); }
+.fig-table { width: 100%; max-width: 420px; margin: 10px 0; border-collapse: collapse; background: var(--paper); font-size: 16px; line-height: 1.35; }
+.fig-table th, .fig-table td { padding: 7px 12px; border: 1px solid var(--tint); text-align: left; font-weight: 400; }
+.fig-table thead th { background: var(--tint); font-weight: 700; }
+.fig-table td, .fig-table thead th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+/* Pecahan bersusun, misalnya 3/4 */
+.frac { position: relative; display: inline-block; margin: 0 .12em; font-size: .9em; line-height: 1.2; text-align: center; vertical-align: middle; white-space: nowrap; }
+.frac > span { display: block; padding: 0 .2em; }
+.frac > span:last-child { border-top: 2px solid currentColor; }
+.frac .box { display: inline-block; margin: 2px 0 3px; padding: 0 .5em; line-height: 1.25; }
+.hold { white-space: nowrap; }
+.frac > i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* Susunan ke bawah */
 .colsum { display: grid; width: max-content; margin: 0 auto 14px; font-size: 28px; line-height: 1.25; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
 .colsum i { grid-column: 1 / -1; height: 2px; margin: 4px 0; background: var(--navy); }
@@ -93,3 +112,5 @@ a { color: var(--navy); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* Baris yang memuat kotak isian lebih tinggi, supaya kotaknya tidak menimpa baris di atasnya. */
+:is(h1, p, .step-line):has(.box) { line-height: 1.95; }

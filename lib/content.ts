@@ -1,7 +1,11 @@
 // Isi (peta dasar dan soal) dibaca dari file di folder content/.
 import map7 from "@/content/grade-7/map.json";
 import ch1 from "@/content/grade-7/ch1-integers.json";
+import ch2 from "@/content/grade-7/ch2-rational-numbers.json";
+import ch3 from "@/content/grade-7/ch3-ratio.json";
 import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
+import ch5 from "@/content/grade-7/ch5-similarity.json";
+import ch6 from "@/content/grade-7/ch6-data-and-diagrams.json";
 import { numbers } from "@/content/grade-7/blueprint.json";
 import { mistakes } from "@/content/grade-7/mistakes.json";
 import references from "@/content/references.json";
@@ -9,7 +13,8 @@ import why from "@/content/why.json";
 import type { Blueprint, Chapter, ChapterFile, GradeMap, Item, Mistake, Reason, Reference, Skill, StudentQuestion } from "@/lib/types";
 
 const maps = [map7] as unknown as GradeMap[];
-const files = [ch1, ch4] as unknown as ChapterFile[];
+/** Semua isi, urut menurut babnya. */
+export const files = [ch1, ch2, ch3, ch4, ch5, ch6] as unknown as ChapterFile[];
 
 /** Hanya isi yang lolos cek otomatis atau audit manusia yang boleh dipakai. */
 const items: Item[] = files.flatMap((f) => f.items).filter((i) => i.status === "auto_passed" || i.status === "human_reviewed");

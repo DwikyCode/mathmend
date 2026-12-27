@@ -5,6 +5,7 @@ import { createQuiz, type Problem } from "@/app/actions";
 import { pick, useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site-text";
 import type { Chapter, Skill } from "@/lib/types";
+import { Fractions } from "./Fractions";
 
 const OTHER = "other";
 /** Jumlah materi yang dipilihkan, dan paling banyak yang boleh dipilih guru. */
@@ -59,7 +60,7 @@ export function NewQuiz({ classId, chapters, skills, ready, perSkill }: Props) {
     </button>
   );
 
-  const example = (s: Skill) => s.example && <span className="muted small">{t("nq.example", { x: s.example })}</span>;
+  const example = (s: Skill) => s.example && <span className="muted small"><Fractions text={t("nq.example", { x: (lang === "en" && s.example_en) || s.example })} /></span>;
   const topic = (s: Skill) => {
     const on = ticked.includes(s.id);
     return (

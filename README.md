@@ -21,7 +21,7 @@ MathMend is a website for junior high school math teachers in Indonesia who use 
 - **One admin account.** The admin sees the list of teachers and how many classes each one has, and can turn an account off, turn it on again, or delete it. The admin cannot see class names, student names, or results. While an account is off, its student links are closed and answers stay on the students' phones.
 - **Deleting data.** A teacher can delete a class together with all of its students, quizzes, and answers, or delete their account with all of its classes.
 
-Questions and practice are ready for Chapter 1 (Integers) and Chapter 4 (Algebraic Expressions). The other grade 7 chapters are listed as “coming later”.
+Questions and practice are ready for all six grade 7 chapters. The keys are recalculated by code; no person has reviewed every item.
 
 ## Run it on your computer
 

@@ -1,0 +1,526 @@
+{
+  "grade": 7,
+  "chapter": "g7-ch5",
+  "items": [
+    {
+      "id": "g7-ch5-ang-q1", "grade": 7, "chapter": "g7-ch5", "skill": "angle-measure", "type": "quiz", "order": 1,
+      "text_en": "What is the size of the colored angle?", "text_id": "Berapa besar sudut yang diwarnai?",
+      "figure": { "type": "protractor", "from": 20, "to": 80 },
+      "options": [
+        { "id": "a", "value": 80, "text_en": "80°", "text_id": "80°", "mistake": "ang-reads-one-side", "how": "80" },
+        { "id": "b", "value": 60, "text_en": "60°", "text_id": "60°" },
+        { "id": "c", "value": 100, "text_en": "100°", "text_id": "100°", "mistake": "ang-adds-readings", "how": "20 + 80" },
+        { "id": "d", "value": 120, "text_en": "120°", "text_id": "120°", "mistake": "ang-from-straight", "how": "180 - (80 - 20)" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "80 - 20", "value": 60, "text_en": "One line points to 20° and the other to 80°, so subtract: 80° − 20° = 60°.", "text_id": "Satu garis menunjuk ke 20° dan garis lain ke 80°, jadi kurangkan: 80° − 20° = 60°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-ang-q1b", "grade": 7, "chapter": "g7-ch5", "skill": "angle-measure", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "What is the size of the colored angle?", "text_id": "Berapa besar sudut yang diwarnai?",
+      "figure": { "type": "protractor", "from": 30, "to": 80 },
+      "options": [
+        { "id": "a", "value": 110, "text_en": "110°", "text_id": "110°", "mistake": "ang-adds-readings", "how": "30 + 80" },
+        { "id": "b", "value": 130, "text_en": "130°", "text_id": "130°", "mistake": "ang-from-straight", "how": "180 - (80 - 30)" },
+        { "id": "c", "value": 50, "text_en": "50°", "text_id": "50°" },
+        { "id": "d", "value": 80, "text_en": "80°", "text_id": "80°", "mistake": "ang-reads-one-side", "how": "80" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "80 - 30", "value": 50, "text_en": "One line points to 30° and the other to 80°, so subtract: 80° − 30° = 50°.", "text_id": "Satu garis menunjuk ke 30° dan garis lain ke 80°, jadi kurangkan: 80° − 30° = 50°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-ang-q2", "grade": 7, "chapter": "g7-ch5", "skill": "angle-measure", "type": "quiz", "order": 2,
+      "text_en": "Which of these is an obtuse angle?", "text_id": "Manakah yang merupakan sudut tumpul?",
+      "options": [
+        { "id": "a", "value": 25, "text_en": "25°", "text_id": "25°", "mistake": "ang-mixes-acute-obtuse", "how": "2 * 10 + 5" },
+        { "id": "b", "value": 90, "text_en": "90°", "text_id": "90°", "mistake": "ang-right-included", "how": "90" },
+        { "id": "c", "value": 225, "text_en": "225°", "text_id": "225°", "mistake": "ang-over-straight", "how": "200 + 2 * 10 + 5" },
+        { "id": "d", "value": 125, "text_en": "125°", "text_id": "125°" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "between(90, 180, 25, 125, 225)", "value": 125, "text_en": "An obtuse angle is larger than 90° and smaller than 180°. Only 125° fits.", "text_id": "Sudut tumpul lebih besar dari 90° dan lebih kecil dari 180°. Yang cocok hanya 125°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-ang-q2b", "grade": 7, "chapter": "g7-ch5", "skill": "angle-measure", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "Which of these is an obtuse angle?", "text_id": "Manakah yang merupakan sudut tumpul?",
+      "options": [
+        { "id": "a", "value": 145, "text_en": "145°", "text_id": "145°" },
+        { "id": "b", "value": 90, "text_en": "90°", "text_id": "90°", "mistake": "ang-right-included", "how": "90" },
+        { "id": "c", "value": 245, "text_en": "245°", "text_id": "245°", "mistake": "ang-over-straight", "how": "200 + 4 * 10 + 5" },
+        { "id": "d", "value": 45, "text_en": "45°", "text_id": "45°", "mistake": "ang-mixes-acute-obtuse", "how": "4 * 10 + 5" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "between(90, 180, 45, 145, 245)", "value": 145, "text_en": "An obtuse angle is larger than 90° and smaller than 180°. Only 145° fits.", "text_id": "Sudut tumpul lebih besar dari 90° dan lebih kecil dari 180°. Yang cocok hanya 145°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-ang-q3", "grade": 7, "chapter": "g7-ch5", "skill": "angle-measure", "type": "quiz", "order": 3,
+      "text_en": "Angle ABC is 40° and angle CBD is 35°.\nWhat is the size of angle ABD?", "text_id": "Sudut ABC besarnya 40° dan sudut CBD besarnya 35°.\nBerapa besar sudut ABD?",
+      "figure": { "type": "angles", "shape": "fan", "parts": [40, 35], "names": ["A", "B", "C", "D"] },
+      "options": [
+        { "id": "a", "value": 75, "text_en": "75°", "text_id": "75°" },
+        { "id": "b", "value": 40, "text_en": "40°", "text_id": "40°", "mistake": "ang-first-part", "how": "40" },
+        { "id": "c", "value": 35, "text_en": "35°", "text_id": "35°", "mistake": "ang-second-part", "how": "35" },
+        { "id": "d", "value": 5, "text_en": "5°", "text_id": "5°", "mistake": "ang-subtracts-parts", "how": "40 - 35" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "40 + 35", "value": 75, "text_en": "Angle ABD goes from line BA to line BD, so it covers both parts: 40° + 35° = 75°.", "text_id": "Sudut ABD dari garis BA sampai garis BD, jadi mencakup kedua bagian: 40° + 35° = 75°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-ang-q3b", "grade": 7, "chapter": "g7-ch5", "skill": "angle-measure", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "Angle ABC is 45° and angle CBD is 20°.\nWhat is the size of angle ABD?", "text_id": "Sudut ABC besarnya 45° dan sudut CBD besarnya 20°.\nBerapa besar sudut ABD?",
+      "figure": { "type": "angles", "shape": "fan", "parts": [45, 20], "names": ["A", "B", "C", "D"] },
+      "options": [
+        { "id": "a", "value": 20, "text_en": "20°", "text_id": "20°", "mistake": "ang-second-part", "how": "20" },
+        { "id": "b", "value": 25, "text_en": "25°", "text_id": "25°", "mistake": "ang-subtracts-parts", "how": "45 - 20" },
+        { "id": "c", "value": 45, "text_en": "45°", "text_id": "45°", "mistake": "ang-first-part", "how": "45" },
+        { "id": "d", "value": 65, "text_en": "65°", "text_id": "65°" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "45 + 20", "value": 65, "text_en": "Angle ABD goes from line BA to line BD, so it covers both parts: 45° + 20° = 65°.", "text_id": "Sudut ABD dari garis BA sampai garis BD, jadi mencakup kedua bagian: 45° + 20° = 65°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-ang-b1", "grade": 7, "chapter": "g7-ch5", "skill": "angle-measure", "type": "bridge",
+      "text_en": "Goal: read the size of an angle, use its name, and tell acute, right, and obtuse angles apart.",
+      "text_id": "Tujuan: membaca besar sudut, memakai namanya, dan membedakan sudut lancip, siku-siku, dan tumpul.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "The name of an angle", "heading_id": "Nama sebuah sudut",
+          "text_en": "An angle is named with three letters. The middle letter is always the corner. The other two letters are on its sides.\nSo angle KLM has its corner at L, and it goes from line LK to line LM.",
+          "text_id": "Sebuah sudut diberi nama dengan tiga huruf. Huruf di tengah selalu titik sudutnya. Dua huruf lain ada di kaki sudutnya.\nJadi sudut KLM bertitik sudut di L, dari garis LK sampai garis LM." },
+        { "kind": "example", "heading_en": "Example: an angle made of two parts", "heading_id": "Contoh: sudut yang terdiri dari dua bagian",
+          "figure": { "type": "angles", "shape": "fan", "parts": [30, 50], "names": ["K", "L", "N", "M"] },
+          "text_en": "Angle KLN is 30°. Angle NLM is 50°.\nAngle KLM covers both parts: 30° + 50° = 80°.",
+          "text_id": "Sudut KLN besarnya 30°. Sudut NLM besarnya 50°.\nSudut KLM mencakup kedua bagian: 30° + 50° = 80°.",
+          "calc": [{ "expr": "30 + 50", "value": 80 }] },
+        { "kind": "explain", "heading_en": "Look at both sides on the protractor", "heading_id": "Lihat kedua kaki sudut di busur derajat",
+          "text_en": "The center of the protractor goes on the corner. If one side points to 0, the other side shows the size.\nIf no side points to 0, subtract the two readings.",
+          "text_id": "Titik tengah busur diletakkan di titik sudut. Kalau satu kaki menunjuk ke 0, kaki yang lain menunjukkan besarnya.\nKalau tidak ada yang menunjuk ke 0, kurangkan kedua angkanya." },
+        { "kind": "example", "heading_en": "Example: reading a protractor", "heading_id": "Contoh: membaca busur derajat",
+          "figure": { "type": "protractor", "from": 30, "to": 130 },
+          "text_en": "One line points to 30° and the other to 130°.\n130° − 30° = 100°.\nSo the angle is 100°, not 130°.",
+          "text_id": "Satu garis menunjuk ke 30° dan garis lain ke 130°.\n130° − 30° = 100°.\nJadi besar sudutnya 100°, bukan 130°.",
+          "calc": [{ "expr": "130 - 30", "value": 100 }] },
+        { "kind": "explain", "heading_en": "Acute, right, and obtuse", "heading_id": "Lancip, siku-siku, dan tumpul",
+          "text_en": "A right angle is exactly 90°, like the corner of a book.\nAn acute angle is smaller than 90°.\nAn obtuse angle is larger than 90° but smaller than 180°.\nAn angle of 180° is a straight line.",
+          "text_id": "Sudut siku-siku besarnya tepat 90°, seperti pojok buku.\nSudut lancip lebih kecil dari 90°.\nSudut tumpul lebih besar dari 90° tetapi lebih kecil dari 180°.\nSudut 180° berupa garis lurus." },
+        { "kind": "example", "heading_en": "Example: an angle of 140°", "heading_id": "Contoh: sudut 140°",
+          "text_en": "140° is larger than 90° and smaller than 180°.\nSo it is an obtuse angle.",
+          "text_id": "140° lebih besar dari 90° dan lebih kecil dari 180°.\nJadi sudut itu tumpul.",
+          "calc": [{ "expr": "between(90, 180, 140, 40)", "value": 140 }] },
+        { "kind": "try", "text_en": "What is the size of the colored angle?", "text_id": "Berapa besar sudut yang diwarnai?",
+          "figure": { "type": "protractor", "from": 10, "to": 70 },
+          "answer_en": "70° − 10° = 60°.", "answer_id": "70° − 10° = 60°.",
+          "calc": [{ "expr": "70 - 10", "value": 60 }] },
+        { "kind": "try", "text_en": "Is an angle of 100° acute, right, or obtuse?", "text_id": "Sudut 100° termasuk lancip, siku-siku, atau tumpul?",
+          "answer_en": "Obtuse, because 100° is larger than 90° and smaller than 180°.", "answer_id": "Tumpul, karena 100° lebih besar dari 90° dan lebih kecil dari 180°.",
+          "calc": [{ "expr": "between(90, 180, 100, 80)", "value": 100 }] },
+        { "kind": "next", "heading_en": "You will use this in Chapter 5: Similarity", "heading_id": "Nanti dipakai di Bab 5: Kesebangunan",
+          "text_en": "In Similarity, two shapes are similar if their matching angles are equal and their matching sides have the same ratio.\nIf a triangle has angles of 50°, 60°, and 70°, its larger copy has the same three angles.",
+          "text_id": "Di bab Kesebangunan, dua bangun sebangun kalau sudut yang bersesuaian sama besar dan sisi yang bersesuaian punya rasio yang sama.\nKalau sebuah segitiga punya sudut 50°, 60°, dan 70°, salinannya yang lebih besar punya tiga sudut yang sama." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-ang-c1", "grade": 7, "chapter": "g7-ch5", "skill": "angle-measure", "type": "check", "order": 1,
+      "text_en": "What is the size of the colored angle?", "text_id": "Berapa besar sudut yang diwarnai?",
+      "figure": { "type": "protractor", "from": 40, "to": 150 },
+      "options": [
+        { "id": "a", "value": 150, "text_en": "150°", "text_id": "150°", "mistake": "ang-reads-one-side", "how": "150" },
+        { "id": "b", "value": 70, "text_en": "70°", "text_id": "70°", "mistake": "ang-from-straight", "how": "180 - (150 - 40)" },
+        { "id": "c", "value": 110, "text_en": "110°", "text_id": "110°" },
+        { "id": "d", "value": 190, "text_en": "190°", "text_id": "190°", "mistake": "ang-adds-readings", "how": "40 + 150" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "150 - 40", "value": 110, "text_en": "One line points to 40° and the other to 150°, so subtract: 150° − 40° = 110°.", "text_id": "Satu garis menunjuk ke 40° dan garis lain ke 150°, jadi kurangkan: 150° − 40° = 110°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-ang-c2", "grade": 7, "chapter": "g7-ch5", "skill": "angle-measure", "type": "check", "order": 2,
+      "text_en": "Which of these is an acute angle?", "text_id": "Manakah yang merupakan sudut lancip?",
+      "options": [
+        { "id": "a", "value": 65, "text_en": "65°", "text_id": "65°" },
+        { "id": "b", "value": 90, "text_en": "90°", "text_id": "90°", "mistake": "ang-right-included", "how": "90" },
+        { "id": "c", "value": 265, "text_en": "265°", "text_id": "265°", "mistake": "ang-over-straight", "how": "265" },
+        { "id": "d", "value": 115, "text_en": "115°", "text_id": "115°", "mistake": "ang-mixes-acute-obtuse", "how": "115" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "min(65, 90, 115, 265)", "value": 65, "text_en": "An acute angle is smaller than 90°. Only 65° fits.", "text_id": "Sudut lancip lebih kecil dari 90°. Yang cocok hanya 65°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+
+    {
+      "id": "g7-ch5-alt-q1", "grade": 7, "chapter": "g7-ch5", "skill": "angle-line-triangle", "type": "quiz", "order": 1,
+      "text_en": "Two angles make a straight line. One of them is 65°.\nWhat is the size of the other angle?", "text_id": "Dua sudut membentuk garis lurus. Salah satunya 65°.\nBerapa besar sudut yang satu lagi?",
+      "figure": { "type": "angles", "shape": "line", "parts": [65, null] },
+      "options": [
+        { "id": "a", "value": 25, "text_en": "25°", "text_id": "25°", "mistake": "alt-uses-ninety", "how": "90 - 65" },
+        { "id": "b", "value": 295, "text_en": "295°", "text_id": "295°", "mistake": "alt-uses-full-turn", "how": "360 - 65" },
+        { "id": "c", "value": 115, "text_en": "115°", "text_id": "115°" },
+        { "id": "d", "value": 65, "text_en": "65°", "text_id": "65°", "mistake": "alt-copies", "how": "65" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "180 - 65", "value": 115, "text_en": "Angles on a straight line add up to 180°: 180° − 65° = 115°.", "text_id": "Jumlah sudut di garis lurus 180°: 180° − 65° = 115°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-alt-q1b", "grade": 7, "chapter": "g7-ch5", "skill": "angle-line-triangle", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "Two angles make a straight line. One of them is 55°.\nWhat is the size of the other angle?", "text_id": "Dua sudut membentuk garis lurus. Salah satunya 55°.\nBerapa besar sudut yang satu lagi?",
+      "figure": { "type": "angles", "shape": "line", "parts": [55, null] },
+      "options": [
+        { "id": "a", "value": 305, "text_en": "305°", "text_id": "305°", "mistake": "alt-uses-full-turn", "how": "360 - 55" },
+        { "id": "b", "value": 125, "text_en": "125°", "text_id": "125°" },
+        { "id": "c", "value": 55, "text_en": "55°", "text_id": "55°", "mistake": "alt-copies", "how": "55" },
+        { "id": "d", "value": 35, "text_en": "35°", "text_id": "35°", "mistake": "alt-uses-ninety", "how": "90 - 55" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "180 - 55", "value": 125, "text_en": "Angles on a straight line add up to 180°: 180° − 55° = 125°.", "text_id": "Jumlah sudut di garis lurus 180°: 180° − 55° = 125°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-alt-q2", "grade": 7, "chapter": "g7-ch5", "skill": "angle-line-triangle", "type": "quiz", "order": 2,
+      "text_en": "Two angles of a triangle are 45° and 65°.\nWhat is the size of the third angle?", "text_id": "Dua sudut sebuah segitiga besarnya 45° dan 65°.\nBerapa besar sudut yang ketiga?",
+      "figure": { "type": "angles", "shape": "triangle", "parts": [45, 65, null] },
+      "options": [
+        { "id": "a", "value": 70, "text_en": "70°", "text_id": "70°" },
+        { "id": "b", "value": 110, "text_en": "110°", "text_id": "110°", "mistake": "alt-stops-at-sum", "how": "45 + 65" },
+        { "id": "c", "value": 250, "text_en": "250°", "text_id": "250°", "mistake": "alt-uses-full-turn", "how": "360 - 45 - 65" },
+        { "id": "d", "value": 135, "text_en": "135°", "text_id": "135°", "mistake": "alt-subtracts-one", "how": "180 - 45" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "45 + 65", "value": 110, "text_en": "Add the two angles: 45° + 65° = 110°.", "text_id": "Jumlahkan kedua sudutnya: 45° + 65° = 110°." },
+        { "expr": "180 - 110", "value": 70, "text_en": "The angles of a triangle add up to 180°: 180° − 110° = 70°.", "text_id": "Jumlah sudut segitiga 180°: 180° − 110° = 70°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-alt-q2b", "grade": 7, "chapter": "g7-ch5", "skill": "angle-line-triangle", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "Two angles of a triangle are 40° and 75°.\nWhat is the size of the third angle?", "text_id": "Dua sudut sebuah segitiga besarnya 40° dan 75°.\nBerapa besar sudut yang ketiga?",
+      "figure": { "type": "angles", "shape": "triangle", "parts": [40, 75, null] },
+      "options": [
+        { "id": "a", "value": 245, "text_en": "245°", "text_id": "245°", "mistake": "alt-uses-full-turn", "how": "360 - 40 - 75" },
+        { "id": "b", "value": 140, "text_en": "140°", "text_id": "140°", "mistake": "alt-subtracts-one", "how": "180 - 40" },
+        { "id": "c", "value": 65, "text_en": "65°", "text_id": "65°" },
+        { "id": "d", "value": 115, "text_en": "115°", "text_id": "115°", "mistake": "alt-stops-at-sum", "how": "40 + 75" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "40 + 75", "value": 115, "text_en": "Add the two angles: 40° + 75° = 115°.", "text_id": "Jumlahkan kedua sudutnya: 40° + 75° = 115°." },
+        { "expr": "180 - 115", "value": 65, "text_en": "The angles of a triangle add up to 180°: 180° − 115° = 65°.", "text_id": "Jumlah sudut segitiga 180°: 180° − 115° = 65°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-alt-q3", "grade": 7, "chapter": "g7-ch5", "skill": "angle-line-triangle", "type": "quiz", "order": 3,
+      "text_en": "One angle of a right triangle is 35°.\nWhat is the size of the other acute angle?", "text_id": "Salah satu sudut segitiga siku-siku besarnya 35°.\nBerapa besar sudut lancip yang satu lagi?",
+      "figure": { "type": "angles", "shape": "triangle", "parts": [90, 35, null] },
+      "options": [
+        { "id": "a", "value": 145, "text_en": "145°", "text_id": "145°", "mistake": "alt-subtracts-one", "how": "180 - 35" },
+        { "id": "b", "value": 125, "text_en": "125°", "text_id": "125°", "mistake": "alt-stops-at-sum", "how": "90 + 35" },
+        { "id": "c", "value": 35, "text_en": "35°", "text_id": "35°", "mistake": "alt-copies", "how": "35" },
+        { "id": "d", "value": 55, "text_en": "55°", "text_id": "55°" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "90 + 35", "value": 125, "text_en": "One angle is a right angle, so add: 90° + 35° = 125°.", "text_id": "Satu sudutnya siku-siku, jadi jumlahkan: 90° + 35° = 125°." },
+        { "expr": "180 - 125", "value": 55, "text_en": "The angles of a triangle add up to 180°: 180° − 125° = 55°.", "text_id": "Jumlah sudut segitiga 180°: 180° − 125° = 55°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-alt-q3b", "grade": 7, "chapter": "g7-ch5", "skill": "angle-line-triangle", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "One angle of a right triangle is 25°.\nWhat is the size of the other acute angle?", "text_id": "Salah satu sudut segitiga siku-siku besarnya 25°.\nBerapa besar sudut lancip yang satu lagi?",
+      "figure": { "type": "angles", "shape": "triangle", "parts": [90, 25, null] },
+      "options": [
+        { "id": "a", "value": 115, "text_en": "115°", "text_id": "115°", "mistake": "alt-stops-at-sum", "how": "90 + 25" },
+        { "id": "b", "value": 65, "text_en": "65°", "text_id": "65°" },
+        { "id": "c", "value": 25, "text_en": "25°", "text_id": "25°", "mistake": "alt-copies", "how": "25" },
+        { "id": "d", "value": 155, "text_en": "155°", "text_id": "155°", "mistake": "alt-subtracts-one", "how": "180 - 25" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "90 + 25", "value": 115, "text_en": "One angle is a right angle, so add: 90° + 25° = 115°.", "text_id": "Satu sudutnya siku-siku, jadi jumlahkan: 90° + 25° = 115°." },
+        { "expr": "180 - 115", "value": 65, "text_en": "The angles of a triangle add up to 180°: 180° − 115° = 65°.", "text_id": "Jumlah sudut segitiga 180°: 180° − 115° = 65°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-alt-b1", "grade": 7, "chapter": "g7-ch5", "skill": "angle-line-triangle", "type": "bridge",
+      "text_en": "Goal: find a missing angle on a straight line and in a triangle.",
+      "text_id": "Tujuan: mencari sudut yang belum diketahui di garis lurus dan di segitiga.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "Angles on a straight line", "heading_id": "Sudut di garis lurus",
+          "text_en": "A straight line is an angle of 180°. If a few angles together make a straight line, they add up to 180°.",
+          "text_id": "Garis lurus adalah sudut 180°. Kalau beberapa sudut bersama-sama membentuk garis lurus, jumlahnya 180°." },
+        { "kind": "example", "heading_en": "Example: one of the angles is 130°", "heading_id": "Contoh: salah satu sudutnya 130°",
+          "figure": { "type": "angles", "shape": "line", "parts": [130, null] },
+          "text_en": "The two angles together are 180°.\n180° − 130° = 50°.\nSo the other angle is 50°.",
+          "text_id": "Kedua sudut itu jumlahnya 180°.\n180° − 130° = 50°.\nJadi sudut yang lain 50°.",
+          "calc": [{ "expr": "180 - 130", "value": 50 }] },
+        { "kind": "explain", "heading_en": "Angles in a triangle", "heading_id": "Sudut di dalam segitiga",
+          "text_en": "Tear off the three corners of a paper triangle and put them side by side. They make a straight line.\nSo the three angles of every triangle add up to 180°.\nIn a right triangle, one angle is already 90°. The small square in the corner shows it.",
+          "text_id": "Sobek ketiga pojok sebuah segitiga kertas, lalu letakkan berdampingan. Ketiganya membentuk garis lurus.\nJadi ketiga sudut setiap segitiga jumlahnya 180°.\nDi segitiga siku-siku, satu sudutnya sudah pasti 90°. Tandanya kotak kecil di pojoknya." },
+        { "kind": "example", "heading_en": "Example: a triangle with angles of 55° and 80°", "heading_id": "Contoh: segitiga dengan sudut 55° dan 80°",
+          "figure": { "type": "angles", "shape": "triangle", "parts": [55, 80, null] },
+          "text_en": "Add the two angles: 55° + 80° = 135°.\nSubtract from 180°: 180° − 135° = 45°.\nSo the third angle is 45°.",
+          "text_id": "Jumlahkan kedua sudutnya: 55° + 80° = 135°.\nKurangkan dari 180°: 180° − 135° = 45°.\nJadi sudut yang ketiga 45°.",
+          "calc": [{ "expr": "55 + 80", "value": 135 }, { "expr": "180 - 55 - 80", "value": 45 }] },
+        { "kind": "example", "heading_en": "Example: a right triangle", "heading_id": "Contoh: segitiga siku-siku",
+          "figure": { "type": "angles", "shape": "triangle", "parts": [90, 20, null] },
+          "text_en": "One angle is a right angle. Another one is 20°.\n90° + 20° = 110°.\n180° − 110° = 70°.\nSo the last angle is 70°.",
+          "text_id": "Satu sudutnya siku-siku. Sudut yang lain 20°.\n90° + 20° = 110°.\n180° − 110° = 70°.\nJadi sudut terakhirnya 70°.",
+          "calc": [{ "expr": "90 + 20", "value": 110 }, { "expr": "180 - 90 - 20", "value": 70 }] },
+        { "kind": "try", "text_en": "Two angles make a straight line. One of them is 75°. What is the size of the other angle?", "text_id": "Dua sudut membentuk garis lurus. Salah satunya 75°. Berapa besar sudut yang satu lagi?",
+          "figure": { "type": "angles", "shape": "line", "parts": [75, null] },
+          "answer_en": "180° − 75° = 105°.", "answer_id": "180° − 75° = 105°.",
+          "calc": [{ "expr": "180 - 75", "value": 105 }] },
+        { "kind": "try", "text_en": "Two angles of a triangle are 70° and 60°. What is the size of the third angle?", "text_id": "Dua sudut sebuah segitiga besarnya 70° dan 60°. Berapa besar sudut yang ketiga?",
+          "figure": { "type": "angles", "shape": "triangle", "parts": [70, 60, null] },
+          "answer_en": "70° + 60° = 130°.\n180° − 130° = 50°.", "answer_id": "70° + 60° = 130°.\n180° − 130° = 50°.",
+          "calc": [{ "expr": "180 - 70 - 60", "value": 50 }] },
+        { "kind": "try", "text_en": "One angle of a right triangle is 40°. What is the size of the other acute angle?", "text_id": "Salah satu sudut segitiga siku-siku besarnya 40°. Berapa besar sudut lancip yang satu lagi?",
+          "figure": { "type": "angles", "shape": "triangle", "parts": [90, 40, null] },
+          "answer_en": "90° + 40° = 130°.\n180° − 130° = 50°.", "answer_id": "90° + 40° = 130°.\n180° − 130° = 50°.",
+          "calc": [{ "expr": "180 - 90 - 40", "value": 50 }] },
+        { "kind": "next", "heading_en": "You will use this in Chapter 5: Similarity", "heading_id": "Nanti dipakai di Bab 5: Kesebangunan",
+          "text_en": "In Similarity, you check whether two triangles have the same angles.\nBoth triangles have an angle of 50° and an angle of 70°.\nThen the third angle is the same too: 180° − 50° − 70° = 60°.\nSo the two triangles are similar.",
+          "text_id": "Di bab Kesebangunan, kamu mengecek apakah sudut dua segitiga sama.\nKedua segitiga punya sudut 50° dan sudut 70°.\nSudut yang ketiga pasti juga sama: 180° − 50° − 70° = 60°.\nJadi kedua segitiga itu sebangun." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-alt-c1", "grade": 7, "chapter": "g7-ch5", "skill": "angle-line-triangle", "type": "check", "order": 1,
+      "text_en": "Three angles make a straight line. Two of them are 40° and 80°.\nWhat is the size of the third angle?", "text_id": "Tiga sudut membentuk garis lurus. Dua di antaranya 40° dan 80°.\nBerapa besar sudut yang ketiga?",
+      "figure": { "type": "angles", "shape": "line", "parts": [40, 80, null] },
+      "options": [
+        { "id": "a", "value": 120, "text_en": "120°", "text_id": "120°", "mistake": "alt-stops-at-sum", "how": "40 + 80" },
+        { "id": "b", "value": 240, "text_en": "240°", "text_id": "240°", "mistake": "alt-uses-full-turn", "how": "360 - 40 - 80" },
+        { "id": "c", "value": 140, "text_en": "140°", "text_id": "140°", "mistake": "alt-subtracts-one", "how": "180 - 40" },
+        { "id": "d", "value": 60, "text_en": "60°", "text_id": "60°" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "40 + 80", "value": 120, "text_en": "Add the two angles: 40° + 80° = 120°.", "text_id": "Jumlahkan kedua sudutnya: 40° + 80° = 120°." },
+        { "expr": "180 - 120", "value": 60, "text_en": "Angles on a straight line add up to 180°: 180° − 120° = 60°.", "text_id": "Jumlah sudut di garis lurus 180°: 180° − 120° = 60°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-alt-c2", "grade": 7, "chapter": "g7-ch5", "skill": "angle-line-triangle", "type": "check", "order": 2,
+      "text_en": "Two angles of a triangle are 30° and 95°.\nWhat is the size of the third angle?", "text_id": "Dua sudut sebuah segitiga besarnya 30° dan 95°.\nBerapa besar sudut yang ketiga?",
+      "figure": { "type": "angles", "shape": "triangle", "parts": [30, 95, null] },
+      "options": [
+        { "id": "a", "value": 150, "text_en": "150°", "text_id": "150°", "mistake": "alt-subtracts-one", "how": "180 - 30" },
+        { "id": "b", "value": 55, "text_en": "55°", "text_id": "55°" },
+        { "id": "c", "value": 125, "text_en": "125°", "text_id": "125°", "mistake": "alt-stops-at-sum", "how": "30 + 95" },
+        { "id": "d", "value": 235, "text_en": "235°", "text_id": "235°", "mistake": "alt-uses-full-turn", "how": "360 - 30 - 95" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "30 + 95", "value": 125, "text_en": "Add the two angles: 30° + 95° = 125°.", "text_id": "Jumlahkan kedua sudutnya: 30° + 95° = 125°." },
+        { "expr": "180 - 125", "value": 55, "text_en": "The angles of a triangle add up to 180°: 180° − 125° = 55°.", "text_id": "Jumlah sudut segitiga 180°: 180° − 125° = 55°." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+
+    {
+      "id": "g7-ch5-rat-q1", "grade": 7, "chapter": "g7-ch5", "skill": "ratio-basics", "type": "quiz", "order": 1,
+      "text_en": "Which one is the simplest form of 12 : 20?", "text_id": "Manakah bentuk paling sederhana dari 12 : 20?",
+      "options": [
+        { "id": "a", "value": 1.66666666667, "expr": "5/3", "text_en": "5 : 3", "text_id": "5 : 3", "mistake": "rat-reversed", "how": "20 / 12" },
+        { "id": "b", "value": 0.6, "expr": "3/5", "text_en": "3 : 5", "text_id": "3 : 5" },
+        { "id": "c", "value": 0.5, "expr": "8/16", "text_en": "8 : 16", "text_id": "8 : 16", "mistake": "rat-adds-same", "how": "(12 - 4) / (20 - 4)" },
+        { "id": "d", "value": 0.15, "expr": "3/20", "text_en": "3 : 20", "text_id": "3 : 20", "mistake": "rat-one-side", "how": "12 / 4 / 20" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "gcd(12, 20)", "value": 4, "text_en": "The largest number that divides both 12 and 20 is 4.", "text_id": "Bilangan terbesar yang membagi habis 12 dan 20 adalah 4." },
+        { "expr": "12 / 4", "value": 3, "text_en": "Divide the first number: 12 ÷ 4 = 3.", "text_id": "Bagi bilangan pertama: 12 ÷ 4 = 3." },
+        { "expr": "20 / 4", "value": 5, "text_en": "Divide the second number: 20 ÷ 4 = 5.", "text_id": "Bagi bilangan kedua: 20 ÷ 4 = 5." },
+        { "expr": "3 / 5", "value": 0.6, "text_en": "The simplest form is 3 : 5.", "text_id": "Bentuk paling sederhananya 3 : 5." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-rat-q1b", "grade": 7, "chapter": "g7-ch5", "skill": "ratio-basics", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "Which one is the simplest form of 16 : 28?", "text_id": "Manakah bentuk paling sederhana dari 16 : 28?",
+      "options": [
+        { "id": "a", "value": 0.5, "expr": "12/24", "text_en": "12 : 24", "text_id": "12 : 24", "mistake": "rat-adds-same", "how": "(16 - 4) / (28 - 4)" },
+        { "id": "b", "value": 0.142857142857, "expr": "4/28", "text_en": "4 : 28", "text_id": "4 : 28", "mistake": "rat-one-side", "how": "16 / 4 / 28" },
+        { "id": "c", "value": 1.75, "expr": "7/4", "text_en": "7 : 4", "text_id": "7 : 4", "mistake": "rat-reversed", "how": "28 / 16" },
+        { "id": "d", "value": 0.571428571429, "expr": "4/7", "text_en": "4 : 7", "text_id": "4 : 7" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "gcd(16, 28)", "value": 4, "text_en": "The largest number that divides both 16 and 28 is 4.", "text_id": "Bilangan terbesar yang membagi habis 16 dan 28 adalah 4." },
+        { "expr": "16 / 4", "value": 4, "text_en": "Divide the first number: 16 ÷ 4 = 4.", "text_id": "Bagi bilangan pertama: 16 ÷ 4 = 4." },
+        { "expr": "28 / 4", "value": 7, "text_en": "Divide the second number: 28 ÷ 4 = 7.", "text_id": "Bagi bilangan kedua: 28 ÷ 4 = 7." },
+        { "expr": "4 / 7", "value": 0.571428571429, "text_en": "The simplest form is 4 : 7.", "text_id": "Bentuk paling sederhananya 4 : 7." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-rat-q2", "grade": 7, "chapter": "g7-ch5", "skill": "ratio-basics", "type": "quiz", "order": 2,
+      "text_en": "The ratio of red beads to blue beads is 2 : 3.\nThere are 8 red beads. How many blue beads are there?", "text_id": "Rasio manik merah dan manik biru adalah 2 : 3.\nAda 8 manik merah. Berapa banyak manik birunya?",
+      "options": [
+        { "id": "a", "value": 9, "text_en": "9", "text_id": "9", "mistake": "rat-adds-same", "how": "8 + (3 - 2)" },
+        { "id": "b", "value": 4, "text_en": "4", "text_id": "4", "mistake": "rat-one-part", "how": "8 / 2" },
+        { "id": "c", "value": 12, "text_en": "12", "text_id": "12" },
+        { "id": "d", "value": 24, "text_en": "24", "text_id": "24", "mistake": "rat-skips-divide", "how": "8 * 3" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "8 / 2", "value": 4, "text_en": "The red beads are 2 parts, so one part is 8 ÷ 2 = 4.", "text_id": "Manik merah 2 bagian, jadi satu bagian 8 ÷ 2 = 4." },
+        { "expr": "3 * 4", "value": 12, "text_en": "The blue beads are 3 parts: 3 × 4 = 12.", "text_id": "Manik biru 3 bagian: 3 × 4 = 12." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-rat-q2b", "grade": 7, "chapter": "g7-ch5", "skill": "ratio-basics", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "The ratio of red beads to blue beads is 2 : 5.\nThere are 8 red beads. How many blue beads are there?", "text_id": "Rasio manik merah dan manik biru adalah 2 : 5.\nAda 8 manik merah. Berapa banyak manik birunya?",
+      "options": [
+        { "id": "a", "value": 20, "text_en": "20", "text_id": "20" },
+        { "id": "b", "value": 4, "text_en": "4", "text_id": "4", "mistake": "rat-one-part", "how": "8 / 2" },
+        { "id": "c", "value": 40, "text_en": "40", "text_id": "40", "mistake": "rat-skips-divide", "how": "8 * 5" },
+        { "id": "d", "value": 11, "text_en": "11", "text_id": "11", "mistake": "rat-adds-same", "how": "8 + (5 - 2)" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "8 / 2", "value": 4, "text_en": "The red beads are 2 parts, so one part is 8 ÷ 2 = 4.", "text_id": "Manik merah 2 bagian, jadi satu bagian 8 ÷ 2 = 4." },
+        { "expr": "5 * 4", "value": 20, "text_en": "The blue beads are 5 parts: 5 × 4 = 20.", "text_id": "Manik biru 5 bagian: 5 × 4 = 20." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-rat-q3", "grade": 7, "chapter": "g7-ch5", "skill": "ratio-basics", "type": "quiz", "order": 3,
+      "text_en": "Ani and Budi share 30 stickers in the ratio 2 : 3.\nHow many stickers does Budi get?", "text_id": "Ani dan Budi membagi 30 stiker dengan rasio 2 : 3.\nBerapa stiker yang didapat Budi?",
+      "options": [
+        { "id": "a", "value": 18, "text_en": "18", "text_id": "18" },
+        { "id": "b", "value": 12, "text_en": "12", "text_id": "12", "mistake": "rat-other-share", "how": "30 / (2 + 3) * 2" },
+        { "id": "c", "value": 6, "text_en": "6", "text_id": "6", "mistake": "rat-one-part", "how": "30 / (2 + 3)" },
+        { "id": "d", "value": 10, "text_en": "10", "text_id": "10", "mistake": "rat-ignores-total", "how": "30 / 3" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "2 + 3", "value": 5, "text_en": "Count the parts: 2 + 3 = 5.", "text_id": "Hitung banyaknya bagian: 2 + 3 = 5." },
+        { "expr": "30 / 5", "value": 6, "text_en": "One part is 30 ÷ 5 = 6.", "text_id": "Satu bagian 30 ÷ 5 = 6." },
+        { "expr": "3 * 6", "value": 18, "text_en": "Budi gets 3 parts: 3 × 6 = 18.", "text_id": "Budi mendapat 3 bagian: 3 × 6 = 18." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-rat-q3b", "grade": 7, "chapter": "g7-ch5", "skill": "ratio-basics", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "Ani and Budi share 40 stickers in the ratio 3 : 5.\nHow many stickers does Budi get?", "text_id": "Ani dan Budi membagi 40 stiker dengan rasio 3 : 5.\nBerapa stiker yang didapat Budi?",
+      "options": [
+        { "id": "a", "value": 5, "text_en": "5", "text_id": "5", "mistake": "rat-one-part", "how": "40 / (3 + 5)" },
+        { "id": "b", "value": 25, "text_en": "25", "text_id": "25" },
+        { "id": "c", "value": 8, "text_en": "8", "text_id": "8", "mistake": "rat-ignores-total", "how": "40 / 5" },
+        { "id": "d", "value": 15, "text_en": "15", "text_id": "15", "mistake": "rat-other-share", "how": "40 / (3 + 5) * 3" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "3 + 5", "value": 8, "text_en": "Count the parts: 3 + 5 = 8.", "text_id": "Hitung banyaknya bagian: 3 + 5 = 8." },
+        { "expr": "40 / 8", "value": 5, "text_en": "One part is 40 ÷ 8 = 5.", "text_id": "Satu bagian 40 ÷ 8 = 5." },
+        { "expr": "5 * 5", "value": 25, "text_en": "Budi gets 5 parts: 5 × 5 = 25.", "text_id": "Budi mendapat 5 bagian: 5 × 5 = 25." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-rat-b1", "grade": 7, "chapter": "g7-ch5", "skill": "ratio-basics", "type": "bridge",
+      "text_en": "Goal: simplify a ratio and use it to find an amount.",
+      "text_id": "Tujuan: menyederhanakan rasio dan memakainya untuk mencari jumlah.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "A ratio compares two amounts", "heading_id": "Rasio membandingkan dua jumlah",
+          "text_en": "A drink uses 2 cups of syrup for every 5 cups of water. The ratio of syrup to water is 2 : 5.\nThe order matters. The ratio of water to syrup is 5 : 2.\nTo simplify, divide both numbers by the same number, just like a fraction.",
+          "text_id": "Sebuah minuman memakai 2 gelas sirup untuk setiap 5 gelas air. Rasio sirup dan air adalah 2 : 5.\nUrutannya penting. Rasio air dan sirup adalah 5 : 2.\nUntuk menyederhanakan, bagi kedua bilangannya dengan bilangan yang sama, seperti pecahan." },
+        { "kind": "example", "heading_en": "Example: simplify 14 : 35", "heading_id": "Contoh: menyederhanakan 14 : 35",
+          "text_en": "The largest number that divides both 14 and 35 is 7.\n14 ÷ 7 = 2.\n35 ÷ 7 = 5.\nSo 14 : 35 = 2 : 5.",
+          "text_id": "Bilangan terbesar yang membagi habis 14 dan 35 adalah 7.\n14 ÷ 7 = 2.\n35 ÷ 7 = 5.\nJadi 14 : 35 = 2 : 5.",
+          "calc": [{ "expr": "gcd(14, 35)", "value": 7 }, { "expr": "14 / 7", "value": 2 }, { "expr": "35 / 7", "value": 5 }, { "expr": "14 / 35", "value": 0.4 }] },
+        { "kind": "explain", "heading_en": "Find one part first", "heading_id": "Cari satu bagian dulu",
+          "text_en": "Read a ratio as equal parts. In 2 : 5, one amount is 2 parts and the other is 5 parts.\nFind the value of one part, then multiply.\nIf only the total is known, add the parts first.",
+          "text_id": "Baca rasio sebagai bagian yang sama besar. Di 2 : 5, satu jumlah 2 bagian dan yang lain 5 bagian.\nCari nilai satu bagian, lalu kalikan.\nKalau yang diketahui hanya jumlah seluruhnya, jumlahkan dulu bagiannya." },
+        { "kind": "example", "heading_en": "Example: syrup and water 2 : 5", "heading_id": "Contoh: sirup dan air 2 : 5",
+          "text_en": "There are 6 cups of syrup. That is 2 parts.\nOne part is 6 ÷ 2 = 3.\nWater is 5 parts: 5 × 3 = 15.\nSo 15 cups of water are needed.",
+          "text_id": "Ada 6 gelas sirup. Itu 2 bagian.\nSatu bagian 6 ÷ 2 = 3.\nAir 5 bagian: 5 × 3 = 15.\nJadi dibutuhkan 15 gelas air.",
+          "calc": [{ "expr": "6 / 2", "value": 3 }, { "expr": "5 * 6 / 2", "value": 15 }] },
+        { "kind": "example", "heading_en": "Example: share 28 candies 3 : 4", "heading_id": "Contoh: membagi 28 permen 3 : 4",
+          "text_en": "Count the parts: 3 + 4 = 7.\nOne part is 28 ÷ 7 = 4.\nThe first child gets 3 × 4 = 12.\nThe second child gets 4 × 4 = 16.",
+          "text_id": "Hitung banyaknya bagian: 3 + 4 = 7.\nSatu bagian 28 ÷ 7 = 4.\nAnak pertama mendapat 3 × 4 = 12.\nAnak kedua mendapat 4 × 4 = 16.",
+          "calc": [{ "expr": "3 + 4", "value": 7 }, { "expr": "28 / 7", "value": 4 }, { "expr": "3 * 28 / 7", "value": 12 }, { "expr": "4 * 28 / 7", "value": 16 }] },
+        { "kind": "try", "text_en": "Write 20 : 45 in its simplest form.", "text_id": "Tulis 20 : 45 dalam bentuk paling sederhana.",
+          "answer_en": "20 ÷ 5 = 4.\n45 ÷ 5 = 9.\nSo 20 : 45 = 4 : 9.", "answer_id": "20 ÷ 5 = 4.\n45 ÷ 5 = 9.\nJadi 20 : 45 = 4 : 9.",
+          "calc": [{ "expr": "20 / 45", "value": 0.444444444444 }] },
+        { "kind": "try", "text_en": "The ratio of girls to boys is 4 : 3. There are 20 girls. How many boys are there?", "text_id": "Rasio siswa perempuan dan laki-laki adalah 4 : 3. Ada 20 siswa perempuan. Berapa banyak siswa laki-lakinya?",
+          "answer_en": "One part is 20 ÷ 4 = 5.\nThe boys are 3 parts: 3 × 5 = 15.", "answer_id": "Satu bagian 20 ÷ 4 = 5.\nSiswa laki-laki 3 bagian: 3 × 5 = 15.",
+          "calc": [{ "expr": "3 * 20 / 4", "value": 15 }] },
+        { "kind": "try", "text_en": "Two children share 36 marbles in the ratio 5 : 4. How many marbles does each child get?", "text_id": "Dua anak membagi 36 kelereng dengan rasio 5 : 4. Berapa kelereng yang didapat setiap anak?",
+          "answer_en": "Count the parts: 5 + 4 = 9.\nOne part is 36 ÷ 9 = 4.\nFirst child: 5 × 4 = 20.\nSecond child: 4 × 4 = 16.", "answer_id": "Hitung banyaknya bagian: 5 + 4 = 9.\nSatu bagian 36 ÷ 9 = 4.\nAnak pertama: 5 × 4 = 20.\nAnak kedua: 4 × 4 = 16.",
+          "calc": [{ "expr": "5 * 36 / 9", "value": 20 }, { "expr": "4 * 36 / 9", "value": 16 }] },
+        { "kind": "next", "heading_en": "You will use this in Chapter 5: Similarity", "heading_id": "Nanti dipakai di Bab 5: Kesebangunan",
+          "text_en": "In Similarity, matching sides have the same ratio.\nA small triangle has sides of 3 cm and 4 cm. In the large one, the 3 cm side becomes 6 cm.\nThe ratio is 3 : 6 = 1 : 2.\nSo the 4 cm side becomes 4 × 2 = 8 cm.",
+          "text_id": "Di bab Kesebangunan, sisi yang bersesuaian punya rasio yang sama.\nSegitiga kecil punya sisi 3 cm dan 4 cm. Di segitiga besar, sisi 3 cm menjadi 6 cm.\nRasionya 3 : 6 = 1 : 2.\nJadi sisi 4 cm menjadi 4 × 2 = 8 cm." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-rat-c1", "grade": 7, "chapter": "g7-ch5", "skill": "ratio-basics", "type": "check", "order": 1,
+      "text_en": "The ratio of sugar to flour is 3 : 4.\nThere are 15 cups of sugar. How many cups of flour are there?", "text_id": "Rasio gula dan tepung adalah 3 : 4.\nAda 15 gelas gula. Berapa gelas tepungnya?",
+      "options": [
+        { "id": "a", "value": 20, "text_en": "20", "text_id": "20" },
+        { "id": "b", "value": 5, "text_en": "5", "text_id": "5", "mistake": "rat-one-part", "how": "15 / 3" },
+        { "id": "c", "value": 16, "text_en": "16", "text_id": "16", "mistake": "rat-adds-same", "how": "15 + (4 - 3)" },
+        { "id": "d", "value": 60, "text_en": "60", "text_id": "60", "mistake": "rat-skips-divide", "how": "15 * 4" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "15 / 3", "value": 5, "text_en": "The sugar is 3 parts, so one part is 15 ÷ 3 = 5.", "text_id": "Gulanya 3 bagian, jadi satu bagian 15 ÷ 3 = 5." },
+        { "expr": "4 * 5", "value": 20, "text_en": "The flour is 4 parts: 4 × 5 = 20.", "text_id": "Tepungnya 4 bagian: 4 × 5 = 20." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch5-rat-c2", "grade": 7, "chapter": "g7-ch5", "skill": "ratio-basics", "type": "check", "order": 2,
+      "text_en": "Which one is the simplest form of 18 : 30?", "text_id": "Manakah bentuk paling sederhana dari 18 : 30?",
+      "options": [
+        { "id": "a", "value": 0.5, "expr": "12/24", "text_en": "12 : 24", "text_id": "12 : 24", "mistake": "rat-adds-same", "how": "(18 - 6) / (30 - 6)" },
+        { "id": "b", "value": 0.1, "expr": "3/30", "text_en": "3 : 30", "text_id": "3 : 30", "mistake": "rat-one-side", "how": "18 / 6 / 30" },
+        { "id": "c", "value": 0.6, "expr": "3/5", "text_en": "3 : 5", "text_id": "3 : 5" },
+        { "id": "d", "value": 1.66666666667, "expr": "5/3", "text_en": "5 : 3", "text_id": "5 : 3", "mistake": "rat-reversed", "how": "30 / 18" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "gcd(18, 30)", "value": 6, "text_en": "The largest number that divides both 18 and 30 is 6.", "text_id": "Bilangan terbesar yang membagi habis 18 dan 30 adalah 6." },
+        { "expr": "18 / 6", "value": 3, "text_en": "Divide the first number: 18 ÷ 6 = 3.", "text_id": "Bagi bilangan pertama: 18 ÷ 6 = 3." },
+        { "expr": "30 / 6", "value": 5, "text_en": "Divide the second number: 30 ÷ 6 = 5.", "text_id": "Bagi bilangan kedua: 30 ÷ 6 = 5." },
+        { "expr": "3 / 5", "value": 0.6, "text_en": "The simplest form is 3 : 5.", "text_id": "Bentuk paling sederhananya 3 : 5." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    }
+  ]
+}

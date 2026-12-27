@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
-import ch1 from "@/content/grade-7/ch1-integers.json";
-import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
+import { files } from "@/lib/content";
 import { columnSum, holdStep } from "@/lib/steps";
-import type { ChapterFile } from "@/lib/types";
 
 /** Baris susunan dari kiri ke kanan, titik berarti kosong. */
 const rows = (a: number, op: "+" | "-", b: number) => {
@@ -49,7 +47,7 @@ describe("persamaan tidak terpotong di ujung baris", () => {
   it("bilangan di akhir kalimat tidak sendirian di baris baru", () => expect(show("Kamu melewati 0 dan berhenti di −2.")).toBe("Kamu melewati 0 dan berhenti di_−2."));
   it("yang terlalu panjang hanya terpotong sebelum sama dengan", () => expect(show("12 × 10 + 12 × 14 = 120 + 168 = 288 + 0")).toBe("12_×_10_+_12_×_14 =_120_+_168 =_288_+_0"));
   it("di semua lembar, tidak ada hitungan yang bisa terpotong di tengah", () => {
-    for (const i of [ch1, ch4].flatMap((c) => (c as unknown as ChapterFile).items)) for (const b of i.blocks ?? [])
+    for (const i of files.flatMap((f) => f.items)) for (const b of i.blocks ?? [])
       for (const text of [b.text_en, b.text_id, b.answer_en ?? "", b.answer_id ?? ""]) expect(holdStep(text), i.id).not.toMatch(/ [+−×÷] | = /);
   });
 });

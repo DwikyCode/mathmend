@@ -10,7 +10,7 @@ const FITS = 32;
  */
 export const holdStep = (line: string) =>
   line
-    .replace(/\S+(?: [+−×÷=] \S+)+/g, (math) => (math.length <= FITS ? math.replaceAll(" ", "\u00a0") : math.replace(/ (?!=)/g, "\u00a0")))
+    .replace(/\S+(?: [+−×÷=:] \S+)+/g, (math) => (math.length <= FITS ? math.replaceAll(" ", "\u00a0") : math.replace(/ (?!=)/g, "\u00a0")))
     .replace(/(simpan|carry) (?=\d)/g, "$1\u00a0")
     // Bilangan di akhir kalimat tidak sendirian di baris baru.
     .replace(/ (?=−?\d+\.?$)/, "\u00a0");

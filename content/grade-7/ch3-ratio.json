@@ -1,0 +1,379 @@
+{
+  "grade": 7,
+  "chapter": "g7-ch3",
+  "items": [
+    {
+      "id": "g7-ch3-feq-b1", "grade": 7, "chapter": "g7-ch3", "skill": "fraction-equivalent", "type": "bridge",
+      "text_en": "Goal: find fractions with the same value and write a fraction in its simplest form.",
+      "text_id": "Tujuan: mencari pecahan yang nilainya sama dan menulis pecahan dalam bentuk paling sederhana.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "Fractions with the same value", "heading_id": "Pecahan yang nilainya sama",
+          "text_en": "In a fraction, the top number is the numerator and the bottom number is the denominator.\nCut a cake into 2 equal parts and take 1 part. You have 1/2.\nNow cut every part in two again. There are 4 parts, and you have 2 of them.\nThe amount of cake is the same, so 1/2 = 2/4.",
+          "text_id": "Di sebuah pecahan, angka atas disebut pembilang dan angka bawah disebut penyebut.\nPotong kue menjadi 2 bagian yang sama, lalu ambil 1 bagian. Kamu punya 1/2.\nSekarang setiap bagian dipotong dua lagi. Ada 4 bagian, dan kamu punya 2 bagian.\nBanyaknya kue tetap sama, jadi 1/2 = 2/4." },
+        { "kind": "example", "heading_en": "Example: 3/5 = 6/10", "heading_id": "Contoh: 3/5 = 6/10",
+          "text_en": "The bottom number changes from 5 to 10, so it is multiplied by 2.\nMultiply the top number by 2 too: 3 × 2 = 6.\nSo 3/5 = 6/10.",
+          "text_id": "Penyebutnya berubah dari 5 menjadi 10, jadi dikali 2.\nPembilangnya juga dikali 2: 3 × 2 = 6.\nJadi 3/5 = 6/10.",
+          "calc": [{ "expr": "10 / 5", "value": 2 }, { "expr": "3 * 2", "value": 6 }, { "expr": "6 / 10", "value": 0.6 }] },
+        { "kind": "explain", "heading_en": "Multiply or divide top and bottom by the same number", "heading_id": "Atas dan bawah dikali atau dibagi bilangan yang sama",
+          "text_en": "Adding does not work. If you add 1 to both numbers of 1/2, you get 2/3. That is more than 1/2.\nSo multiply or divide, and always do it to both numbers.\nTo simplify, divide both by the largest number that goes into both.",
+          "text_id": "Menambah tidak bisa dipakai. Kalau kedua angka di 1/2 ditambah 1, hasilnya 2/3. Itu lebih besar dari 1/2.\nJadi, kalikan atau bagi, dan selalu lakukan pada kedua angkanya.\nUntuk menyederhanakan, bagi keduanya dengan bilangan terbesar yang membagi habis keduanya." },
+        { "kind": "example", "heading_en": "Example: simplify 18/30", "heading_id": "Contoh: menyederhanakan 18/30",
+          "text_en": "The largest number that divides both 18 and 30 is 6.\n18 ÷ 6 = 3.\n30 ÷ 6 = 5.\nSo the simplest form is 3/5.",
+          "text_id": "Bilangan terbesar yang membagi habis 18 dan 30 adalah 6.\n18 ÷ 6 = 3.\n30 ÷ 6 = 5.\nJadi bentuk paling sederhananya 3/5.",
+          "calc": [{ "expr": "gcd(18, 30)", "value": 6 }, { "expr": "18 / 6", "value": 3 }, { "expr": "30 / 6", "value": 5 }, { "expr": "18 / 30", "value": 0.6 }] },
+        { "kind": "try", "text_en": "Which number goes in the box?\n4/7 = □/21", "text_id": "Bilangan berapa yang mengisi kotak?\n4/7 = □/21",
+          "answer_en": "12, because 7 and 4 are both multiplied by 3.", "answer_id": "12, karena 7 dan 4 sama-sama dikali 3.",
+          "calc": [{ "expr": "4 * 21 / 7", "value": 12 }] },
+        { "kind": "try", "text_en": "Write 20/25 in its simplest form.", "text_id": "Tulis 20/25 dalam bentuk paling sederhana.",
+          "answer_en": "20 ÷ 5 = 4.\n25 ÷ 5 = 5.\nSo 20/25 = 4/5.", "answer_id": "20 ÷ 5 = 4.\n25 ÷ 5 = 5.\nJadi 20/25 = 4/5.",
+          "calc": [{ "expr": "20 / 5", "value": 4 }, { "expr": "25 / 5", "value": 5 }, { "expr": "20 / 25", "value": 0.8 }] },
+        { "kind": "try", "text_en": "Write 24/36 in its simplest form.", "text_id": "Tulis 24/36 dalam bentuk paling sederhana.",
+          "answer_en": "The largest number that divides both is 12.\n24 ÷ 12 = 2.\n36 ÷ 12 = 3.\nSo 24/36 = 2/3.", "answer_id": "Bilangan terbesar yang membagi habis keduanya adalah 12.\n24 ÷ 12 = 2.\n36 ÷ 12 = 3.\nJadi 24/36 = 2/3.",
+          "calc": [{ "expr": "gcd(24, 36)", "value": 12 }, { "expr": "24 / 12", "value": 2 }, { "expr": "36 / 12", "value": 3 }, { "expr": "24 / 36", "value": 0.666666666667 }] },
+        { "kind": "next", "heading_en": "You will use this in Chapter 3: Ratio", "heading_id": "Nanti dipakai di Bab 3: Rasio",
+          "text_en": "In Ratio, you simplify a ratio in the same way as a fraction.\nFor 10 : 15, divide both numbers by 5.\n10 ÷ 5 = 2.\n15 ÷ 5 = 3.\nSo 10 : 15 = 2 : 3.",
+          "text_id": "Di bab Rasio, kamu menyederhanakan rasio dengan cara yang sama seperti pecahan.\nUntuk 10 : 15, bagi kedua bilangannya dengan 5.\n10 ÷ 5 = 2.\n15 ÷ 5 = 3.\nJadi 10 : 15 = 2 : 3." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+
+    {
+      "id": "g7-ch3-dec-q1", "grade": 7, "chapter": "g7-ch3", "skill": "decimal-multiply-divide", "type": "quiz", "order": 1,
+      "text_en": "What is 0.3 × 0.2?", "text_id": "Berapa hasil 0,3 × 0,2?",
+      "options": [
+        { "id": "a", "value": 0.6, "text_en": "0.6", "text_id": "0,6", "mistake": "dec-one-place", "how": "0.3 * 0.2 * 10" },
+        { "id": "b", "value": 0.06, "text_en": "0.06", "text_id": "0,06" },
+        { "id": "c", "value": 6, "text_en": "6", "text_id": "6", "mistake": "dec-ignores-point", "how": "0.3 * 0.2 * 100" },
+        { "id": "d", "value": 0.5, "text_en": "0.5", "text_id": "0,5", "mistake": "dec-adds", "how": "0.3 + 0.2" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "(0.3 * 10) * (0.2 * 10)", "value": 6, "text_en": "Multiply without the decimal points: 3 × 2 = 6.", "text_id": "Kalikan tanpa koma dulu: 3 × 2 = 6." },
+        { "expr": "6 / 100", "value": 0.06, "text_en": "Each number has one digit after the point, so the result has two: 0.06.", "text_id": "Setiap bilangan punya satu angka di belakang koma, jadi hasilnya punya dua: 0,06." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-dec-q1b", "grade": 7, "chapter": "g7-ch3", "skill": "decimal-multiply-divide", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "What is 0.4 × 0.2?", "text_id": "Berapa hasil 0,4 × 0,2?",
+      "options": [
+        { "id": "a", "value": 8, "text_en": "8", "text_id": "8", "mistake": "dec-ignores-point", "how": "0.4 * 0.2 * 100" },
+        { "id": "b", "value": 0.6, "text_en": "0.6", "text_id": "0,6", "mistake": "dec-adds", "how": "0.4 + 0.2" },
+        { "id": "c", "value": 0.08, "text_en": "0.08", "text_id": "0,08" },
+        { "id": "d", "value": 0.8, "text_en": "0.8", "text_id": "0,8", "mistake": "dec-one-place", "how": "0.4 * 0.2 * 10" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "(0.4 * 10) * (0.2 * 10)", "value": 8, "text_en": "Multiply without the decimal points: 4 × 2 = 8.", "text_id": "Kalikan tanpa koma dulu: 4 × 2 = 8." },
+        { "expr": "8 / 100", "value": 0.08, "text_en": "Each number has one digit after the point, so the result has two: 0.08.", "text_id": "Setiap bilangan punya satu angka di belakang koma, jadi hasilnya punya dua: 0,08." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-dec-q2", "grade": 7, "chapter": "g7-ch3", "skill": "decimal-multiply-divide", "type": "quiz", "order": 2,
+      "text_en": "What is 6 ÷ 0.5?", "text_id": "Berapa hasil 6 ÷ 0,5?",
+      "options": [
+        { "id": "a", "value": 1.2, "text_en": "1.2", "text_id": "1,2", "mistake": "dec-ignores-point", "how": "6 / (0.5 * 10)" },
+        { "id": "b", "value": 3, "text_en": "3", "text_id": "3", "mistake": "dec-multiplies-instead", "how": "6 * 0.5" },
+        { "id": "c", "value": 5.5, "text_en": "5.5", "text_id": "5,5", "mistake": "dec-subtracts", "how": "6 - 0.5" },
+        { "id": "d", "value": 12, "text_en": "12", "text_id": "12" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "6 * 10", "value": 60, "text_en": "Multiply both numbers by 10, starting with the first: 6 × 10 = 60.", "text_id": "Kalikan kedua bilangan dengan 10, mulai dari yang pertama: 6 × 10 = 60." },
+        { "expr": "0.5 * 10", "value": 5, "text_en": "Then the second: 0.5 × 10 = 5.", "text_id": "Lalu yang kedua: 0,5 × 10 = 5." },
+        { "expr": "60 / 5", "value": 12, "text_en": "Now divide whole numbers: 60 ÷ 5 = 12.", "text_id": "Sekarang bagi bilangan bulatnya: 60 ÷ 5 = 12." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-dec-q2b", "grade": 7, "chapter": "g7-ch3", "skill": "decimal-multiply-divide", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "What is 8 ÷ 0.5?", "text_id": "Berapa hasil 8 ÷ 0,5?",
+      "options": [
+        { "id": "a", "value": 16, "text_en": "16", "text_id": "16" },
+        { "id": "b", "value": 4, "text_en": "4", "text_id": "4", "mistake": "dec-multiplies-instead", "how": "8 * 0.5" },
+        { "id": "c", "value": 7.5, "text_en": "7.5", "text_id": "7,5", "mistake": "dec-subtracts", "how": "8 - 0.5" },
+        { "id": "d", "value": 1.6, "text_en": "1.6", "text_id": "1,6", "mistake": "dec-ignores-point", "how": "8 / (0.5 * 10)" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "8 * 10", "value": 80, "text_en": "Multiply both numbers by 10, starting with the first: 8 × 10 = 80.", "text_id": "Kalikan kedua bilangan dengan 10, mulai dari yang pertama: 8 × 10 = 80." },
+        { "expr": "0.5 * 10", "value": 5, "text_en": "Then the second: 0.5 × 10 = 5.", "text_id": "Lalu yang kedua: 0,5 × 10 = 5." },
+        { "expr": "80 / 5", "value": 16, "text_en": "Now divide whole numbers: 80 ÷ 5 = 16.", "text_id": "Sekarang bagi bilangan bulatnya: 80 ÷ 5 = 16." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-dec-q3", "grade": 7, "chapter": "g7-ch3", "skill": "decimal-multiply-divide", "type": "quiz", "order": 3,
+      "text_en": "One kilogram of sugar costs Rp14,000. How much do 2.5 kg cost?", "text_id": "Satu kilogram gula harganya Rp14.000. Berapa harga 2,5 kg?",
+      "options": [
+        { "id": "a", "value": 35000, "text_en": "Rp35,000", "text_id": "Rp35.000" },
+        { "id": "b", "value": 28000, "text_en": "Rp28,000", "text_id": "Rp28.000", "mistake": "dec-whole-part-only", "how": "14000 * floor(2.5)" },
+        { "id": "c", "value": 350000, "text_en": "Rp350,000", "text_id": "Rp350.000", "mistake": "dec-ignores-point", "how": "14000 * 2.5 * 10" },
+        { "id": "d", "value": 5600, "text_en": "Rp5,600", "text_id": "Rp5.600", "mistake": "dec-divides-instead", "how": "14000 / 2.5" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "floor(2.5) * 14000", "value": 28000, "text_en": "Cost of 2 kg: 2 × 14,000 = 28,000.", "text_id": "Harga 2 kg: 2 × 14.000 = 28.000." },
+        { "expr": "(2.5 - floor(2.5)) * 14000", "value": 7000, "text_en": "Cost of 0.5 kg, or half a kilogram: 14,000 ÷ 2 = 7,000.", "text_id": "Harga 0,5 kg, atau setengah kilogram: 14.000 ÷ 2 = 7.000." },
+        { "expr": "28000 + 7000", "value": 35000, "text_en": "Total: 28,000 + 7,000 = 35,000.", "text_id": "Jumlahnya: 28.000 + 7.000 = 35.000." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-dec-q3b", "grade": 7, "chapter": "g7-ch3", "skill": "decimal-multiply-divide", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "One kilogram of sugar costs Rp18,000. How much do 1.5 kg cost?", "text_id": "Satu kilogram gula harganya Rp18.000. Berapa harga 1,5 kg?",
+      "options": [
+        { "id": "a", "value": 270000, "text_en": "Rp270,000", "text_id": "Rp270.000", "mistake": "dec-ignores-point", "how": "18000 * 1.5 * 10" },
+        { "id": "b", "value": 12000, "text_en": "Rp12,000", "text_id": "Rp12.000", "mistake": "dec-divides-instead", "how": "18000 / 1.5" },
+        { "id": "c", "value": 18000, "text_en": "Rp18,000", "text_id": "Rp18.000", "mistake": "dec-whole-part-only", "how": "18000 * floor(1.5)" },
+        { "id": "d", "value": 27000, "text_en": "Rp27,000", "text_id": "Rp27.000" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "floor(1.5) * 18000", "value": 18000, "text_en": "Cost of 1 kg: 1 × 18,000 = 18,000.", "text_id": "Harga 1 kg: 1 × 18.000 = 18.000." },
+        { "expr": "(1.5 - floor(1.5)) * 18000", "value": 9000, "text_en": "Cost of 0.5 kg, or half a kilogram: 18,000 ÷ 2 = 9,000.", "text_id": "Harga 0,5 kg, atau setengah kilogram: 18.000 ÷ 2 = 9.000." },
+        { "expr": "18000 + 9000", "value": 27000, "text_en": "Total: 18,000 + 9,000 = 27,000.", "text_id": "Jumlahnya: 18.000 + 9.000 = 27.000." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-dec-b1", "grade": 7, "chapter": "g7-ch3", "skill": "decimal-multiply-divide", "type": "bridge",
+      "text_en": "Goal: multiply and divide with decimals, and know where the decimal point goes.",
+      "text_id": "Tujuan: mengalikan dan membagi bilangan desimal, dan tahu letak komanya.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "Multiply first, then place the decimal point", "heading_id": "Kalikan dulu, baru letakkan komanya",
+          "text_en": "0.1 is one tenth. A tenth of a tenth is one hundredth: 0.1 × 0.1 = 0.01.\nSo multiply as if there were no decimal points. Then count the digits after the point in both numbers. The result has that many digits after its point.",
+          "text_id": "0,1 adalah sepersepuluh. Sepersepuluh dari sepersepuluh adalah seperseratus: 0,1 × 0,1 = 0,01.\nJadi, kalikan seolah-olah tidak ada koma. Lalu hitung banyaknya angka di belakang koma pada kedua bilangan. Hasilnya punya angka di belakang koma sebanyak itu." },
+        { "kind": "example", "heading_en": "Example: 0.6 × 0.3", "heading_id": "Contoh: 0,6 × 0,3",
+          "text_en": "Without the points: 6 × 3 = 18.\nEach number has 1 digit after the point, so the result has 2.\n0.6 × 0.3 = 0.18.",
+          "text_id": "Tanpa koma: 6 × 3 = 18.\nSetiap bilangan punya 1 angka di belakang koma, jadi hasilnya punya 2.\n0,6 × 0,3 = 0,18.",
+          "calc": [{ "expr": "6 * 3", "value": 18 }, { "expr": "0.6 * 0.3", "value": 0.18 }] },
+        { "kind": "example", "heading_en": "Example: the price of 3.5 kg of flour", "heading_id": "Contoh: harga 3,5 kg tepung",
+          "text_en": "One kilogram of flour costs Rp12,000.\nCost of 3 kg: 3 × 12,000 = 36,000.\nCost of half a kilogram: 12,000 ÷ 2 = 6,000.\nTotal: 36,000 + 6,000 = 42,000.",
+          "text_id": "Satu kilogram tepung harganya Rp12.000.\nHarga 3 kg: 3 × 12.000 = 36.000.\nHarga setengah kilogram: 12.000 ÷ 2 = 6.000.\nJumlahnya: 36.000 + 6.000 = 42.000.",
+          "calc": [{ "expr": "3 * 12000", "value": 36000 }, { "expr": "12000 / 2", "value": 6000 }, { "expr": "3.5 * 12000", "value": 42000 }] },
+        { "kind": "explain", "heading_en": "Make the divisor a whole number", "heading_id": "Jadikan pembaginya bilangan bulat",
+          "text_en": "Multiply both numbers by 10. The result stays the same, just like with equivalent fractions.\nDividing by a number between 0 and 1 gives a larger result. 4 ÷ 0.2 asks how many times 0.2 fits in 4.",
+          "text_id": "Kalikan kedua bilangan dengan 10. Hasil baginya tetap sama, seperti pada pecahan senilai.\nMembagi dengan bilangan antara 0 dan 1 memberi hasil yang lebih besar. 4 ÷ 0,2 menanyakan ada berapa 0,2 di dalam 4." },
+        { "kind": "example", "heading_en": "Example: 4 ÷ 0.2", "heading_id": "Contoh: 4 ÷ 0,2",
+          "text_en": "4 × 10 = 40.\n0.2 × 10 = 2.\n40 ÷ 2 = 20.\nSo 4 ÷ 0.2 = 20.",
+          "text_id": "4 × 10 = 40.\n0,2 × 10 = 2.\n40 ÷ 2 = 20.\nJadi 4 ÷ 0,2 = 20.",
+          "calc": [{ "expr": "4 * 10", "value": 40 }, { "expr": "0.2 * 10", "value": 2 }, { "expr": "4 / 0.2", "value": 20 }] },
+        { "kind": "try", "text_en": "What is 0.5 × 0.9?", "text_id": "Berapa hasil 0,5 × 0,9?",
+          "answer_en": "5 × 9 = 45.\nThe result has two digits after the point: 0.45.", "answer_id": "5 × 9 = 45.\nHasilnya punya dua angka di belakang koma: 0,45.",
+          "calc": [{ "expr": "0.5 * 0.9", "value": 0.45 }] },
+        { "kind": "try", "text_en": "What is 3 ÷ 0.6?", "text_id": "Berapa hasil 3 ÷ 0,6?",
+          "answer_en": "3 × 10 = 30.\n0.6 × 10 = 6.\n30 ÷ 6 = 5.", "answer_id": "3 × 10 = 30.\n0,6 × 10 = 6.\n30 ÷ 6 = 5.",
+          "calc": [{ "expr": "3 / 0.6", "value": 5 }] },
+        { "kind": "try", "text_en": "One kilogram of eggs costs Rp30,000. How much do 1.5 kg cost?", "text_id": "Satu kilogram telur harganya Rp30.000. Berapa harga 1,5 kg?",
+          "answer_en": "Half a kilogram: 30,000 ÷ 2 = 15,000.\nTotal: 30,000 + 15,000 = 45,000.\nThe price is Rp45,000.", "answer_id": "Setengah kilogram: 30.000 ÷ 2 = 15.000.\nJumlahnya: 30.000 + 15.000 = 45.000.\nHarganya Rp45.000.",
+          "calc": [{ "expr": "1.5 * 30000", "value": 45000 }] },
+        { "kind": "next", "heading_en": "You will use this in Chapter 3: Ratio", "heading_id": "Nanti dipakai di Bab 3: Rasio",
+          "text_en": "In Ratio, you often find the price of one item first.\n4 pens cost Rp10,000.\nOne pen costs 10,000 ÷ 4 = 2,500.\nSo 6 pens cost 6 × 2,500 = 15,000.",
+          "text_id": "Di bab Rasio, kamu sering mencari harga satu barang dulu.\n4 pulpen harganya Rp10.000.\nHarga satu pulpen 10.000 ÷ 4 = 2.500.\nJadi harga 6 pulpen 6 × 2.500 = 15.000." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-dec-c1", "grade": 7, "chapter": "g7-ch3", "skill": "decimal-multiply-divide", "type": "check", "order": 1,
+      "text_en": "What is 0.6 × 0.7?", "text_id": "Berapa hasil 0,6 × 0,7?",
+      "options": [
+        { "id": "a", "value": 4.2, "text_en": "4.2", "text_id": "4,2", "mistake": "dec-one-place", "how": "0.6 * 0.7 * 10" },
+        { "id": "b", "value": 1.3, "text_en": "1.3", "text_id": "1,3", "mistake": "dec-adds", "how": "0.6 + 0.7" },
+        { "id": "c", "value": 0.42, "text_en": "0.42", "text_id": "0,42" },
+        { "id": "d", "value": 42, "text_en": "42", "text_id": "42", "mistake": "dec-ignores-point", "how": "0.6 * 0.7 * 100" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "(0.6 * 10) * (0.7 * 10)", "value": 42, "text_en": "Multiply without the decimal points: 6 × 7 = 42.", "text_id": "Kalikan tanpa koma dulu: 6 × 7 = 42." },
+        { "expr": "42 / 100", "value": 0.42, "text_en": "There are two digits after the points in total, so the result is 0.42.", "text_id": "Ada dua angka di belakang koma seluruhnya, jadi hasilnya 0,42." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-dec-c2", "grade": 7, "chapter": "g7-ch3", "skill": "decimal-multiply-divide", "type": "check", "order": 2,
+      "text_en": "What is 9 ÷ 0.3?", "text_id": "Berapa hasil 9 ÷ 0,3?",
+      "options": [
+        { "id": "a", "value": 30, "text_en": "30", "text_id": "30" },
+        { "id": "b", "value": 2.7, "text_en": "2.7", "text_id": "2,7", "mistake": "dec-multiplies-instead", "how": "9 * 0.3" },
+        { "id": "c", "value": 3, "text_en": "3", "text_id": "3", "mistake": "dec-ignores-point", "how": "9 / (0.3 * 10)" },
+        { "id": "d", "value": 8.7, "text_en": "8.7", "text_id": "8,7", "mistake": "dec-subtracts", "how": "9 - 0.3" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "9 * 10", "value": 90, "text_en": "Multiply both numbers by 10, starting with the first: 9 × 10 = 90.", "text_id": "Kalikan kedua bilangan dengan 10, mulai dari yang pertama: 9 × 10 = 90." },
+        { "expr": "0.3 * 10", "value": 3, "text_en": "Then the second: 0.3 × 10 = 3.", "text_id": "Lalu yang kedua: 0,3 × 10 = 3." },
+        { "expr": "90 / 3", "value": 30, "text_en": "Now divide whole numbers: 90 ÷ 3 = 30.", "text_id": "Sekarang bagi bilangan bulatnya: 90 ÷ 3 = 30." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+
+    {
+      "id": "g7-ch3-uni-q1", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "quiz", "order": 1,
+      "text_en": "How many meters are in 3.5 km?", "text_id": "3,5 km sama dengan berapa meter?",
+      "options": [
+        { "id": "a", "value": 350, "text_en": "350", "text_id": "350", "mistake": "uni-uses-hundred", "how": "3.5 * 100" },
+        { "id": "b", "value": 35, "text_en": "35", "text_id": "35", "mistake": "uni-uses-ten", "how": "3.5 * 10" },
+        { "id": "c", "value": 3500, "text_en": "3,500", "text_id": "3.500" },
+        { "id": "d", "value": 0.0035, "text_en": "0.0035", "text_id": "0,0035", "mistake": "uni-wrong-way", "how": "3.5 / 1000" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "3.5 * 1000", "value": 3500, "text_en": "1 km is 1,000 m, so multiply: 3.5 × 1,000 = 3,500.", "text_id": "1 km adalah 1.000 m, jadi kalikan: 3,5 × 1.000 = 3.500." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-uni-q1b", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "quiz", "order": 1, "version": "B",
+      "text_en": "How many meters are in 2.5 km?", "text_id": "2,5 km sama dengan berapa meter?",
+      "options": [
+        { "id": "a", "value": 25, "text_en": "25", "text_id": "25", "mistake": "uni-uses-ten", "how": "2.5 * 10" },
+        { "id": "b", "value": 2500, "text_en": "2,500", "text_id": "2.500" },
+        { "id": "c", "value": 0.0025, "text_en": "0.0025", "text_id": "0,0025", "mistake": "uni-wrong-way", "how": "2.5 / 1000" },
+        { "id": "d", "value": 250, "text_en": "250", "text_id": "250", "mistake": "uni-uses-hundred", "how": "2.5 * 100" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "2.5 * 1000", "value": 2500, "text_en": "1 km is 1,000 m, so multiply: 2.5 × 1,000 = 2,500.", "text_id": "1 km adalah 1.000 m, jadi kalikan: 2,5 × 1.000 = 2.500." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-uni-q2", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "quiz", "order": 2,
+      "text_en": "How many kilograms are in 750 grams?", "text_id": "750 gram sama dengan berapa kilogram?",
+      "options": [
+        { "id": "a", "value": 0.75, "text_en": "0.75", "text_id": "0,75" },
+        { "id": "b", "value": 7.5, "text_en": "7.5", "text_id": "7,5", "mistake": "uni-uses-hundred", "how": "750 / 100" },
+        { "id": "c", "value": 750000, "text_en": "750,000", "text_id": "750.000", "mistake": "uni-wrong-way", "how": "750 * 1000" },
+        { "id": "d", "value": 75, "text_en": "75", "text_id": "75", "mistake": "uni-uses-ten", "how": "750 / 10" }
+      ],
+      "answer": "a",
+      "solution_steps": [
+        { "expr": "750 / 1000", "value": 0.75, "text_en": "1,000 g is 1 kg, so divide: 750 ÷ 1,000 = 0.75.", "text_id": "1.000 g adalah 1 kg, jadi bagi: 750 ÷ 1.000 = 0,75." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-uni-q2b", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "quiz", "order": 2, "version": "B",
+      "text_en": "How many kilograms are in 450 grams?", "text_id": "450 gram sama dengan berapa kilogram?",
+      "options": [
+        { "id": "a", "value": 450000, "text_en": "450,000", "text_id": "450.000", "mistake": "uni-wrong-way", "how": "450 * 1000" },
+        { "id": "b", "value": 45, "text_en": "45", "text_id": "45", "mistake": "uni-uses-ten", "how": "450 / 10" },
+        { "id": "c", "value": 0.45, "text_en": "0.45", "text_id": "0,45" },
+        { "id": "d", "value": 4.5, "text_en": "4.5", "text_id": "4,5", "mistake": "uni-uses-hundred", "how": "450 / 100" }
+      ],
+      "answer": "c",
+      "solution_steps": [
+        { "expr": "450 / 1000", "value": 0.45, "text_en": "1,000 g is 1 kg, so divide: 450 ÷ 1,000 = 0.45.", "text_id": "1.000 g adalah 1 kg, jadi bagi: 450 ÷ 1.000 = 0,45." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-uni-q3", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "quiz", "order": 3,
+      "text_en": "How many minutes are in 2.5 hours?", "text_id": "2,5 jam sama dengan berapa menit?",
+      "options": [
+        { "id": "a", "value": 125, "text_en": "125", "text_id": "125", "mistake": "uni-point-as-minutes", "how": "floor(2.5) * 60 + (2.5 - floor(2.5)) * 10" },
+        { "id": "b", "value": 250, "text_en": "250", "text_id": "250", "mistake": "uni-uses-hundred", "how": "2.5 * 100" },
+        { "id": "c", "value": 120, "text_en": "120", "text_id": "120", "mistake": "uni-whole-hours-only", "how": "floor(2.5) * 60" },
+        { "id": "d", "value": 150, "text_en": "150", "text_id": "150" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "floor(2.5) * 60", "value": 120, "text_en": "2 hours: 2 × 60 = 120.", "text_id": "2 jam: 2 × 60 = 120." },
+        { "expr": "(2.5 - floor(2.5)) * 60", "value": 30, "text_en": "0.5 hour: 0.5 × 60 = 30.", "text_id": "0,5 jam: 0,5 × 60 = 30." },
+        { "expr": "120 + 30", "value": 150, "text_en": "Total: 120 + 30 = 150.", "text_id": "Jumlahnya: 120 + 30 = 150." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-uni-q3b", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "quiz", "order": 3, "version": "B",
+      "text_en": "How many minutes are in 3.5 hours?", "text_id": "3,5 jam sama dengan berapa menit?",
+      "options": [
+        { "id": "a", "value": 350, "text_en": "350", "text_id": "350", "mistake": "uni-uses-hundred", "how": "3.5 * 100" },
+        { "id": "b", "value": 210, "text_en": "210", "text_id": "210" },
+        { "id": "c", "value": 180, "text_en": "180", "text_id": "180", "mistake": "uni-whole-hours-only", "how": "floor(3.5) * 60" },
+        { "id": "d", "value": 185, "text_en": "185", "text_id": "185", "mistake": "uni-point-as-minutes", "how": "floor(3.5) * 60 + (3.5 - floor(3.5)) * 10" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "floor(3.5) * 60", "value": 180, "text_en": "3 hours: 3 × 60 = 180.", "text_id": "3 jam: 3 × 60 = 180." },
+        { "expr": "(3.5 - floor(3.5)) * 60", "value": 30, "text_en": "0.5 hour: 0.5 × 60 = 30.", "text_id": "0,5 jam: 0,5 × 60 = 30." },
+        { "expr": "180 + 30", "value": 210, "text_en": "Total: 180 + 30 = 210.", "text_id": "Jumlahnya: 180 + 30 = 210." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-uni-b1", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "bridge",
+      "text_en": "Goal: change units of length, mass, and time.",
+      "text_id": "Tujuan: mengubah satuan panjang, berat, dan waktu.",
+      "blocks": [
+        { "kind": "explain", "heading_en": "From a large unit to a small unit: multiply", "heading_id": "Dari satuan besar ke satuan kecil: kalikan",
+          "text_en": "1 km = 1,000 m.\n1 m = 100 cm.\n1 kg = 1,000 g.\nOne large unit holds many small units, so the number gets larger.",
+          "text_id": "1 km = 1.000 m.\n1 m = 100 cm.\n1 kg = 1.000 g.\nSatu satuan besar berisi banyak satuan kecil, jadi bilangannya menjadi lebih besar." },
+        { "kind": "example", "heading_en": "Example: 4.2 km to meters", "heading_id": "Contoh: 4,2 km ke meter",
+          "text_en": "One kilometer is 1,000 m.\n4.2 × 1,000 = 4,200.\nSo 4.2 km = 4,200 m.",
+          "text_id": "Satu kilometer adalah 1.000 m.\n4,2 × 1.000 = 4.200.\nJadi 4,2 km = 4.200 m.",
+          "calc": [{ "expr": "4.2 * 1000", "value": 4200 }] },
+        { "kind": "example", "heading_en": "Example: 0.6 m to centimeters", "heading_id": "Contoh: 0,6 m ke sentimeter",
+          "text_en": "One meter is 100 cm.\n0.6 × 100 = 60.\nSo 0.6 m = 60 cm.",
+          "text_id": "Satu meter adalah 100 cm.\n0,6 × 100 = 60.\nJadi 0,6 m = 60 cm.",
+          "calc": [{ "expr": "0.6 * 100", "value": 60 }] },
+        { "kind": "explain", "heading_en": "From a small unit to a large unit: divide", "heading_id": "Dari satuan kecil ke satuan besar: bagi",
+          "text_en": "Going the other way, the number gets smaller. Divide by the same number.",
+          "text_id": "Kalau arahnya dibalik, bilangannya menjadi lebih kecil. Bagi dengan bilangan yang sama." },
+        { "kind": "example", "heading_en": "Example: 300 grams to kilograms", "heading_id": "Contoh: 300 gram ke kilogram",
+          "text_en": "1,000 g is one kilogram.\n300 ÷ 1,000 = 0.3.\nSo 300 g = 0.3 kg.",
+          "text_id": "1.000 g adalah satu kilogram.\n300 ÷ 1.000 = 0,3.\nJadi 300 g = 0,3 kg.",
+          "calc": [{ "expr": "300 / 1000", "value": 0.3 }] },
+        { "kind": "explain", "heading_en": "Time uses 60", "heading_id": "Waktu memakai 60",
+          "text_en": "One hour is 60 minutes, not 100. So 0.5 hour is half of 60 minutes. That is 30 minutes, not 5 and not 50.",
+          "text_id": "Satu jam adalah 60 menit, bukan 100. Jadi 0,5 jam adalah setengah dari 60 menit. Itu 30 menit, bukan 5 dan bukan 50." },
+        { "kind": "example", "heading_en": "Example: 1.5 hours to minutes", "heading_id": "Contoh: 1,5 jam ke menit",
+          "text_en": "One hour is 60 minutes.\nHalf an hour: 60 ÷ 2 = 30.\nTotal: 60 + 30 = 90.\nSo 1.5 hours is 90 minutes.",
+          "text_id": "Satu jam adalah 60 menit.\nSetengah jam: 60 ÷ 2 = 30.\nJumlahnya: 60 + 30 = 90.\nJadi 1,5 jam adalah 90 menit.",
+          "calc": [{ "expr": "60 / 2", "value": 30 }, { "expr": "1.5 * 60", "value": 90 }] },
+        { "kind": "try", "text_en": "How many kilograms are in 900 grams?", "text_id": "900 gram sama dengan berapa kilogram?",
+          "answer_en": "900 ÷ 1,000 = 0.9.\nSo 900 g = 0.9 kg.", "answer_id": "900 ÷ 1.000 = 0,9.\nJadi 900 g = 0,9 kg.",
+          "calc": [{ "expr": "900 / 1000", "value": 0.9 }] },
+        { "kind": "try", "text_en": "How many minutes are in 4.5 hours?", "text_id": "4,5 jam sama dengan berapa menit?",
+          "answer_en": "4 × 60 = 240.\n0.5 × 60 = 30.\n240 + 30 = 270.", "answer_id": "4 × 60 = 240.\n0,5 × 60 = 30.\n240 + 30 = 270.",
+          "calc": [{ "expr": "4.5 * 60", "value": 270 }] },
+        { "kind": "next", "heading_en": "You will use this in Chapter 3: Ratio", "heading_id": "Nanti dipakai di Bab 3: Rasio",
+          "text_en": "In Ratio, both amounts must have the same unit first.\nOne ribbon is 50 cm long. Another is 2 m long.\n2 m = 200 cm.\nSo the ratio is 50 : 200 = 1 : 4.",
+          "text_id": "Di bab Rasio, kedua ukuran harus memakai satuan yang sama dulu.\nPanjang satu pita 50 cm. Pita lain panjangnya 2 m.\n2 m = 200 cm.\nJadi rasionya 50 : 200 = 1 : 4." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-uni-c1", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "check", "order": 1,
+      "text_en": "How many centimeters are in 1.8 m?", "text_id": "1,8 m sama dengan berapa sentimeter?",
+      "options": [
+        { "id": "a", "value": 18, "text_en": "18", "text_id": "18", "mistake": "uni-uses-ten", "how": "1.8 * 10" },
+        { "id": "b", "value": 1800, "text_en": "1,800", "text_id": "1.800", "mistake": "uni-uses-thousand", "how": "1.8 * 1000" },
+        { "id": "c", "value": 0.018, "text_en": "0.018", "text_id": "0,018", "mistake": "uni-wrong-way", "how": "1.8 / 100" },
+        { "id": "d", "value": 180, "text_en": "180", "text_id": "180" }
+      ],
+      "answer": "d",
+      "solution_steps": [
+        { "expr": "1.8 * 100", "value": 180, "text_en": "1 m is 100 cm, so multiply: 1.8 × 100 = 180.", "text_id": "1 m adalah 100 cm, jadi kalikan: 1,8 × 100 = 180." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    },
+    {
+      "id": "g7-ch3-uni-c2", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "check", "order": 2,
+      "text_en": "How many hours are in 45 minutes?", "text_id": "45 menit sama dengan berapa jam?",
+      "options": [
+        { "id": "a", "value": 0.45, "text_en": "0.45", "text_id": "0,45", "mistake": "uni-uses-hundred", "how": "45 / 100" },
+        { "id": "b", "value": 0.75, "text_en": "0.75", "text_id": "0,75" },
+        { "id": "c", "value": 2700, "text_en": "2,700", "text_id": "2.700", "mistake": "uni-wrong-way", "how": "45 * 60" },
+        { "id": "d", "value": 4.5, "text_en": "4.5", "text_id": "4,5", "mistake": "uni-uses-ten", "how": "45 / 10" }
+      ],
+      "answer": "b",
+      "solution_steps": [
+        { "expr": "45 / 60", "value": 0.75, "text_en": "60 minutes are 1 hour, so divide: 45 ÷ 60 = 0.75.", "text_id": "60 menit adalah 1 jam, jadi bagi: 45 ÷ 60 = 0,75." }
+      ],
+      "status": "auto_passed", "source": "draft"
+    }
+  ]
+}

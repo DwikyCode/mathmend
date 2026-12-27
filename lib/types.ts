@@ -2,7 +2,19 @@ export type Lang = "en" | "id";
 export type Value = number | number[];
 
 /** `from` adalah garis kecil tempat gerakannya mulai. Kalau ada, gambarnya menampilkan panah dari sana ke `tick`. */
-export type Figure = { type: "number_line"; min: number; max: number; parts: number; label: string; tick: number; from?: number };
+export type LineFigure = { type: "number_line"; min: number; max: number; parts: number; label: string; tick: number; from?: number };
+/** Busur derajat. Kedua kaki sudut menunjuk ke angka `from` dan `to`. */
+export type ProtractorFigure = { type: "protractor"; from: number; to: number };
+/**
+ * Beberapa sudut yang bertemu: berdampingan (fan), di garis lurus (line), di segitiga, atau satu putaran (turn).
+ * null adalah sudut yang ditanyakan dan ditulis "?". `names` hanya untuk fan: kaki pertama, titik sudut, lalu kaki berikutnya.
+ */
+export type AnglesFigure = { type: "angles"; shape: "fan" | "line" | "triangle" | "turn"; parts: (number | null)[]; names?: string[] };
+export type DataRow = { name_en: string; name_id: string; count: number };
+/** Diagram batang (`step` adalah jarak garis bantunya) atau tabel. */
+export type BarsFigure = { type: "bars"; max: number; step: number; rows: DataRow[] };
+export type TableFigure = { type: "table"; head_en: [string, string]; head_id: [string, string]; rows: DataRow[] };
+export type Figure = LineFigure | ProtractorFigure | AnglesFigure | BarsFigure | TableFigure;
 /** Susunan ke bawah, misalnya 403 − 167. Simpanan dan pinjamannya dihitung dari kedua bilangan. */
 export type ColumnFigure = { type: "columns"; a: number; op: "+" | "-"; b: number };
 /**
@@ -57,7 +69,7 @@ export type ChapterFile = { grade: number; chapter: string; items: Item[] };
 
 export type Source = "curriculum" | "draft" | "eedi_supported";
 /** `name` lengkap untuk pemeriksa isi, `short` yang dipakai di semua halaman, `example` contoh angka yang bukan soal kuis. */
-export type Skill = { id: string; name_en: string; name_id: string; short_en: string; short_id: string; example?: string; sources: Source[] };
+export type Skill = { id: string; name_en: string; name_id: string; short_en: string; short_id: string; example?: string; /** Kalau penulisan angkanya berbeda di bahasa Inggris. */ example_en?: string; sources: Source[] };
 export type Chapter = {
   id: string;
   number: number;

@@ -6,7 +6,8 @@ import type { Net } from "@/lib/quiz-sync";
 import type { Task } from "@/lib/results";
 import type { Answers, StudentQuestion } from "@/lib/types";
 import { LangToggle } from "./LangToggle";
-import { NumberLine } from "./NumberLine";
+import { FigureView } from "./FigureView";
+import { Fractions } from "./Fractions";
 import { Boxed, useStudent } from "./SheetBody";
 
 export function StudentTop({ title, onBack }: { title: string; onBack?: () => void }) {
@@ -109,7 +110,7 @@ export function Question({ q, answers, onChange, heading }: { q: StudentQuestion
     <>
       <div className="sq-card">
         <h1 ref={heading} tabIndex={-1} style={{ margin: 0, font: "inherit", outline: "none", boxShadow: "none" }}><Boxed text={holdMath(text)} /></h1>
-        {q.figure && <NumberLine figure={q.figure} label={t("figure", q.figure)} />}
+        {q.figure && <FigureView figure={q.figure} />}
       </div>
       <div className={tight ? "sq-opts tight" : "sq-opts"}>
         {q.options.map((o) => {
@@ -122,7 +123,7 @@ export function Question({ q, answers, onChange, heading }: { q: StudentQuestion
                 onChange(on ? rest : { ...rest, [q.id]: o.id });
               }}
             >
-              <span aria-hidden="true">{o.id.toUpperCase()}</span>{pick(o, "text", lang)}
+              <span aria-hidden="true">{o.id.toUpperCase()}</span><Fractions text={pick(o, "text", lang)} />
             </button>
           );
         })}

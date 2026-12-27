@@ -4,7 +4,7 @@ import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
 import map from "@/content/grade-7/map.json";
 import { mistakes } from "@/content/grade-7/mistakes.json";
 import { checkChapter, checkItem as check, checkMap, evaluate, numbersIn, wrongEquations } from "@/lib/content-check";
-import { forStudent, getQuestions, getVersions, pickQuestionIds, readySkillIds } from "@/lib/content";
+import { files, forStudent, getQuestions, getVersions, pickQuestionIds, readySkillIds } from "@/lib/content";
 import { stillReviewed } from "@/lib/review";
 import type { Block, ChapterFile, GradeMap, Item } from "@/lib/types";
 
@@ -14,12 +14,12 @@ const file4 = ch4 as unknown as ChapterFile;
 const checkItem = (item: Item, grade: GradeMap) => check(item, grade, mistakes);
 const copy = (id: string) => structuredClone([...file.items, ...file4.items].find((i) => i.id === id)) as Item;
 
-describe.each([["Bab 1", file], ["Bab 4", file4]] as const)("isi %s", (_, chapter) => {
+describe.each(files.map((f) => [f.chapter, f] as const))("isi %s", (_, chapter) => {
   it("peta dasar dan susunan bab lengkap", () => {
     expect(checkMap(grade7)).toEqual([]);
     expect(checkChapter(chapter, grade7)).toEqual([]);
-    // Per materi: 3 nomor kuis dalam 2 versi, 1 lembar, dan 2 soal terakhir.
-    expect(chapter.items).toHaveLength(27);
+    // Per materi: 3 nomor kuis dalam 2 versi, 1 lembar, dan 2 soal terakhir. Bab 3 memakai kuis pecahan senilai dari Bab 2.
+    expect(chapter.items).toHaveLength(chapter.chapter === "g7-ch3" ? 19 : 27);
   });
   it.each(chapter.items.map((i) => [i.id, i] as const))("%s lolos cek", (_, item) => {
     expect(checkItem(item, grade7)).toEqual([]);
@@ -29,8 +29,8 @@ describe.each([["Bab 1", file], ["Bab 4", file4]] as const)("isi %s", (_, chapte
 });
 
 it("bagian terakhir setiap latihan menyebut babnya", () => {
-  for (const [chapter, f] of [["g7-ch1", file], ["g7-ch4", file4]] as const) {
-    const c = grade7.chapters.find((x) => x.id === chapter)!;
+  for (const f of files) {
+    const c = grade7.chapters.find((x) => x.id === f.chapter)!;
     for (const b of f.items.flatMap((i) => i.blocks ?? []).filter((x) => x.kind === "next")) {
       expect([b.heading_en, b.heading_id]).toEqual([`You will use this in Chapter ${c.number}: ${c.title_en}`, `Nanti dipakai di Bab ${c.number}: ${c.title_id}`]);
     }
@@ -39,7 +39,7 @@ it("bagian terakhir setiap latihan menyebut babnya", () => {
 
 describe("contoh angka setiap materi", () => {
   const squeeze = (s: string) => s.replace(/\s/g, "");
-  const quizzed = [...file.items, ...file4.items].filter((i) => i.type !== "bridge").flatMap((i) => [i.text_id, ...i.options!.map((o) => o.text_id)]).map(squeeze);
+  const quizzed = files.flatMap((f) => f.items).filter((i) => i.type !== "bridge").flatMap((i) => [i.text_id, ...i.options!.map((o) => o.text_id)]).map(squeeze);
   it.each(readySkillIds(7))("%s punya contoh yang benar dan bukan soal kuis", (id) => {
     const { example } = grade7.skills.find((s) => s.id === id)!;
     expect(example).toBeTruthy();
@@ -73,7 +73,7 @@ describe("setiap langkah hitungan di baris sendiri", () => {
   /** Baris yang memuat dua hitungan, misalnya "Satuan: 8 + 7 = 15. Puluhan: 6 + 5 = 11." */
   const crowded = (text = "") => text.split("\n").filter((line) => line.split(/[.,;](?=\s|$)/).filter((part) => part.includes("=")).length > 1);
   it("di contoh, jawaban latihan, cara mengerjakan, dan bagian bab baru, dua bahasa", () => {
-    for (const i of [ch1, ch4].flatMap((c) => (c as unknown as ChapterFile).items)) {
+    for (const i of files.flatMap((f) => f.items)) {
       const texts = [...(i.solution_steps ?? []).flatMap((s) => [s.text_en, s.text_id]), ...(i.blocks ?? []).flatMap((b) => [...(b.kind === "example" || b.kind === "next" ? [b.text_en, b.text_id] : []), b.answer_en, b.answer_id])];
       for (const text of texts) expect(crowded(text), i.id).toEqual([]);
     }
@@ -140,7 +140,7 @@ describe("pemeriksa menangkap kesalahan", () => {
   });
   it("gambar tidak cocok dengan jawaban", () => {
     const item = copy("g7-ch1-cmp-q2");
-    item.figure!.tick = 6;
+    Object.assign(item.figure!, { tick: 6 });
     expect(checkItem(item, grade7).join()).toContain("figure does not show");
   });
   it("panah di gambar tidak mulai dari bilangan di teksnya", () => {
@@ -172,6 +172,30 @@ describe("pemeriksa menangkap kesalahan", () => {
   });
 });
 
+describe("pecahan, persen, dan gambar", () => {
+  it("menghitung ulang persamaan berisi pecahan, persen, derajat, dan rasio", () => {
+    expect(wrongEquations("1/2 + 1/4 = 3/4. Jadi 3/4 ÷ 1/2 = 3/2, 25% = 0,25, 180° − 65° = 115°, dan 10 : 15 = 2 : 3.", "id")).toEqual([]);
+    expect(wrongEquations("−1/2 + 1/3 = −1/6", "en")).toEqual([]);
+    for (const wrong of ["1/2 + 1/4 = 2/6", "25% = 0.4", "180° − 65° = 125°", "10 : 15 = 3 : 2"]) expect(wrongEquations(wrong, "en"), wrong).toHaveLength(1);
+  });
+  const change = (id: string, edit: (i: Item) => void) => {
+    const item = structuredClone(files.flatMap((f) => f.items).find((i) => i.id === id)!);
+    edit(item);
+    return check(item, grade7, mistakes).join();
+  };
+  it("gambar yang tidak cocok dengan kuncinya atau tidak bisa dibaca", () => {
+    expect(change("g7-ch5-ang-q1", () => {})).toBe("");
+    expect(change("g7-ch5-ang-q1", (i) => Object.assign(i.figure!, { to: 90 }))).toContain("figure does not show the answer");
+    expect(change("g7-ch5-ang-q1", (i) => Object.assign(i.figure!, { from: 25 }))).toContain("multiples of 10");
+    expect(change("g7-ch5-alt-q2", (i) => Object.assign(i.figure!, { parts: [45, 75, null] }))).toContain("figure does not show the answer");
+    expect(change("g7-ch6-aft-q1", (i) => Object.assign(i.figure!, { parts: [300, 60, null] }))).toContain("angles do not fit");
+    expect(change("g7-ch6-dat-q1", (i) => Object.assign(i.figure!, { step: 20 }))).toContain("cannot be read");
+  });
+  it("pilihan pecahan yang teksnya berbeda dari nilainya", () => {
+    expect(change("g7-ch2-feq-q3", (i) => (i.options!.find((o) => o.id === i.answer)!.text_id = "9/12"))).toContain("text_id does not match");
+  });
+});
+
 describe("alat hitung", () => {
   it("mengikuti urutan operasi", () => {
     expect(evaluate("100 + 3 * 20")).toBe(160);
@@ -198,7 +222,7 @@ describe("alat hitung", () => {
   });
 });
 
-describe.each(["g7-ch1", "g7-ch4"])("kuis %s", (id) => {
+describe.each(files.map((f) => f.chapter))("kuis %s", (id) => {
   const picked = grade7.chapters.find((c) => c.id === id)!.skills.slice(0, 3);
   const ids = pickQuestionIds(picked);
   it("tiga dasar teratasnya siap", () => expect(readySkillIds(7)).toEqual(expect.arrayContaining(picked)));

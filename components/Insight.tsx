@@ -4,8 +4,9 @@ import type { ReactNode } from "react";
 import { holdMath, pick, useLang } from "@/lib/i18n";
 import type { PatternView, WrongView } from "@/lib/insight";
 import { useSite } from "@/lib/site-text";
-import { NumberLine } from "./NumberLine";
-import { Lines, useStudent } from "./SheetBody";
+import { FigureView } from "./FigureView";
+import { Fractions } from "./Fractions";
+import { Lines } from "./SheetBody";
 
 /** Batas cara membaca pola jawaban. */
 export function HowText() {
@@ -34,8 +35,8 @@ function Pattern({ p, practiced }: { p: PatternView; practiced: boolean }) {
   return (
     <>
       <p className="way">{t(practiced ? "insight.matchQuiz" : "insight.match", { n: total })} <b>{holdMath(pick(p, "teacher", lang))}.</b></p>
-      {example && <p className="muted example">{holdMath(pick(example, "text", lang))}</p>}
-      <p className="ask-class"><span className="muted">{t("insight.ask")}</span> <q>{holdMath(pick(p, "question", lang))}</q></p>
+      {example && <p className="muted example"><Fractions text={holdMath(pick(example, "text", lang))} /></p>}
+      <p className="ask-class"><span className="muted">{t("insight.ask")}</span> <q><Fractions text={holdMath(pick(p, "question", lang))} /></q></p>
       {after && (
         <p className="after-way">
           <span className="muted">{done(after.done)}</span> {after.done > 0 && <b>{still(after.still)}</b>}
@@ -64,7 +65,7 @@ export function PhoneExample({ main }: { main?: PatternView }) {
   return (
     <section className="phone-only">
       <h2>{t("insight.example")}</h2>
-      <p>{holdMath(pick(main.example, "text", lang))}</p>
+      <p><Fractions text={holdMath(pick(main.example, "text", lang))} /></p>
     </section>
   );
 }
@@ -83,13 +84,12 @@ export function OtherPatterns({ patterns, practiced }: { patterns: PatternView[]
 
 function Wrong({ w }: { w: WrongView }) {
   const t = useSite();
-  const s = useStudent();
   const { lang } = useLang();
   return (
     <li>
-      {w.figure && <NumberLine figure={w.figure} label={s("figure", w.figure)} />}
+      {w.figure && <FigureView figure={w.figure} />}
       <p><Lines text={pick(w.question, "text", lang)} /></p>
-      <p><b>{t("detail.answered", { answer: pick(w.answer, "text", lang) })}</b> {holdMath(t("detail.match", { way: pick(w, "teacher", lang) }))}</p>
+      <p><b><Fractions text={t("detail.answered", { answer: pick(w.answer, "text", lang) })} /></b> {holdMath(t("detail.match", { way: pick(w, "teacher", lang) }))}</p>
       {w.still !== null && <p className="muted small">{t(w.still ? "detail.still" : "detail.notStill")}</p>}
     </li>
   );
