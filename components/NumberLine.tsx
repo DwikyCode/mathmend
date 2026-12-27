@@ -1,7 +1,7 @@
-import type { Figure } from "@/lib/types";
+import type { LineFigure } from "@/lib/types";
 
 /** Garis bilangan. Hanya kedua ujung yang diberi angka agar tidak membocorkan jawaban. */
-export function NumberLine({ figure, label }: { figure: Figure; label: string }) {
+export function NumberLine({ figure, label }: { figure: LineFigure; label: string }) {
   const show = (n: number) => String(n).replace("-", "−");
   const x = (tick: number) => 24 + (272 / figure.parts) * tick;
   const { from, tick } = figure;

@@ -3,11 +3,12 @@
 import { Fragment } from "react";
 import { holdMath, pick, useDict, useLang } from "@/lib/i18n";
 import { boxAnswer, columnSum, holdStep } from "@/lib/steps";
-import type { Block, ColumnFigure, Figure } from "@/lib/types";
+import type { Block, ColumnFigure } from "@/lib/types";
 import en from "@/messages/student.en.json";
 import id from "@/messages/student.id.json";
 import { ColumnSum } from "./ColumnSum";
-import { NumberLine } from "./NumberLine";
+import { FigureView } from "./FigureView";
+import { Fractions, Stacked } from "./Fractions";
 
 export const studentDicts = { en, id };
 export type StudentKey = keyof typeof en;
@@ -17,14 +18,19 @@ export const useStudent = () => useDict<StudentKey>(studentDicts);
 export function useBlockTitle() {
   const t = useStudent();
   const { lang } = useLang();
-  return (b: Block) => (b.kind === "try" ? t("try") : holdMath(pick(b, "heading", lang)));
+  return (b: Block) => (b.kind === "try" ? t("try") : <Fractions text={holdMath(pick(b, "heading", lang))} />);
 }
 
 /** Teks dengan kotak □ yang jelas sebagai tempat mengisi. `fill` mengisi kotaknya dengan jawaban. */
 export function Boxed({ text, fill }: { text: string; fill?: string }) {
   const t = useStudent();
-  const [first, ...rest] = text.split("□");
-  return <>{first}{rest.map((part, i) => <Fragment key={i}>{fill ? <b className="box full">{fill}</b> : <span className="box" role="img" aria-label={t("box")}>{"\u00a0\u00a0\u00a0"}</span>}{part}</Fragment>)}</>;
+  const box = fill ? <b className="box full"><Fractions text={fill} /></b> : <span className="box" role="img" aria-label={t("box")}>{"\u00a0\u00a0\u00a0"}</span>;
+  // Kotak bisa menjadi angka atas atau angka bawah sebuah pecahan: □/20 atau 20/□.
+  return <>{text.split(/((?:\d+\/)?□(?:\/\d+)?)/).map((part, i) => {
+    if (i % 2 === 0) return <Fractions key={i} text={part} />;
+    const [top, bottom] = part.split("/").map((x) => (x === "□" ? box : x));
+    return <Fragment key={i}>{bottom === undefined ? top : <Stacked top={top} bottom={bottom} />}</Fragment>;
+  })}</>;
 }
 
 /** Setiap baris teks menjadi satu blok berjarak, supaya batas antarlangkah tetap terlihat saat barisnya terlipat di HP. */
@@ -55,17 +61,14 @@ export function SheetBody({ block, answer }: { block: Block; answer: boolean }) 
   const { lang } = useLang();
   const reply = pick(block, "answer", lang);
   const columnLabel = useColumnLabel();
-  const figureLabel = (f: Figure) =>
-    t("figure", f) + (f.from === undefined ? "" : ` ${t("figureMove", { start: f.min + ((f.max - f.min) / f.parts) * f.from, label: f.label })}`);
   return (
     <div className={`sheet ${block.kind}`}>
-      {block.figure?.type === "number_line" && <NumberLine figure={block.figure} label={figureLabel(block.figure)} />}
-      {block.figure?.type === "columns" && <ColumnSum figure={block.figure} label={columnLabel(block.figure)} />}
+      {block.figure && (block.figure.type === "columns" ? <ColumnSum figure={block.figure} label={columnLabel(block.figure)} /> : <FigureView figure={block.figure} />)}
       <p><Lines text={pick(block, "text", lang)} fill={answer ? boxAnswer(reply) : undefined} /></p>
       {answer && reply && (
         <div className="sheet-answer">
           <b>{t("answer")}:</b> {block.answer_figure && <ColumnSum figure={block.answer_figure} label={columnLabel(block.answer_figure)} />}
-          {reply.includes("\n") ? <Lines text={reply} /> : holdStep(reply)}
+          {reply.includes("\n") ? <Lines text={reply} /> : <Fractions text={holdStep(reply)} />}
         </div>
       )}
     </div>

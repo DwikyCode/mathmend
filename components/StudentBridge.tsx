@@ -6,7 +6,8 @@ import { nextStop } from "@/lib/quiz-steps";
 import { useSync } from "@/lib/quiz-sync";
 import { noteAfter, sheetScreens } from "@/lib/screens";
 import type { StudentNote, StudentSheet } from "@/lib/types";
-import { NumberLine } from "./NumberLine";
+import { FigureView } from "./FigureView";
+import { Fractions } from "./Fractions";
 import { Lines, SheetBody, useBlockTitle, useStudent } from "./SheetBody";
 import { Cheer, DemoNext, NetStatus, Question, Rest, Review, Sending, StudentTop, useScreen, type Demo } from "./StudentParts";
 
@@ -31,10 +32,10 @@ function Note({ note }: { note: StudentNote }) {
   return (
     <aside className="sq-why">
       <h2>{t("noteTitle")}</h2>
-      {note.figure && <NumberLine figure={note.figure} label={t("figure", note.figure)} />}
+      {note.figure && <FigureView figure={note.figure} />}
       <p><Lines text={pick(note, "text", lang)} /></p>
-      <p><b>{holdMath(t("yourAnswer", { answer: pick(note, "answer", lang) }))}</b></p>
-      <p>{holdMath(pick(note, "why", lang))}</p>
+      <p><b><Fractions text={holdMath(t("yourAnswer", { answer: pick(note, "answer", lang) }))} /></b></p>
+      <p><Fractions text={holdMath(pick(note, "why", lang))} /></p>
     </aside>
   );
 }

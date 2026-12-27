@@ -1,6 +1,6 @@
 // Cek otomatis isi: kunci dihitung ulang, satu dasar per soal, dua bahasa lengkap.
 import { columnSum, columnText } from "./steps.ts";
-import type { Block, ChapterFile, ColumnFigure, Figure, GradeMap, Item, Mistake, Step, Value } from "./types.ts";
+import type { Block, ChapterFile, ColumnFigure, Figure, GradeMap, Item, LineFigure, Mistake, Step, Value } from "./types.ts";
 
 type Lang = "en" | "id";
 const LANGS: Lang[] = ["en", "id"];
@@ -22,8 +22,11 @@ const SEEN: Record<string, (n: number) => number> = {
   last_digit: (n) => join([digits(n)[0], n % 10]),
 };
 
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+
 const FUNCTIONS: Record<string, (...n: number[]) => Value> = {
   max: Math.max, min: Math.min, floor: Math.floor,
+  gcd, lcm: (a, b) => (a * b) / gcd(a, b),
   ones: (n) => n % 10, tens: (n) => Math.floor(n / 10) % 10, hundreds: (n) => Math.floor(n / 100) % 10,
   sort: (...n) => n.sort((a, b) => a - b),
   reverse: (...n) => n.sort((a, b) => b - a),
@@ -119,14 +122,24 @@ export function numbersIn(text: string, lang: Lang): number[] {
   return [...found].map(([, minus, n]) => (minus ? -toNumber(n, lang) : toNumber(n, lang)));
 }
 
-/** Mengubah hitungan di teks (5 × 20 − 3) menjadi ekspresi untuk evaluate(). */
+/** Mengubah hitungan di teks (5 × 20 − 3) menjadi ekspresi untuk evaluate(). Perbandingan 2 : 3 dihitung seperti pecahan 2/3. */
 const toExpr = (text: string, lang: Lang) =>
-  text.replace(new RegExp(NUMBER[lang], "g"), (n) => String(toNumber(n, lang))).replaceAll("×", "*").replaceAll("÷", "/").replaceAll("−", "-");
+  text.replace(new RegExp(NUMBER[lang], "g"), (n) => String(toNumber(n, lang))).replaceAll("×", "*").replaceAll("÷", "/").replaceAll("−", "-").replaceAll(" : ", "/");
+
+/** Pecahan, perbandingan, persen, dan derajat ditulis sebagai satu bilangan: 1/2 ÷ 1/4 menjadi (1/2) ÷ (1/4). */
+const grouped = (text: string) => text.replaceAll("°", "").replace(/(\d) : (?=\d)/g, "$1/").replace(/(?<![\d/])\d+\/\d+(?![\d/])/g, "($&)").replace(/(\d[\d.,]*)%/g, "($1/100)");
+
+/** Bilangan yang terlihat di teks, termasuk nilai pecahan 3/4 dan perbandingan 3 : 4. */
+function shows(text: string, lang: Lang, value: number): boolean {
+  const fractions = [...text.matchAll(/(?<![\d/])([−-]?)(\d+)(?:\/| : )(\d+)(?![\d/])/g)].map(([, minus, a, b]) => ((minus ? -1 : 1) * Number(a)) / Number(b));
+  return [...numbersIn(text, lang), ...fractions].some((n) => same(n, value));
+}
 
 /** Memeriksa setiap persamaan yang tertulis di teks, misalnya "4 × 20 + 4 × 3 = 80 + 12 = 92". */
 export function wrongEquations(text: string, lang: Lang): string[] {
   const wrong: string[] = [];
-  for (const m of text.matchAll(/[\d\s+−×÷()=.,-]*=[\d\s+−×÷()=.,-]*/g)) {
+  const line = grouped(text);
+  for (const m of line.matchAll(/[\d\s+−×÷()=.,/-]*=[\d\s+−×÷()=.,/-]*/g)) {
     // Titik atau koma yang diikuti spasi mengakhiri kalimat, bukan bagian dari angka.
     for (const part of m[0].split(/[.,](?=\s|$)/)) {
       if (!part.includes("=")) continue;
@@ -135,17 +148,19 @@ export function wrongEquations(text: string, lang: Lang): string[] {
         sides = part.split("=").map((side) => evaluate(toExpr(side.trim(), lang)) as number);
       } catch {
         // Persamaan dengan kotak kosong atau huruf (3x) tidak bisa dihitung dari teksnya saja.
-        const around = text.slice(Math.max(0, m.index - 1), m.index) + text.slice(m.index + m[0].length, m.index + m[0].length + 1);
+        const around = line.slice(Math.max(0, m.index - 1), m.index) + line.slice(m.index + m[0].length, m.index + m[0].length + 1);
         if (!/[□a-z]/i.test(around)) wrong.push(`cannot read "${part.trim()}"`);
         continue;
       }
-      if (sides.some((s) => s !== sides[0])) wrong.push(`"${part.trim()}" is not true`);
+      if (sides.some((s) => !same(s, sides[0]))) wrong.push(`"${part.trim()}" is not true`);
     }
   }
   return wrong;
 }
 
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+/** Membandingkan nilai. Selisih sangat kecil dari hitungan desimal di komputer (0.1 + 0.2) diabaikan. */
+export const plain = (v: unknown) => JSON.stringify(v, (_, x) => (typeof x === "number" ? Number(x.toPrecision(12)) : x));
+const same = (a: unknown, b: unknown) => plain(a) === plain(b);
 const flat = (v: Value) => (Array.isArray(v) ? v : [v]);
 const literals = (expr: string) => (expr.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
 /** Angka di ekspresi beserta tanda negatifnya: "4 - (-6)" berisi 4 dan -6. */
@@ -167,8 +182,41 @@ export function pair(o: object, key: string, problems: string[], where: string):
   return out;
 }
 
-const figureNumbers = (f?: Figure) => (f ? [f.min, f.max, f.parts, f.tick] : []);
-const figureValue = (f: Figure) => f.min + ((f.max - f.min) / f.parts) * f.tick;
+/** Semua bilangan yang terlihat di gambar, sesuai urutannya. */
+export const figureNumbers = (f?: Figure): number[] =>
+  !f ? [] : f.type === "number_line" ? [f.min, f.max, f.parts, f.tick] : f.type === "protractor" ? [f.from, f.to] : f.type === "angles" ? f.parts.filter((n) => n !== null) : f.rows.map((r) => r.count);
+const lineValue = (f: LineFigure) => f.min + ((f.max - f.min) / f.parts) * f.tick;
+const FULL = { line: 180, triangle: 180, turn: 360 };
+
+/** Bilangan yang harus menjadi jawaban soalnya, kalau gambarnya sendiri sudah menentukan jawabannya. */
+function figureAnswer(f: Figure): number | undefined {
+  if (f.type === "number_line") return lineValue(f);
+  if (f.type === "protractor") return f.to - f.from;
+  if (f.type === "angles" && f.shape !== "fan" && f.parts.includes(null)) return FULL[f.shape] - figureNumbers(f).reduce((a, b) => a + b, 0);
+  return undefined;
+}
+
+function checkFigure(f: Figure | undefined, problems: string[], where: string) {
+  if (!f) return;
+  if (f.type === "protractor" && !(f.from >= 0 && f.from < f.to && f.to <= 180 && f.from % 10 === 0 && f.to % 10 === 0)) problems.push(`${where}: protractor sides must be at multiples of 10`);
+  if (f.type === "angles") {
+    const sum = figureNumbers(f).reduce((a, b) => a + b, 0);
+    const open = f.parts.filter((n) => n === null).length;
+    if (f.shape === "fan" ? open || sum > 180 || f.names?.length !== f.parts.length + 2 : open > 1 || (open ? sum >= FULL[f.shape] : sum !== FULL[f.shape])) problems.push(`${where}: angles do not fit the drawing`);
+    if (f.shape === "triangle" && f.parts.length !== 3) problems.push(`${where}: a triangle has three angles`);
+  }
+  if (f.type === "bars" || f.type === "table") {
+    for (const r of f.rows) pair(r, "name", problems, where);
+    if (new Set(f.rows.map((r) => r.count)).size !== f.rows.length) problems.push(`${where}: two rows have the same value`);
+  }
+  if (f.type === "bars" && !(f.max % f.step === 0 && f.rows.every((r) => r.count > 0 && r.count <= f.max && (r.count * 2) % f.step === 0))) problems.push(`${where}: a bar cannot be read from the lines`);
+}
+
+/** Bilangan tetap yang boleh dipakai di langkah pertama walaupun tidak tertulis di soal, misalnya 100 untuk persen. */
+const CONSTANTS: Record<string, number[]> = {
+  "fraction-decimal-percent": [10, 100], "decimal-multiply-divide": [10, 100], "units-conversion": [60, 100, 1000],
+  "angle-measure": [90, 180], "angle-line-triangle": [90, 180], "fraction-percent-whole": [100], "angle-full-turn": [100, 360],
+};
 
 function checkCalc(expr: string, value: Value, problems: string[], where: string) {
   try {
@@ -205,18 +253,19 @@ function checkQuestion(item: Item, mistakes: Mistake[], problems: string[]) {
   const steps = item.solution_steps ?? [];
   if (options.length !== 4) problems.push("must have 4 options");
   if (new Set(options.map((o) => o.id)).size !== options.length) problems.push("option ids repeat");
-  if (new Set(options.map((o) => JSON.stringify(o.value))).size !== options.length) problems.push("option values repeat");
+  if (new Set(options.map((o) => plain(o.value))).size !== options.length) problems.push("option values repeat");
   for (const o of options) {
     const t = pair(o, "text", problems, `option ${o.id}`);
     if (o.expr) checkCalc(o.expr, o.value, problems, `option ${o.id}`);
     for (const l of LANGS) {
+      // Pilihan bernilai pecahan harus memakai expr, supaya "2/3" tidak dibaca sebagai dua bilangan.
       const ok = o.expr ? toExpr(t[l], l).replace(/\s/g, "") === o.expr.replace(/\s/g, "") : same(numbersIn(t[l], l), flat(o.value));
       if (!ok) problems.push(`option ${o.id}: text_${l} does not match its value`);
     }
   }
 
   // Langkah pertama harus memakai angka soal lengkap dengan tandanya; langkah berikutnya boleh memakai −6 sebagai 6.
-  const given = new Set([...numbersIn(text.en, "en"), ...options.flatMap((o) => flat(o.value)), ...figureNumbers(item.figure)]);
+  const given = new Set([...numbersIn(text.en, "en"), ...options.flatMap((o) => [...flat(o.value), ...(o.expr && /^\d+\/\d+$/.test(o.expr) ? literals(o.expr) : [])]), ...figureNumbers(item.figure), ...(CONSTANTS[item.skill] ?? [])]);
   const known = new Set([...given].flatMap((n) => [n, Math.abs(n)]));
   // "80 + 16" yang hasilnya 96 memecah angka di soal, jadi kedua bagiannya boleh dipakai.
   const asked = new Set(numbersIn(text.en, "en").map(Math.abs));
@@ -230,14 +279,16 @@ function checkQuestion(item: Item, mistakes: Mistake[], problems: string[]) {
     for (const x of literals(s.expr)) if (!known.has(x)) problems.push(`${where}: ${x} is not in the question`);
     const t = pair(s, "text", problems, where);
     for (const l of LANGS)
-      if (!flat(s.value).every((v) => numbersIn(t[l], l).includes(v))) problems.push(`${where}: text_${l} does not show the result`);
+      if (!flat(s.value).every((v) => shows(t[l], l, v))) problems.push(`${where}: text_${l} does not show the result`);
     flat(s.value).forEach((v) => known.add(v).add(Math.abs(v)));
   });
 
   const key = options.find((o) => o.id === item.answer);
   if (!key) problems.push("answer does not match any option");
   else if (!same(key.value, steps.at(-1)?.value)) problems.push("answer differs from the recalculated result");
-  if (item.figure && key && figureValue(item.figure) !== key.value) problems.push("figure does not show the answer");
+  checkFigure(item.figure, problems, "figure");
+  const drawn = item.figure && figureAnswer(item.figure);
+  if (drawn !== undefined && key && drawn !== key.value) problems.push("figure does not show the answer");
 }
 
 /** Semua angka yang terlihat di susunan ke bawah, termasuk hitungan setiap kolomnya. */
@@ -273,13 +324,16 @@ function checkBridge(item: Item, problems: string[]) {
     for (const c of b.calc ?? []) {
       checkCalc(c.expr, c.value, problems, where);
       for (const l of LANGS)
-        if (!flat(c.value).every((v) => drawn.includes(v) || numbersIn(shown[l], l).includes(v)))
+        if (!flat(c.value).every((v) => drawn.includes(v) || shows(shown[l], l, v)))
           problems.push(`${where}: ${JSON.stringify(c.value)} is not shown in ${l}`);
     }
     const line = b.figure?.type === "number_line" ? b.figure : undefined;
-    if (line && !b.calc?.some((c) => c.value === figureValue(line))) problems.push(`${where}: figure does not match`);
+    if (b.figure?.type !== "columns") checkFigure(b.figure, problems, where);
+    const seen = b.figure && b.figure.type !== "columns" && b.figure.type !== "number_line" ? figureAnswer(b.figure) : undefined;
+    if (seen !== undefined && !b.calc?.some((c) => c.value === seen)) problems.push(`${where}: figure does not match`);
+    if (line && !b.calc?.some((c) => c.value === lineValue(line))) problems.push(`${where}: figure does not match`);
     // Panah gerakan harus mulai dari bilangan yang disebut di teksnya, dan benar-benar bergerak.
-    if (line?.from !== undefined && (line.from === line.tick || !numbersIn(b.text_en, "en").includes(figureValue({ ...line, tick: line.from })))) problems.push(`${where}: arrow does not start at a number in the text`);
+    if (line?.from !== undefined && (line.from === line.tick || !numbersIn(b.text_en, "en").includes(lineValue({ ...line, tick: line.from })))) problems.push(`${where}: arrow does not start at a number in the text`);
   });
 }
 
@@ -305,6 +359,8 @@ export function checkChapter(file: ChapterFile, map: GradeMap): string[] {
   for (const skill of new Set(file.items.map((i) => i.skill))) {
     const own = file.items.filter((i) => i.skill === skill);
     const count = (type: string, version?: Item["version"]) => own.filter((i) => i.type === type && i.version === version).length;
+    // Materi yang kuisnya sudah ada di bab lain cukup punya lembar latihan sendiri, supaya bagian akhirnya menyebut bab ini.
+    if (own.length === 1 && own[0].type === "bridge") continue;
     if (count("quiz") !== 3 || count("quiz", "B") !== 3 || count("bridge") !== 1 || count("check") !== 2)
       problems.push(`${skill}: needs 3 quiz items in versions A and B, 1 bridge, and 2 check items`);
     for (const b of own.filter((i) => i.version))

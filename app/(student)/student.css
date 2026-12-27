@@ -53,9 +53,9 @@
 .sq-card svg { margin-top: 14px; }
 .sq-opts { display: grid; gap: 10px; margin-top: 20px; }
 .sq-opts button { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 14px; border: 2px solid transparent; border-radius: 12px; background: var(--wash); font-size: 18px; text-align: left; }
-.sq-opts span { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--paper); color: var(--navy); font-size: 15px; font-weight: 700; }
+.sq-opts button > span:first-child { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--paper); color: var(--navy); font-size: 15px; font-weight: 700; }
 .sq-opts button[aria-pressed="true"] { border-color: var(--navy); background: var(--tint); font-weight: 600; }
-.sq-opts button[aria-pressed="true"] span { background: var(--navy); color: #fff; }
+.sq-opts button[aria-pressed="true"] > span:first-child { background: var(--navy); color: #fff; }
 
 .sq-body .sheet { margin-top: 14px; font-size: 18px; line-height: 1.6; }
 .sq-body .sheet-answer { margin-top: 14px; }

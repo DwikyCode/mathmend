@@ -1,12 +1,12 @@
 // Memeriksa kisi-kisi di content/grade-7/blueprint.json dan soal yang dibuat menurut kisi-kisi itu.
 // Versi A dan B dari satu nomor harus setara: kalimat dan langkahnya sama, ukuran angkanya sama,
 // dan setiap pilihan salah muncul dari kesalahan yang sama.
-import { evaluate, numbersIn, pair } from "./content-check.ts";
+import { evaluate, figureNumbers, numbersIn, pair, plain } from "./content-check.ts";
 import type { Blueprint, Item, Mistake, Reference } from "./types.ts";
 
-const LETTERS = "abcd";
-/** Mengganti huruf a, b, c, d dengan angka soalnya: "a + b * c" menjadi "(4) + (3) * (5)". */
-const fill = (expr: string, n: number[]) => expr.replace(/\b[a-d]\b/g, (letter) => `(${n[LETTERS.indexOf(letter)]})`);
+const LETTERS = "abcdef";
+/** Mengganti huruf a sampai f dengan angka soalnya: "a + b * c" menjadi "(4) + (3) * (5)". */
+const fill = (expr: string, n: number[]) => expr.replace(/\b[a-f]\b/g, (letter) => `(${n[LETTERS.indexOf(letter)]})`);
 
 /** Syarat angka seperti "ones(a) + ones(b) >= 10". */
 function holds(rule: string, n: number[]): boolean {
@@ -15,20 +15,21 @@ function holds(rule: string, n: number[]): boolean {
   return { "<=": l <= r, ">=": l >= r, "!=": l !== r, "<": l < r, ">": l > r, "=": l === r }[sign]!;
 }
 
-const keyOf = (q: Item) => q.options!.find((o) => o.id === q.answer)!.value;
+const keyOf = (q: Item) => q.options!.find((o) => o.id === q.answer)!;
 
 /** Angka yang menentukan satu soal, sesuai urutan di soalnya. */
 export function given(q: Item): number[] {
-  if (q.figure) return [q.figure.max, q.figure.parts, q.figure.tick];
+  if (q.figure?.type === "number_line") return [q.figure.max, q.figure.parts, q.figure.tick];
   const inText = numbersIn(q.text_en, "en");
   // Soal "mana yang paling besar" hanya punya angka di pilihannya, jadi yang dibaca angka penyusun kuncinya.
-  return inText.length ? inText : [...String(keyOf(q))].map(Number);
+  if (inText.length) return inText;
+  return q.figure ? figureNumbers(q.figure) : [...String(keyOf(q).value)].map(Number);
 }
 
 /** Soal dan kunci dengan setiap angka diganti 0, dan langkah dengan setiap bilangan diganti 0. Sama berarti bentuk, jumlah langkah, dan ukuran angkanya sama. */
 const form = (q: Item) =>
-  JSON.stringify([q.text_en, q.text_id, String(keyOf(q))]).replace(/\d/g, "0") + JSON.stringify(q.solution_steps!.map((s) => [s.expr, s.text_en, s.text_id])).replace(/\d[\d.,]*\d|\d/g, "0");
-const sorted = (rows: unknown[]) => JSON.stringify(rows.map((r) => JSON.stringify(r)).sort());
+  JSON.stringify([q.text_en, q.text_id, keyOf(q).expr ?? String(keyOf(q).value)]).replace(/\d/g, "0") + JSON.stringify(!q.figure || q.figure.type === "number_line" ? null : q.figure).replace(/"(name_\w+)":"[^"]*"/g, "$1").replace(/\d+/g, "0") + JSON.stringify(q.solution_steps!.map((s) => [s.expr, s.text_en, s.text_id])).replace(/\d[\d.,]*\d|\d/g, "0");
+const sorted = (rows: unknown[]) => JSON.stringify(rows.map(plain).sort());
 
 /** Yang tidak cocok antara satu soal dan kisi-kisinya: ukuran angka, kunci, dan kesalahan setiap pilihan salah. */
 export function checkAgainst(number: Blueprint, q: Item): string[] {
