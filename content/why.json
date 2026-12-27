@@ -43,6 +43,18 @@
     "units-conversion": {
       "text_en": "Students first decide whether the number should get larger or smaller, then calculate. Worked examples come before practice.",
       "text_id": "Siswa menentukan dulu apakah bilangannya menjadi lebih besar atau lebih kecil, baru menghitung. Contoh dikerjakan dulu sebelum siswa berlatih.",
-      "references": ["A"] }
+      "references": ["A"] },
+    "angle-measure": {
+      "text_en": "Students read both sides on the protractor before they calculate. Worked examples with drawings come before practice.",
+      "text_id": "Siswa melihat kedua kaki sudut di busur derajat sebelum menghitung. Contoh bergambar dikerjakan dulu sebelum siswa berlatih.",
+      "references": ["A"] },
+    "angle-line-triangle": {
+      "text_en": "Three paper corners side by side make a straight line, so students see where 180° comes from. Worked examples with drawings come before practice.",
+      "text_id": "Tiga pojok kertas yang diletakkan berdampingan membentuk garis lurus, jadi terlihat dari mana 180° berasal. Contoh bergambar dikerjakan dulu sebelum siswa berlatih.",
+      "references": ["A"] },
+    "ratio-basics": {
+      "text_en": "Students see a ratio as equal parts of a drink, then find the value of one part. Worked examples come before practice.",
+      "text_id": "Siswa melihat rasio sebagai bagian yang sama besar di sebuah minuman, lalu mencari nilai satu bagian. Contoh dikerjakan dulu sebelum siswa berlatih.",
+      "references": ["A", "E"] }
   }
 }

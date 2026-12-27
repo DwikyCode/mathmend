@@ -561,6 +561,159 @@
         { "mistake": "uni-whole-hours-only", "how": "floor(a) * 60", "see": "Contoh: 1,5 jam ke menit" }
       ],
       "fits": ["a - floor(a) = 0.5", "a > 2", "a < 5"]
+    },
+    {
+      "id": "g7-ch5-ang-q1",
+      "example_en": "An angle from 20° to 80° on the protractor was answered {answer}.", "example_id": "Sudut dari 20° sampai 80° di busur derajat dijawab {answer}.",
+      "tests_en": "Reading an angle on a protractor when no side is at 0.", "tests_id": "Membaca sudut di busur derajat kalau tidak ada kaki sudut di angka 0.",
+      "form_en": "An angle from a to b on a protractor", "form_id": "Sudut dari a sampai b di busur derajat",
+      "same_en": "Both sides point to a multiple of 10, and the angle is acute.", "same_id": "Kedua kaki sudut menunjuk ke kelipatan 10, dan sudutnya lancip.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "b - a",
+      "mistakes": [
+        { "mistake": "ang-reads-one-side", "how": "b", "see": "Contoh: membaca busur derajat" },
+        { "mistake": "ang-adds-readings", "how": "a + b", "see": "Contoh: membaca busur derajat" },
+        { "mistake": "ang-from-straight", "how": "180 - (b - a)", "see": "Contoh: membaca busur derajat" }
+      ],
+      "fits": ["ones(a) = 0", "ones(b) = 0", "a >= 20", "b - a < 90", "b - a >= 50"]
+    },
+    {
+      "id": "g7-ch5-ang-q2",
+      "example_en": "The question “Which is an obtuse angle?” was answered {answer}.", "example_id": "Soal “Mana yang merupakan sudut tumpul?” dijawab {answer}.",
+      "tests_en": "Recognizing an obtuse angle from its size.", "tests_id": "Mengenali sudut tumpul dari besarnya.",
+      "form_en": "The obtuse angle among four sizes. The digits of the answer are a, b, c.", "form_id": "Sudut tumpul di antara empat ukuran. Angka penyusun jawabannya a, b, c.",
+      "same_en": "One acute, one right, one obtuse, and one larger than 180°.", "same_id": "Satu lancip, satu siku-siku, satu tumpul, dan satu lebih dari 180°.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a * 100 + b * 10 + c",
+      "mistakes": [
+        { "mistake": "ang-mixes-acute-obtuse", "how": "b * 10 + c", "see": "Contoh: sudut 140°" },
+        { "mistake": "ang-right-included", "how": "90", "see": "Contoh: sudut 140°" },
+        { "mistake": "ang-over-straight", "how": "200 + b * 10 + c", "see": "Contoh: sudut 140°" }
+      ],
+      "fits": ["a = 1", "b >= 1", "b <= 7", "c = 5"]
+    },
+    {
+      "id": "g7-ch5-ang-q3",
+      "example_en": "Angle ABC is 40° and angle CBD is 35°. Angle ABD was answered {answer}.", "example_id": "Sudut ABC 40° dan sudut CBD 35°. Sudut ABD dijawab {answer}.",
+      "tests_en": "Using the three-letter name of an angle.", "tests_id": "Memakai nama sudut dengan tiga huruf.",
+      "form_en": "Angle ABD made of ABC = a and CBD = b", "form_id": "Sudut ABD yang terdiri dari ABC = a dan CBD = b",
+      "same_en": "Two acute parts side by side, and the whole is still acute.", "same_id": "Dua bagian lancip yang berdampingan, dan seluruhnya masih lancip.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a + b",
+      "mistakes": [
+        { "mistake": "ang-first-part", "how": "a", "see": "Contoh: sudut yang terdiri dari dua bagian" },
+        { "mistake": "ang-second-part", "how": "b", "see": "Contoh: sudut yang terdiri dari dua bagian" },
+        { "mistake": "ang-subtracts-parts", "how": "a - b", "see": "Contoh: sudut yang terdiri dari dua bagian" }
+      ],
+      "fits": ["a > b", "a + b < 90", "a + b > 60"]
+    },
+    {
+      "id": "g7-ch5-alt-q1",
+      "example_en": "Two angles make a straight line and one is 65°. The other was answered {answer}.", "example_id": "Dua sudut membentuk garis lurus dan salah satunya 65°. Sudut yang lain dijawab {answer}.",
+      "tests_en": "Finding the second angle on a straight line.", "tests_id": "Mencari sudut kedua di garis lurus.",
+      "form_en": "Two angles on a straight line, one of them a", "form_id": "Dua sudut di garis lurus, salah satunya a",
+      "same_en": "An acute angle that ends in 5, so the other one is obtuse.", "same_id": "Sudut lancip yang satuannya 5, jadi sudut lainnya tumpul.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "180 - a",
+      "mistakes": [
+        { "mistake": "alt-uses-ninety", "how": "90 - a", "see": "Contoh: salah satu sudutnya 130°" },
+        { "mistake": "alt-uses-full-turn", "how": "360 - a", "see": "Contoh: salah satu sudutnya 130°" },
+        { "mistake": "alt-copies", "how": "a", "see": "Contoh: salah satu sudutnya 130°" }
+      ],
+      "fits": ["ones(a) = 5", "a >= 50", "a <= 80"]
+    },
+    {
+      "id": "g7-ch5-alt-q2",
+      "example_en": "A triangle has angles of 45° and 65°. The third angle was answered {answer}.", "example_id": "Segitiga punya sudut 45° dan 65°. Sudut ketiganya dijawab {answer}.",
+      "tests_en": "Finding the third angle of a triangle.", "tests_id": "Mencari sudut ketiga sebuah segitiga.",
+      "form_en": "A triangle with angles a and b", "form_id": "Segitiga dengan sudut a dan b",
+      "same_en": "Two acute angles whose sum is between 100° and 120°.", "same_id": "Dua sudut lancip yang jumlahnya antara 100° dan 120°.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "180 - a - b",
+      "mistakes": [
+        { "mistake": "alt-stops-at-sum", "how": "a + b", "see": "Contoh: segitiga dengan sudut 55° dan 80°" },
+        { "mistake": "alt-uses-full-turn", "how": "360 - a - b", "see": "Contoh: segitiga dengan sudut 55° dan 80°" },
+        { "mistake": "alt-subtracts-one", "how": "180 - a", "see": "Contoh: segitiga dengan sudut 55° dan 80°" }
+      ],
+      "fits": ["a < 90", "b < 90", "a + b > 100", "a + b < 120", "a != b"]
+    },
+    {
+      "id": "g7-ch5-alt-q3",
+      "example_en": "A right triangle has an angle of 35°. The other acute angle was answered {answer}.", "example_id": "Segitiga siku-siku punya sudut 35°. Sudut lancip lainnya dijawab {answer}.",
+      "tests_en": "Using the right angle that is not written as a number.", "tests_id": "Memakai sudut siku-siku yang tidak ditulis angkanya.",
+      "form_en": "A right triangle with an acute angle a", "form_id": "Segitiga siku-siku dengan sudut lancip a",
+      "same_en": "An acute angle that ends in 5, smaller than 45°.", "same_id": "Sudut lancip yang satuannya 5, lebih kecil dari 45°.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "90 - a",
+      "mistakes": [
+        { "mistake": "alt-subtracts-one", "how": "180 - a", "see": "Contoh: segitiga siku-siku" },
+        { "mistake": "alt-stops-at-sum", "how": "90 + a", "see": "Contoh: segitiga siku-siku" },
+        { "mistake": "alt-copies", "how": "a", "see": "Contoh: segitiga siku-siku" }
+      ],
+      "fits": ["ones(a) = 5", "a < 45", "a >= 25"]
+    },
+    {
+      "id": "g7-ch5-rat-q1",
+      "example_en": "The simplest form of 12 : 20 was answered {answer}.", "example_id": "Bentuk paling sederhana dari 12 : 20 dijawab {answer}.",
+      "tests_en": "Dividing both sides of a ratio by the same number.", "tests_id": "Membagi kedua bilangan rasio dengan bilangan yang sama.",
+      "form_en": "The simplest form of a : b", "form_id": "Bentuk paling sederhana dari a : b",
+      "same_en": "Two-digit numbers whose greatest common factor is 4.", "same_id": "Dua bilangan puluhan yang faktor persekutuan terbesarnya 4.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a / b",
+      "mistakes": [
+        { "mistake": "rat-reversed", "how": "b / a", "see": "Contoh: menyederhanakan 14 : 35" },
+        { "mistake": "rat-adds-same", "how": "(a - 4) / (b - 4)", "see": "Contoh: menyederhanakan 14 : 35" },
+        { "mistake": "rat-one-side", "how": "a / 4 / b", "see": "Contoh: menyederhanakan 14 : 35" }
+      ],
+      "fits": ["gcd(a, b) = 4", "a < b", "b < 40", "a / 4 < 10", "b / 4 < 10"]
+    },
+    {
+      "id": "g7-ch5-rat-q2",
+      "example_en": "The ratio red : blue is 2 : 3 and there are 8 red beads. The number of blue beads was answered {answer}.", "example_id": "Rasio merah : biru 2 : 3 dan ada 8 manik merah. Banyaknya manik biru dijawab {answer}.",
+      "tests_en": "Finding the second amount from a ratio and the first amount.", "tests_id": "Mencari jumlah kedua dari rasio dan jumlah pertama.",
+      "form_en": "The ratio is a : b, the first amount is c", "form_id": "Rasionya a : b, jumlah pertamanya c",
+      "same_en": "One-digit numbers, one part is 4, and the answer has two digits.", "same_id": "Semua bilangan satu angka, satu bagian bernilai 4, dan jawabannya dua angka.",
+      "basis": "research", "references": ["E"],
+      "source_en": "IES guide p. 15: a ratio problem with 8 minutes of cycling for every 2 minutes of push-ups. It does not list the mistakes.",
+      "source_id": "Panduan IES hlm. 15: soal rasio 8 menit bersepeda untuk setiap 2 menit push-up. Kesalahannya tidak dibahas.",
+      "answer": "c / a * b",
+      "mistakes": [
+        { "mistake": "rat-adds-same", "how": "c + (b - a)", "see": "Contoh: sirup dan air 2 : 5" },
+        { "mistake": "rat-one-part", "how": "c / a", "see": "Contoh: sirup dan air 2 : 5" },
+        { "mistake": "rat-skips-divide", "how": "c * b", "see": "Contoh: sirup dan air 2 : 5" }
+      ],
+      "fits": ["a < b", "gcd(a, b) = 1", "floor(c / a) = c / a", "c / a = 4", "c / a != a"]
+    },
+    {
+      "id": "g7-ch5-rat-q3",
+      "example_en": "Ani and Budi share 30 stickers 2 : 3. Budi’s share was answered {answer}.", "example_id": "Ani dan Budi membagi 30 stiker 2 : 3. Bagian Budi dijawab {answer}.",
+      "tests_en": "Sharing a total in a ratio.", "tests_id": "Membagi jumlah seluruhnya menurut rasio.",
+      "form_en": "a is shared in the ratio b : c, and the second share is asked", "form_id": "a dibagi dengan rasio b : c, dan yang ditanyakan bagian kedua",
+      "same_en": "A total of 30 or 40, and both ways of dividing give a whole number.", "same_id": "Jumlahnya 30 atau 40, dan kedua cara membaginya menghasilkan bilangan bulat.",
+      "basis": "none", "references": [],
+      "source_en": "No basis in the sources",
+      "source_id": "Tidak ada dasar di sumber",
+      "answer": "a / (b + c) * c",
+      "mistakes": [
+        { "mistake": "rat-other-share", "how": "a / (b + c) * b", "see": "Contoh: membagi 28 permen 3 : 4" },
+        { "mistake": "rat-one-part", "how": "a / (b + c)", "see": "Contoh: membagi 28 permen 3 : 4" },
+        { "mistake": "rat-ignores-total", "how": "a / c", "see": "Contoh: membagi 28 permen 3 : 4" }
+      ],
+      "fits": ["b < c", "gcd(b, c) = 1", "floor(a / (b + c)) = a / (b + c)", "floor(a / c) = a / c", "a >= 30", "a <= 40"]
     }
   ]
 }
