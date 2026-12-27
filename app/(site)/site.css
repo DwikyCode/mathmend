@@ -196,7 +196,7 @@
 .tabs a { display: inline-flex; flex: none; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 999px; color: var(--muted); font-weight: 500; text-decoration: none; }
 .tabs a[aria-current] { background: var(--tint); color: var(--navy); font-weight: 600; }
 /* Tulisan paling kiri dan paling kanan sejajar dengan baris kelas di bawahnya. */
-@media (min-width: 641px) { .tabs .to-home { padding-left: 0; } }
+@media (min-width: 641px) { .tabs:has(> .to-home) { margin-left: -16px; } }
 /* Kelas: satu baris nama kelas dan bab, tiga langkah, lalu isinya */
 .class-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-height: 40px; margin-bottom: 8px; padding: 0 4px; }
 .class-name { max-width: 200px; overflow: hidden; color: var(--navy); font-size: 19px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
@@ -205,7 +205,8 @@
 .bar-link[aria-current] { background: var(--tint); font-weight: 600; }
 .bar-chapter { padding: 6px 4px; color: var(--navy); font-weight: 600; }
 .demo-note { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin-left: auto; color: var(--muted); font-size: 15px; }
-.demo-note .link { padding-right: 0; }
+/* Tulisannya rata tepi, dan latarnya saat disorot tetap sama lebar di kiri dan kanan. */
+.demo-note .link { margin-right: -10px; }
 .menu { position: relative; }
 .menu > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 14px; border-radius: 999px; color: var(--navy); font-weight: 600; list-style: none; cursor: pointer; }
 .menu > summary::-webkit-details-marker { display: none; }
@@ -366,7 +367,7 @@ a.link { display: inline-flex; align-items: center; }
 .demo-form { position: relative; display: inline-grid; }
 .demo-form button[aria-busy="true"] { position: relative; opacity: 1; cursor: progress; }
 .demo-form button[aria-busy="true"]::after { content: ""; position: absolute; right: 22%; bottom: 7px; left: 22%; height: 3px; border-radius: 2px; background: linear-gradient(90deg, transparent, currentColor, transparent) 0 0 / 60% 100% no-repeat; }
-.demo-form .link[aria-busy="true"]::after { right: 0; bottom: 5px; left: 10px; }
+.demo-form .link[aria-busy="true"]::after { right: 10px; bottom: 5px; left: 10px; }
 .demo-state { position: absolute; z-index: 5; top: calc(100% + 6px); left: 50%; translate: -50% 0; width: max-content; max-width: 270px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font-size: 14px; line-height: 1.4; text-align: center; box-shadow: 0 4px 14px rgb(20 31 77 / .14); }
 .demo-state.problem { color: var(--danger); }
 .demo-state.quiet { width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
@@ -500,7 +501,7 @@ a.link { display: inline-flex; align-items: center; }
 .menu.more .menu-box { top: auto; bottom: calc(100% + 4px); left: 0; width: max-content; max-width: min(330px, calc(100vw - 48px)); }
 /* Menu di atas daftar siswa terbuka ke bawah, dari tepi kanan. */
 .menu.more.drop .menu-box { top: calc(100% + 4px); bottom: auto; left: auto; right: 0; min-width: 180px; }
-.list-head .menu.more > summary { padding-right: 0; }
+.list-head .menu.more > summary { margin-right: -10px; }
 .menu.more .link { display: block; width: 100%; text-align: left; }
 .beside, .under { padding: 14px 18px 18px; border-radius: var(--radius); background: var(--wash); }
 .beside { position: sticky; top: 12px; }
@@ -698,7 +699,6 @@ a.link { display: inline-flex; align-items: center; }
   .not-phone, .verdict > .insight .example { display: none; }
   .insight { gap: 10px; padding: 12px 14px; }
   .insight .ask-class { margin-top: 0; }
-  .demo-note .link { padding-inline: 0; }
   /* Tiga langkah menjadi satu baris pendek: nomor dan nama. Keadaannya terlihat dari centang dan warna, dan tetap dibacakan pembaca layar. */
   .step-nav ol { gap: 6px; padding: 0 8px; }
   .step-tab > * { gap: 6px; min-height: 48px; margin-bottom: 6px; padding: 5px 6px 5px 8px; }
