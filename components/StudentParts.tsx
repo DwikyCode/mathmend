@@ -109,7 +109,7 @@ export function Question({ q, answers, onChange, heading }: { q: StudentQuestion
   return (
     <>
       <div className="sq-card">
-        <h1 ref={heading} tabIndex={-1} style={{ margin: 0, font: "inherit", outline: "none", boxShadow: "none" }}><Boxed text={holdMath(text)} /></h1>
+        <h1 ref={heading} tabIndex={-1}><Boxed text={holdMath(text)} /></h1>
         {q.figure && <FigureView figure={q.figure} />}
       </div>
       <div className={tight ? "sq-opts tight" : "sq-opts"}>
