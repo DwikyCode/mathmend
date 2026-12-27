@@ -110,3 +110,5 @@ a { color: var(--navy); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* Baris yang memuat kotak isian lebih tinggi, supaya kotaknya tidak menimpa baris di atasnya. */
+:is(h1, p, .step-line):has(.box) { line-height: 1.95; }

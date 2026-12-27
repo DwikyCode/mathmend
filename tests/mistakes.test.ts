@@ -1,16 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { numbers } from "@/content/grade-7/blueprint.json";
-import ch1 from "@/content/grade-7/ch1-integers.json";
-import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
 import map from "@/content/grade-7/map.json";
 import { mistakes } from "@/content/grade-7/mistakes.json";
 import references from "@/content/references.json";
 import { checkBlueprint, checkMistakes } from "@/lib/blueprint";
-import { checkItem, evaluate, UNCLEAR } from "@/lib/content-check";
-import { forStudent, getChecks, getVersions, pickQuestionIds, readySkillIds } from "@/lib/content";
-import type { Blueprint, ChapterFile, GradeMap, Item, Mistake, Option, Reference } from "@/lib/types";
+import { checkItem, evaluate, plain, UNCLEAR } from "@/lib/content-check";
+import { files, forStudent, getChecks, getVersions, pickQuestionIds, readySkillIds } from "@/lib/content";
+import type { Blueprint, GradeMap, Item, Mistake, Option, Reference } from "@/lib/types";
 
-const items = ([ch1, ch4] as unknown as ChapterFile[]).flatMap((f) => f.items);
+const items = files.flatMap((f) => f.items);
 const asked = items.filter((i) => i.type !== "bridge");
 const wrong = asked.flatMap((i) => i.options!.filter((o) => o.id !== i.answer).map((o) => ({ ...o, item: i })));
 const refs = references as Record<string, Reference>;
@@ -18,14 +16,14 @@ const copy = (id: string) => structuredClone(items.find((i) => i.id === id)) as 
 const problems = (item: Item) => checkItem(item, map as unknown as GradeMap, mistakes).join();
 
 describe("kesalahan yang dituju setiap pilihan salah", () => {
-  it("setiap pilihan salah di 48 soal punya nama kesalahan, tanpa kecuali", () => {
-    expect([asked.length, wrong.length]).toEqual([48, 144]);
+  it("setiap pilihan salah di 136 soal punya nama kesalahan, tanpa kecuali", () => {
+    expect([asked.length, wrong.length]).toEqual([136, 408]);
     expect(wrong.filter((o) => o.mistake === UNCLEAR).map((o) => `${o.item.id} ${o.id}`)).toEqual([]);
     for (const o of wrong.filter((x) => x.mistake !== UNCLEAR)) expect(mistakes.some((m) => m.id === o.mistake), `${o.item.id} ${o.id}`).toBe(true);
   });
 
   it("angkanya keluar kalau dihitung dengan cara keliru itu", () => {
-    for (const o of wrong.filter((x) => x.how)) expect(evaluate(o.how!), `${o.item.id} ${o.id}`).toEqual(o.value);
+    for (const o of wrong.filter((x) => x.how)) expect(plain(evaluate(o.how!)), `${o.item.id} ${o.id}`).toBe(plain(o.value));
   });
 
   it("satu kesalahan memakai satu nama di versi A dan versi B", () => {

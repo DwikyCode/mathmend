@@ -1,24 +1,22 @@
 import { describe, expect, it } from "vitest";
-import ch1 from "@/content/grade-7/ch1-integers.json";
-import ch4 from "@/content/grade-7/ch4-algebraic-expressions.json";
 import { numbers as blueprint } from "@/content/grade-7/blueprint.json";
 import { checkVersions } from "@/lib/blueprint";
-import { getMap, getVersions, pickQuestionIds } from "@/lib/content";
+import { files, getMap, getVersions, pickQuestionIds } from "@/lib/content";
 import { classResult } from "@/lib/results";
 import { keepAnswers, recordAnswers, scoreAnswers } from "@/lib/scoring";
-import type { Blueprint, ChapterFile, Item } from "@/lib/types";
+import type { Blueprint, Item } from "@/lib/types";
 import { versionsFor } from "@/lib/versions";
 
-const items = ([ch1, ch4] as unknown as ChapterFile[]).flatMap((f) => f.items);
+const items = files.flatMap((f) => f.items);
 const quiz = items.filter((i) => i.type === "quiz");
 const pairs = quiz.filter((i) => i.version === "B").map((b) => [quiz.find((a) => `${a.id}b` === b.id)!, b] as const);
 const compare = (a: Item, b: Item) => checkVersions((blueprint as Blueprint[]).find((n) => n.id === a.id), a, b);
 const squeeze = (s: string) => s.replace(/\s/g, "");
 
 describe("versi A dan B", () => {
-  it("18 nomor, semuanya punya kisi-kisi", () => {
+  it("51 nomor, semuanya punya kisi-kisi", () => {
     expect(pairs.map(([a]) => a.id).sort()).toEqual(blueprint.map((n) => n.id).sort());
-    expect(pairs).toHaveLength(18);
+    expect(pairs).toHaveLength(51);
   });
 
   it.each(pairs.map(([a, b]) => [a.id, a, b] as const))("%s setara", (_, a, b) => expect(compare(a, b)).toEqual([]));
@@ -28,7 +26,8 @@ describe("versi A dan B", () => {
     const examples = getMap(7)!.skills.map((s) => s.example ?? "");
     for (const q of quiz) {
       const sum = q.text_id.match(/(?:hasil|dengan|kotak\?\n)\s*([^=?]+)/)?.[1];
-      if (!sum || !/\d/.test(sum)) continue;
+      // Satu bilangan saja, seperti 2/3 atau 0,7, bukan hitungan.
+      if (!sum || !/[+−×÷]/.test(sum)) continue;
       // Versi B dibandingkan dengan semua bab. Hitungan pendek di versi A, seperti 7 × 8, boleh ada di lembar bab lain.
       const others = items.filter((i) => i !== q && (q.version || i.chapter === q.chapter));
       // −8 + 5 di dalam 20 − 8 + 5 adalah hitungan lain.
