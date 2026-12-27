@@ -16,7 +16,7 @@ export function AppShell({ children, who, demo = false }: { children: ReactNode;
     <div className="app">
       <header className="app-top">
         <nav className="tabs" aria-label={t("nav.menu")}>
-          {demo ? <Link href="/">{t("demo.leave")}</Link> : (
+          {demo ? <Link href="/" className="demo-exit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>{t("demo.leave")}</Link> : (
             <>
               <Link href="/" className="to-home">{t("nav.home")}</Link>
               {who === "admin"
