@@ -9,6 +9,7 @@
   "sheetDone": "Your practice is finished.",
   "whySheet": "Before {chapter}, let’s quickly review {topic}. You will use it in that chapter.",
   "startSheet": "Start practice (10 minutes)",
+  "skipToChecks": "Skip to the last 2 questions",
   "later": "Not now",
   "laterText": "Open the same link again when you are ready.",
   "readyText": "You are ready for the new chapter.",

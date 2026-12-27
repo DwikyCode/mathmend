@@ -10,7 +10,7 @@ type Props = {
   code: string; demo: Demo | null; studentId: string; name: string; chapter: string;
   topicOf: (id: string, inSentence?: boolean) => string;
   sheets: StudentSheet[] | null; onSheets: (sheets: StudentSheet[]) => void;
-  onStart: () => void; onQuiz: () => void; onAgain: () => void;
+  onStart: (/** Hanya di demo: langsung ke dua soal terakhir. */ skip?: boolean) => void; onQuiz: () => void; onAgain: () => void;
 };
 
 /** Yang menunggu siswa: latihan satu materi, menunggu guru, siap ke bab baru, atau semuanya sudah selesai. */
@@ -82,14 +82,15 @@ export function AfterQuiz({ code, demo, studentId, name, chapter, topicOf, sheet
       {trouble && <p className="sq-net off" role="status">{t(trouble)}</p>}
       {skill && !later && (
         <div className="sq-acts">
-          <button type="button" className="btn" onClick={onStart}>{t("startSheet")}</button>
-          <button type="button" className="btn light" onClick={() => setLater(true)}>{t("later")}</button>
+          <button type="button" className="btn" onClick={() => onStart()}>{t("startSheet")}</button>
+          {demo && <button type="button" className="btn light" onClick={() => onStart(true)}>{t("skipToChecks")}</button>}
+          <button type="button" className={demo ? "sq-again" : "btn light"} onClick={() => setLater(true)}>{t("later")}</button>
         </div>
       )}
       {skill && later && (
         <>
           <p role="status"><b>{t("laterText")}</b></p>
-          {!demo && <div className="sq-acts"><button type="button" className="btn light" onClick={onStart}>{t("startSheet")}</button></div>}
+          {!demo && <div className="sq-acts"><button type="button" className="btn light" onClick={() => onStart()}>{t("startSheet")}</button></div>}
         </>
       )}
       {demo && next !== null && (!skill || later) && <DemoNext demo={demo} onAgain={onAgain} />}

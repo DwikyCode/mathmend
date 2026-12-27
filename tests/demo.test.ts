@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { getChecks, getVersions } from "@/lib/content";
 import { buildDemo, demoPractice } from "@/lib/demo";
 import { classInsight } from "@/lib/insight";
-import { guideFor } from "@/lib/demo-guide";
-import { canOpenSheet, canTakeQuiz, classResult, demoTask, doneWith, readersOf } from "@/lib/results";
+import { demoFinished, guideFor, isExample } from "@/lib/demo-guide";
+import { canOpenSheet, canTakeQuiz, classResult, demoTask, doneWith, readersOf, stillWaiting } from "@/lib/results";
 import { scoreAnswers } from "@/lib/scoring";
 import { versionsFor } from "@/lib/versions";
 
@@ -130,6 +130,31 @@ describe("kelas contoh", () => {
     const zaki = result.rows.find((r) => r.name === "Zaki")!;
     expect(guideFor(finished, true, {}, [nanda.id, zaki.id].reverse())).toMatchObject({ step: "end" });
     expect(guideFor([], true, {}, [])).toBeNull();
+  });
+
+  it("demo dianggap selesai tepat saat panduannya sampai di penutup", () => {
+    const nanda = demo.students.find((s) => s.name === "Nanda")!.id;
+    const karangan = demo.bridges.map((b) => ({ ...b, device_key_hash: null }));
+    const opened = (submitted_at: string | null) => [...karangan, { student_id: nanda, skill_id: "distributive-property", answers: {}, correct: submitted_at ? 2 : null, question_count: submitted_at ? 2 : null, started_at: now.toISOString(), submitted_at, device_key_hash: "hp" }];
+    for (const [shared, list, done] of [[false, [], false], [true, karangan, false], [true, opened(null), false], [true, opened(now.toISOString()), true]] as const) {
+      expect(demoFinished(shared, [...list])).toBe(done);
+      const mine = list.filter((o) => o.device_key_hash).map((o) => o.student_id);
+      expect(guideFor(classResult(demo.quiz, demo.students, demo.attempts, [...list]).rows, shared, {}, mine)?.step === "end").toBe(done);
+    }
+  });
+
+  it("panduan hanya untuk kuis contoh, bukan kuis yang dibuat pengunjung", () => {
+    expect(isExample(demo.attempts.map(() => ({ device_key_hash: null })))).toBe(true);
+    expect(isExample([{ device_key_hash: "hp" }])).toBe(false);
+    expect(isExample([])).toBe(false);
+  });
+
+  it("hasil bisa dimuat ulang hanya selama masih ada yang ditunggu", () => {
+    const done = start.rows.filter((r) => r.status === "finished");
+    expect(stillWaiting(start.rows, false)).toBe(true);
+    expect(stillWaiting(done, false)).toBe(false);
+    expect(stillWaiting(done, true)).toBe(true);
+    expect(stillWaiting(done.filter((r) => r.group === "ready"), true)).toBe(false);
   });
 
   it("masih ada siswa yang bisa dicoba untuk kuis dan jembatan", () => {

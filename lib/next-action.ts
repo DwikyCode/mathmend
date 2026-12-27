@@ -24,5 +24,11 @@ export function stepsDone(students: number, quiz: Progress, at: StepNo | null): 
   return done;
 }
 
+/** Langkah yang diberi tanda "Berikutnya": yang pertama belum selesai setelah langkah ini. Latihan baru menyusul setelah ada siswa yang selesai kuis. */
+export function stepNext(students: number, quiz: Progress | null, at: StepNo | null): StepNo | undefined {
+  const done = quiz ? stepsDone(students, quiz, at) : [];
+  return ([1, 2, 3] as const).find((n) => n > (at ?? 0) && !done.includes(n) && (n < 3 || Boolean(quiz?.finished)));
+}
+
 /** Alamat setiap langkah di dalam satu kuis. */
 export const stepPath = (classId: string, quizId: string, step: StepNo) => `/classes/${classId}/quizzes/${quizId}${{ 1: "/share", 2: "", 3: "/bridges" }[step]}`;

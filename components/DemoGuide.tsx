@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import type { Guide, Kept } from "@/lib/demo-guide";
+import { groupOf, type ResultRow } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
+import { DemoButton } from "./DemoButton";
 import { Jump } from "./Icons";
 
 const place = (quizId: string) => `mm:demo:${quizId}`;
@@ -30,8 +32,6 @@ export function useDemoKept(quizId: string): [Kept, (change: Kept) => void] {
 }
 
 type HintProps = {
-  /** Kalimat pembukanya; bawaannya "Coba ini:". */
-  lead?: string;
   /** Arah panah ke bagian yang harus ditekan. Bagian itu sendiri diberi kelas `demo-target`. */
   point?: "up" | "down";
   /** `wide`: hanya di laptop, di baris judul daftar siswa. `phone`: hanya di HP dan tablet. */
@@ -42,9 +42,9 @@ type HintProps = {
 };
 
 /** Satu ajakan di kelas demo. Selalu menempati ruangnya sendiri, jadi tidak pernah menutupi isi halaman. */
-export function Hint({ lead, point, only, jump, children }: HintProps) {
+export function Hint({ point, only, jump, children }: HintProps) {
   const t = useSite();
-  const text = <p><b>{lead ?? t("demo.lead")}</b> {children}</p>;
+  const text = <p><b>{t("demo.lead")}</b> {children}</p>;
   return (
     <aside className={["demo-hint", point, only].filter(Boolean).join(" ")} aria-live="polite">
       {jump ? <a className="demo-jump" href={jump.href}>{text}<Jump to={jump.to} /></a> : text}
@@ -58,24 +58,34 @@ type Props = {
   pattern?: boolean;
 };
 
-/** Ajakan yang tidak menunjuk ke tombol di halaman hasil: tekan satu nama, coba sebagai siswa, lalu penutupnya. */
+/** Ajakan yang tidak menunjuk ke tombol di halaman hasil: tekan satu nama, lalu coba sebagai siswa. */
 export function ResultsHint({ guide, code, only, pattern }: Props) {
   const t = useSite();
-  if (guide.step === "share") return null;
+  if (guide.step === "share" || guide.step === "end") return null;
   if (guide.step === "look") return only === "wide"
     ? <Hint only={only} point="down">{t("demo.look")}</Hint>
     : <Hint only={only} jump={{ to: "down", href: "#students" }}>{t(pattern ? "demo.lookPattern" : "demo.lookBelow", { name: guide.student.name })}</Hint>;
-  const { id, name, group } = guide.student;
-  return guide.step === "try" ? (
+  const { id, name } = guide.student;
+  return (
     <Hint only={only}>
       {t("demo.try", { name })}
       {/* Dibuka di tab yang sama: tombol di akhir latihan kembali ke halaman ini dengan hasil terbaru. */}
       <a href={`/q/${code}#${id}`} className="btn">{t("demo.tryAs", { name })}</a>
     </Hint>
-  ) : (
-    <Hint only={only} lead={t("demo.end")}>
-      {t("demo.moved", { name, group: t(`group.${group}`) })}
-      <Link href="/classes/new" className="btn">{t("demo.own")}</Link>
-    </Hint>
+  );
+}
+
+/** Penutup demo: paling atas dan selebar halaman, dengan gaya yang berbeda dari ajakan biasa. */
+export function DemoEnd({ student: { name, group, result } }: { student: ResultRow }) {
+  const t = useSite();
+  const moved = group !== groupOf(result?.level ?? null, null);
+  return (
+    <section className="demo-end" aria-live="polite">
+      <p><b>{t("demo.end")}</b> {t(moved ? "demo.moved" : "demo.stayed", { name, group: t(`group.${group}`) })}</p>
+      <div>
+        <Link href="/classes/new" className="btn">{t("demo.own")}</Link>
+        <DemoButton fresh className="link">{t("demo.again")}</DemoButton>
+      </div>
+    </section>
   );
 }

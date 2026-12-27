@@ -2,23 +2,27 @@
 
 import Link from "next/link";
 import { useEffect, useState, useTransition, type ReactNode } from "react";
-import { setQuizOpen, setStartSkill } from "@/app/actions";
+import { setStartSkill } from "@/app/actions";
 import { guideFor } from "@/lib/demo-guide";
 import { pick, useLang } from "@/lib/i18n";
-import type { Insight as ClassInsight } from "@/lib/insight";
+import type { Insight as ClassInsight, PatternView } from "@/lib/insight";
 import type { quizLabels } from "@/lib/labels";
 import { stepPath } from "@/lib/next-action";
-import { GROUPS, OUTCOMES, type ClassResult } from "@/lib/results";
+import { OUTCOMES, stillWaiting, type ClassResult } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import type { Tally } from "@/lib/support";
-import { CopyButton } from "./CopyButton";
-import { Hint, ResultsHint, useDemoKept } from "./DemoGuide";
-import { Insight } from "./Insight";
+import { DemoEnd, Hint, ResultsHint, useDemoKept } from "./DemoGuide";
+import { HowText, Insight, OtherPatterns } from "./Insight";
+import { QuizAct } from "./QuizAct";
 import { StudentList } from "./StudentList";
 import { useTopic } from "./Topic";
 
 type Props = {
-  classId: string; quizId: string; code: string; isOpen: boolean; isSample: boolean;
+  classId: string; quizId: string; code: string; isOpen: boolean;
+  /** Kelas demo. */
+  isDemo: boolean;
+  /** Kuis contoh di kelas demo, jadi panduannya tampil. Kuis buatan pengunjung sendiri tidak dipandu. */
+  isSample: boolean;
   /** Latihannya sudah dibagikan. */
   shared: boolean;
   labels: ReturnType<typeof quizLabels>; result: ClassResult;
@@ -28,33 +32,41 @@ type Props = {
   mine: string[];
 };
 /** Panduan demo di kepala halaman; `point` berarti tombol utamanya yang harus ditekan. */
-type Shown = Props & { hint?: ReactNode; point?: boolean; /** Kalau ada pola kelas: ajakan di dalam kotak pola, dan di bawah tombol utama. */ look?: ReactNode; next?: ReactNode };
+type Shown = Props & { hint?: ReactNode; point?: boolean; /** Panduan demo masih meminta hal lain, jadi tombol ini belum menjadi ajakan utama. */ calm?: boolean; /** Kalau ada pola kelas: ajakan di dalam kotak pola, dan di bawah tombol utama. */ look?: ReactNode; next?: ReactNode };
 
 const percent = ({ correct, of }: Tally) => (of ? Math.round((correct * 100) / of) : 0);
 
-/** Angka di balik kesimpulan kelas, tertutup sampai guru membukanya. */
-function Details({ labels, result: { topics, outcomes } }: Pick<Props, "labels" | "result">) {
+/** Semua rincian di balik kesimpulan kelas, dalam satu bagian yang tertutup: nilai per materi, pola lain, dan cara membacanya. */
+function Details({ labels, result: { topics, outcomes }, others, practiced, pattern }: Pick<Props, "labels" | "result"> & { others: PatternView[]; practiced: boolean; pattern: boolean }) {
   const t = useSite();
   const topic = useTopic(labels);
   return (
     <details className="fold class-detail">
       <summary>{t("results.more")}</summary>
-      <ul className="topics">
-        {topics.map((x) => (
-          <li key={x.skill}>
-            <span>{topic(x.skill)}</span>
-            <span className="num">{t("results.topic", { p: percent(x) })}</span>
-            <span className="meter" aria-hidden="true"><i style={{ width: `${percent(x)}%` }} /></span>
-          </li>
-        ))}
-      </ul>
-      <p className="muted small">{t("results.estimate")}{OUTCOMES.some((o) => outcomes[o] > 0) && ` ${t("after.note")}`}</p>
+      <section>
+        <h2>{t("results.topics")}</h2>
+        <ul className="topics">
+          {topics.map((x) => (
+            <li key={x.skill}>
+              <span>{topic(x.skill)}</span>
+              <span className="num">{t("results.topic", { p: percent(x) })}</span>
+              <span className="meter" aria-hidden="true"><i style={{ width: `${percent(x)}%` }} /></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <OtherPatterns patterns={others} practiced={practiced} />
+      <section className="muted small">
+        <h2>{t("insight.how")}</h2>
+        {pattern && <HowText />}
+        <p>{t("results.estimate")}{OUTCOMES.some((o) => outcomes[o] > 0) && ` ${t("after.note")}`}</p>
+      </section>
     </details>
   );
 }
 
 /** Kesimpulan kelas: apa yang sudah terjadi, apa artinya, dan satu tombol ke langkah berikutnya. */
-function Verdict({ classId, quizId, isSample, shared, labels, result, insight, hint, point, look, next }: Shown) {
+function Verdict({ classId, quizId, isDemo, isSample, shared, labels, result, insight, hint, point, calm, look, next }: Shown) {
   const t = useSite();
   const { lang } = useLang();
   const topic = useTopic(labels);
@@ -87,19 +99,16 @@ function Verdict({ classId, quizId, isSample, shared, labels, result, insight, h
           <p className="verdict-near">{t("results.near", { topics: near })} <button type="button" className="link" disabled={busy} onClick={change}>{t("results.change")}</button></p>
         )}
         {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
-        <Insight patterns={insight.patterns} practiced={practiced > 0} hint={look} />
+        <Insight main={insight.patterns[0]} practiced={practiced > 0} hint={look} />
       </div>
       <div className="verdict-act">
-        <Link href={stepPath(classId, quizId, 3)} className={shared ? "btn light" : point ? "btn demo-target" : "btn"}>{t(shared ? "results.seePractice" : "next.practice")}</Link>
+        <Link href={stepPath(classId, quizId, 3)} className={shared || calm ? "btn light" : point ? "btn demo-target" : "btn"}>{t(shared ? "results.seePractice" : "next.practice")}</Link>
+        {shared && !isDemo && <Link href={`/classes/${classId}/new-quiz`} className="link">{t("quizzes.new")}</Link>}
         {next}
         {point && <Hint point="up" only={insight.patterns.length ? "phone" : undefined}>{t("demo.press", { button: t("next.practice") })}</Hint>}
       </div>
       {hint}
-      {/* Jumlah per kelompok, sekaligus jalan pintas ke kelompoknya. */}
-      <ul className="tallies">
-        {GROUPS.filter((g) => groups[g] > 0).map((g) => <li key={g}><a href={`#${g}`}><strong className="num">{groups[g]}</strong><span className={`level ${g}`}>{t(`group.${g}`)}</span></a></li>)}
-      </ul>
-      <Details labels={labels} result={result} />
+      <Details labels={labels} result={result} others={insight.patterns.slice(1)} practiced={practiced > 0} pattern={insight.patterns.length > 0} />
     </section>
   );
 }
@@ -107,21 +116,13 @@ function Verdict({ classId, quizId, isSample, shared, labels, result, insight, h
 /** Belum cukup siswa yang selesai, jadi belum ada kesimpulan: yang dibutuhkan kelas adalah link kuisnya. */
 function Waiting({ classId, quizId, code, isOpen, result: { counts, rows } }: Props) {
   const t = useSite();
-  const [busy, begin] = useTransition();
-  const [failed, setFailed] = useState(false);
-  const reopen = () => begin(async () => setFailed(Boolean((await setQuizOpen(classId, quizId, true)).problem)));
   return (
     <section className="verdict">
       <div className="verdict-text">
         <h1>{!rows.length ? t("students.empty") : counts.finished ? t("results.few", { n: counts.finished, total: rows.length }) : t("classes.none")}</h1>
         {rows.length > 0 && <p>{t(isOpen ? "results.fewText" : "quiz.closedText")}</p>}
-        {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
       </div>
-      <div className="verdict-act">
-        {!rows.length ? <Link href={`/classes/${classId}/students`} className="btn">{t("students.add")}</Link>
-          : isOpen ? <CopyButton path={`/q/${code}`} label="quiz.copy" />
-          : <button type="button" className="btn" disabled={busy} onClick={reopen}>{t("quiz.reopen")}</button>}
-      </div>
+      <div className="verdict-act"><QuizAct classId={classId} quizId={quizId} code={code} isOpen={isOpen} total={rows.length} /></div>
     </section>
   );
 }
@@ -142,10 +143,12 @@ export function Results(props: Props) {
   const above = (only: "wide" | "phone") => guide?.step === "share" && <Hint only={only} jump={{ to: "up", href: "#summary" }}>{t("demo.pressAbove", { button: t("next.practice") })}</Hint>;
   return (
     <div className="rise">
-      {result.enough ? <Verdict {...props} hint={hint("phone")} point={guide?.step === "share"} look={guide?.step === "look" && near} next={guide?.step !== "look" && near} /> : <Waiting {...props} />}
+      {guide?.step === "end" && <DemoEnd student={guide.student} />}
+      {result.enough ? <Verdict {...props} hint={hint("phone")} point={guide?.step === "share"} calm={guide?.step === "look"} look={guide?.step === "look" && near} next={guide?.step === "try" && near} /> : <Waiting {...props} />}
       {result.rows.length > 0 && (
         <StudentList
           classId={classId} quizId={quizId} labels={labels} result={result} shared={shared} wrong={props.insight.wrong}
+          refresh={!isSample && stillWaiting(result.rows, shared)}
           hint={pattern ? above("wide") : hint("wide")} after={above("phone")}
           look={guide?.step === "look" ? { id: guide.student.id, done: () => keep({ looked: true }) } : undefined}
         />

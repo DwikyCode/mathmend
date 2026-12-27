@@ -28,6 +28,8 @@ export function StudentPage({ sheets: shared, topics, ...quiz }: Props) {
   const [reader, setReader] = useState<string | null>(null);
   /** Siswa itu sudah menekan "Mulai latihan". */
   const [started, setStarted] = useState(false);
+  /** Pengunjung demo memilih langsung ke dua soal terakhir. */
+  const [skip, setSkip] = useState(false);
   const [suggested, setSuggested] = useState<string | null>(null);
 
   useEffect(() => setSheets(shared), [shared]);
@@ -64,7 +66,7 @@ export function StudentPage({ sheets: shared, topics, ...quiz }: Props) {
   if (!reader) return <StudentQuiz {...quiz} sheetOpen={sheets !== null} suggested={suggested} onDone={finishQuiz} onSheet={setReader} topicOf={topicOf} />;
   const common = { code, demo, studentId: reader, name: students.find((s) => s.id === reader)?.name ?? "", topicOf, onQuiz: () => restart(reader), onAgain: () => restart(null) };
   if (!started || !sheets) {
-    return <AfterQuiz key={reader} {...common} chapter={pick(title, "short", lang)} sheets={sheets} onSheets={setSheets} onStart={() => setStarted(true)} />;
+    return <AfterQuiz key={reader} {...common} chapter={pick(title, "short", lang)} sheets={sheets} onSheets={setSheets} onStart={(toChecks = false) => { setSkip(toChecks); setStarted(true); }} />;
   }
-  return <StudentBridge key={reader} {...common} sheets={sheets} onClosed={() => { setStarted(false); setSheets(null); }} onDone={refreshNames} />;
+  return <StudentBridge key={reader} {...common} sheets={sheets} skip={skip} onClosed={() => { setStarted(false); setSheets(null); }} onDone={refreshNames} />;
 }

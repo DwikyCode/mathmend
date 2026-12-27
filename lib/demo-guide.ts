@@ -1,6 +1,17 @@
 // Panduan kelas demo di halaman hasil: satu ajakan dalam satu waktu, dan yang berikutnya muncul setelah yang ini selesai.
 import { canOpenSheet, type ResultRow } from "./results.ts";
 
+type Opened = { student_id: string; device_key_hash: string | null; submitted_at: string | null };
+
+/** Kuis contoh, bukan kuis yang dibuat pengunjung sendiri di kelas demo: hanya data karangan yang tidak punya kunci HP. */
+export const isExample = (attempts: { device_key_hash: string | null }[]) => attempts.some((a) => !a.device_key_hash);
+
+/** Pengunjung sudah menyelesaikan latihan satu siswa, jadi panduannya sudah sampai di penutup. Sama dengan langkah "end" di `guideFor`. */
+export function demoFinished(shared: boolean, opened: Opened[]): boolean {
+  const mine = new Set(opened.filter((o) => o.device_key_hash).map((o) => o.student_id));
+  return shared && [...mine].some((id) => opened.every((o) => o.student_id !== id || o.submitted_at));
+}
+
 /** Yang sudah dilakukan pengunjung, diingat di browsernya. */
 export type Kept = {
   /** Sudah menekan satu nama. */

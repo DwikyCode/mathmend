@@ -1,6 +1,7 @@
 import { Bridges } from "@/components/Bridges";
 import { ClassHead } from "@/components/ClassHead";
 import { classDb, listAttempts, listBridgeAttempts, listStudents, requireClass, requireQuiz } from "@/lib/data";
+import { isExample } from "@/lib/demo-guide";
 import { quizLabels } from "@/lib/labels";
 import { pageTitle } from "@/lib/lang";
 import { classResult } from "@/lib/results";
@@ -20,7 +21,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; q
       <ClassHead classId={id} quizId={quiz.id} at={3} />
       <main className="panel">
         <Bridges
-          classId={id} quizId={quiz.id} code={quiz.code} isOpen={quiz.bridge_open} quizOpen={quiz.is_open} isSample={room.is_sample}
+          classId={id} quizId={quiz.id} code={quiz.code} isOpen={quiz.bridge_open} quizOpen={quiz.is_open} isSample={room.is_sample && isExample(attempts)}
           labels={quizLabels(quiz)} result={classResult(quiz, students, attempts, opened)} sheets={sheets}
         />
       </main>

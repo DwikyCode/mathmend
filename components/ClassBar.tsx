@@ -13,7 +13,7 @@ type Props = {
   total: number; quizzes: QuizCard[]; quiz: QuizCard | null; at: StepNo | "students" | "new";
 };
 
-/** Satu baris: nama kelas, bab yang bisa diganti, dan daftar siswa. */
+/** Satu baris: nama kelas, bab yang bisa diganti, dan daftar siswa. Di demo cukup nama babnya. */
 export function ClassBar({ room, total, quizzes, quiz, at }: Props) {
   const t = useSite();
   const { lang } = useLang();
@@ -22,11 +22,13 @@ export function ClassBar({ room, total, quizzes, quiz, at }: Props) {
     const next = nextAction(total, q);
     return stepPath(room.id, q.id, typeof next === "number" ? next : 1);
   };
+  const choosable = !room.isSample && quizzes.length > 0;
   return (
     <nav className="class-bar" aria-label={t("nav.class", { name: room.name })}>
       <b className="class-name" title={room.name}>{room.name}</b>
       {room.isSample && <span className="tag demo-tag">{t("demo.tag")}</span>}
-      {quizzes.length > 0 && (
+      {!choosable && quiz && <span className="bar-chapter">{pick(quiz, "title", lang)}</span>}
+      {choosable && (
         <Menu className="chapters" label={quiz ? <><span className="long">{pick(quiz, "title", lang)}</span><span className="brief">{pick(quiz, "short", lang)}</span></> : t("nq.title")}>
           <ul>
             {quizzes.map((q) => (
@@ -37,11 +39,11 @@ export function ClassBar({ room, total, quizzes, quiz, at }: Props) {
                 </Link>
               </li>
             ))}
-            <li><Link href={`${base}/new-quiz`} className="more-link">+ {t("quizzes.other")}</Link></li>
+            <li><Link href={`${base}/new-quiz`} className="more-link">+ {t("quizzes.new")}</Link></li>
           </ul>
         </Menu>
       )}
-      <Link href={`${base}/students`} className="bar-link" aria-current={at === "students" ? "page" : undefined}>{t("nav.students")}</Link>
+      {!room.isSample && <Link href={`${base}/students`} className="bar-link" aria-current={at === "students" ? "page" : undefined}>{t("nav.students")}</Link>}
       {room.isSample && (
         <span className="demo-note">
           <span>{t("demo.bar")}</span>
