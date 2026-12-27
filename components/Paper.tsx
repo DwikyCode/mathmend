@@ -10,10 +10,10 @@ import { useSite } from "@/lib/site-text";
 import type { Skill } from "@/lib/types";
 
 type Row = { id: string; name: string; /** Nilai dari kertas yang sudah tersimpan. */ scores: Scores | null; /** Siswa ini memakai link, jadi nilainya tidak diketik. */ link: "done" | "now" | null };
-type Props = { classId: string; quizId: string; skills: Skill[]; /** Jumlah soal setiap materi. */ most: number; students: Row[] };
+type Props = { classId: string; quizId: string; skills: Skill[]; /** Jumlah soal setiap materi. */ most: number; students: Row[]; /** Tombol "Foto jawaban" sudah dinyalakan. */ photo: boolean };
 
 /** Satu baris per siswa, satu angka per materi. Setelah angkanya diketik, kursor pindah sendiri ke kotak berikutnya. */
-export function Paper({ classId, quizId, skills, most, students }: Props) {
+export function Paper({ classId, quizId, skills, most, students, photo }: Props) {
   const t = useSite();
   const { lang } = useLang();
   const ids = skills.map((s) => s.id);
@@ -66,7 +66,7 @@ export function Paper({ classId, quizId, skills, most, students }: Props) {
       <div>
         <h1>{t("paper.title")}</h1>
         <p className="muted">{t("paper.lead", { n: most })}</p>
-        <Link href={`${stepPath(classId, quizId, 2)}/paper/photo`} className="btn light photo-link">{t("photo.title")}</Link>
+        {photo && <Link href={`${stepPath(classId, quizId, 2)}/paper/photo`} className="btn light photo-link">{t("photo.title")}</Link>}
       </div>
       <ol className="legend" aria-hidden="true">{skills.map((s) => <li key={s.id}>{pick(s, "short", lang)}</li>)}</ol>
       <table>

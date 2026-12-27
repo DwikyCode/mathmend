@@ -7,6 +7,7 @@ import { teacherAccess } from "@/lib/auth";
 import { cleanSheet, originalSheet } from "@/lib/bridge";
 import { getBridge, getMap, getQuestions, GRADES_READY, pickQuestionIds, readySkillIds } from "@/lib/content";
 import { isId, listAttempts, listBridgeAttempts, listBridgeEdits, listStudents, ownClass, requireQuiz } from "@/lib/data";
+import { photoAnswers } from "@/lib/features";
 import { demoPractice } from "@/lib/demo";
 import { isExample } from "@/lib/demo-guide";
 import { openDemoClass } from "@/lib/demo-open";
@@ -246,6 +247,7 @@ export async function savePaper(classId: string, quizId: string, sent: unknown):
 export async function savePhoto(classId: string, quizId: string, studentId: string, letters: string[]): Promise<Result & { correct?: number }> {
   let correct = 0;
   const result = await attempt(async () => {
+    if (!photoAnswers()) return { problem: "gone" };
     const owned = await ownClass(classId);
     if (!owned || !isId(quizId) || !isId(studentId)) return { problem: "gone" };
     const quiz = must(await owned.via.from("quizzes").select("question_ids").eq("id", quizId).eq("class_id", owned.id).maybeSingle()) as { question_ids: string[] } | null;

@@ -1,12 +1,15 @@
+import { notFound } from "next/navigation";
 import { ClassHead } from "@/components/ClassHead";
 import { PhotoAnswers } from "@/components/PhotoAnswers";
 import { classDb, listAttempts, listStudents, requireQuiz } from "@/lib/data";
+import { photoAnswers } from "@/lib/features";
 import { quizLabels } from "@/lib/labels";
 import { pageTitle } from "@/lib/lang";
 
 export const generateMetadata = pageTitle("photo.title");
 
 export default async function Page({ params }: { params: Promise<{ id: string; quizId: string }> }) {
+  if (!photoAnswers()) notFound();
   const { id, quizId } = await params;
   const quiz = await requireQuiz(id, quizId);
   const via = await classDb(id);

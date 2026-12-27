@@ -1,6 +1,7 @@
 import { ClassHead } from "@/components/ClassHead";
 import { Paper } from "@/components/Paper";
 import { classDb, listAttempts, listStudents, requireQuiz } from "@/lib/data";
+import { photoAnswers } from "@/lib/features";
 import { quizLabels } from "@/lib/labels";
 import { pageTitle } from "@/lib/lang";
 
@@ -18,7 +19,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; q
   return (
     <>
       <ClassHead classId={id} quizId={quiz.id} at={1} />
-      <main className="panel"><Paper classId={id} quizId={quiz.id} skills={quizLabels(quiz).skills} most={quiz.question_ids.length / quiz.skill_ids.length} students={rows} /></main>
+      <main className="panel"><Paper classId={id} quizId={quiz.id} skills={quizLabels(quiz).skills} most={quiz.question_ids.length / quiz.skill_ids.length} students={rows} photo={photoAnswers()} /></main>
     </>
   );
 }
