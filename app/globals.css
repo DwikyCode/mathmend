@@ -65,9 +65,11 @@ a { color: var(--navy); }
 .fig-table thead th { background: var(--tint); font-weight: 700; }
 .fig-table td, .fig-table thead th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 /* Pecahan bersusun, misalnya 3/4 */
-.frac { position: relative; display: inline-block; margin: 0 .12em; font-size: .82em; line-height: 1.15; text-align: center; vertical-align: middle; white-space: nowrap; }
+.frac { position: relative; display: inline-block; margin: 0 .12em; font-size: .9em; line-height: 1.2; text-align: center; vertical-align: middle; white-space: nowrap; }
 .frac > span { display: block; padding: 0 .2em; }
 .frac > span:last-child { border-top: 2px solid currentColor; }
+.frac .box { display: inline-block; margin: 2px 0 3px; padding: 0 .5em; line-height: 1.25; }
+.hold { white-space: nowrap; }
 .frac > i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* Susunan ke bawah */
 .colsum { display: grid; width: max-content; margin: 0 auto 14px; font-size: 28px; line-height: 1.25; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }

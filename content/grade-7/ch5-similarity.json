@@ -4,7 +4,7 @@
   "items": [
     {
       "id": "g7-ch5-ang-q1", "grade": 7, "chapter": "g7-ch5", "skill": "angle-measure", "type": "quiz", "order": 1,
-      "text_en": "What is the size of the angle between the two lines?", "text_id": "Berapa besar sudut di antara kedua garis?",
+      "text_en": "What is the size of the colored angle?", "text_id": "Berapa besar sudut yang diwarnai?",
       "figure": { "type": "protractor", "from": 20, "to": 80 },
       "options": [
         { "id": "a", "value": 80, "text_en": "80°", "text_id": "80°", "mistake": "ang-reads-one-side", "how": "80" },
@@ -20,7 +20,7 @@
     },
     {
       "id": "g7-ch5-ang-q1b", "grade": 7, "chapter": "g7-ch5", "skill": "angle-measure", "type": "quiz", "order": 1, "version": "B",
-      "text_en": "What is the size of the angle between the two lines?", "text_id": "Berapa besar sudut di antara kedua garis?",
+      "text_en": "What is the size of the colored angle?", "text_id": "Berapa besar sudut yang diwarnai?",
       "figure": { "type": "protractor", "from": 30, "to": 80 },
       "options": [
         { "id": "a", "value": 110, "text_en": "110°", "text_id": "110°", "mistake": "ang-adds-readings", "how": "30 + 80" },
@@ -124,7 +124,7 @@
           "text_en": "140° is larger than 90° and smaller than 180°.\nSo it is an obtuse angle.",
           "text_id": "140° lebih besar dari 90° dan lebih kecil dari 180°.\nJadi sudut itu tumpul.",
           "calc": [{ "expr": "between(90, 180, 140, 40)", "value": 140 }] },
-        { "kind": "try", "text_en": "What is the size of the angle between the two lines?", "text_id": "Berapa besar sudut di antara kedua garis?",
+        { "kind": "try", "text_en": "What is the size of the colored angle?", "text_id": "Berapa besar sudut yang diwarnai?",
           "figure": { "type": "protractor", "from": 10, "to": 70 },
           "answer_en": "70° − 10° = 60°.", "answer_id": "70° − 10° = 60°.",
           "calc": [{ "expr": "70 - 10", "value": 60 }] },
@@ -139,7 +139,7 @@
     },
     {
       "id": "g7-ch5-ang-c1", "grade": 7, "chapter": "g7-ch5", "skill": "angle-measure", "type": "check", "order": 1,
-      "text_en": "What is the size of the angle between the two lines?", "text_id": "Berapa besar sudut di antara kedua garis?",
+      "text_en": "What is the size of the colored angle?", "text_id": "Berapa besar sudut yang diwarnai?",
       "figure": { "type": "protractor", "from": 40, "to": 150 },
       "options": [
         { "id": "a", "value": 150, "text_en": "150°", "text_id": "150°", "mistake": "ang-reads-one-side", "how": "150" },
@@ -203,7 +203,7 @@
     },
     {
       "id": "g7-ch5-alt-q2", "grade": 7, "chapter": "g7-ch5", "skill": "angle-line-triangle", "type": "quiz", "order": 2,
-      "text_en": "Two angles of a triangle are 45° and 65°.\nWhat is the size of the third angle?", "text_id": "Dua sudut sebuah segitiga besarnya 45° dan 65°.\nBerapa besar sudut ketiganya?",
+      "text_en": "Two angles of a triangle are 45° and 65°.\nWhat is the size of the third angle?", "text_id": "Dua sudut sebuah segitiga besarnya 45° dan 65°.\nBerapa besar sudut yang ketiga?",
       "figure": { "type": "angles", "shape": "triangle", "parts": [45, 65, null] },
       "options": [
         { "id": "a", "value": 70, "text_en": "70°", "text_id": "70°" },
@@ -220,7 +220,7 @@
     },
     {
       "id": "g7-ch5-alt-q2b", "grade": 7, "chapter": "g7-ch5", "skill": "angle-line-triangle", "type": "quiz", "order": 2, "version": "B",
-      "text_en": "Two angles of a triangle are 40° and 75°.\nWhat is the size of the third angle?", "text_id": "Dua sudut sebuah segitiga besarnya 40° dan 75°.\nBerapa besar sudut ketiganya?",
+      "text_en": "Two angles of a triangle are 40° and 75°.\nWhat is the size of the third angle?", "text_id": "Dua sudut sebuah segitiga besarnya 40° dan 75°.\nBerapa besar sudut yang ketiga?",
       "figure": { "type": "angles", "shape": "triangle", "parts": [40, 75, null] },
       "options": [
         { "id": "a", "value": 245, "text_en": "245°", "text_id": "245°", "mistake": "alt-uses-full-turn", "how": "360 - 40 - 75" },
@@ -288,7 +288,7 @@
         { "kind": "example", "heading_en": "Example: a triangle with angles of 55° and 80°", "heading_id": "Contoh: segitiga dengan sudut 55° dan 80°",
           "figure": { "type": "angles", "shape": "triangle", "parts": [55, 80, null] },
           "text_en": "Add the two angles: 55° + 80° = 135°.\nSubtract from 180°: 180° − 135° = 45°.\nSo the third angle is 45°.",
-          "text_id": "Jumlahkan kedua sudutnya: 55° + 80° = 135°.\nKurangkan dari 180°: 180° − 135° = 45°.\nJadi sudut ketiganya 45°.",
+          "text_id": "Jumlahkan kedua sudutnya: 55° + 80° = 135°.\nKurangkan dari 180°: 180° − 135° = 45°.\nJadi sudut yang ketiga 45°.",
           "calc": [{ "expr": "55 + 80", "value": 135 }, { "expr": "180 - 55 - 80", "value": 45 }] },
         { "kind": "example", "heading_en": "Example: a right triangle", "heading_id": "Contoh: segitiga siku-siku",
           "figure": { "type": "angles", "shape": "triangle", "parts": [90, 20, null] },
@@ -299,7 +299,7 @@
           "figure": { "type": "angles", "shape": "line", "parts": [75, null] },
           "answer_en": "180° − 75° = 105°.", "answer_id": "180° − 75° = 105°.",
           "calc": [{ "expr": "180 - 75", "value": 105 }] },
-        { "kind": "try", "text_en": "Two angles of a triangle are 70° and 60°. What is the size of the third angle?", "text_id": "Dua sudut sebuah segitiga besarnya 70° dan 60°. Berapa besar sudut ketiganya?",
+        { "kind": "try", "text_en": "Two angles of a triangle are 70° and 60°. What is the size of the third angle?", "text_id": "Dua sudut sebuah segitiga besarnya 70° dan 60°. Berapa besar sudut yang ketiga?",
           "figure": { "type": "angles", "shape": "triangle", "parts": [70, 60, null] },
           "answer_en": "70° + 60° = 130°.\n180° − 130° = 50°.", "answer_id": "70° + 60° = 130°.\n180° − 130° = 50°.",
           "calc": [{ "expr": "180 - 70 - 60", "value": 50 }] },
@@ -309,13 +309,13 @@
           "calc": [{ "expr": "180 - 90 - 40", "value": 50 }] },
         { "kind": "next", "heading_en": "You will use this in Chapter 5: Similarity", "heading_id": "Nanti dipakai di Bab 5: Kesebangunan",
           "text_en": "In Similarity, you check whether two triangles have the same angles.\nBoth triangles have an angle of 50° and an angle of 70°.\nThen the third angle is the same too: 180° − 50° − 70° = 60°.\nSo the two triangles are similar.",
-          "text_id": "Di bab Kesebangunan, kamu mengecek apakah sudut dua segitiga sama.\nKedua segitiga punya sudut 50° dan sudut 70°.\nSudut ketiganya pasti juga sama: 180° − 50° − 70° = 60°.\nJadi kedua segitiga itu sebangun." }
+          "text_id": "Di bab Kesebangunan, kamu mengecek apakah sudut dua segitiga sama.\nKedua segitiga punya sudut 50° dan sudut 70°.\nSudut yang ketiga pasti juga sama: 180° − 50° − 70° = 60°.\nJadi kedua segitiga itu sebangun." }
       ],
       "status": "auto_passed", "source": "draft"
     },
     {
       "id": "g7-ch5-alt-c1", "grade": 7, "chapter": "g7-ch5", "skill": "angle-line-triangle", "type": "check", "order": 1,
-      "text_en": "Three angles make a straight line. Two of them are 40° and 80°.\nWhat is the size of the third angle?", "text_id": "Tiga sudut membentuk garis lurus. Dua di antaranya 40° dan 80°.\nBerapa besar sudut ketiganya?",
+      "text_en": "Three angles make a straight line. Two of them are 40° and 80°.\nWhat is the size of the third angle?", "text_id": "Tiga sudut membentuk garis lurus. Dua di antaranya 40° dan 80°.\nBerapa besar sudut yang ketiga?",
       "figure": { "type": "angles", "shape": "line", "parts": [40, 80, null] },
       "options": [
         { "id": "a", "value": 120, "text_en": "120°", "text_id": "120°", "mistake": "alt-stops-at-sum", "how": "40 + 80" },
@@ -332,7 +332,7 @@
     },
     {
       "id": "g7-ch5-alt-c2", "grade": 7, "chapter": "g7-ch5", "skill": "angle-line-triangle", "type": "check", "order": 2,
-      "text_en": "Two angles of a triangle are 30° and 95°.\nWhat is the size of the third angle?", "text_id": "Dua sudut sebuah segitiga besarnya 30° dan 95°.\nBerapa besar sudut ketiganya?",
+      "text_en": "Two angles of a triangle are 30° and 95°.\nWhat is the size of the third angle?", "text_id": "Dua sudut sebuah segitiga besarnya 30° dan 95°.\nBerapa besar sudut yang ketiga?",
       "figure": { "type": "angles", "shape": "triangle", "parts": [30, 95, null] },
       "options": [
         { "id": "a", "value": 150, "text_en": "150°", "text_id": "150°", "mistake": "alt-subtracts-one", "how": "180 - 30" },
@@ -479,8 +479,8 @@
         { "kind": "try", "text_en": "The ratio of girls to boys is 4 : 3. There are 20 girls. How many boys are there?", "text_id": "Rasio siswa perempuan dan laki-laki adalah 4 : 3. Ada 20 siswa perempuan. Berapa banyak siswa laki-lakinya?",
           "answer_en": "One part is 20 ÷ 4 = 5.\nThe boys are 3 parts: 3 × 5 = 15.", "answer_id": "Satu bagian 20 ÷ 4 = 5.\nSiswa laki-laki 3 bagian: 3 × 5 = 15.",
           "calc": [{ "expr": "3 * 20 / 4", "value": 15 }] },
-        { "kind": "try", "text_en": "36 marbles are shared in the ratio 5 : 4. How many marbles are in each share?", "text_id": "36 kelereng dibagi dengan rasio 5 : 4. Berapa kelereng di setiap bagiannya?",
-          "answer_en": "Count the parts: 5 + 4 = 9.\nOne part is 36 ÷ 9 = 4.\nFirst share: 5 × 4 = 20.\nSecond share: 4 × 4 = 16.", "answer_id": "Hitung banyaknya bagian: 5 + 4 = 9.\nSatu bagian 36 ÷ 9 = 4.\nBagian pertama: 5 × 4 = 20.\nBagian kedua: 4 × 4 = 16.",
+        { "kind": "try", "text_en": "Two children share 36 marbles in the ratio 5 : 4. How many marbles does each child get?", "text_id": "Dua anak membagi 36 kelereng dengan rasio 5 : 4. Berapa kelereng yang didapat setiap anak?",
+          "answer_en": "Count the parts: 5 + 4 = 9.\nOne part is 36 ÷ 9 = 4.\nFirst child: 5 × 4 = 20.\nSecond child: 4 × 4 = 16.", "answer_id": "Hitung banyaknya bagian: 5 + 4 = 9.\nSatu bagian 36 ÷ 9 = 4.\nAnak pertama: 5 × 4 = 20.\nAnak kedua: 4 × 4 = 16.",
           "calc": [{ "expr": "5 * 36 / 9", "value": 20 }, { "expr": "4 * 36 / 9", "value": 16 }] },
         { "kind": "next", "heading_en": "You will use this in Chapter 5: Similarity", "heading_id": "Nanti dipakai di Bab 5: Kesebangunan",
           "text_en": "In Similarity, matching sides have the same ratio.\nA small triangle has sides of 3 cm and 4 cm. In the large one, the 3 cm side becomes 6 cm.\nThe ratio is 3 : 6 = 1 : 2.\nSo the 4 cm side becomes 4 × 2 = 8 cm.",

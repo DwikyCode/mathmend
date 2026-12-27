@@ -4,9 +4,11 @@ import { NumberLine } from "./NumberLine";
 import { useStudent } from "./SheetBody";
 
 type Point = [number, number];
+/** Dibulatkan supaya hasilnya sama persis di server dan di browser. */
+const tidy = (n: number) => Math.round(n * 10) / 10;
 const rad = (deg: number) => (deg * Math.PI) / 180;
 /** Titik berjarak `r` dari pusat, `deg` derajat dari arah kanan, berlawanan arah jarum jam. */
-const at = ([x, y]: Point, r: number, deg: number): Point => [x + r * Math.cos(rad(deg)), y - r * Math.sin(rad(deg))];
+const at = ([x, y]: Point, r: number, deg: number): Point => [tidy(x + r * Math.cos(rad(deg))), tidy(y - r * Math.sin(rad(deg)))];
 const xy = (p: Point) => p.map((n) => n.toFixed(1)).join(" ");
 const wedge = (c: Point, r: number, from: number, to: number) => `M${xy(c)}L${xy(at(c, r, from))}A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 0 ${xy(at(c, r, to))}Z`;
 

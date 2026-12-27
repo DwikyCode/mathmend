@@ -293,7 +293,7 @@
           "text_en": "One part: 18 ÷ 3 = 6.\nTwo parts: 2 × 6 = 12.\nSo 2/3 of 18 is 12.",
           "text_id": "Satu bagian: 18 ÷ 3 = 6.\nDua bagian: 2 × 6 = 12.\nJadi 2/3 dari 18 adalah 12.",
           "calc": [{ "expr": "18 / 3", "value": 6 }, { "expr": "2 / 3 * 18", "value": 12 }] },
-        { "kind": "try", "text_en": "7 out of 10 seeds grew. What percent is that?", "text_id": "7 dari 10 biji tumbuh. Berapa persen itu?",
+        { "kind": "try", "text_en": "7 out of 10 seeds grew. What percent is that?", "text_id": "7 dari 10 benih tumbuh. Berapa persen benih yang tumbuh?",
           "answer_en": "7/10 = 0.7.\n0.7 × 100 = 70.\nSo it is 70%.", "answer_id": "7/10 = 0,7.\n0,7 × 100 = 70.\nJadi 70%.",
           "calc": [{ "expr": "7 / 10 * 100", "value": 70 }] },
         { "kind": "try", "text_en": "What is 35% of 40?", "text_id": "Berapa hasil 35% dari 40?",
@@ -326,7 +326,7 @@
     },
     {
       "id": "g7-ch6-fpw-c2", "grade": 7, "chapter": "g7-ch6", "skill": "fraction-percent-whole", "type": "check", "order": 2,
-      "text_en": "There are 25 marbles in a bag. 8 of them are red.\nWhat percent of the marbles is red?", "text_id": "Di sebuah kantong ada 25 kelereng. 8 kelereng berwarna merah.\nBerapa persen kelereng yang merah?",
+      "text_en": "There are 25 marbles in a bag. 8 of them are red.\nWhat percent of the marbles are red?", "text_id": "Di sebuah kantong ada 25 kelereng. 8 kelereng berwarna merah.\nBerapa persen kelereng yang merah?",
       "options": [
         { "id": "a", "value": 8, "text_en": "8%", "text_id": "8%", "mistake": "fpw-amount-as-percent", "how": "8" },
         { "id": "b", "value": 32, "text_en": "32%", "text_id": "32%" },
@@ -343,7 +343,7 @@
 
     {
       "id": "g7-ch6-aft-q1", "grade": 7, "chapter": "g7-ch6", "skill": "angle-full-turn", "type": "quiz", "order": 1,
-      "text_en": "Three angles make a full turn. Two of them are 100° and 60°.\nWhat is the size of the third angle?", "text_id": "Tiga sudut membentuk satu putaran penuh. Dua di antaranya 100° dan 60°.\nBerapa besar sudut ketiganya?",
+      "text_en": "Three angles make a full turn. Two of them are 100° and 60°.\nWhat is the size of the third angle?", "text_id": "Tiga sudut membentuk satu putaran penuh. Dua di antaranya 100° dan 60°.\nBerapa besar sudut yang ketiga?",
       "figure": { "type": "angles", "shape": "turn", "parts": [100, 60, null] },
       "options": [
         { "id": "a", "value": 160, "text_en": "160°", "text_id": "160°", "mistake": "aft-stops-at-sum", "how": "100 + 60" },
@@ -360,7 +360,7 @@
     },
     {
       "id": "g7-ch6-aft-q1b", "grade": 7, "chapter": "g7-ch6", "skill": "angle-full-turn", "type": "quiz", "order": 1, "version": "B",
-      "text_en": "Three angles make a full turn. Two of them are 110° and 40°.\nWhat is the size of the third angle?", "text_id": "Tiga sudut membentuk satu putaran penuh. Dua di antaranya 110° dan 40°.\nBerapa besar sudut ketiganya?",
+      "text_en": "Three angles make a full turn. Two of them are 110° and 40°.\nWhat is the size of the third angle?", "text_id": "Tiga sudut membentuk satu putaran penuh. Dua di antaranya 110° dan 40°.\nBerapa besar sudut yang ketiga?",
       "figure": { "type": "angles", "shape": "turn", "parts": [110, 40, null] },
       "options": [
         { "id": "a", "value": 30, "text_en": "30°", "text_id": "30°", "mistake": "aft-uses-straight", "how": "180 - 110 - 40" },
@@ -444,11 +444,11 @@
       "blocks": [
         { "kind": "explain", "heading_en": "One full turn is 360°", "heading_id": "Satu putaran penuh adalah 360°",
           "text_en": "A straight line is half a turn, 180°. Two halves make a full turn: 2 × 180° = 360°.\nSo all the angles around one point add up to 360°.",
-          "text_id": "Garis lurus adalah setengah putaran, yaitu 180°. Dua setengah putaran menjadi satu putaran penuh: 2 × 180° = 360°.\nJadi semua sudut di sekeliling satu titik jumlahnya 360°." },
+          "text_id": "Garis lurus adalah setengah putaran, yaitu 180°. Setengah putaran ditambah setengah putaran menjadi satu putaran penuh: 2 × 180° = 360°.\nJadi semua sudut di sekeliling satu titik jumlahnya 360°." },
         { "kind": "example", "heading_en": "Example: angles of 130° and 110°", "heading_id": "Contoh: sudut 130° dan 110°",
           "figure": { "type": "angles", "shape": "turn", "parts": [130, 110, null] },
           "text_en": "Add the two angles: 130° + 110° = 240°.\nSubtract from a full turn: 360° − 240° = 120°.\nSo the third angle is 120°.",
-          "text_id": "Jumlahkan kedua sudutnya: 130° + 110° = 240°.\nKurangkan dari satu putaran: 360° − 240° = 120°.\nJadi sudut ketiganya 120°.",
+          "text_id": "Jumlahkan kedua sudutnya: 130° + 110° = 240°.\nKurangkan dari satu putaran: 360° − 240° = 120°.\nJadi sudut yang ketiga 120°.",
           "calc": [{ "expr": "130 + 110", "value": 240 }, { "expr": "360 - 130 - 110", "value": 120 }] },
         { "kind": "explain", "heading_en": "A part of the circle", "heading_id": "Sebagian dari lingkaran",
           "text_en": "A circle is one full turn, so the whole circle is 360°.\nFor equal parts, divide 360° by the number of parts.\nFor a percent, take that percent of 360°.",
@@ -462,7 +462,7 @@
           "text_en": "15% = 0.15.\n0.15 × 360° = 54°.\nSo the angle is 54°, not 15°.",
           "text_id": "15% = 0,15.\n0,15 × 360° = 54°.\nJadi sudutnya 54°, bukan 15°.",
           "calc": [{ "expr": "15 / 100", "value": 0.15 }, { "expr": "15 / 100 * 360", "value": 54 }] },
-        { "kind": "try", "text_en": "Three angles make a full turn. Two of them are 80° and 140°. What is the size of the third angle?", "text_id": "Tiga sudut membentuk satu putaran penuh. Dua di antaranya 80° dan 140°. Berapa besar sudut ketiganya?",
+        { "kind": "try", "text_en": "Three angles make a full turn. Two of them are 80° and 140°. What is the size of the third angle?", "text_id": "Tiga sudut membentuk satu putaran penuh. Dua di antaranya 80° dan 140°. Berapa besar sudut yang ketiga?",
           "figure": { "type": "angles", "shape": "turn", "parts": [80, 140, null] },
           "answer_en": "80° + 140° = 220°.\n360° − 220° = 140°.", "answer_id": "80° + 140° = 220°.\n360° − 220° = 140°.",
           "calc": [{ "expr": "360 - 80 - 140", "value": 140 }] },
@@ -480,7 +480,7 @@
     },
     {
       "id": "g7-ch6-aft-c1", "grade": 7, "chapter": "g7-ch6", "skill": "angle-full-turn", "type": "check", "order": 1,
-      "text_en": "Three angles make a full turn. Two of them are 120° and 50°.\nWhat is the size of the third angle?", "text_id": "Tiga sudut membentuk satu putaran penuh. Dua di antaranya 120° dan 50°.\nBerapa besar sudut ketiganya?",
+      "text_en": "Three angles make a full turn. Two of them are 120° and 50°.\nWhat is the size of the third angle?", "text_id": "Tiga sudut membentuk satu putaran penuh. Dua di antaranya 120° dan 50°.\nBerapa besar sudut yang ketiga?",
       "figure": { "type": "angles", "shape": "turn", "parts": [120, 50, null] },
       "options": [
         { "id": "a", "value": 190, "text_en": "190°", "text_id": "190°" },

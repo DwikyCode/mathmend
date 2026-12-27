@@ -154,8 +154,8 @@
           "text_id": "Satu kilogram tepung harganya Rp12.000.\nHarga 3 kg: 3 × 12.000 = 36.000.\nHarga setengah kilogram: 12.000 ÷ 2 = 6.000.\nJumlahnya: 36.000 + 6.000 = 42.000.",
           "calc": [{ "expr": "3 * 12000", "value": 36000 }, { "expr": "12000 / 2", "value": 6000 }, { "expr": "3.5 * 12000", "value": 42000 }] },
         { "kind": "explain", "heading_en": "Make the divisor a whole number", "heading_id": "Jadikan pembaginya bilangan bulat",
-          "text_en": "Multiply both numbers by 10. The result stays the same, just like with equivalent fractions.\nDividing by a number less than 1 gives a larger result. 4 ÷ 0.2 asks how many times 0.2 fits in 4.",
-          "text_id": "Kalikan kedua bilangan dengan 10. Hasil baginya tetap sama, seperti pada pecahan senilai.\nMembagi dengan bilangan kurang dari 1 memberi hasil yang lebih besar. 4 ÷ 0,2 menanyakan ada berapa 0,2 di dalam 4." },
+          "text_en": "Multiply both numbers by 10. The result stays the same, just like with equivalent fractions.\nDividing by a number between 0 and 1 gives a larger result. 4 ÷ 0.2 asks how many times 0.2 fits in 4.",
+          "text_id": "Kalikan kedua bilangan dengan 10. Hasil baginya tetap sama, seperti pada pecahan senilai.\nMembagi dengan bilangan antara 0 dan 1 memberi hasil yang lebih besar. 4 ÷ 0,2 menanyakan ada berapa 0,2 di dalam 4." },
         { "kind": "example", "heading_en": "Example: 4 ÷ 0.2", "heading_id": "Contoh: 4 ÷ 0,2",
           "text_en": "4 × 10 = 40.\n0.2 × 10 = 2.\n40 ÷ 2 = 20.\nSo 4 ÷ 0.2 = 20.",
           "text_id": "4 × 10 = 40.\n0,2 × 10 = 2.\n40 ÷ 2 = 20.\nJadi 4 ÷ 0,2 = 20.",
@@ -211,7 +211,7 @@
 
     {
       "id": "g7-ch3-uni-q1", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "quiz", "order": 1,
-      "text_en": "How many meters are in 3.5 km?", "text_id": "Berapa meter panjang 3,5 km?",
+      "text_en": "How many meters are in 3.5 km?", "text_id": "3,5 km sama dengan berapa meter?",
       "options": [
         { "id": "a", "value": 350, "text_en": "350", "text_id": "350", "mistake": "uni-uses-hundred", "how": "3.5 * 100" },
         { "id": "b", "value": 35, "text_en": "35", "text_id": "35", "mistake": "uni-uses-ten", "how": "3.5 * 10" },
@@ -226,7 +226,7 @@
     },
     {
       "id": "g7-ch3-uni-q1b", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "quiz", "order": 1, "version": "B",
-      "text_en": "How many meters are in 2.5 km?", "text_id": "Berapa meter panjang 2,5 km?",
+      "text_en": "How many meters are in 2.5 km?", "text_id": "2,5 km sama dengan berapa meter?",
       "options": [
         { "id": "a", "value": 25, "text_en": "25", "text_id": "25", "mistake": "uni-uses-ten", "how": "2.5 * 10" },
         { "id": "b", "value": 2500, "text_en": "2,500", "text_id": "2.500" },
@@ -241,7 +241,7 @@
     },
     {
       "id": "g7-ch3-uni-q2", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "quiz", "order": 2,
-      "text_en": "How many kilograms are in 750 grams?", "text_id": "Berapa kilogram berat 750 gram?",
+      "text_en": "How many kilograms are in 750 grams?", "text_id": "750 gram sama dengan berapa kilogram?",
       "options": [
         { "id": "a", "value": 0.75, "text_en": "0.75", "text_id": "0,75" },
         { "id": "b", "value": 7.5, "text_en": "7.5", "text_id": "7,5", "mistake": "uni-uses-hundred", "how": "750 / 100" },
@@ -256,7 +256,7 @@
     },
     {
       "id": "g7-ch3-uni-q2b", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "quiz", "order": 2, "version": "B",
-      "text_en": "How many kilograms are in 450 grams?", "text_id": "Berapa kilogram berat 450 gram?",
+      "text_en": "How many kilograms are in 450 grams?", "text_id": "450 gram sama dengan berapa kilogram?",
       "options": [
         { "id": "a", "value": 450000, "text_en": "450,000", "text_id": "450.000", "mistake": "uni-wrong-way", "how": "450 * 1000" },
         { "id": "b", "value": 45, "text_en": "45", "text_id": "45", "mistake": "uni-uses-ten", "how": "450 / 10" },
@@ -271,7 +271,7 @@
     },
     {
       "id": "g7-ch3-uni-q3", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "quiz", "order": 3,
-      "text_en": "How many minutes are in 2.5 hours?", "text_id": "Berapa menit lamanya 2,5 jam?",
+      "text_en": "How many minutes are in 2.5 hours?", "text_id": "2,5 jam sama dengan berapa menit?",
       "options": [
         { "id": "a", "value": 125, "text_en": "125", "text_id": "125", "mistake": "uni-point-as-minutes", "how": "floor(2.5) * 60 + (2.5 - floor(2.5)) * 10" },
         { "id": "b", "value": 250, "text_en": "250", "text_id": "250", "mistake": "uni-uses-hundred", "how": "2.5 * 100" },
@@ -288,7 +288,7 @@
     },
     {
       "id": "g7-ch3-uni-q3b", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "quiz", "order": 3, "version": "B",
-      "text_en": "How many minutes are in 3.5 hours?", "text_id": "Berapa menit lamanya 3,5 jam?",
+      "text_en": "How many minutes are in 3.5 hours?", "text_id": "3,5 jam sama dengan berapa menit?",
       "options": [
         { "id": "a", "value": 350, "text_en": "350", "text_id": "350", "mistake": "uni-uses-hundred", "how": "3.5 * 100" },
         { "id": "b", "value": 210, "text_en": "210", "text_id": "210" },
@@ -309,8 +309,8 @@
       "text_id": "Tujuan: mengubah satuan panjang, berat, dan waktu.",
       "blocks": [
         { "kind": "explain", "heading_en": "From a large unit to a small unit: multiply", "heading_id": "Dari satuan besar ke satuan kecil: kalikan",
-          "text_en": "1 km = 1,000 m.\n1 m = 100 cm.\n1 kg = 1,000 g.\nA small unit needs more of them to cover the same length, so the number gets larger.",
-          "text_id": "1 km = 1.000 m.\n1 m = 100 cm.\n1 kg = 1.000 g.\nSatuan kecil butuh lebih banyak untuk panjang yang sama, jadi bilangannya menjadi lebih besar." },
+          "text_en": "1 km = 1,000 m.\n1 m = 100 cm.\n1 kg = 1,000 g.\nOne large unit holds many small units, so the number gets larger.",
+          "text_id": "1 km = 1.000 m.\n1 m = 100 cm.\n1 kg = 1.000 g.\nSatu satuan besar berisi banyak satuan kecil, jadi bilangannya menjadi lebih besar." },
         { "kind": "example", "heading_en": "Example: 4.2 km to meters", "heading_id": "Contoh: 4,2 km ke meter",
           "text_en": "One kilometer is 1,000 m.\n4.2 × 1,000 = 4,200.\nSo 4.2 km = 4,200 m.",
           "text_id": "Satu kilometer adalah 1.000 m.\n4,2 × 1.000 = 4.200.\nJadi 4,2 km = 4.200 m.",
@@ -333,10 +333,10 @@
           "text_en": "One hour is 60 minutes.\nHalf an hour: 60 ÷ 2 = 30.\nTotal: 60 + 30 = 90.\nSo 1.5 hours is 90 minutes.",
           "text_id": "Satu jam adalah 60 menit.\nSetengah jam: 60 ÷ 2 = 30.\nJumlahnya: 60 + 30 = 90.\nJadi 1,5 jam adalah 90 menit.",
           "calc": [{ "expr": "60 / 2", "value": 30 }, { "expr": "1.5 * 60", "value": 90 }] },
-        { "kind": "try", "text_en": "How many kilograms are in 900 grams?", "text_id": "Berapa kilogram berat 900 gram?",
+        { "kind": "try", "text_en": "How many kilograms are in 900 grams?", "text_id": "900 gram sama dengan berapa kilogram?",
           "answer_en": "900 ÷ 1,000 = 0.9.\nSo 900 g = 0.9 kg.", "answer_id": "900 ÷ 1.000 = 0,9.\nJadi 900 g = 0,9 kg.",
           "calc": [{ "expr": "900 / 1000", "value": 0.9 }] },
-        { "kind": "try", "text_en": "How many minutes are in 4.5 hours?", "text_id": "Berapa menit lamanya 4,5 jam?",
+        { "kind": "try", "text_en": "How many minutes are in 4.5 hours?", "text_id": "4,5 jam sama dengan berapa menit?",
           "answer_en": "4 × 60 = 240.\n0.5 × 60 = 30.\n240 + 30 = 270.", "answer_id": "4 × 60 = 240.\n0,5 × 60 = 30.\n240 + 30 = 270.",
           "calc": [{ "expr": "4.5 * 60", "value": 270 }] },
         { "kind": "next", "heading_en": "You will use this in Chapter 3: Ratio", "heading_id": "Nanti dipakai di Bab 3: Rasio",
@@ -347,7 +347,7 @@
     },
     {
       "id": "g7-ch3-uni-c1", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "check", "order": 1,
-      "text_en": "How many centimeters are in 1.8 m?", "text_id": "Berapa sentimeter panjang 1,8 m?",
+      "text_en": "How many centimeters are in 1.8 m?", "text_id": "1,8 m sama dengan berapa sentimeter?",
       "options": [
         { "id": "a", "value": 18, "text_en": "18", "text_id": "18", "mistake": "uni-uses-ten", "how": "1.8 * 10" },
         { "id": "b", "value": 1800, "text_en": "1,800", "text_id": "1.800", "mistake": "uni-uses-thousand", "how": "1.8 * 1000" },
@@ -362,7 +362,7 @@
     },
     {
       "id": "g7-ch3-uni-c2", "grade": 7, "chapter": "g7-ch3", "skill": "units-conversion", "type": "check", "order": 2,
-      "text_en": "How many hours are in 45 minutes?", "text_id": "Berapa jam lamanya 45 menit?",
+      "text_en": "How many hours are in 45 minutes?", "text_id": "45 menit sama dengan berapa jam?",
       "options": [
         { "id": "a", "value": 0.45, "text_en": "0.45", "text_id": "0,45", "mistake": "uni-uses-hundred", "how": "45 / 100" },
         { "id": "b", "value": 0.75, "text_en": "0.75", "text_id": "0,75" },

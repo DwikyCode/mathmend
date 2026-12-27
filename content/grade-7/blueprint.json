@@ -632,7 +632,7 @@
     },
     {
       "id": "g7-ch5-alt-q2",
-      "example_en": "A triangle has angles of 45° and 65°. The third angle was answered {answer}.", "example_id": "Segitiga punya sudut 45° dan 65°. Sudut ketiganya dijawab {answer}.",
+      "example_en": "A triangle has angles of 45° and 65°. The third angle was answered {answer}.", "example_id": "Segitiga punya sudut 45° dan 65°. Sudut yang ketiga dijawab {answer}.",
       "tests_en": "Finding the third angle of a triangle.", "tests_id": "Mencari sudut ketiga sebuah segitiga.",
       "form_en": "A triangle with angles a and b", "form_id": "Segitiga dengan sudut a dan b",
       "same_en": "Two acute angles whose sum is between 100° and 120°.", "same_id": "Dua sudut lancip yang jumlahnya antara 100° dan 120°.",
@@ -819,7 +819,7 @@
     },
     {
       "id": "g7-ch6-aft-q1",
-      "example_en": "A full turn has angles of 100° and 60°. The third angle was answered {answer}.", "example_id": "Satu putaran penuh punya sudut 100° dan 60°. Sudut ketiganya dijawab {answer}.",
+      "example_en": "A full turn has angles of 100° and 60°. The third angle was answered {answer}.", "example_id": "Satu putaran penuh punya sudut 100° dan 60°. Sudut yang ketiga dijawab {answer}.",
       "tests_en": "Finding the missing angle in a full turn.", "tests_id": "Mencari sudut yang belum diketahui dalam satu putaran.",
       "form_en": "A full turn with angles a and b", "form_id": "Satu putaran dengan sudut a dan b",
       "same_en": "Multiples of 10 whose sum is less than 180°.", "same_id": "Kelipatan 10 yang jumlahnya kurang dari 180°.",
