@@ -149,34 +149,40 @@
 .piece-options .right { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); font-weight: 600; }
 .piece-options svg { width: 18px; height: 18px; }
 .piece-row { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--line); }
-/* Urutannya: halamannya bergeser (laptop), garisnya tumbuh ke titik berikutnya, lalu titik, halaman, dan kertasnya menyala. */
-.live { --line-time: 600ms; }
-.pinned .live { --line-time: 500ms; transition: transform 320ms cubic-bezier(.45, .05, .35, 1); }
-.live .path-step::after { transform: scaleY(0); transition: transform 350ms linear; }
+/* Satu gerakan yang mengalir: halaman dan garisnya bergerak bersama, dan kertasnya mulai keluar sebelum halamannya berhenti.
+   Pergi dan kembali memakai waktu dan lengkung yang sama. Hanya transform dan opacity yang bergerak, supaya lancar di HP murah. */
+.live { --glide: 850ms; --flow: cubic-bezier(.6, .02, .16, 1); --soft: cubic-bezier(.22, .9, .3, 1); --after: 380ms; }
+.pinned .live { transition: transform var(--glide) var(--flow); will-change: transform; }
+.live .path-step::after { transform: scaleY(0); transition: transform var(--glide) var(--flow); }
 .pinned .live .path-step::after { transform: scaleX(0); }
-.live .path-step.past::after { transform: none; transition: transform var(--line-time) linear; }
-.live .path-dot, .live .path-page, .live .path-text, .live .piece { transition: 250ms ease-out; transition-property: background-color, color, opacity, scale, translate; }
-.live .on .path-dot { transition-duration: 300ms; transition-delay: var(--line-time); }
-.live .on .path-page, .live .on .path-text { transition-duration: 400ms; transition-delay: var(--line-time); }
-.live .on .piece { transition-duration: 600ms; transition-delay: calc(var(--line-time) + 100ms); transition-timing-function: cubic-bezier(.2, .9, .3, 1.15); }
-.live .path-step:first-child { --line-time: 0ms; }
-.live .path-step:first-child.past::after { transition-duration: 600ms; }
+.live .path-step.past::after { transform: none; }
+.live .path-dot { transition: background-color 400ms ease, color 400ms ease, scale 500ms var(--soft); }
+.live .path-page, .live .path-text { transition: background-color 500ms ease, color 500ms ease; }
+.live .path-map { transition: opacity 500ms ease; }
+.live .piece, .live .map-second { transition: translate 700ms var(--soft); }
+.live .map-note { transition: opacity 400ms ease, translate 600ms var(--soft), scale 600ms var(--soft); }
+.live .on .path-dot { transition-delay: 450ms; }
+.live .on .piece { transition-duration: 900ms; transition-delay: var(--after); }
+.live .on .map-second { transition-duration: 900ms; transition-delay: calc(var(--after) + 60ms); }
+.live .on .map-note { transition-delay: calc(var(--after) + 380ms); }
+.live .path-step:first-child { --after: 80ms; }
+.live .path-step:first-child.on .path-dot { transition-delay: 0ms; }
 .live .path-step:not(.on) .path-dot { background: #ccd4ea; color: var(--muted); scale: .7; }
 .live .path-step:not(.on) .path-page { background: #eef1f8; color: var(--muted); }
 .live .path-step:not(.on) .path-map { opacity: .45; }
-.live .path-map { transition: opacity 400ms ease-out; }
 .live .path-step:not(.on) .piece { translate: 0 118px; }
-.live .map-second, .live .map-note { transition: opacity 250ms ease-out, translate 250ms ease-out, scale 250ms ease-out; }
-.live .on .map-second { transition: translate 550ms cubic-bezier(.2, .9, .3, 1.1) var(--line-time); }
-.live .on .map-note { transition-duration: 380ms; transition-delay: calc(var(--line-time) + 450ms); transition-timing-function: cubic-bezier(.2, .9, .3, 1.35); }
 .live .path-step:not(.on) .map-second { translate: 0 90px; }
-.live .path-step:not(.on) .map-note { opacity: 0; scale: .8; translate: 24px 10px; }
+.live .path-step:not(.on) .map-note { opacity: 0; scale: .9; translate: 18px 14px; }
+/* Laptop: halaman berikutnya sudah berwarna saat masuk, dan halaman yang ditinggalkan mundur sedikit. */
+.pinned .live .path-page { transition: scale var(--glide) var(--flow), opacity var(--glide) var(--flow), background-color 500ms ease, color 500ms ease; }
+.pinned .live .path-step.past .path-page { scale: .93; opacity: .55; }
+.pinned .live .path-step:not(:first-child):not(.on) .path-page { background: var(--page-bg); color: var(--page-ink); scale: .93; opacity: .55; }
+.pinned .live .path-step:not(:first-child):not(.on) .path-map { opacity: 1; }
 /* Kartu bertumpuk: naik menutupi yang sebelumnya, dan turun lagi saat digulir ke atas. Kartu yang tertutup mundur sedikit. */
-.stacked .live .path-page { transform-origin: top; transition: translate 480ms cubic-bezier(.3, .8, .3, 1), scale 480ms cubic-bezier(.3, .8, .3, 1), background-color 300ms, color 300ms; transition-delay: 0ms; }
+.stacked .live .path-page { transform-origin: top; transition: translate var(--glide) var(--flow), scale var(--glide) var(--flow), background-color 500ms ease, color 500ms ease; will-change: translate; }
 .stacked .live .path-step.past .path-page { scale: .94; translate: 0 -14px; }
-.stacked .live .path-step:not(:first-child):not(.on) .path-page { background: var(--page-bg); color: var(--page-ink); translate: 0 100vh; transition-duration: 650ms; transition-timing-function: cubic-bezier(.5, 0, .6, 1); }
+.stacked .live .path-step:not(:first-child):not(.on) .path-page { background: var(--page-bg); color: var(--page-ink); translate: 0 100vh; }
 .stacked .live .path-step:not(:first-child):not(.on) .path-map { opacity: 1; }
-.stacked .live .path-step:not(:first-child) { --line-time: 450ms; }
 /* Penutup halaman depan: ajakan terakhir, lalu catatan dan tautan. */
 .home-foot { position: relative; margin-top: 24px; border-radius: 40px 40px 0 0; background: var(--navy-deep); color: #fff; }
 .home-foot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(rgb(255 255 255 / .05) 1.5px, transparent 1.5px) 0 0 / 34px 34px, linear-gradient(90deg, rgb(255 255 255 / .05) 1.5px, transparent 1.5px) 0 0 / 34px 34px; mask-image: linear-gradient(100deg, transparent 30%, #000); pointer-events: none; }
