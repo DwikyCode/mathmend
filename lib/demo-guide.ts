@@ -3,8 +3,8 @@ import { canOpenSheet, type ResultRow } from "./results.ts";
 
 type Opened = { student_id: string; device_key_hash: string | null; submitted_at: string | null };
 
-/** Kuis contoh, bukan kuis yang dibuat pengunjung sendiri di kelas demo: hanya data karangan yang tidak punya kunci HP. */
-export const isExample = (attempts: { device_key_hash: string | null }[]) => attempts.some((a) => !a.device_key_hash);
+/** Kuis contoh, bukan kuis yang dibuat pengunjung sendiri di kelas demo: hanya data karangan yang tidak punya kunci HP dan tidak diketik dari kertas. */
+export const isExample = (attempts: { device_key_hash: string | null; source?: string }[]) => attempts.some((a) => !a.device_key_hash && a.source !== "paper");
 
 /** Pengunjung sudah menyelesaikan latihan satu siswa, jadi panduannya sudah sampai di penutup. Sama dengan langkah "end" di `guideFor`. */
 export function demoFinished(shared: boolean, opened: Opened[]): boolean {

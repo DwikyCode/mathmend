@@ -8,7 +8,8 @@ import { looksLikeEmail, MAX_PASSWORD, MIN_PASSWORD, type AccountResult } from "
 import {
   adminAccess, authClient, checkPassword, dropSession, endMySession, endSession, keepSession, myIp, readAccount, safeNext, teacherAccess, userDb, type Account,
 } from "@/lib/auth";
-import { isId, listOldClasses, takeOldClasses } from "@/lib/data";
+import { isId, offeredClasses, takeOldClasses } from "@/lib/data";
+import { rememberNotMine } from "@/lib/device";
 import { limitKey, takeAttempt } from "@/lib/limits";
 import { readToken } from "@/lib/session";
 import { db, must } from "@/lib/supabase";
@@ -77,7 +78,7 @@ export async function signIn(input: { email: string; password: string; next?: st
     if (me.role === "admin") redirect(next && /^\/(admin|account)/.test(next) ? next : "/admin", RedirectType.replace);
     // Kelas lama di browser ini ditawarkan sekali saat masuk; sesudahnya ada pemberitahuan di Kelas saya.
     const target = next && !next.startsWith("/admin") ? next : "/classes";
-    redirect(target === "/classes" && (await listOldClasses()).length ? "/move-classes" : target, RedirectType.replace);
+    redirect(target === "/classes" && (await offeredClasses(me.user_id)).length ? "/move-classes" : target, RedirectType.replace);
   });
 }
 
@@ -184,6 +185,17 @@ export async function moveClasses(ids: string[]): Promise<AccountResult> {
     if (!chosen.length) return { problem: "pick" };
     const moved = await takeOldClasses(found.me.user_id, chosen);
     if (!moved) return { problem: "offline" };
+    return {};
+  });
+}
+
+/** Kelas lama di browser ini milik orang lain: pemberitahuannya hilang di akun ini saja, kelasnya tidak dihapus. */
+export async function notMyClasses(): Promise<AccountResult> {
+  return attempt(async () => {
+    const found = await teacherAccess();
+    if (!found) redirect("/sign-in?next=/classes");
+    await rememberNotMine(found.me.user_id);
+    revalidatePath("/classes");
     return {};
   });
 }

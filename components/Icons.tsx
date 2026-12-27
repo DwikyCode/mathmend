@@ -10,9 +10,6 @@ export const Copy = () => <svg {...box}><path {...path} d="M9 9h10v11H9zM15 9V4H
 /** Garis yang makin pendek seperti anak tangga, untuk "Filter". */
 export const Funnel = () => <svg {...box}><path {...path} d="M4 7h16M7.5 12h9M10.5 17h3" /></svg>;
 
-/** Panah melingkar untuk "Refresh". */
-export const Again = () => <svg {...box}><path {...path} d="M19 12a7 7 0 1 1-2-5M17.5 3v4.2h-4.2" /></svg>;
-
 /** Panah kecil di ajakan demo yang membawa pengunjung ke bagian yang belum terlihat di layar HP. */
 export const Jump = ({ to }: { to: "up" | "down" }) => <svg {...box}><path {...path} d={to === "down" ? "M7 10l5 5 5-5" : "M7 14l5-5 5 5"} /></svg>;
 

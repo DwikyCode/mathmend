@@ -17,6 +17,8 @@ type Attempt = {
   left_page_count: number;
   started_at: string;
   submitted_at: string | null;
+  source?: "link" | "paper";
+  answers?: Record<string, string>;
 };
 
 type Opened = { student_id: string; skill_id: string; correct: number | null; question_count: number | null; submitted_at: string | null };
@@ -38,6 +40,8 @@ export type ResultRow = {
     blank: number;
     doubts: Doubt[];
     scores: SkillTally[];
+    /** Nilainya diketik guru dari kertas, jadi jawaban per soalnya tidak ada. Jawaban yang dibaca dari foto punya. */
+    paper: boolean;
     /** Titik mulai; kosong untuk siswa yang siap lanjut. */
     start: SkillTally | null;
   };
@@ -66,7 +70,8 @@ export function groupOf(level: Level | null, outcome: Outcome | null): Group {
   return level ? AFTER_QUIZ[level] : "unfinished";
 }
 
-const seconds = (a: Attempt) => (a.submitted_at ? Math.max(0, (Date.parse(a.submitted_at) - Date.parse(a.started_at)) / 1000) : null);
+/** Nilai dari kertas tidak punya lama pengerjaan, dan tidak ikut dibandingkan. */
+const seconds = (a: Attempt) => (a.submitted_at && a.source !== "paper" ? Math.max(0, (Date.parse(a.submitted_at) - Date.parse(a.started_at)) / 1000) : null);
 
 export function classResult(quiz: Quiz, students: { id: string; name: string }[], attempts: Attempt[], opened: Opened[] = []): ClassResult {
   // Setiap dasar di satu kuis punya jumlah soal yang sama.
@@ -105,7 +110,7 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
     return {
       id: s.id, name: s.name, status: "finished", ...bridge(level, own),
       result: {
-        level, correct, blank, scores,
+        level, correct, blank, scores, paper: a.source === "paper" && !Object.keys(a.answers ?? {}).length,
         doubts: doubts({ blank, left: a.left_page_count, seconds: seconds(a) }, times),
         start: level === "ready" ? null : (scores.find((x) => x.skill === own[0]) ?? null),
       },
@@ -137,6 +142,22 @@ export const doneWith = (rows: ResultRow[], skill: string) => rows.filter((r) =>
 
 /** Masih ada yang ditunggu guru: kuis yang belum selesai, atau latihan yang sudah dibagikan. */
 export const stillWaiting = (rows: ResultRow[], shared: boolean) => rows.some((r) => r.status !== "finished" || (shared && r.sheet !== null));
+
+export type Progress = Record<Status, number>;
+
+/** Berapa siswa yang selesai, sedang mengerjakan, dan belum membuka. null kalau tidak ada lagi yang ditunggu. */
+export function progressOf(rows: ResultRow[], shared: boolean): { quiz: Progress | null; practice: Progress | null } {
+  const count = (list: Status[]): Progress | null => {
+    const n = (s: Status) => list.filter((x) => x === s).length;
+    return list.some((s) => s !== "finished") ? { finished: n("finished"), working: n("working"), none: n("none") } : null;
+  };
+  // Latihan hanya menghitung siswa yang sudah selesai kuis dan memang mendapat latihan.
+  const readers = shared ? rows.filter((r) => r.status === "finished" && (r.sheet || r.sheets.length)) : [];
+  return {
+    quiz: count(rows.map((r) => r.status)),
+    practice: count(readers.map((r) => (r.sheets.some((s) => !s.check) ? "working" : r.sheet ? "none" : "finished"))),
+  };
+}
 
 /** Di kelas demo, hanya siswa ini yang bisa dicoba pengunjung; nama lain sudah dipakai data karangan. */
 export const canTakeQuiz = (r: ResultRow) => r.status === "none";

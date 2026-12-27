@@ -49,7 +49,8 @@
 .sq-bar { height: 5px; margin: 12px 0 22px; overflow: hidden; border-radius: 5px; background: var(--tint); }
 .sq-bar i { display: block; height: 100%; border-radius: 5px; background: var(--navy); transform-origin: left; }
 .sq-card { padding: 22px 18px; border: 1px solid #f3dc8d; border-radius: 14px; background: var(--marker-soft); font-size: 20px; font-weight: 600; line-height: 1.4; }
-.sq-card h1 { white-space: pre-line; }
+/* Jangan memakai gaya sebaris di sini: tinggi baris untuk kotak isian (globals.css) akan kalah. */
+.sq-card h1 { margin: 0; font: inherit; white-space: pre-line; }
 .sq-card svg { margin-top: 14px; }
 .sq-opts { display: grid; gap: 10px; margin-top: 20px; }
 .sq-opts button { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 14px; border: 2px solid transparent; border-radius: 12px; background: var(--wash); font-size: 18px; text-align: left; }

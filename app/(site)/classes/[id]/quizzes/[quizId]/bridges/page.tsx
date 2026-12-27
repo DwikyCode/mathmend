@@ -4,6 +4,7 @@ import { classDb, listAttempts, listBridgeAttempts, listStudents, requireClass, 
 import { isExample } from "@/lib/demo-guide";
 import { quizLabels } from "@/lib/labels";
 import { pageTitle } from "@/lib/lang";
+import { stampOf } from "@/lib/live";
 import { classResult } from "@/lib/results";
 import { quizSheets } from "@/lib/sheets";
 
@@ -22,7 +23,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; q
       <main className="panel">
         <Bridges
           classId={id} quizId={quiz.id} code={quiz.code} isOpen={quiz.bridge_open} quizOpen={quiz.is_open} isSample={room.is_sample && isExample(attempts)}
-          labels={quizLabels(quiz)} result={classResult(quiz, students, attempts, opened)} sheets={sheets}
+          stamp={stampOf(attempts, opened)} labels={quizLabels(quiz)} result={classResult(quiz, students, attempts, opened)} sheets={sheets}
         />
       </main>
     </>

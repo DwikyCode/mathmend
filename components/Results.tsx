@@ -8,11 +8,12 @@ import { pick, useLang } from "@/lib/i18n";
 import type { Insight as ClassInsight, PatternView } from "@/lib/insight";
 import type { quizLabels } from "@/lib/labels";
 import { stepPath } from "@/lib/next-action";
-import { OUTCOMES, stillWaiting, type ClassResult } from "@/lib/results";
+import { OUTCOMES, progressOf, type ClassResult } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import type { Tally } from "@/lib/support";
 import { DemoEnd, Hint, ResultsHint, useDemoKept } from "./DemoGuide";
-import { HowText, Insight, OtherPatterns, PhoneExample } from "./Insight";
+import { AboutLink, HowText, Insight, OtherPatterns, PhoneExample } from "./Insight";
+import { Live } from "./Live";
 import { QuizAct } from "./QuizAct";
 import { StudentList } from "./StudentList";
 import { useTopic } from "./Topic";
@@ -25,6 +26,8 @@ type Props = {
   isSample: boolean;
   /** Latihannya sudah dibagikan. */
   shared: boolean;
+  /** Sidik keadaan kuis ini, untuk status langsung. */
+  stamp: string;
   labels: ReturnType<typeof quizLabels>; result: ClassResult;
   /** Pola kelas, dan jawaban salah setiap siswa. */
   insight: ClassInsight;
@@ -61,6 +64,7 @@ function Details({ labels, result: { topics, outcomes }, patterns, practiced }: 
         <h2>{t("insight.how")}</h2>
         {patterns.length > 0 && <HowText />}
         <p>{t("results.estimate")}{OUTCOMES.some((o) => outcomes[o] > 0) && ` ${t("after.note")}`}</p>
+        <AboutLink />
       </section>
     </details>
   );
@@ -149,7 +153,7 @@ export function Results(props: Props) {
       {result.rows.length > 0 && (
         <StudentList
           classId={classId} quizId={quizId} labels={labels} result={result} shared={shared} wrong={props.insight.wrong}
-          refresh={!isSample && stillWaiting(result.rows, shared)}
+          live={<Live classId={classId} quizId={quizId} stamp={props.stamp} {...progressOf(result.rows, shared)} />}
           hint={guide?.step === "share" && pattern ? above("wide") : hint("wide")} after={above("phone")}
           look={guide?.step === "look" ? { id: guide.student.id, done: () => keep({ looked: true }) } : undefined}
         />

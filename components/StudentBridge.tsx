@@ -161,7 +161,7 @@ export function StudentBridge({ code, demo, studentId, name: student, sheets, to
         <div className="sq-body">
           {progress}
           <div key={index} className={back ? "sq-slide prev" : "sq-slide"}>
-            {at === 0 && <p className="sq-note sq-goal"><b>{t("checkQuestion")}.</b> {t("checkIntro")}</p>}
+            {at === 0 && <p className="sq-note sq-goal">{t("checkIntro")}</p>}
             <Question q={checks[at]} answers={answers} onChange={(given) => update({ answers: given })} heading={heading} />
           </div>
         </div>

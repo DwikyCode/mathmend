@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import { gate, readAccount, requireAdmin, teacherAccess } from "@/lib/auth";
-import { teacherHash } from "@/lib/device";
+import { saidNotMine, teacherHash } from "@/lib/device";
 import { db, must } from "@/lib/supabase";
 import type { Answers, Sheet } from "@/lib/types";
 
@@ -24,6 +24,8 @@ export type QuizRow = {
 };
 export type AttemptRow = {
   id: string;
+  /** paper: guru mengetik nilainya dari kertas. */
+  source: "link" | "paper";
   student_id: string;
   device_key_hash: string | null;
   answers: Answers;
@@ -49,7 +51,7 @@ export type BridgeAttemptRow = {
 
 const CLASS = "id, name, grade, is_sample, created_at";
 const QUIZ = "id, class_id, code, chapter_id, custom_chapter, skill_ids, question_ids, start_skill, bridge_open, is_open, created_at";
-const ATTEMPT = "id, student_id, device_key_hash, answers, correct_by_skill, total_correct, blank_count, left_page_count, started_at, submitted_at";
+const ATTEMPT = "id, source, student_id, device_key_hash, answers, correct_by_skill, total_correct, blank_count, left_page_count, started_at, submitted_at";
 const BRIDGE = "id, student_id, skill_id, device_key_hash, answers, correct, question_count, started_at, submitted_at";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export const isId = (id: unknown): id is string => typeof id === "string" && UUID.test(id);
@@ -128,6 +130,9 @@ export async function listOldClasses(): Promise<OldClassRow[]> {
   ) as unknown as (Omit<OldClassRow, "students"> & { students: Count })[];
   return rows.map((r) => ({ ...r, students: r.students[0]?.count ?? 0 }));
 }
+
+/** Kelas lama yang masih ditawarkan ke akun ini. Kosong setelah guru menekan "Bukan milik saya". */
+export const offeredClasses = async (userId: string) => ((await saidNotMine(userId)) ? [] : listOldClasses());
 
 /** Memindahkan kelas ke akun guru. Kunci browsernya dikosongkan, jadi browser lama tidak bisa membukanya lagi tanpa masuk. */
 export async function takeOldClasses(owner: string, ids: string[]): Promise<number> {
