@@ -627,6 +627,36 @@ a.link { display: inline-flex; align-items: center; }
   .paper td input { width: 50px; }
 }
 
+/* ---------- Kuis kertas ---------- */
+.print-help { display: grid; gap: 12px; max-width: 760px; margin-bottom: 24px; }
+.print-help ul { padding-left: 20px; list-style: disc; }
+.print-frame { position: relative; overflow-x: auto; padding: 12mm 15mm; border: 1px solid var(--line); border-radius: 10px; background: #fff; width: fit-content; max-width: 100%; margin-inline: auto; }
+.print-frame .mm { position: absolute; width: 100mm; height: 0; }
+.print-sheet { width: 180mm; color: #000; font-size: 11pt; line-height: 1.4; }
+.print-sheet header { margin-bottom: 4mm; padding-bottom: 3mm; border-bottom: .3mm solid #000; }
+.print-sheet h2 { font-size: 14pt; }
+.print-sheet ol { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; padding-bottom: 7mm; }
+.print-sheet ol > li { min-width: 0; break-inside: avoid; }
+.print-sheet .q-text { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 1.5mm; white-space: pre-line; }
+.print-sheet ol svg { display: block; max-width: 72mm; max-height: 33mm; margin: 1.5mm 0; }
+.print-sheet ol table { font-size: 10pt; }
+.print-sheet ol ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 4mm; margin-top: 1.5mm; padding-left: 5mm; }
+.print-sheet ol ul.wide { grid-template-columns: 1fr; }
+.print-sheet ol ul.row4 { grid-template-columns: repeat(4, 1fr); gap: 1mm; }
+.print-sheet th { color: #000; }
+.answer-table { display: block; break-inside: avoid; font-family: inherit; }
+.apart .answer-table { margin-top: 10mm; }
+@media (max-width: 860px) { .print-frame { padding: 16px; } }
+@page { size: A4 portrait; margin: 12mm 15mm; }
+@media print {
+  html, body, .site { min-height: 0; background: #fff; }
+  .app-top, .class-bar, .step-nav, .print-help { display: none; }
+  .app, .app .panel, .print-frame { max-width: none; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: visible; background: none; }
+  .app .print-frame, .app .print-sheet { width: 180mm; }
+  .app:has(.print-sheet) * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .apart .answer-table { break-before: page; margin-top: 0; }
+}
+
 /* ---------- Tentang ---------- */
 .about { display: grid; gap: 30px; max-width: 720px; margin: 0 auto; }
 .about section { display: grid; gap: 10px; padding-top: 26px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
