@@ -139,7 +139,8 @@ export function StepPath() {
     const scroll = () => {
       const now = performance.now();
       if (now - scrolled > PAUSE && Math.abs(scrollY - at) < JOLT) spent = false;
-      if (Math.abs(scrollY - at) > innerHeight * 0.5) landed = true;
+      // Lebih dari satu layar dalam satu gambar: bukan ayunan, walaupun perangkatnya tersendat.
+      if (Math.abs(scrollY - at) > innerHeight * 1.2) landed = true;
       scrolled = now;
       at = scrollY;
       ask();

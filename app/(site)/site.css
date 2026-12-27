@@ -222,6 +222,9 @@
 .class-bar .demo-tag { margin: 0; background: var(--marker); }
 .bar-link { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border-radius: 999px; font-weight: 500; text-decoration: none; }
 .bar-link[aria-current] { background: var(--tint); font-weight: 600; }
+/* Di ujung kanan, tulisannya sejajar dengan tombol bahasa di atasnya. */
+.class-bar .bar-link { margin-left: auto; margin-right: -12px; }
+.class-bar .bar-link[aria-current] { margin-right: 0; }
 .bar-chapter { padding: 6px 4px; color: var(--navy); font-weight: 600; }
 .demo-note { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin-left: auto; color: var(--muted); font-size: 15px; }
 /* Tulisannya rata tepi, dan latarnya saat disorot tetap sama lebar di kiri dan kanan. */
