@@ -42,6 +42,8 @@ a { color: var(--navy); }
 }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .btn.light { background: var(--paper); color: var(--navy); border-color: var(--line); }
+/* Tombol pendamping yang warnanya jelas berbeda dari tombol utama. */
+.btn.soft { background: #dbe3fa; color: var(--navy); border-color: #dbe3fa; }
 .btn.danger { background: var(--danger); border-color: var(--danger); }
 
 .lang { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--tint); }
@@ -106,6 +108,7 @@ a { color: var(--navy); }
 @media (hover: hover) {
   .btn:hover:not(:disabled) { background: var(--navy-deep); }
   .btn.light:hover:not(:disabled) { background: var(--tint); }
+  .btn.soft:hover:not(:disabled) { background: #cbd6f6; }
   .btn.danger:hover:not(:disabled) { background: #8a2018; }
 }
 @media (prefers-reduced-motion: reduce) {

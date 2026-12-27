@@ -496,7 +496,11 @@ a.link { display: inline-flex; align-items: center; }
 .share-link:focus-within { border-color: var(--navy); }
 .share-link input { flex: 1; min-width: 0; padding: 0 0 0 10px; border: 0; background: none; text-overflow: ellipsis; }
 .copy-icon { position: relative; display: grid; flex: none; place-items: center; width: 46px; height: 42px; padding: 0; border: 0; border-radius: 9px; background: var(--tint); color: var(--navy); font-size: 15px; font-weight: 600; }
-.copy-icon.main { background: var(--navy); color: #fff; }
+.named-link { margin-top: 6px; }
+.named-link b { font-size: 15px; }
+.named-link .share-link { margin-top: 4px; }
+/* Kuning, supaya tidak tertukar dengan tombol biru di bawahnya. */
+.copy-icon.main { background: var(--marker); color: var(--navy-deep); }
 .copy-icon.copied { background: var(--ok-soft); color: var(--ok); }
 .copy-icon svg { width: 22px; height: 22px; }
 .copy-bubble { position: absolute; z-index: 5; bottom: calc(100% + 11px); left: 50%; translate: -50% 0; padding: 5px 12px; border-radius: 10px; background: var(--navy-deep); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: none; }

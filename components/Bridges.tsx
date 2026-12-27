@@ -12,11 +12,11 @@ import type { QuizSheet } from "@/lib/sheets";
 import { useSite } from "@/lib/site-text";
 import type { Reason } from "@/lib/types";
 import { Ask } from "./Ask";
-import { CopyButton } from "./CopyButton";
 import { Hint, useDemoKept } from "./DemoGuide";
 import { Live } from "./Live";
-import { QuizAct } from "./QuizAct";
 import { QuestionKey } from "./QuestionKey";
+import { QuizAct } from "./QuizAct";
+import { ShareLink } from "./ShareLink";
 import { SheetBody, useBlockTitle } from "./SheetBody";
 import { SheetEditor } from "./SheetEditor";
 import { useTopic } from "./Topic";
@@ -141,6 +141,12 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, sta
           <h1>{main ? <>{t("bridge.main")} <mark>{topic(main.skill, true)}</mark></> : t(early ? "bridge.early" : enough ? "bridge.allReady" : "bridge.title")}</h1>
           <p>{t(isOpen ? (isSample ? "demo.shared" : "bridge.openText") : early && rows.length && !quizOpen ? "quiz.closedText" : "bridge.sameLink")}</p>
           <Live classId={classId} quizId={quizId} stamp={stamp} quiz={null} practice={progressOf(rows, isOpen).practice} watch={stillWaiting(rows, isOpen)} />
+          {isOpen && (
+            <div className="named-link">
+              <b aria-hidden="true">{t("bridge.link")}</b>
+              <ShareLink path={`/q/${code}`} label={t("bridge.link")} copy="bridge.copy" main={!guided} />
+            </div>
+          )}
           {failed && <p className="problem" role="alert">{t("errors.server")}</p>}
         </div>
         <div className="verdict-act">
@@ -148,14 +154,13 @@ export function Bridges({ classId, quizId, code, isOpen, quizOpen, isSample, sta
             : isOpen || !canShare ? <Link href={stepPath(classId, quizId, 2)} className={primary}>{t("next.back")}</Link>
             : <button type="button" className={primary} disabled={busy} onClick={() => share(true)}>{t("bridge.open")}</button>}
           {guided && <Hint point="up">{isOpen ? t("demo.back", { button: t("next.back") }) : t("demo.pressShare", { button: t("bridge.open") })}</Hint>}
-          {isOpen && <CopyButton path={`/q/${code}`} label="quiz.copy" className="btn light" />}
+          {isOpen && (
+            <>
+              <a className="btn soft" href={`/q/${code}`}>{t("quiz.preview")}</a>
+              <button type="button" className="link" disabled={busy} onClick={() => share(false)}>{t("bridge.close")}</button>
+            </>
+          )}
         </div>
-        {isOpen && (
-          <div className="row verdict-foot">
-            <a className="link" href={`/q/${code}`}>{t("quiz.preview")}</a>
-            <button type="button" className="link" disabled={busy} onClick={() => share(false)}>{t("bridge.close")}</button>
-          </div>
-        )}
       </section>
 
       {main ? (

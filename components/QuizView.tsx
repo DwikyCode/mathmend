@@ -41,9 +41,9 @@ export function QuizView({ classId, quizId, code, isOpen, finished, total, enoug
   const n = { n: finished, total };
   // Selama kuisnya dibuka, menyalin link ada di kotak link-nya, jadi di sini tinggal melihatnya seperti siswa.
   const link = isOpen
-    ? <a key="link" href={`/q/${code}`} className="btn light">{t("quiz.preview")}</a>
+    ? <a key="link" href={`/q/${code}`} className="btn soft">{t("quiz.preview")}</a>
     : <button key="link" type="button" className={done ? "btn light" : "btn"} disabled={busy} onClick={() => setOpen(true)}>{t("quiz.reopen")}</button>;
-  const next = <Link key="next" href={stepPath(classId, quizId, 2)} className={done ? "btn" : "btn light"}>{t("next.results")}</Link>;
+  const next = <Link key="next" href={stepPath(classId, quizId, 2)} className={done || isOpen ? "btn" : "btn light"}>{t("next.results")}</Link>;
 
   return (
     <div className="rise">
