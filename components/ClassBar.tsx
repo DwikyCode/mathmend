@@ -27,7 +27,7 @@ export function ClassBar({ room, total, quizzes, quiz, at }: Props) {
     <nav className="class-bar" aria-label={t("nav.class", { name: room.name })}>
       <b className="class-name" title={room.name}>{room.name}</b>
       {room.isSample && <span className="tag demo-tag">{t("demo.tag")}</span>}
-      {!choosable && quiz && <span className="bar-chapter">{pick(quiz, "title", lang)}</span>}
+      {!choosable && quiz && <span className="bar-chapter"><span className="long">{pick(quiz, "title", lang)}</span><span className="brief">{pick(quiz, "short", lang)}</span></span>}
       {choosable && (
         <Menu className="chapters" label={quiz ? <><span className="long">{pick(quiz, "title", lang)}</span><span className="brief">{pick(quiz, "short", lang)}</span></> : t("nq.title")}>
           <ul>
@@ -46,7 +46,7 @@ export function ClassBar({ room, total, quizzes, quiz, at }: Props) {
       {!room.isSample && <Link href={`${base}/students`} className="bar-link" aria-current={at === "students" ? "page" : undefined}>{t("nav.students")}</Link>}
       {room.isSample && (
         <span className="demo-note">
-          <span>{t("demo.bar")}</span>
+          <span className="not-phone">{t("demo.bar")}</span>
           <DemoButton fresh className="link">{t("demo.again")}</DemoButton>
         </span>
       )}

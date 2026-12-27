@@ -226,6 +226,7 @@
   "insight.match": "{n} students' answers match this approach:",
   "insight.matchQuiz": "In the quiz, {n} students' answers match this approach:",
   "insight.ask": "Ask the class:",
+  "insight.example": "Sample answer",
   "insight.more": "Other patterns",
   "insight.how": "How to read these results",
   "insight.how1": "We count students' answers, not their thoughts. A wrong answer can also come from guessing or a slip in the calculation.",

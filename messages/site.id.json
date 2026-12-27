@@ -226,6 +226,7 @@
   "insight.match": "Jawaban {n} siswa cocok dengan cara ini:",
   "insight.matchQuiz": "Di kuis, jawaban {n} siswa cocok dengan cara ini:",
   "insight.ask": "Tanyakan ke kelas:",
+  "insight.example": "Contoh jawaban",
   "insight.more": "Pola lain",
   "insight.how": "Cara membaca hasil",
   "insight.how1": "Yang dihitung adalah jawaban siswa, bukan isi pikirannya. Satu jawaban salah bisa juga karena menebak atau salah hitung.",

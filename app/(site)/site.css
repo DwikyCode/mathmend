@@ -285,6 +285,7 @@ a.link { display: inline-flex; align-items: center; }
 /* Sorotan penuh di belakang seluruh teks. */
 .verdict mark { padding: .04em .22em; border-radius: .2em; background: var(--marker); color: var(--navy-deep); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .verdict-text p { text-wrap: pretty; }
+.phone-only, .bar-chapter .brief { display: none; }
 /* Cara berpikir di balik jawaban salah: satu pola dan satu pertanyaan untuk kelas. */
 .insight { display: grid; gap: 4px; max-width: 760px; margin-top: 8px; padding: 14px 18px; border-left: 5px solid var(--marker); border-radius: 4px 12px 12px 4px; background: var(--wash); }
 .way { font-size: 18px; }
@@ -557,21 +558,26 @@ a.link { display: inline-flex; align-items: center; }
   .class-bar { position: relative; }
   .chapters { position: static; }
   .chapters .menu-box { top: 44px; left: 14px; right: 14px; width: auto; max-width: none; }
-  .demo-note { width: 100%; margin: 0; justify-content: space-between; }
+  .bar-chapter .long { display: none; }
+  .bar-chapter .brief { display: inline; }
+  /* Halaman hasil: materi, pola, dan pertanyaannya dulu. Sisanya di "Lihat rincian" atau di bawahnya. */
+  .phone-only { display: block; }
+  .not-phone, .verdict-text .example { display: none; }
+  .insight { gap: 10px; padding: 12px 14px; }
+  .insight .ask-class { margin-top: 0; }
   .demo-note .link { padding-inline: 0; }
-  /* Tiga langkah tetap berjajar; gambarnya di atas namanya. */
+  /* Tiga langkah menjadi satu baris pendek: nomor dan nama. Keadaannya terlihat dari centang dan warna, dan tetap dibacakan pembaca layar. */
   .step-nav ol { gap: 6px; padding: 0 8px; }
-  .step-tab > * { display: grid; grid-template-columns: auto 1fr; align-content: start; gap: 4px 6px; min-height: 98px; margin-bottom: 6px; padding: 9px 8px 6px; }
+  .step-tab > * { gap: 6px; min-height: 48px; margin-bottom: 6px; padding: 5px 6px 5px 8px; }
   .step-tab.s1 > * { border-radius: 18px 10px 10px 18px; }
   .step-tab.s3 > * { border-radius: 10px 18px 18px 10px; }
-  .step-tab > [aria-current] { min-height: 108px; margin-bottom: 0; border-radius: 14px 14px 0 0; }
+  .step-tab > [aria-current] { min-height: 54px; margin-bottom: 0; border-radius: 14px 14px 0 0; }
   .step-tab .step-no { width: 26px; height: 26px; font-size: 14px; }
   .step-no.done svg { width: 17px; height: 17px; }
-  .step-tab > * > svg { grid-area: 1 / 2; justify-self: end; width: 52px; height: 28px; }
-  .step-name { grid-column: 1 / -1; line-height: 1.2; }
+  .step-tab > * > svg { display: none; }
+  .step-name { line-height: 1.2; }
   .step-name b { font-size: 13px; letter-spacing: -.02em; }
-  .step-name small, .step-tab [aria-current] small { font-size: 12px; }
-  .step-tab [aria-current] small { padding: 1px 8px; }
+  .step-name small, .step-tab [aria-current] small { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
   /* Satu blok per kelas atau kuis, tombolnya sama lebar di bawahnya. */
   .class-table thead { display: none; }
   .class-table, .class-table tbody { display: block; }
@@ -598,4 +604,10 @@ a.link { display: inline-flex; align-items: center; }
   .s-row { grid-template-columns: 78px 1fr 20px; gap: 2px 10px; padding-inline: 10px 6px; }
   .group > h3 { padding-inline: 10px; font-size: 16px; }
   .group > h3 small { font-size: 14px; }
+}
+/* HP paling kecil: nama langkah tidak terpotong di tengah kata. */
+@media (max-width: 350px) {
+  .step-tab > * { gap: 4px; padding-inline: 6px 4px; }
+  .step-tab .step-no { width: 22px; height: 22px; font-size: 13px; }
+  .step-name b { font-size: 12px; }
 }
