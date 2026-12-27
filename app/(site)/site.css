@@ -84,7 +84,7 @@
   .path .level { padding-inline: 7px; font-size: 12px; }
 }
 /* HP dan tablet: satu layar saja. Garis dan titiknya diam di kiri; kartunya bertumpuk di kanan. */
-.steps.stacked { height: 290vh; height: 290svh; padding: 0; }
+.steps.stacked { height: 265vh; height: 265svh; padding: 0; }
 .stacked .steps-pin { position: sticky; top: 0; display: grid; grid-template-rows: auto minmax(0, 490px); align-content: center; gap: 30px; height: 100vh; height: 100svh; overflow: hidden; padding: 28px 0 24px; }
 .stacked .steps-head { gap: 4px; margin-bottom: 0; }
 .stacked .steps-head h2 { font-size: clamp(18px, 5.7vw, 34px); }
@@ -103,7 +103,7 @@
 /* Hiasan ini hanya untuk halaman lebar di laptop. */
 .path-big, .map-second, .map-note, .map-back svg, .map-front span { display: none; }
 /* Laptop: satu halaman selebar layar. Bagian ini tertahan, dan deretnya bergeser satu halaman penuh setiap kali. */
-.steps.pinned { height: 290vh; padding: 0; }
+.steps.pinned { height: 265vh; padding: 0; }
 .pinned .steps-pin { position: sticky; top: 0; display: grid; grid-template-rows: auto 1fr; gap: clamp(16px, 3.4vh, 34px); height: 100vh; overflow: hidden; padding: clamp(24px, 5vh, 52px) 0 clamp(20px, 4vh, 40px); }
 .pinned .steps-head { margin-bottom: 0; }
 .pinned .path { display: flex; width: 300%; max-width: none; margin: 0; padding: 0; transform: translateX(calc(var(--page, 0) * -100% / 3)); }
@@ -151,7 +151,7 @@
 .piece-row { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--line); }
 /* Satu gerakan yang mengalir: halaman dan garisnya bergerak bersama, dan kertasnya mulai keluar sebelum halamannya berhenti.
    Pergi dan kembali memakai waktu dan lengkung yang sama. Hanya transform dan opacity yang bergerak, supaya lancar di HP murah. */
-.live { --glide: 850ms; --flow: cubic-bezier(.6, .02, .16, 1); --soft: cubic-bezier(.22, .9, .3, 1); --after: 380ms; }
+.live { --glide: 720ms; --flow: cubic-bezier(.26, .72, .14, 1); --soft: cubic-bezier(.22, .9, .3, 1); --after: 180ms; }
 .pinned .live { transition: transform var(--glide) var(--flow); will-change: transform; }
 .live .path-step::after { transform: scaleY(0); transition: transform var(--glide) var(--flow); }
 .pinned .live .path-step::after { transform: scaleX(0); }
@@ -161,10 +161,10 @@
 .live .path-map { transition: opacity 500ms ease; }
 .live .piece, .live .map-second { transition: translate 700ms var(--soft); }
 .live .map-note { transition: opacity 400ms ease, translate 600ms var(--soft), scale 600ms var(--soft); }
-.live .on .path-dot { transition-delay: 450ms; }
+.live .on .path-dot { transition-delay: 220ms; }
 .live .on .piece { transition-duration: 900ms; transition-delay: var(--after); }
 .live .on .map-second { transition-duration: 900ms; transition-delay: calc(var(--after) + 60ms); }
-.live .on .map-note { transition-delay: calc(var(--after) + 380ms); }
+.live .on .map-note { transition-delay: calc(var(--after) + 260ms); }
 .live .path-step:first-child { --after: 80ms; }
 .live .path-step:first-child.on .path-dot { transition-delay: 0ms; }
 .live .path-step:not(.on) .path-dot { background: #ccd4ea; color: var(--muted); scale: .7; }
@@ -179,9 +179,11 @@
 .pinned .live .path-step:not(:first-child):not(.on) .path-page { background: var(--page-bg); color: var(--page-ink); scale: .93; opacity: .55; }
 .pinned .live .path-step:not(:first-child):not(.on) .path-map { opacity: 1; }
 /* Kartu bertumpuk: naik menutupi yang sebelumnya, dan turun lagi saat digulir ke atas. Kartu yang tertutup mundur sedikit. */
+/* Di HP geraknya lebih cepat di awal, supaya kartunya langsung terlihat begitu diusap. */
+.stacked .live { --glide: 600ms; --flow: cubic-bezier(.14, .82, .22, 1); --after: 120ms; }
 .stacked .live .path-page { transform-origin: top; transition: translate var(--glide) var(--flow), scale var(--glide) var(--flow), background-color 500ms ease, color 500ms ease; will-change: translate; }
 .stacked .live .path-step.past .path-page { scale: .94; translate: 0 -14px; }
-.stacked .live .path-step:not(:first-child):not(.on) .path-page { background: var(--page-bg); color: var(--page-ink); translate: 0 100vh; }
+.stacked .live .path-step:not(:first-child):not(.on) .path-page { background: var(--page-bg); color: var(--page-ink); translate: 0 calc(100vh - 70px); translate: 0 calc(100svh - 70px); }
 .stacked .live .path-step:not(:first-child):not(.on) .path-map { opacity: 1; }
 /* Penutup halaman depan: ajakan terakhir, lalu catatan dan tautan. */
 .home-foot { position: relative; margin-top: 24px; border-radius: 40px 40px 0 0; background: var(--navy-deep); color: #fff; }
