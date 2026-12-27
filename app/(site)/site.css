@@ -84,7 +84,7 @@
   .path .level { padding-inline: 7px; font-size: 12px; }
 }
 /* HP dan tablet: satu layar saja. Garis dan titiknya diam di kiri; kartunya bertumpuk di kanan. */
-.steps.stacked { height: 290vh; height: 290svh; padding: 0; }
+.steps.stacked { height: 265vh; height: 265svh; padding: 0; }
 .stacked .steps-pin { position: sticky; top: 0; display: grid; grid-template-rows: auto minmax(0, 490px); align-content: center; gap: 30px; height: 100vh; height: 100svh; overflow: hidden; padding: 28px 0 24px; }
 .stacked .steps-head { gap: 4px; margin-bottom: 0; }
 .stacked .steps-head h2 { font-size: clamp(18px, 5.7vw, 34px); }
@@ -103,7 +103,7 @@
 /* Hiasan ini hanya untuk halaman lebar di laptop. */
 .path-big, .map-second, .map-note, .map-back svg, .map-front span { display: none; }
 /* Laptop: satu halaman selebar layar. Bagian ini tertahan, dan deretnya bergeser satu halaman penuh setiap kali. */
-.steps.pinned { height: 290vh; padding: 0; }
+.steps.pinned { height: 265vh; padding: 0; }
 .pinned .steps-pin { position: sticky; top: 0; display: grid; grid-template-rows: auto 1fr; gap: clamp(16px, 3.4vh, 34px); height: 100vh; overflow: hidden; padding: clamp(24px, 5vh, 52px) 0 clamp(20px, 4vh, 40px); }
 .pinned .steps-head { margin-bottom: 0; }
 .pinned .path { display: flex; width: 300%; max-width: none; margin: 0; padding: 0; transform: translateX(calc(var(--page, 0) * -100% / 3)); }
@@ -151,7 +151,7 @@
 .piece-row { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--line); }
 /* Satu gerakan yang mengalir: halaman dan garisnya bergerak bersama, dan kertasnya mulai keluar sebelum halamannya berhenti.
    Pergi dan kembali memakai waktu dan lengkung yang sama. Hanya transform dan opacity yang bergerak, supaya lancar di HP murah. */
-.live { --glide: 850ms; --flow: cubic-bezier(.6, .02, .16, 1); --soft: cubic-bezier(.22, .9, .3, 1); --after: 380ms; }
+.live { --glide: 720ms; --flow: cubic-bezier(.26, .72, .14, 1); --soft: cubic-bezier(.22, .9, .3, 1); --after: 180ms; }
 .pinned .live { transition: transform var(--glide) var(--flow); will-change: transform; }
 .live .path-step::after { transform: scaleY(0); transition: transform var(--glide) var(--flow); }
 .pinned .live .path-step::after { transform: scaleX(0); }
@@ -161,10 +161,10 @@
 .live .path-map { transition: opacity 500ms ease; }
 .live .piece, .live .map-second { transition: translate 700ms var(--soft); }
 .live .map-note { transition: opacity 400ms ease, translate 600ms var(--soft), scale 600ms var(--soft); }
-.live .on .path-dot { transition-delay: 450ms; }
+.live .on .path-dot { transition-delay: 220ms; }
 .live .on .piece { transition-duration: 900ms; transition-delay: var(--after); }
 .live .on .map-second { transition-duration: 900ms; transition-delay: calc(var(--after) + 60ms); }
-.live .on .map-note { transition-delay: calc(var(--after) + 380ms); }
+.live .on .map-note { transition-delay: calc(var(--after) + 260ms); }
 .live .path-step:first-child { --after: 80ms; }
 .live .path-step:first-child.on .path-dot { transition-delay: 0ms; }
 .live .path-step:not(.on) .path-dot { background: #ccd4ea; color: var(--muted); scale: .7; }
@@ -179,9 +179,11 @@
 .pinned .live .path-step:not(:first-child):not(.on) .path-page { background: var(--page-bg); color: var(--page-ink); scale: .93; opacity: .55; }
 .pinned .live .path-step:not(:first-child):not(.on) .path-map { opacity: 1; }
 /* Kartu bertumpuk: naik menutupi yang sebelumnya, dan turun lagi saat digulir ke atas. Kartu yang tertutup mundur sedikit. */
+/* Di HP geraknya lebih cepat di awal, supaya kartunya langsung terlihat begitu diusap. */
+.stacked .live { --glide: 600ms; --flow: cubic-bezier(.14, .82, .22, 1); --after: 120ms; }
 .stacked .live .path-page { transform-origin: top; transition: translate var(--glide) var(--flow), scale var(--glide) var(--flow), background-color 500ms ease, color 500ms ease; will-change: translate; }
 .stacked .live .path-step.past .path-page { scale: .94; translate: 0 -14px; }
-.stacked .live .path-step:not(:first-child):not(.on) .path-page { background: var(--page-bg); color: var(--page-ink); translate: 0 100vh; }
+.stacked .live .path-step:not(:first-child):not(.on) .path-page { background: var(--page-bg); color: var(--page-ink); translate: 0 calc(100vh - 70px); translate: 0 calc(100svh - 70px); }
 .stacked .live .path-step:not(:first-child):not(.on) .path-map { opacity: 1; }
 /* Penutup halaman depan: ajakan terakhir, lalu catatan dan tautan. */
 .home-foot { position: relative; margin-top: 24px; border-radius: 40px 40px 0 0; background: var(--navy-deep); color: #fff; }
@@ -471,7 +473,16 @@ a.link { display: inline-flex; align-items: center; }
 .verdict-foot.row { gap: 4px; margin: -8px 0 0 -10px; }
 .verdict-foot a.link { text-decoration: none; }
 .share-link { max-width: 640px; margin-top: 6px; }
-.share-link input { flex: 1 1 260px; min-width: 0; width: auto; }
+.share-link { display: flex; align-items: center; gap: 6px; padding: 5px; border: 1px solid #aab4d3; border-radius: 12px; background: var(--paper); }
+.share-link:focus-within { border-color: var(--navy); }
+.share-link input { flex: 1; min-width: 0; padding: 0 0 0 10px; border: 0; background: none; text-overflow: ellipsis; }
+.copy-icon { position: relative; display: grid; flex: none; place-items: center; width: 46px; height: 42px; padding: 0; border: 0; border-radius: 9px; background: var(--tint); color: var(--navy); font-size: 15px; font-weight: 600; }
+.copy-icon.main { background: var(--navy); color: #fff; }
+.copy-icon.copied { background: var(--ok-soft); color: var(--ok); }
+.copy-icon svg { width: 22px; height: 22px; }
+.copy-bubble { position: absolute; z-index: 5; bottom: calc(100% + 11px); left: 50%; translate: -50% 0; padding: 5px 12px; border-radius: 10px; background: var(--navy-deep); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: none; }
+.copy-bubble::after { content: ""; position: absolute; top: calc(100% - 5px); left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 2px; background: inherit; rotate: 45deg; }
+.copy-bubble:empty { display: none; }
 /* Semua rincian kelas di satu bagian tertutup, terbuka selebar kepala halaman. */
 .class-detail { grid-column: 1 / -1; justify-self: start; }
 .class-detail[open] { justify-self: stretch; max-width: 760px; }
@@ -482,6 +493,8 @@ a.link { display: inline-flex; align-items: center; }
 .verdict-act > .link { justify-self: center; text-decoration: none; }
 .refresh { display: inline-flex; align-items: center; gap: 6px; }
 .refresh svg { width: 19px; height: 19px; }
+.refresh[aria-expanded="true"] { background: var(--tint); }
+.list-head > .link:last-child { margin-right: -10px; }
 /* Judul daftar siswa, dengan filter dan tombol muat ulang di ujung kanan */
 .list-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 8px; }
 .list-head p { flex: 1 1 200px; }
@@ -532,8 +545,6 @@ a.link { display: inline-flex; align-items: center; }
 .menu.more > summary::before { content: "⋯"; font-size: 20px; line-height: 1; }
 .menu.more .menu-box { top: auto; bottom: calc(100% + 4px); left: 0; width: max-content; max-width: min(330px, calc(100vw - 48px)); }
 /* Menu di atas daftar siswa terbuka ke bawah, dari tepi kanan. */
-.menu.more.drop .menu-box { top: calc(100% + 4px); bottom: auto; left: auto; right: 0; min-width: 180px; }
-.list-head .menu.more > summary { margin-right: -10px; }
 .menu.more .link { display: block; width: 100%; text-align: left; }
 .beside, .under { padding: 14px 18px 18px; border-radius: var(--radius); background: var(--wash); }
 .beside { position: sticky; top: 12px; }
@@ -663,6 +674,9 @@ a.link { display: inline-flex; align-items: center; }
   @keyframes call { 50% { box-shadow: 0 0 0 3px var(--paper), 0 0 0 10px rgb(255 211 77 / .55); } }
   .demo-form button[aria-busy="true"]::after { animation: sweep 1.1s ease-in-out infinite alternate; }
   @keyframes sweep { to { background-position: 100% 0; } }
+  .copy-bubble { animation: bubble 260ms cubic-bezier(.2, .9, .3, 1.4); transform-origin: 50% 130%; }
+  .copy-icon.copied svg { animation: bubble 260ms cubic-bezier(.2, .9, .3, 1.4); }
+  @keyframes bubble { from { opacity: 0; scale: .5; } }
   .refresh[aria-busy="true"] svg { animation: turn 900ms linear infinite; }
   @keyframes turn { to { rotate: 1turn; } }
   .rise.d1 { animation-delay: 60ms; }
@@ -774,8 +788,6 @@ a.link { display: inline-flex; align-items: center; }
   .app-top:has(.tabs a:nth-child(3)) { gap: 6px; padding-inline: 10px; }
   .tabs a:nth-child(2):not(:last-child), .tabs a:nth-child(3) { padding: 8px 7px; font-size: 15px; letter-spacing: -.01em; }
   .sheet-read { grid-template-columns: 1fr; padding: 12px; }
-  .share-link { gap: 0; }
-  .share-link .link { margin-left: -10px; }
   .panel { padding: 20px 16px; border-width: 1px 0 0; border-radius: 18px 18px 0 0; }
   .s-row { grid-template-columns: 78px 1fr 20px; gap: 2px 10px; padding-inline: 10px 6px; }
   .group > h3 { padding-inline: 10px; font-size: 16px; }
@@ -783,6 +795,10 @@ a.link { display: inline-flex; align-items: center; }
 }
 /* HP paling kecil: nama langkah tidak terpotong di tengah kata. */
 @media (max-width: 350px) {
+  .app-top { gap: 8px; padding-inline: 10px; }
+  .tabs .demo-exit { padding: 6px 10px 6px 4px; font-size: 14px; }
+  .class-bar { gap: 0 6px; }
+  .class-bar .bar-chapter, .demo-note { font-size: 14px; }
   .step-tab > * { gap: 4px; padding-inline: 6px 4px; }
   .step-tab .step-no { width: 22px; height: 22px; font-size: 13px; }
   .step-name b { font-size: 12px; }
