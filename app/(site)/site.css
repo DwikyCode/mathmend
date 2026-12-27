@@ -84,7 +84,7 @@
   .path .level { padding-inline: 7px; font-size: 12px; }
 }
 /* HP dan tablet: satu layar saja. Garis dan titiknya diam di kiri; kartunya bertumpuk di kanan. */
-.steps.stacked { height: 230vh; height: 230svh; padding: 0; }
+.steps.stacked { height: 290vh; height: 290svh; padding: 0; }
 .stacked .steps-pin { position: sticky; top: 0; display: grid; grid-template-rows: auto minmax(0, 490px); align-content: center; gap: 30px; height: 100vh; height: 100svh; overflow: hidden; padding: 28px 0 24px; }
 .stacked .steps-head { gap: 4px; margin-bottom: 0; }
 .stacked .steps-head h2 { font-size: clamp(18px, 5.7vw, 34px); }
@@ -103,7 +103,7 @@
 /* Hiasan ini hanya untuk halaman lebar di laptop. */
 .path-big, .map-second, .map-note, .map-back svg, .map-front span { display: none; }
 /* Laptop: satu halaman selebar layar. Bagian ini tertahan, dan deretnya bergeser satu halaman penuh setiap kali. */
-.steps.pinned { height: 265vh; padding: 0; }
+.steps.pinned { height: 290vh; padding: 0; }
 .pinned .steps-pin { position: sticky; top: 0; display: grid; grid-template-rows: auto 1fr; gap: clamp(16px, 3.4vh, 34px); height: 100vh; overflow: hidden; padding: clamp(24px, 5vh, 52px) 0 clamp(20px, 4vh, 40px); }
 .pinned .steps-head { margin-bottom: 0; }
 .pinned .path { display: flex; width: 300%; max-width: none; margin: 0; padding: 0; transform: translateX(calc(var(--page, 0) * -100% / 3)); }
@@ -222,6 +222,9 @@
 .class-bar .demo-tag { margin: 0; background: var(--marker); }
 .bar-link { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border-radius: 999px; font-weight: 500; text-decoration: none; }
 .bar-link[aria-current] { background: var(--tint); font-weight: 600; }
+/* Di ujung kanan, tulisannya sejajar dengan tombol bahasa di atasnya. */
+.class-bar .bar-link { margin-left: auto; margin-right: -12px; }
+.class-bar .bar-link[aria-current] { margin-right: 0; }
 .bar-chapter { padding: 6px 4px; color: var(--navy); font-weight: 600; }
 .demo-note { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin-left: auto; color: var(--muted); font-size: 15px; }
 /* Tulisannya rata tepi, dan latarnya saat disorot tetap sama lebar di kiri dan kanan. */
@@ -270,6 +273,11 @@
 .muted { color: var(--muted); }
 .small { font-size: 15px; }
 .stack { display: grid; gap: 22px; max-width: 760px; }
+/* Kelas baru: satu kolom di tengah seperti formulir akun. Tidak ditengahkan atas-bawah, karena daftar namanya bertambah saat ditempel. */
+.new-class { width: 100%; max-width: 520px; margin: 0 auto; }
+.new-class h1 { text-align: center; }
+.new-class .btn { width: 100%; min-height: 50px; }
+@media (min-width: 641px) { .new-class { padding-top: 16px; } }
 .stack > * { min-width: 0; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .section { margin-top: 40px; }

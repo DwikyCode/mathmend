@@ -59,9 +59,17 @@ const WIDE = "(min-width: 861px) and (min-height: 560px)";
 /** HP dan tablet: kartunya bertumpuk di satu tempat, kalau layarnya cukup tinggi untuk satu kartu. */
 const STACK = "(max-width: 860px) and (min-height: 540px)";
 /** Pindah ke langkah kedua dan ketiga setelah digulir sejauh ini, dalam tinggi layar. */
-const TURNS = [0.35, 1.05];
+const TURNS = [0.5, 1.2];
 /** Kembalinya sedikit lebih akhir, supaya guliran kecil di sekitar batas tidak membolak-balik halamannya. */
 const SLACK = 0.1;
+/** Jeda tanpa guliran selama ini berarti ayunan berikutnya adalah ayunan baru. */
+const PAUSE = 140;
+/** Loncatan sejauh ini setelah jeda berarti HP-nya sempat tersendat di tengah ayunan, bukan ayunan baru. */
+const JOLT = 125;
+/** Langkah yang baru muncul tetap terlihat paling sedikit selama ini. */
+const REST = 600;
+/** Kalau gulirannya tidak pernah berhenti, sebuah langkah tetap terlihat paling sedikit selama ini sebelum berganti. */
+const STAY = 1_400;
 
 /**
  * Tiga langkah di halaman depan. Gulirannya hanya memicu; geraknya lalu berjalan sendiri sampai selesai (lihat site.css).
@@ -82,6 +90,14 @@ export function StepPath() {
     const steps = [...ol.children] as HTMLElement[];
     let frame = 0;
     let turned = 0;
+    let inside = false;
+    /** Ayunan ini sudah dipakai untuk masuk ke bagian ini atau untuk satu perpindahan. */
+    let spent = false;
+    let changed = 0;
+    let scrolled = 0;
+    let at = scrollY;
+    /** Halamannya langsung mendarat di sini, misalnya setelah dimuat ulang, jadi langkahnya langsung mengikuti tempatnya. */
+    let landed = true;
     const draw = () => {
       frame = 0;
       const pinned = !calm.matches && wide.matches;
@@ -93,7 +109,18 @@ export function StepPath() {
       // Jumlah langkah yang sudah dimulai.
       let begun = steps.length;
       if (pinned || stacked) {
-        turned = TURNS.filter((t, i) => -top >= (t - (i < turned ? SLACK : 0)) * innerHeight).length;
+        const want = TURNS.filter((t, i) => -top >= (t - (i < turned ? SLACK : 0)) * innerHeight).length;
+        const held = top <= 1 && -top <= section.offsetHeight - innerHeight;
+        const now = performance.now();
+        // Satu ayunan hanya memindahkan satu langkah, jadi guliran kencang tidak melompati langkah mana pun.
+        if (!held || landed) turned = want;
+        else if (!inside) [spent, changed] = [true, now];
+        else if (want !== turned && now - changed > (spent ? STAY : REST)) {
+          turned += Math.sign(want - turned);
+          [spent, changed] = [true, now];
+        }
+        inside = held;
+        landed = false;
         begun = top > innerHeight * 0.4 ? 0 : 1 + turned;
         ol.style.setProperty("--page", String(Math.max(0, begun - 1)));
       } else if (!calm.matches) {
@@ -109,13 +136,22 @@ export function StepPath() {
       });
     };
     const ask = () => { frame ||= requestAnimationFrame(draw); };
+    const scroll = () => {
+      const now = performance.now();
+      if (now - scrolled > PAUSE && Math.abs(scrollY - at) < JOLT) spent = false;
+      // Lebih dari satu layar dalam satu gambar: bukan ayunan, walaupun perangkatnya tersendat.
+      if (Math.abs(scrollY - at) > innerHeight * 1.2) landed = true;
+      scrolled = now;
+      at = scrollY;
+      ask();
+    };
     draw();
-    addEventListener("scroll", ask, { passive: true });
+    addEventListener("scroll", scroll, { passive: true });
     addEventListener("resize", ask);
     calm.addEventListener("change", ask);
     return () => {
       cancelAnimationFrame(frame);
-      removeEventListener("scroll", ask);
+      removeEventListener("scroll", scroll);
       removeEventListener("resize", ask);
       calm.removeEventListener("change", ask);
     };
