@@ -53,7 +53,7 @@
 .left .folder-pocket { border-radius: 3px 130px 6px 8px / 3px 78px 6px 8px; background: linear-gradient(192deg, #ffe28a, var(--marker) 46%); color: var(--navy-deep); box-shadow: 0 -3px 8px rgb(90 62 0 / .2); }
 .right .folder-pocket { justify-content: flex-end; border-radius: 130px 3px 8px 6px / 78px 3px 8px 6px; background: linear-gradient(168deg, #2b3c80, var(--navy) 46%); color: #fff; box-shadow: 0 -3px 8px rgb(20 31 77 / .22); }
 .level { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
-.level.help { background: var(--danger-soft); color: var(--danger); }
+.level.help { background: var(--help-soft); color: var(--help); }
 .level.monitor, .level.practice { background: var(--marker-soft); color: #6b4e00; }
 .level.ready { background: var(--ok-soft); color: var(--ok); }
 .level.unfinished { background: var(--tint); color: var(--navy); }
@@ -494,7 +494,7 @@ a.link { display: inline-flex; align-items: center; }
 .group, #students, #summary { scroll-margin-top: 12px; }
 .group > h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 8px 14px; border-radius: 10px; font-size: 17px; font-weight: 600; letter-spacing: 0; }
 .group > h3 small { margin-left: auto; font-size: 15px; font-weight: 500; }
-.group.help > h3 { background: var(--danger-soft); color: var(--danger); }
+.group.help > h3 { background: var(--help-soft); color: var(--help); }
 .group.practice > h3 { background: var(--marker-soft); color: #6b4e00; }
 .group.ready > h3 { background: var(--ok-soft); color: var(--ok); }
 .group.unfinished > h3 { background: var(--tint); color: var(--navy); }
@@ -510,7 +510,7 @@ a.link { display: inline-flex; align-items: center; }
 .detail h3 { font-size: 20px; font-weight: 600; }
 .detail h4 { margin: 0 0 4px; font-size: 15px; font-weight: 500; color: var(--muted); }
 .advice { padding: 12px 16px; border-left: 5px solid var(--navy); border-radius: 4px 10px 10px 4px; background: var(--paper); font-size: 17px; font-weight: 600; }
-.advice.help { border-color: var(--danger); }
+.advice.help { border-color: var(--help-line); }
 .advice.practice { border-color: #d9a400; }
 .advice.ready { border-color: var(--ok); }
 .detail dl { margin: 0; }

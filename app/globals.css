@@ -12,6 +12,10 @@
   --marker-soft: #fff3c9;
   --danger: #a92a1f;
   --danger-soft: #fdecea;
+  /* "Perlu dibantu": koral, bukan merah, karena ini ajakan membantu dan bukan pesan kesalahan. */
+  --help: #a8432a;
+  --help-soft: #ffe6dc;
+  --help-line: #ee8762;
   --ok: #17694a;
   --ok-soft: #e0f3ea;
   --radius: 14px;

@@ -14,7 +14,7 @@ export function StepArt({ step }: { step: StepNo }) {
           {(r + c) % 3 !== 1 && <path d="M16 18l6 6 11-13" fill="none" stroke="#1d2b64" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />}
         </g>
       )))}
-      {step === 2 && ["#d4574b", "#ffd34d", "#3f9a75"].map((color, r) => (
+      {step === 2 && ["#ee8762", "#ffd34d", "#3f9a75"].map((color, r) => (
         <g key={color} transform={`translate(20 ${4 + r * 42})`}>
           <rect width="200" height="34" rx="9" fill="#fff" />
           <path d="M18 17h64" stroke="#1d2b64" strokeWidth="5" strokeLinecap="round" />
