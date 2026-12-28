@@ -142,5 +142,5 @@ export type StudentSheet = { skill: string; sheet: Sheet; checks: StudentQuestio
 
 /** Balasan server ke halaman siswa (kuis dan jembatan). `quiz`: siswa perlu mengerjakan kuis dulu. */
 export type SaveReply =
-  | { ok: true; finished: boolean; skill?: string; note?: StudentNote | null }
+  | { ok: true; /** Lembarnya baru saja dibuat di server, jadi yang tersimpan di HP bukan milik lembar ini. */ created?: boolean; finished: boolean; skill?: string; note?: StudentNote | null }
   | { ok: false; reason: "gone" | "closed" | "taken" | "none" | "quiz" | "invalid" | "server" | /** Akun gurunya sedang nonaktif. */ "paused" };

@@ -44,6 +44,8 @@ export async function POST(request: Request, { params }: Context) {
     };
     let { mine, row } = await find();
     const peek = body.peek === true;
+    /** Lembarnya baru dibuat sekarang. Kalau HP siswa sudah menyebut lembar ini, guru baru saja menghapus pengerjaan lamanya. */
+    let created = false;
     if (peek && row && !row.submitted_at) return reply({ ok: true, finished: false, skill: row.skill_id }, 200);
     if (!row) {
       if (!quiz.bridge_open && !peek) return reply({ ok: false, reason: "closed" }, 403);
@@ -61,6 +63,7 @@ export async function POST(request: Request, { params }: Context) {
       const { error } = await db().from("bridge_attempts").insert({ quiz_id: quiz.id, student_id: studentId, skill_id: next.open, device_key_hash: owner });
       // 23505: perangkat lain memilih nama yang sama pada saat bersamaan.
       if (error && error.code !== "23505") throw new Error(error.message);
+      created = !error;
       ({ row } = await find());
     }
     if (!row) return reply({ ok: false, reason: "gone" }, 404);
@@ -68,9 +71,9 @@ export async function POST(request: Request, { params }: Context) {
     if (row.submitted_at) return reply({ ok: true, finished: true, skill: row.skill_id }, 200);
 
     const questions = getChecks(row.skill_id, quiz.chapter_id);
-    const answers = keepAnswers(questions, body.answers);
+    const answers = created ? {} : keepAnswers(questions, body.answers);
     // Selesai hanya berlaku untuk lembar yang sedang terbuka di HP siswa.
-    const finish = body.finish === true && body.skill === row.skill_id && questions.length > 0;
+    const finish = !created && body.finish === true && body.skill === row.skill_id && questions.length > 0;
     const now = new Date().toISOString();
     must(
       await db()
@@ -83,10 +86,10 @@ export async function POST(request: Request, { params }: Context) {
         .is("submitted_at", null),
     );
     // Lembarnya baru dibuka di HP ini: sertakan penjelasan dari jawaban siswa ini sendiri. HP menyimpannya, jadi cukup dikirim sekali.
-    const opening = body.skill !== row.skill_id;
+    const opening = created || body.skill !== row.skill_id;
     const [paper] = opening ? await listAttempts(quiz.id, studentId) : [];
     const note = paper?.submitted_at ? studentNote(quiz, paper.answers, row.skill_id) : null;
-    return reply({ ok: true, finished: finish, skill: row.skill_id, ...(opening && { note }) }, 200);
+    return reply({ ok: true, finished: finish, skill: row.skill_id, ...(opening && { note, created }) }, 200);
   } catch (e) {
     console.error(e);
     return reply({ ok: false, reason: "server" }, 500);

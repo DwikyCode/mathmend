@@ -10,6 +10,16 @@ export function readerOf(quiz: Kept, bridge: Kept): string | null {
   return bridge?.studentId ?? null;
 }
 
+/** Lembar latihan mulai dari layar pertama kalau materinya berganti, atau kalau guru menghapus pengerjaan lamanya. */
+export const startsOver = (reply: { skill?: string; created?: boolean }, skill: string | null) => Boolean(reply.skill && (reply.created || reply.skill !== skill));
+
+/**
+ * Layar yang tampil saat latihan yang belum selesai dibuka lagi. Siswa yang berhenti di soal terakhir tanpa menjawab apa pun
+ * mulai dari penjelasannya lagi, supaya ia tidak hanya melihat soal. `parts`: jumlah layar sebelum soal terakhir.
+ */
+export const reopenAt = (saved: { index: number; answers: Record<string, string> }, parts: number) =>
+  saved.index >= parts && Object.keys(saved.answers).length === 0 ? 0 : saved.index;
+
 export type Opening = { open: string } | { stop: "quiz" | "none" | "taken" | "finished" };
 
 /**

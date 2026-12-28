@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { startsOver } from "@/lib/stage";
 import type { Answers, SaveReply, StudentNote, StudentSheet } from "@/lib/types";
 
 export type Saved = {
@@ -103,7 +104,7 @@ export function useSync(kind: Kind, code: string) {
           sent.current = v;
           setNet("saved");
           // Lembar baru dari server: mulai dari bagian pertama.
-          if (reply.skill && reply.skill !== now.current.skill) write({ ...now.current, skill: reply.skill, note: reply.note ?? null, index: 0, answers: {}, finish: false });
+          if (startsOver(reply, now.current.skill)) write({ ...now.current, skill: reply.skill!, note: reply.note ?? null, index: 0, answers: {}, finish: false });
           if (reply.finished) write({ ...now.current, done: true, again: !now.current.finish });
         } else if (reply.reason === "paused") {
           throw new Paused();

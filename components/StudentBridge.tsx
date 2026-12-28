@@ -5,6 +5,7 @@ import { holdMath, pick, useLang } from "@/lib/i18n";
 import { nextStop } from "@/lib/quiz-steps";
 import { useSync } from "@/lib/quiz-sync";
 import { noteAfter, sheetScreens } from "@/lib/screens";
+import { reopenAt } from "@/lib/stage";
 import type { StudentNote, StudentSheet } from "@/lib/types";
 import { FigureView } from "./FigureView";
 import { Fractions } from "./Fractions";
@@ -58,8 +59,11 @@ export function StudentBridge({ code, demo, studentId, name: student, sheets, to
     if (!state || asked.current) return;
     asked.current = true;
     // Siswa baru di HP ini, atau lembar terakhirnya sudah selesai: server menentukan lembar berikutnya.
-    if (state.studentId !== studentId || state.done) update({ studentId, skill: null, note: null, answers: {}, index: 0, finish: false, done: false }, 0);
-  }, [state, studentId, update]);
+    if (state.studentId !== studentId || state.done) return update({ studentId, skill: null, note: null, answers: {}, index: 0, finish: false, done: false }, 0);
+    const kept = sheets.find((s) => s.skill === state.skill);
+    const index = kept && !state.finish ? reopenAt(state, sheetScreens(kept.sheet.blocks).length) : state.index;
+    if (index !== state.index) update({ index });
+  }, [state, studentId, sheets, update]);
   useEffect(() => {
     if (refused === "closed") onClosed();
     if (refused === "quiz") onQuiz();
