@@ -59,7 +59,7 @@
   "startSheetAs": "Mulai latihan sebagai {name}",
   "toTeacher": "Kembali ke halaman guru",
   "tryAnother": "Coba sebagai siswa lain",
-  "sheetDoneText": "Gurumu akan memberi tahu langkah berikutnya. Kamu boleh menutup halaman ini.",
+  "sheetDoneText": "Kalau gurumu memintamu latihan lagi, buka link yang sama.",
   "figure": "Garis bilangan dari {min} sampai {max} dengan {parts} bagian yang sama. Titik {label} berjarak {tick} bagian dari {min}.",
   "figureMove": "Panah bergerak dari {start} ke titik {label}.",
   "figProtractor": "Busur derajat. Kedua kaki sudut menunjuk ke {from}° dan {to}°.",

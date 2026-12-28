@@ -59,7 +59,7 @@
   "startSheetAs": "Start practice as {name}",
   "toTeacher": "Back to the teacher page",
   "tryAnother": "Try another student",
-  "sheetDoneText": "Your teacher will tell you what to do next. You can close this page.",
+  "sheetDoneText": "If your teacher asks you to practice again, open the same link.",
   "figure": "Number line from {min} to {max} with {parts} equal parts. Point {label} is {tick} parts from {min}.",
   "figureMove": "An arrow goes from {start} to point {label}.",
   "figProtractor": "Protractor. The two sides of the angle point to {from}° and {to}°.",

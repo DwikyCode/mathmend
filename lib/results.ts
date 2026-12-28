@@ -133,6 +133,12 @@ export function classResult(quiz: Quiz, students: { id: string; name: string }[]
   };
 }
 
+/** Latihan terakhir yang sudah dikirim siswa, dengan hasil soal terakhirnya. null kalau belum ada yang dikirim. */
+export function lastPractice(sheets: ResultRow["sheets"]): SkillTally | null {
+  const last = sheets.findLast((s) => s.check);
+  return last?.check ? { skill: last.skill, ...last.check } : null;
+}
+
 /** Siswa yang sekarang mendapat lembar satu dasar. Yang belum selesai kuis baru ikut setelah kuisnya ditutup. */
 export const readersOf = (rows: ResultRow[], skill: string, quizOpen: boolean) =>
   rows.filter((r) => r.sheet === skill && (r.status === "finished" || !quizOpen));

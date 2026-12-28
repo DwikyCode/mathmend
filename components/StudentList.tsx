@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { resetAttempt, resetSheet } from "@/app/actions";
 import type { Insight } from "@/lib/insight";
 import type { quizLabels } from "@/lib/labels";
-import { GROUPS, type ClassResult, type Group, type ResultRow } from "@/lib/results";
+import { GROUPS, lastPractice, type ClassResult, type Group, type ResultRow } from "@/lib/results";
 import { useSite } from "@/lib/site-text";
 import { Ask } from "./Ask";
 import { Funnel } from "./Icons";
@@ -37,7 +37,8 @@ function useLine({ labels, result: room, shared }: Pick<Props, "labels" | "resul
     if (sheets.some((s) => !s.check)) return t("line.practicing");
     if (step.outcome === "teacher") return t("line.stillHard");
     if (step.outcome === "ready") return t("line.improved");
-    if (step.outcome === "other" && sheet) return t("line.next", { topic: topic(sheet, true) });
+    const done = lastPractice(sheets);
+    if (step.outcome === "other" && sheet && done) return t("line.next", { n: done.correct, total: done.of, topic: topic(sheet, true) });
     if (group === "unfinished") return t(status === "working" ? "line.working" : "line.none");
     if (shared && group !== "ready") return t("line.notYet");
     const score = { n: result!.correct, total: room.questions };
@@ -56,7 +57,9 @@ function useAdvice({ labels }: Pick<Props, "labels">) {
     if (group === "ready") return t("do.ready", { name });
     // Materi yang terakhir dilatih, atau yang harus diulang lebih dulu menurut kuis.
     const now = topic((group === "help" ? sheets.at(-1)?.skill : sheet) ?? result?.start?.skill ?? "", true);
-    return t(group === "help" ? "do.help" : step.outcome ? "do.next" : "do.practice", { name, topic: now });
+    const done = lastPractice(sheets);
+    if (group === "practice" && done) return t("do.next", { name, done: topic(done.skill, true), n: done.correct, total: done.of, topic: now });
+    return t(group === "help" ? "do.help" : "do.practice", { name, topic: now });
   };
 }
 
@@ -66,6 +69,7 @@ function Detail({ row, classId, quizId, labels, result, wrong }: { row: ResultRo
   const topic = useTopic(labels);
   const advice = useAdvice({ labels });
   const { name, result: r, sheets, status } = row;
+  const done = lastPractice(sheets);
   return (
     <div className="detail">
       <h3>{name}</h3>
@@ -73,7 +77,7 @@ function Detail({ row, classId, quizId, labels, result, wrong }: { row: ResultRo
       <p className={`advice ${row.group}`}>{advice(row)}</p>
       {sheets.length > 0 && (
         <section>
-          <h4>{t("after.title")}</h4>
+          <h4>{done ? t("after.title", { n: done.of }) : t("bridge.title")}</h4>
           <dl>
             {sheets.map((s) => (
               <div key={s.skill}><dt>{topic(s.skill)}</dt><dd>{s.check ? t("line.score", { n: s.check.correct, total: s.check.of }) : t("line.practicing")}</dd></div>

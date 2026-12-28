@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { classResult, groupOf, readersOf } from "@/lib/results";
+import { fill } from "@/lib/i18n";
+import { classResult, groupOf, lastPractice, readersOf } from "@/lib/results";
+import siteEn from "@/messages/site.en.json";
+import siteId from "@/messages/site.id.json";
 
 const quiz = { skill_ids: ["a", "b", "c"], question_ids: Array.from({ length: 9 }, (_, i) => `q${i}`), start_skill: null as string | null };
 const at = (minutes: number) => new Date(Date.UTC(2026, 0, 5, 1, minutes)).toISOString();
@@ -135,5 +138,42 @@ describe("hasil kelas", () => {
     expect(result([["Ayu"]])).toMatchObject({ start: { skill: null, near: [] }, counts: { finished: 0, working: 0, none: 1 } });
     const { attempts } = room([["Ayu", [0, 0, 0]]]);
     expect(classResult(quiz, [], attempts)).toMatchObject({ rows: [], start: { skill: null, near: [] }, counts: { finished: 0 } });
+  });
+});
+
+describe("tulisan setelah latihan dengan 1 dari 2 benar", () => {
+  // Bima: a 3, b 1, c 2 dari 3, jadi latihannya b, lalu c, lalu a.
+  const sheet = (skill_id: string, correct: number | null) => ({ student_id: "Bima", skill_id, correct, question_count: correct === null ? null : 2, submitted_at: correct === null ? null : at(20) });
+  const bima = (...opened: ReturnType<typeof sheet>[]) => {
+    const { students, attempts } = room([["Bima", [3, 1, 2]]]);
+    return classResult(quiz, students, attempts, opened).rows[0];
+  };
+  const text = (dict: typeof siteId, key: "line.next" | "do.next" | "after.title", r: ReturnType<typeof bima>) => {
+    const done = lastPractice(r.sheets)!;
+    return fill(dict[key], { name: r.name, done: done.skill, n: key === "after.title" ? done.of : done.correct, total: done.of, topic: r.sheet! });
+  };
+
+  it("satu kali latihan", () => {
+    const r = bima(sheet("b", 1));
+    expect(r).toMatchObject({ group: "practice", step: { outcome: "other" }, sheet: "c" });
+    expect(lastPractice(r.sheets)).toEqual({ skill: "b", correct: 1, of: 2 });
+    expect(text(siteId, "line.next", r)).toBe("Latihan selesai, 1 dari 2 benar. Berikutnya: c");
+    expect(text(siteEn, "line.next", r)).toBe("Practice done, 1 of 2 correct. Next: c");
+    expect(text(siteId, "do.next", r)).toBe("Bima sudah latihan b: 1 dari 2 soal terakhir benar. Minta Bima membuka link yang sama untuk latihan c.");
+    expect(text(siteEn, "do.next", r)).toBe("Bima practiced b: 1 of the last 2 questions correct. Ask Bima to open the same link to practice c.");
+    expect(text(siteId, "after.title", r)).toBe("Hasil 2 soal terakhir di latihan");
+    expect(text(siteEn, "after.title", r)).toBe("Last 2 questions of the practice");
+  });
+
+  it("dua kali latihan: yang disebut latihan kedua", () => {
+    const r = bima(sheet("b", 1), sheet("c", 1));
+    expect(r).toMatchObject({ group: "practice", sheet: "a" });
+    expect(lastPractice(r.sheets)).toEqual({ skill: "c", correct: 1, of: 2 });
+    expect(text(siteId, "do.next", r)).toBe("Bima sudah latihan c: 1 dari 2 soal terakhir benar. Minta Bima membuka link yang sama untuk latihan a.");
+  });
+
+  it("latihan yang masih dikerjakan tidak dihitung", () => {
+    expect(lastPractice(bima(sheet("b", null)).sheets)).toBeNull();
+    expect(lastPractice(bima(sheet("b", 1), sheet("c", null)).sheets)).toEqual({ skill: "b", correct: 1, of: 2 });
   });
 });
