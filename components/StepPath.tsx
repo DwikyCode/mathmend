@@ -122,7 +122,7 @@ export function StepPath() {
     };
     const draw = () => {
       frame = 0;
-      ol.classList.toggle("live", !calm.matches);
+      ol.classList.toggle("path-live", !calm.matches);
       section.classList.toggle("pinned", !calm.matches && wide.matches);
       section.classList.toggle("stacked", !calm.matches && !wide.matches && stack.matches);
       if (calm.matches) return paint(steps.length);
